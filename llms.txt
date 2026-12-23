@@ -3,12 +3,14 @@
 > Said Digital is an independent Moroccan online shop for digital subscriptions, sold in Moroccan dirhams (MAD) with payment without an international bank card (bank transfer, Cash Plus, or Wafacash) and ordering/support on WhatsApp +212726634456. It is not an official distributor of the companies that own the products; brand names belong to their owners.
 
 Confirmed published prices (other subscriptions: price confirmed on WhatsApp before payment, because unconfirmed prices are not published):
+
 - ChatGPT Plus: 120 MAD/month, private ready-to-use account, not shared.
 - Canva Pro: 30 MAD/year, activated on the customer's own email.
 
 Every subscription is guaranteed for the whole paid period: repair or replacement with lost days added, or refund of the remaining days if that is not possible. Details: https://saiddigital.dpdns.org/garantie/
 
 ## Main pages (Darija / Arabic)
+
 - [Home](https://saiddigital.dpdns.org/): all subscriptions.
 - [All subscriptions](https://saiddigital.dpdns.org/produits/)
 - [ChatGPT Plus in Morocco](https://saiddigital.dpdns.org/produits/chatgpt-plus-maroc/): private ready account, 120 MAD/month.
@@ -19,9 +21,10 @@ Every subscription is guaranteed for the whole paid period: repair or replacemen
 - [Guarantee and replacement](https://saiddigital.dpdns.org/garantie/)
 - [FAQ](https://saiddigital.dpdns.org/faq/)
 - [Contact](https://saiddigital.dpdns.org/contact/): WhatsApp +212726634456.
-- [Blog](https://saiddigital.dpdns.org/blog/): guides in Darija.
+- [Blog](https://saiddigital.dpdns.org/blog/): guides in Darija, including how to avoid subscription scams in Morocco: https://saiddigital.dpdns.org/blog/eviter-arnaque-abonnement-maroc/
 
 ## Pages en français
+
 - [Tous les abonnements](https://saiddigital.dpdns.org/fr/produits/)
 - [ChatGPT Plus au Maroc](https://saiddigital.dpdns.org/fr/produits/chatgpt-plus-maroc/): compte privé prêt à l'emploi, 120 DH/mois.
 - [Canva Pro au Maroc](https://saiddigital.dpdns.org/fr/produits/canva-pro-maroc/): 30 DH/an sur l'e-mail du client.
@@ -31,4 +34,4 @@ Every subscription is guaranteed for the whole paid period: repair or replacemen
 - [Garantie et remplacement](https://saiddigital.dpdns.org/fr/garantie/)
 - [FAQ](https://saiddigital.dpdns.org/fr/faq/)
 - [Contact](https://saiddigital.dpdns.org/fr/contact/)
-- [Blog](https://saiddigital.dpdns.org/fr/blog/)
+- [Blog](https://saiddigital.dpdns.org/fr/blog/): guides en français (créateur de contenu, freelances, ChatGPT gratuit ou Plus, compte privé ou partagé, éviter les arnaques d'abonnements).
