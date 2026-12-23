@@ -21,6 +21,7 @@ Every subscription is guaranteed for the whole paid period: repair or replacemen
 - [Guarantee and replacement](https://saiddigital.dpdns.org/garantie/)
 - [FAQ](https://saiddigital.dpdns.org/faq/)
 - [Contact](https://saiddigital.dpdns.org/contact/): WhatsApp +212726634456.
+- [About](https://saiddigital.dpdns.org/a-propos/): who Said is (Agadir, Morocco), how ordering works, what the shop does not do (not an official distributor, no invented prices, no fake reviews).
 - [Blog](https://saiddigital.dpdns.org/blog/): guides in Darija, including how to avoid subscription scams in Morocco: https://saiddigital.dpdns.org/blog/eviter-arnaque-abonnement-maroc/ , Canva free vs Pro: https://saiddigital.dpdns.org/blog/canva-gratuit-ou-pro-maroc/ , and subscriptions for shops selling online: https://saiddigital.dpdns.org/blog/abonnements-boutiques-vente-en-ligne-maroc/
 
 ## Pages en français
@@ -34,4 +35,5 @@ Every subscription is guaranteed for the whole paid period: repair or replacemen
 - [Garantie et remplacement](https://saiddigital.dpdns.org/fr/garantie/)
 - [FAQ](https://saiddigital.dpdns.org/fr/faq/)
 - [Contact](https://saiddigital.dpdns.org/fr/contact/)
+- [Qui sommes-nous](https://saiddigital.dpdns.org/fr/a-propos/)
 - [Blog](https://saiddigital.dpdns.org/fr/blog/): guides en français (créateur de contenu, freelances, boutiques et vente en ligne, ChatGPT gratuit ou Plus, Canva gratuit ou Pro, compte privé ou partagé, éviter les arnaques d'abonnements).
