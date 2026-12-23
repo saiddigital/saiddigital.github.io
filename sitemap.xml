@@ -1,11 +1,13 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-  <url>
-    <loc>https://saiddigital.dpdns.org/</loc>
-  </url>
-  <url>
-    <loc>https://saiddigital.dpdns.org/produits/chatgpt-plus-maroc/</loc>
-  </url>
-  <url><loc>https://saiddigital.dpdns.org/produits/canva-pro-maroc/</loc></url>
-  <url><loc>https://saiddigital.dpdns.org/comment-payer/</loc></url>
+
+<url>
+<loc>https://saiddigital.dpdns.org/</loc>
+</url>
+<url>
+<loc>https://saiddigital.dpdns.org/produits/chatgpt-plus-maroc/</loc>
+</url>
+<url><loc>https://saiddigital.dpdns.org/produits/canva-pro-maroc/</loc></url>
+<url><loc>https://saiddigital.dpdns.org/comment-payer/</loc></url>
+<url><loc>https://saiddigital.dpdns.org/fr/comment-payer/</loc></url>
 </urlset>
