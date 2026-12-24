@@ -112,3 +112,10 @@ Sitemap: https://saiddigital.dpdns.org/sitemap.xml (203 URLs, updated 2026-12-24
 - [OpenArt AI in Morocco](https://saiddigital.dpdns.org/produits/openart-ai-maroc/) · [FR](https://saiddigital.dpdns.org/fr/produits/openart-ai-maroc/) · [EN](https://saiddigital.dpdns.org/en/products/openart-ai/): AI image and video generation; account type, plan and price by country confirmed on WhatsApp before payment.
 - [NordVPN in Morocco](https://saiddigital.dpdns.org/produits/nordvpn-maroc/) · [FR](https://saiddigital.dpdns.org/fr/produits/nordvpn-maroc/) · [EN](https://saiddigital.dpdns.org/en/products/nordvpn/): VPN service for online privacy and security; account type, plan and price by country confirmed on WhatsApp before payment.
 - Sitemap now lists 203 URLs.
+
+
+## Midjourney, Leonardo AI and Microsoft 365 product pages (2026-12-24)
+- [Midjourney in Morocco](https://saiddigital.dpdns.org/produits/midjourney-maroc/) · [FR](https://saiddigital.dpdns.org/fr/produits/midjourney-maroc/) · [EN](https://saiddigital.dpdns.org/en/products/midjourney/): professional AI images; plan (GPU/Stealth), account type and price by country confirmed on WhatsApp before payment.
+- [Leonardo AI in Morocco](https://saiddigital.dpdns.org/produits/leonardo-ai-maroc/) · [FR](https://saiddigital.dpdns.org/fr/produits/leonardo-ai-maroc/) · [EN](https://saiddigital.dpdns.org/en/products/leonardo-ai/): AI images and video; credits, privacy, account type and price by country confirmed on WhatsApp before payment.
+- [Microsoft 365 in Morocco](https://saiddigital.dpdns.org/produits/microsoft-365-maroc/) · [FR](https://saiddigital.dpdns.org/fr/produits/microsoft-365-maroc/) · [EN](https://saiddigital.dpdns.org/en/products/microsoft-365/): Word, Excel, PowerPoint and OneDrive; plan (Personal or Family), account type and price by country confirmed on WhatsApp before payment.
+- Sitemap now lists 212 URLs.
