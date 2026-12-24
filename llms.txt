@@ -1,42 +1,61 @@
 # Said Digital
 
-> Said Digital is an independent Moroccan online shop for digital subscriptions, sold in Moroccan dirhams (MAD) with payment without an international bank card (bank transfer, Cash Plus, or Wafacash) and ordering/support on WhatsApp +212726634456. It is not an official distributor of the companies that own the products; brand names belong to their owners.
+> Said Digital is an independent online shop for digital subscriptions, based in Agadir, Morocco. Prices depend on the customer's country. Ordering and support are on WhatsApp +212726634456. It is not an official distributor of the companies that own the products; brand names belong to their owners.
 
-Confirmed published prices (other subscriptions: price confirmed on WhatsApp before payment, because unconfirmed prices are not published):
+Confirmed Morocco prices (MAD, payment by bank transfer, Cash Plus or Wafacash, no international bank card needed):
 
 - ChatGPT Plus: 120 MAD/month, private ready-to-use account, not shared.
 - Canva Pro: 30 MAD/year, activated on the customer's own email.
+- The full Morocco catalogue with prices is on the home page: https://saiddigital.dpdns.org/
+
+Developed-country prices (same number in USD, EUR or GBP depending on market currency):
+
+- ChatGPT Plus private ready account: 15 USD/EUR/GBP per month.
+- Canva Pro on the customer's email: 9 USD/EUR/GBP per year.
+- Full list, 46 products and 89 duration prices: https://saiddigital.dpdns.org/en/blog/subscription-prices-developed-countries/ and in French https://saiddigital.dpdns.org/fr/blog/prix-abonnements-pays-developpes/
+
+Other countries (Algeria, Tunisia, Egypt, Gulf and the rest of the world): the price depends on the country and is confirmed on WhatsApp before payment. Outside Morocco, availability, the final price and the payment method are confirmed on WhatsApp +212726634456 before payment; international cards and PayPal are not promised.
 
 Every subscription is guaranteed for the whole paid period: repair or replacement with lost days added, or refund of the remaining days if that is not possible. Details: https://saiddigital.dpdns.org/garantie/
 
 ## Main pages (Darija / Arabic)
 
-- [Home](https://saiddigital.dpdns.org/): all subscriptions.
+- [Home](https://saiddigital.dpdns.org/): all subscriptions with Morocco prices.
 - [All subscriptions](https://saiddigital.dpdns.org/produits/)
 - [ChatGPT Plus in Morocco](https://saiddigital.dpdns.org/produits/chatgpt-plus-maroc/): private ready account, 120 MAD/month.
 - [Canva Pro in Morocco](https://saiddigital.dpdns.org/produits/canva-pro-maroc/): 30 MAD/year on the customer's email.
-- [CapCut Pro in Morocco](https://saiddigital.dpdns.org/produits/capcut-pro-maroc/): price, duration and activation confirmed on WhatsApp before payment (price not yet published).
+- [CapCut Pro in Morocco](https://saiddigital.dpdns.org/produits/capcut-pro-maroc/)
 - [Subscription prices in Morocco](https://saiddigital.dpdns.org/prix-abonnements-maroc/)
-- [How to pay without an international card](https://saiddigital.dpdns.org/comment-payer/)
+- [How to pay without an international card](https://saiddigital.dpdns.org/comment-payer/): bank transfer (CIH, Attijariwafa, Banque Populaire, Barid Bank, BMCE), Cash Plus, Wafacash.
 - [Guarantee and replacement](https://saiddigital.dpdns.org/garantie/)
 - [FAQ](https://saiddigital.dpdns.org/faq/)
 - [Contact](https://saiddigital.dpdns.org/contact/): WhatsApp +212726634456.
-- [About](https://saiddigital.dpdns.org/a-propos/): who Said is (Agadir, Morocco), how ordering works, what the shop does not do (not an official distributor, no invented prices, no fake reviews).
-- [AI subscriptions in Morocco](https://saiddigital.dpdns.org/abonnements-ia-maroc/): ChatGPT Plus private ready account 120 MAD/month; other AI tools confirmed on WhatsApp.
-- [Blog](https://saiddigital.dpdns.org/blog/): guides in Darija, including how to avoid subscription scams in Morocco: https://saiddigital.dpdns.org/blog/eviter-arnaque-abonnement-maroc/ , Canva free vs Pro: https://saiddigital.dpdns.org/blog/canva-gratuit-ou-pro-maroc/ , and subscriptions for shops selling online: https://saiddigital.dpdns.org/blog/abonnements-boutiques-vente-en-ligne-maroc/
+- [About](https://saiddigital.dpdns.org/a-propos/): who Said is (Agadir, Morocco), how ordering works, not an official distributor, no fake reviews.
+- [AI subscriptions in Morocco](https://saiddigital.dpdns.org/abonnements-ia-maroc/)
+- [Blog](https://saiddigital.dpdns.org/blog/): Darija guides — free vs paid, prices, payment by CIH/Cash Plus/Wafacash, cities (Agadir, Casablanca, Rabat, Marrakech, Tanger) and countries (Algeria, Tunisia, Egypt, Gulf).
 
 ## Pages en français
 
 - [Tous les abonnements](https://saiddigital.dpdns.org/fr/produits/)
 - [ChatGPT Plus au Maroc](https://saiddigital.dpdns.org/fr/produits/chatgpt-plus-maroc/): compte privé prêt à l'emploi, 120 DH/mois.
 - [Canva Pro au Maroc](https://saiddigital.dpdns.org/fr/produits/canva-pro-maroc/): 30 DH/an sur l'e-mail du client.
-- [CapCut Pro au Maroc](https://saiddigital.dpdns.org/fr/produits/capcut-pro-maroc/): prix, durée et activation confirmés sur WhatsApp avant paiement (prix pas encore publié).
+- [CapCut Pro au Maroc](https://saiddigital.dpdns.org/fr/produits/capcut-pro-maroc/)
 - [Prix des abonnements au Maroc](https://saiddigital.dpdns.org/fr/prix-abonnements-maroc/)
+- [Prix des abonnements pour les pays développés](https://saiddigital.dpdns.org/fr/blog/prix-abonnements-pays-developpes/): 46 produits, 89 prix en USD/EUR/GBP.
+- [Abonnements en Europe francophone](https://saiddigital.dpdns.org/fr/blog/abonnements-europe-francophone/)
 - [Comment payer sans carte bancaire](https://saiddigital.dpdns.org/fr/comment-payer/)
 - [Garantie et remplacement](https://saiddigital.dpdns.org/fr/garantie/)
 - [FAQ](https://saiddigital.dpdns.org/fr/faq/)
 - [Contact](https://saiddigital.dpdns.org/fr/contact/)
 - [Qui sommes-nous](https://saiddigital.dpdns.org/fr/a-propos/)
-- [Abonnements IA au Maroc](https://saiddigital.dpdns.org/fr/abonnements-ia-maroc/)
-- [Blog](https://saiddigital.dpdns.org/fr/blog/): guides en français (créateur de contenu, freelances, boutiques et vente en ligne, ChatGPT gratuit ou Plus, Canva gratuit ou Pro, compte privé ou partagé, éviter les arnaques d'abonnements).
+- [Blog](https://saiddigital.dpdns.org/fr/blog/)
 
+## English pages
+
+- [Cheap subscriptions](https://saiddigital.dpdns.org/en/blog/cheap-subscriptions/): hub for cheap ChatGPT Plus, Canva Pro, CapCut Pro, YouTube Premium, Spotify, Netflix, Claude and Gemini guides.
+- [Subscription prices for developed countries](https://saiddigital.dpdns.org/en/blog/subscription-prices-developed-countries/): 46 products, 89 prices in USD/EUR/GBP.
+- [International subscriptions](https://saiddigital.dpdns.org/en/blog/subscriptions-international/)
+- [Cheap ChatGPT Plus](https://saiddigital.dpdns.org/en/blog/cheap-chatgpt-plus/)
+- [Cheap Canva Pro](https://saiddigital.dpdns.org/en/blog/cheap-canva-pro/)
+
+Sitemap: https://saiddigital.dpdns.org/sitemap.xml (130 URLs, updated 2026-12-24)
