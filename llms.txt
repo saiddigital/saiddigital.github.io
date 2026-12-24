@@ -71,4 +71,11 @@ Every subscription is guaranteed for the whole paid period: repair or replacemen
 - [How to pay](https://saiddigital.dpdns.org/en/how-to-pay/): Morocco bank transfer (CIH, Attijariwafa, Banque Populaire, Barid Bank, BMCE), Cash Plus, Wafacash; outside Morocco confirmed on WhatsApp.
 - [Guarantee](https://saiddigital.dpdns.org/en/guarantee/) · [FAQ](https://saiddigital.dpdns.org/en/faq/) · [Contact](https://saiddigital.dpdns.org/en/contact/)
 
-Sitemap: https://saiddigital.dpdns.org/sitemap.xml (141 URLs, updated 2026-12-24)
+Sitemap: https://saiddigital.dpdns.org/sitemap.xml (149 URLs, updated 2026-12-24)
+
+## New product and about pages (2026-12-24)
+- [Claude Pro in Morocco](https://saiddigital.dpdns.org/produits/claude-pro-maroc/) · [FR](https://saiddigital.dpdns.org/fr/produits/claude-pro-maroc/) · [EN](https://saiddigital.dpdns.org/en/products/claude-pro/): price and account type confirmed on WhatsApp before payment.
+- [Netflix in Morocco](https://saiddigital.dpdns.org/produits/netflix-maroc/) · [FR](https://saiddigital.dpdns.org/fr/produits/netflix-maroc/) · [EN](https://saiddigital.dpdns.org/en/products/netflix/): profile vs full account stated before payment.
+- [CapCut Pro EN](https://saiddigital.dpdns.org/en/products/capcut-pro/): price by country confirmed on WhatsApp.
+- [About Said Digital EN](https://saiddigital.dpdns.org/en/about/): independent shop in Agadir, honest account types, no fake reviews.
+- Sitemap now lists 149 URLs.
