@@ -1,0 +1,81 @@
+name: Publish SEO batch (temporary)
+on:
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Unpack SEO batch into repository
+        run: |
+          python3 - <<'PY'
+          import pathlib, re, shutil, sys, zipfile
+          root = pathlib.Path('.')
+          pkg = pathlib.Path('/tmp/seo-pkg')
+          if pkg.exists():
+              shutil.rmtree(pkg)
+          pkg.mkdir(parents=True)
+          with zipfile.ZipFile(root / 'publish.zip') as z:
+              names = z.namelist()
+              print('zip entries:', len(names))
+              z.extractall(pkg)
+          src = pkg / 'publish'
+          assert src.is_dir(), 'publish/ folder missing in zip'
+          for top in ('blog', 'en/blog', 'fr/blog'):
+              assert (src / top).is_dir(), f'missing publish/{top}'
+              print(top, 'pages:', len(list((src / top).rglob('index.html'))))
+          pages = sorted(src.rglob('index.html'))
+          print('total new pages:', len(pages))
+          assert len(pages) == 87, f'expected 87 pages, got {len(pages)}'
+          sitemap = (src / 'sitemap.xml').read_text(encoding='utf-8')
+          locs = re.findall(r'<loc>', sitemap)
+          print('sitemap URLs:', len(locs))
+          assert len(locs) == 128, f'expected 128 sitemap URLs, got {len(locs)}'
+          fragment = (pkg / 'blog-index-links.html').read_text(encoding='utf-8')
+          links = re.findall(r'href="([^"]+)"', fragment)
+          print('blog index links:', len(links))
+          assert len(links) >= 87, f'expected at least 87 links, got {len(links)}'
+          files = [f for f in src.rglob('*') if f.is_file()]
+          collisions = [str(f.relative_to(src)) for f in files
+                        if str(f.relative_to(src)) != 'sitemap.xml'
+                        and (root / f.relative_to(src)).exists()]
+          if collisions:
+              print('COLLISIONS with existing files, aborting:', collisions)
+              sys.exit(1)
+          for f in files:
+              dest = root / f.relative_to(src)
+              dest.parent.mkdir(parents=True, exist_ok=True)
+              shutil.copy2(f, dest)
+          print('copied files:', len(files))
+          idx = root / 'blog' / 'index.html'
+          html = idx.read_text(encoding='utf-8')
+          marker = '<!-- seo-batch-links -->'
+          if marker in html:
+              print('blog index links already present, skipping merge')
+          else:
+              block = marker + '\n' + fragment.strip() + '\n'
+              if '</main>' in html:
+                  head, tail = html.rsplit('</main>', 1)
+                  html = head + block + '</main>' + tail
+              elif '</body>' in html:
+                  head, tail = html.rsplit('</body>', 1)
+                  html = head + block + '</body>' + tail
+              else:
+                  html = html + '\n' + block
+              idx.write_text(html, encoding='utf-8')
+              print('merged blog index links into blog/index.html')
+          (root / 'publish.zip').unlink()
+          (root / '.github' / 'workflows' / 'publish-seo.yml').unlink()
+          print('removed temporary publish.zip and workflow')
+          PY
+      - name: Commit and push to main
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          git status --short
+          git diff --cached --stat | tail -5
+          git commit -m "SEO: publish 87 new pages, updated sitemap (128 URLs), blog index links"
+          git push
