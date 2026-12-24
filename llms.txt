@@ -132,3 +132,10 @@ Sitemap: https://saiddigital.dpdns.org/sitemap.xml (203 URLs, updated 2026-12-24
 - [TOD in Morocco](https://saiddigital.dpdns.org/produits/tod-maroc/) · [FR](https://saiddigital.dpdns.org/fr/produits/tod-maroc/) · [EN](https://saiddigital.dpdns.org/en/products/tod/): live sport, beIN channels and entertainment streaming; account type, plan and price by country confirmed on WhatsApp before payment.
 - [Google AI Pro in Morocco](https://saiddigital.dpdns.org/produits/google-ai-pro-maroc/) · [FR](https://saiddigital.dpdns.org/fr/produits/google-ai-pro-maroc/) · [EN](https://saiddigital.dpdns.org/en/products/google-ai-pro/): advanced Gemini for research, long documents and coding, with large Google One storage; account type, plan and price by country confirmed on WhatsApp before payment.
 - Sitemap now lists 230 URLs.
+
+
+## Google AI Plus, Claude Max 5x and Apple TV+ product pages (2026-12-24)
+- [Google AI Plus in Morocco](https://saiddigital.dpdns.org/produits/google-ai-plus-maroc/) · [FR](https://saiddigital.dpdns.org/fr/produits/google-ai-plus-maroc/) · [EN](https://saiddigital.dpdns.org/en/products/google-ai-plus/): Google AI subscription; account type, plan and price by country confirmed on WhatsApp before payment.
+- [Claude Max 5x in Morocco](https://saiddigital.dpdns.org/produits/claude-max-5x-maroc/) · [FR](https://saiddigital.dpdns.org/fr/produits/claude-max-5x-maroc/) · [EN](https://saiddigital.dpdns.org/en/products/claude-max-5x/): Claude Max plan; account type, plan and price by country confirmed on WhatsApp before payment.
+- [Apple TV+ in Morocco](https://saiddigital.dpdns.org/produits/apple-tv-plus-maroc/) · [FR](https://saiddigital.dpdns.org/fr/produits/apple-tv-plus-maroc/) · [EN](https://saiddigital.dpdns.org/en/products/apple-tv-plus/): Apple TV+ streaming; account type, plan and price by country confirmed on WhatsApp before payment.
+- Sitemap now lists 239 URLs.
