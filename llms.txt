@@ -64,4 +64,11 @@ Every subscription is guaranteed for the whole paid period: repair or replacemen
 - [Cheap ChatGPT Plus](https://saiddigital.dpdns.org/en/blog/cheap-chatgpt-plus/)
 - [Cheap Canva Pro](https://saiddigital.dpdns.org/en/blog/cheap-canva-pro/)
 
-Sitemap: https://saiddigital.dpdns.org/sitemap.xml (133 URLs, updated 2026-12-24)
+- [Products in English](https://saiddigital.dpdns.org/en/products/): ChatGPT Plus private and Canva Pro on your email, prices by country.
+- [ChatGPT Plus private account](https://saiddigital.dpdns.org/en/products/chatgpt-plus/): not shared, 15 USD/EUR/GBP/month developed countries, 120 MAD/month Morocco.
+- [Canva Pro on your email](https://saiddigital.dpdns.org/en/products/canva-pro/): 9 USD/EUR/GBP/year developed countries, 30 MAD/year Morocco.
+- [Prices by country](https://saiddigital.dpdns.org/en/prices/)
+- [How to pay](https://saiddigital.dpdns.org/en/how-to-pay/): Morocco bank transfer (CIH, Attijariwafa, Banque Populaire, Barid Bank, BMCE), Cash Plus, Wafacash; outside Morocco confirmed on WhatsApp.
+- [Guarantee](https://saiddigital.dpdns.org/en/guarantee/) · [FAQ](https://saiddigital.dpdns.org/en/faq/) · [Contact](https://saiddigital.dpdns.org/en/contact/)
+
+Sitemap: https://saiddigital.dpdns.org/sitemap.xml (141 URLs, updated 2026-12-24)
