@@ -125,3 +125,10 @@ Sitemap: https://saiddigital.dpdns.org/sitemap.xml (203 URLs, updated 2026-12-24
 - [Bitdefender in Morocco](https://saiddigital.dpdns.org/produits/bitdefender-maroc/) · [FR](https://saiddigital.dpdns.org/fr/produits/bitdefender-maroc/) · [EN](https://saiddigital.dpdns.org/en/products/bitdefender/): device protection; account type, plan and price by country confirmed on WhatsApp before payment.
 - [Malwarebytes in Morocco](https://saiddigital.dpdns.org/produits/malwarebytes-maroc/) · [FR](https://saiddigital.dpdns.org/fr/produits/malwarebytes-maroc/) · [EN](https://saiddigital.dpdns.org/en/products/malwarebytes/): malware cleanup and protection; account type, plan and price by country confirmed on WhatsApp before payment.
 - Sitemap now lists 221 URLs.
+
+
+## ChatGPT Pro, TOD and Google AI Pro product pages (2026-12-24)
+- [ChatGPT Pro in Morocco](https://saiddigital.dpdns.org/produits/chatgpt-pro-maroc/) · [FR](https://saiddigital.dpdns.org/fr/produits/chatgpt-pro-maroc/) · [EN](https://saiddigital.dpdns.org/en/products/chatgpt-pro/): advanced ChatGPT Pro models and limits; account type, plan and price by country confirmed on WhatsApp before payment.
+- [TOD in Morocco](https://saiddigital.dpdns.org/produits/tod-maroc/) · [FR](https://saiddigital.dpdns.org/fr/produits/tod-maroc/) · [EN](https://saiddigital.dpdns.org/en/products/tod/): live sport, beIN channels and entertainment streaming; account type, plan and price by country confirmed on WhatsApp before payment.
+- [Google AI Pro in Morocco](https://saiddigital.dpdns.org/produits/google-ai-pro-maroc/) · [FR](https://saiddigital.dpdns.org/fr/produits/google-ai-pro-maroc/) · [EN](https://saiddigital.dpdns.org/en/products/google-ai-pro/): advanced Gemini for research, long documents and coding, with large Google One storage; account type, plan and price by country confirmed on WhatsApp before payment.
+- Sitemap now lists 230 URLs.
