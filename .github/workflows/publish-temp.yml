@@ -1,0 +1,44 @@
+name: publish-temp
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ['publish.zip']
+permissions:
+  contents: write
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Unpack and publish 8 pages
+        run: |
+          set -euo pipefail
+          test -f publish.zip
+          rm -rf publish
+          unzip -q publish.zip
+          find publish -type f | sort > /tmp/actual.txt
+          cat /tmp/actual.txt
+          count=$(wc -l < /tmp/actual.txt)
+          echo "File count: $count"
+          test "$count" -eq 8
+          cat > /tmp/expected.txt <<'EOF'
+          publish/en/blog/cheap-canva-pro/index.html
+          publish/en/blog/cheap-chatgpt-plus/index.html
+          publish/en/blog/cheap-subscriptions/index.html
+          publish/en/blog/subscriptions-international/index.html
+          publish/fr/blog/abonnement-pas-cher/index.html
+          publish/fr/blog/abonnements-europe-francophone/index.html
+          publish/fr/blog/acheter-chatgpt-plus/index.html
+          publish/fr/blog/compte-prive-chatgpt-plus/index.html
+          EOF
+          diff -u /tmp/expected.txt /tmp/actual.txt
+          cp -a publish/. ./
+          rm -rf publish publish.zip .github/workflows/publish-temp.yml
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          git status --short
+          git diff --cached --name-status
+          git commit -m "Publish developed-country prices update (8 pages)"
+          git push origin HEAD:main
