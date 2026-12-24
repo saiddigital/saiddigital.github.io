@@ -139,3 +139,10 @@ Sitemap: https://saiddigital.dpdns.org/sitemap.xml (203 URLs, updated 2026-12-24
 - [Claude Max 5x in Morocco](https://saiddigital.dpdns.org/produits/claude-max-5x-maroc/) · [FR](https://saiddigital.dpdns.org/fr/produits/claude-max-5x-maroc/) · [EN](https://saiddigital.dpdns.org/en/products/claude-max-5x/): Claude Max plan; account type, plan and price by country confirmed on WhatsApp before payment.
 - [Apple TV+ in Morocco](https://saiddigital.dpdns.org/produits/apple-tv-plus-maroc/) · [FR](https://saiddigital.dpdns.org/fr/produits/apple-tv-plus-maroc/) · [EN](https://saiddigital.dpdns.org/en/products/apple-tv-plus/): Apple TV+ streaming; account type, plan and price by country confirmed on WhatsApp before payment.
 - Sitemap now lists 239 URLs.
+
+
+## Peacock, edX and subscription bundles product pages (2026-12-24)
+- [Peacock in Morocco](https://saiddigital.dpdns.org/produits/peacock-maroc/) · [FR](https://saiddigital.dpdns.org/fr/produits/peacock-maroc/) · [EN](https://saiddigital.dpdns.org/en/products/peacock/): Peacock streaming; account type, plan and price by country confirmed on WhatsApp before payment.
+- [edX in Morocco](https://saiddigital.dpdns.org/produits/edx-maroc/) · [FR](https://saiddigital.dpdns.org/fr/produits/edx-maroc/) · [EN](https://saiddigital.dpdns.org/en/products/edx/): edX courses and certificates; account type, plan and price by country confirmed on WhatsApp before payment.
+- [Subscription bundles in Morocco](https://saiddigital.dpdns.org/produits/packs-abonnements-maroc/) · [FR](https://saiddigital.dpdns.org/fr/produits/packs-abonnements-maroc/) · [EN](https://saiddigital.dpdns.org/en/products/subscription-bundles/): subscription bundles; account type, plan and price by country confirmed on WhatsApp before payment.
+- Sitemap now lists 248 URLs.
