@@ -119,3 +119,9 @@ Sitemap: https://saiddigital.dpdns.org/sitemap.xml (203 URLs, updated 2026-12-24
 - [Leonardo AI in Morocco](https://saiddigital.dpdns.org/produits/leonardo-ai-maroc/) · [FR](https://saiddigital.dpdns.org/fr/produits/leonardo-ai-maroc/) · [EN](https://saiddigital.dpdns.org/en/products/leonardo-ai/): AI images and video; credits, privacy, account type and price by country confirmed on WhatsApp before payment.
 - [Microsoft 365 in Morocco](https://saiddigital.dpdns.org/produits/microsoft-365-maroc/) · [FR](https://saiddigital.dpdns.org/fr/produits/microsoft-365-maroc/) · [EN](https://saiddigital.dpdns.org/en/products/microsoft-365/): Word, Excel, PowerPoint and OneDrive; plan (Personal or Family), account type and price by country confirmed on WhatsApp before payment.
 - Sitemap now lists 212 URLs.
+
+## Notion Plus, Bitdefender and Malwarebytes product pages (2026-12-24)
+- [Notion Plus in Morocco](https://saiddigital.dpdns.org/produits/notion-plus-maroc/) · [FR](https://saiddigital.dpdns.org/fr/produits/notion-plus-maroc/) · [EN](https://saiddigital.dpdns.org/en/products/notion-plus/): notes, projects and organisation; account type, plan and price by country confirmed on WhatsApp before payment.
+- [Bitdefender in Morocco](https://saiddigital.dpdns.org/produits/bitdefender-maroc/) · [FR](https://saiddigital.dpdns.org/fr/produits/bitdefender-maroc/) · [EN](https://saiddigital.dpdns.org/en/products/bitdefender/): device protection; account type, plan and price by country confirmed on WhatsApp before payment.
+- [Malwarebytes in Morocco](https://saiddigital.dpdns.org/produits/malwarebytes-maroc/) · [FR](https://saiddigital.dpdns.org/fr/produits/malwarebytes-maroc/) · [EN](https://saiddigital.dpdns.org/en/products/malwarebytes/): malware cleanup and protection; account type, plan and price by country confirmed on WhatsApp before payment.
+- Sitemap now lists 221 URLs.
