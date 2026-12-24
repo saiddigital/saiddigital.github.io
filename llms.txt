@@ -146,3 +146,10 @@ Sitemap: https://saiddigital.dpdns.org/sitemap.xml (203 URLs, updated 2026-12-24
 - [edX in Morocco](https://saiddigital.dpdns.org/produits/edx-maroc/) · [FR](https://saiddigital.dpdns.org/fr/produits/edx-maroc/) · [EN](https://saiddigital.dpdns.org/en/products/edx/): edX courses and certificates; account type, plan and price by country confirmed on WhatsApp before payment.
 - [Subscription bundles in Morocco](https://saiddigital.dpdns.org/produits/packs-abonnements-maroc/) · [FR](https://saiddigital.dpdns.org/fr/produits/packs-abonnements-maroc/) · [EN](https://saiddigital.dpdns.org/en/products/subscription-bundles/): subscription bundles; account type, plan and price by country confirmed on WhatsApp before payment.
 - Sitemap now lists 248 URLs.
+
+
+## Grammarly, Figma and Coursera product pages (2026-12-24)
+- [Grammarly in Morocco](https://saiddigital.dpdns.org/produits/grammarly-maroc/) · [FR](https://saiddigital.dpdns.org/fr/produits/grammarly-maroc/) · [EN](https://saiddigital.dpdns.org/en/products/grammarly/): grammar and writing assistance; account type, plan and price by country confirmed on WhatsApp before payment.
+- [Figma in Morocco](https://saiddigital.dpdns.org/produits/figma-maroc/) · [FR](https://saiddigital.dpdns.org/fr/produits/figma-maroc/) · [EN](https://saiddigital.dpdns.org/en/products/figma/): design and prototyping tool; account type, plan and price by country confirmed on WhatsApp before payment.
+- [Coursera in Morocco](https://saiddigital.dpdns.org/produits/coursera-maroc/) · [FR](https://saiddigital.dpdns.org/fr/produits/coursera-maroc/) · [EN](https://saiddigital.dpdns.org/en/products/coursera/): online courses and certificates; account type, plan and price by country confirmed on WhatsApp before payment.
+- Sitemap now lists 257 URLs.
