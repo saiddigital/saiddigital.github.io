@@ -52,10 +52,12 @@ Every subscription is guaranteed for the whole paid period: repair or replacemen
 
 ## English pages
 
+- [English blog](https://saiddigital.dpdns.org/en/blog/): all 20 English guides — prices by country, cheap subscriptions by product, and Morocco guides in English.
+
 - [Cheap subscriptions](https://saiddigital.dpdns.org/en/blog/cheap-subscriptions/): hub for cheap ChatGPT Plus, Canva Pro, CapCut Pro, YouTube Premium, Spotify, Netflix, Claude and Gemini guides.
 - [Subscription prices for developed countries](https://saiddigital.dpdns.org/en/blog/subscription-prices-developed-countries/): 46 products, 89 prices in USD/EUR/GBP.
 - [International subscriptions](https://saiddigital.dpdns.org/en/blog/subscriptions-international/)
 - [Cheap ChatGPT Plus](https://saiddigital.dpdns.org/en/blog/cheap-chatgpt-plus/)
 - [Cheap Canva Pro](https://saiddigital.dpdns.org/en/blog/cheap-canva-pro/)
 
-Sitemap: https://saiddigital.dpdns.org/sitemap.xml (130 URLs, updated 2026-12-24)
+Sitemap: https://saiddigital.dpdns.org/sitemap.xml (131 URLs, updated 2026-12-24)
