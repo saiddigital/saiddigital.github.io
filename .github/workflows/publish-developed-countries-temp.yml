@@ -1,0 +1,50 @@
+name: Temporary publish developed-country prices
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/publish-developed-countries-temp.yml'
+permissions:
+  contents: write
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+          fetch-depth: 0
+      - name: Unpack, verify and publish
+        run: |
+          set -euo pipefail
+          test -f publish.zip
+          rm -rf _tmp_publish
+          mkdir _tmp_publish
+          unzip -q publish.zip -d _tmp_publish
+          test -d _tmp_publish/publish
+          html_count=$(find _tmp_publish/publish -type f -name '*.html' | wc -l | tr -d ' ')
+          echo "HTML pages: $html_count"
+          find _tmp_publish/publish -type f | sort
+          test "$html_count" = "16"
+          test -f _tmp_publish/publish/sitemap.xml
+          url_count=$(grep -o '<loc>' _tmp_publish/publish/sitemap.xml | wc -l | tr -d ' ')
+          echo "Sitemap URLs: $url_count"
+          test "$url_count" = "130"
+          cp -a _tmp_publish/publish/. ./
+          rm -rf _tmp_publish
+          rm -f publish.zip .github/workflows/publish-developed-countries-temp.yml
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          git status --short
+          deleted=$(git diff --cached --name-only --diff-filter=D)
+          echo "Deleted files: $deleted"
+          for f in $deleted; do
+            case "$f" in
+              publish.zip|.github/workflows/publish-developed-countries-temp.yml) ;;
+              *) echo "Unexpected deletion: $f"; exit 1 ;;
+            esac
+          done
+          git commit -m "Publish developed-country prices complete package (16 pages, sitemap 130 URLs)"
+          git push origin HEAD:main
