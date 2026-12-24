@@ -36,6 +36,8 @@ Every subscription is guaranteed for the whole paid period: repair or replacemen
 
 ## Pages en français
 
+- [Accueil en français](https://saiddigital.dpdns.org/fr/): abonnements pas chers, prix selon le pays (Maroc 120 DH/mois et 30 DH/an ; pays développés 15/mois et 9/an).
+
 - [Tous les abonnements](https://saiddigital.dpdns.org/fr/produits/)
 - [ChatGPT Plus au Maroc](https://saiddigital.dpdns.org/fr/produits/chatgpt-plus-maroc/): compte privé prêt à l'emploi, 120 DH/mois.
 - [Canva Pro au Maroc](https://saiddigital.dpdns.org/fr/produits/canva-pro-maroc/): 30 DH/an sur l'e-mail du client.
@@ -52,6 +54,8 @@ Every subscription is guaranteed for the whole paid period: repair or replacemen
 
 ## English pages
 
+- [Home in English](https://saiddigital.dpdns.org/en/): cheap subscriptions, prices by country (developed 15/month and 9/year; Morocco 120 MAD/month and 30 MAD/year).
+
 - [English blog](https://saiddigital.dpdns.org/en/blog/): all 20 English guides — prices by country, cheap subscriptions by product, and Morocco guides in English.
 
 - [Cheap subscriptions](https://saiddigital.dpdns.org/en/blog/cheap-subscriptions/): hub for cheap ChatGPT Plus, Canva Pro, CapCut Pro, YouTube Premium, Spotify, Netflix, Claude and Gemini guides.
@@ -60,4 +64,4 @@ Every subscription is guaranteed for the whole paid period: repair or replacemen
 - [Cheap ChatGPT Plus](https://saiddigital.dpdns.org/en/blog/cheap-chatgpt-plus/)
 - [Cheap Canva Pro](https://saiddigital.dpdns.org/en/blog/cheap-canva-pro/)
 
-Sitemap: https://saiddigital.dpdns.org/sitemap.xml (131 URLs, updated 2026-12-24)
+Sitemap: https://saiddigital.dpdns.org/sitemap.xml (133 URLs, updated 2026-12-24)
