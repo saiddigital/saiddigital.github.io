@@ -1,0 +1,51 @@
+name: fix-batch-20261227e
+on:
+  push:
+    paths: ['.github/workflows/fix-batch-20261227e.yml']
+permissions:
+  contents: write
+jobs:
+  fix:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Cheap duplicate paragraph and See also English equivalents
+        run: |
+          python3 - <<'PY'
+          import re,os,html
+          cheap=['en/blog/cheap-canva-pro/index.html','en/blog/cheap-netflix/index.html','en/blog/cheap-spotify-premium/index.html','en/blog/cheap-youtube-premium/index.html','en/blog/cheap-capcut-pro/index.html','en/blog/cheap-chatgpt-plus/index.html']
+          def clean(s): return re.sub(r'\s+',' ',html.unescape(re.sub(r'<[^>]+>',' ',s or ''))).strip()
+          amap={'/comment-payer/':('/en/how-to-pay/','How to pay'),'/fr/comment-payer/':('/en/how-to-pay/','How to pay'),'/blog/':('/en/blog/','Blog'),'/en/blog/':('/en/blog/','Blog'),'/garantie/':('/en/guarantee/','Guarantee'),'/en/guarantee/':('/en/guarantee/','Guarantee'),'/contact/':('/en/contact/','Contact'),'/faq/':('/en/faq/','FAQ'),'/en/faq/':('/en/faq/','FAQ'),'/produits/':('/en/products/','Products'),'/a-propos/':('/en/about/','About'),'/produits/chatgpt-plus-maroc/':('/en/products/chatgpt-plus/','ChatGPT Plus'),'/produits/canva-pro-maroc/':('/en/products/canva-pro/','Canva Pro'),'/en/how-to-pay/':('/en/how-to-pay/','How to pay')}
+          out=[]
+          for p in cheap:
+              t=open(p,encoding='utf-8').read(); o=t; removed=[]
+              bigs=[clean(x) for x in re.findall(r'<div class="big">(.*?)</div>',t,re.S|re.I)]
+              for mm in list(re.finditer(r'<p[^>]*>(.*?)</p>',t,re.S|re.I))[::-1]:
+                  if clean(mm.group(1)) in bigs and len(clean(mm.group(1)))>40:
+                      t=t[:mm.start()]+t[mm.end():]; removed.append('exact-big')
+              m=re.search(r'(<p[^>]*>(.*?)</p>)\s*<div class="price-card">',t,re.S|re.I)
+              if m and not removed:
+                  pt=clean(m.group(2)); card=clean(t[m.end():m.end()+500])
+                  prices=set(re.findall(r'\d+\s*(?:MAD|USD|EUR|GBP)',pt)) & set(re.findall(r'\d+\s*(?:MAD|USD|EUR|GBP)',card))
+                  if prices:
+                      t=t[:m.start(1)]+t[m.end(1):]; removed.append('price-near-dup')
+              def rep(mm):
+                  href,txt=mm.group(1),clean(mm.group(2))
+                  if href in amap and (re.search(r'[\u0600-\u06FF]',txt) or href.startswith('/produits/') or href in ('/comment-payer/','/blog/','/garantie/')):
+                      nh,nl=amap[href]; return '<a href="'+nh+'">'+nl+'</a>'
+                  return mm.group(0)
+              t=re.sub(r'<a href="([^"]+)">([^<]*)</a>',rep,t)
+              if t!=o: open(p,'w',encoding='utf-8').write(t)
+              see=re.search(r'See also(.*?)</p>',t,re.S|re.I)
+              anchors=re.findall(r'<a href="([^"]+)">([^<]*)</a>',see.group(1)) if see else []
+              out.append(f"/{os.path.dirname(p)}/ removed={removed} bigs={len(bigs)} see_also={anchors}")
+          txt='\n'.join(out); print(txt)
+          open(os.environ['GITHUB_STEP_SUMMARY'],'a',encoding='utf-8').write('```\n'+txt+'\n```\n')
+          PY
+      - name: Commit fixes
+        run: |
+          git config user.name github-actions[bot]
+          git config user.email github-actions[bot]@users.noreply.github.com
+          git add -A
+          git diff --cached --quiet || git commit -m "Cheap duplicate and See also English equivalents 2026-12-27e"
+          git push
