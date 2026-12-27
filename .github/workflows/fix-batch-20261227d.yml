@@ -1,0 +1,47 @@
+name: fix-batch-20261227d
+on:
+  push:
+    paths: ['.github/workflows/fix-batch-20261227d.yml']
+permissions:
+  contents: write
+jobs:
+  fix:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Cheap page duplicate and See also clean-up
+        run: |
+          python3 - <<'PY'
+          import re,os,html
+          cheap=['en/blog/cheap-canva-pro/index.html','en/blog/cheap-netflix/index.html','en/blog/cheap-spotify-premium/index.html','en/blog/cheap-youtube-premium/index.html','en/blog/cheap-capcut-pro/index.html','en/blog/cheap-chatgpt-plus/index.html']
+          def clean(s): return re.sub(r'\s+',' ',html.unescape(re.sub(r'<[^>]+>',' ',s or ''))).strip()
+          out=[]
+          for p in cheap:
+              t=open(p,encoding='utf-8').read(); o=t; removed=0
+              m=re.search(r'(<p[^>]*>(.*?)</p>)\s*<div class="price-card">\s*<div class="big">(.*?)</div>',t,re.S|re.I)
+              if m:
+                  pt,bt=clean(m.group(2)),clean(m.group(3))
+                  prices=set(re.findall(r'\d+\s*(?:MAD|USD|EUR|GBP)',pt)) & set(re.findall(r'\d+\s*(?:MAD|USD|EUR|GBP)',bt))
+                  if pt==bt or prices:
+                      t=t[:m.start(1)]+t[m.end(1):]; removed=1
+              amap={'/comment-payer/':('/en/how-to-pay/','How to pay'),'/fr/comment-payer/':('/en/how-to-pay/','How to pay'),'/blog/':('/en/blog/','Blog'),'/garantie/':('/en/guarantee/','Guarantee'),'/contact/':('/en/contact/','Contact'),'/faq/':('/en/faq/','FAQ'),'/produits/':('/en/products/','Products'),'/a-propos/':('/en/about/','About')}
+              def rep(mm):
+                  href,txt=mm.group(1),clean(mm.group(2))
+                  if href in amap and re.search(r'[\u0600-\u06FF]',txt):
+                      nh,nl=amap[href]; return '<a href="'+nh+'">'+nl+'</a>'
+                  return mm.group(0)
+              t=re.sub(r'<a href="([^"]+)">([^<]*)</a>',rep,t)
+              if t!=o: open(p,'w',encoding='utf-8').write(t)
+              see=re.search(r'See also(.*?)</p>',t,re.S|re.I)
+              anchors=re.findall(r'<a href="([^"]+)">([^<]*)</a>',see.group(1)) if see else []
+              out.append(f"/{os.path.dirname(p)}/ removed_dup_para={removed} see_also={anchors}")
+          txt='\n'.join(out); print(txt)
+          open(os.environ['GITHUB_STEP_SUMMARY'],'a',encoding='utf-8').write('```\n'+txt+'\n```\n')
+          PY
+      - name: Commit fixes
+        run: |
+          git config user.name github-actions[bot]
+          git config user.email github-actions[bot]@users.noreply.github.com
+          git add -A
+          git diff --cached --quiet || git commit -m "Cheap page duplicate and See also clean-up 2026-12-27d"
+          git push
