@@ -1,0 +1,89 @@
+name: census-20261227f
+on:
+  push:
+    paths: ['.github/workflows/census-20261227f.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  census:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Census read only
+        run: |
+          sed 's/^X//' > /tmp/c.py <<'PY'
+          Ximport re,os,glob,collections,urllib.parse,html
+          Xsm=open('sitemap.xml',encoding='utf-8').read()
+          Xlocs=re.findall(r'<loc>([^<]+)</loc>',sm)
+          Xprint('SITEMAP_LOCS',len(locs))
+          Xdef path(u):
+          X    p=urllib.parse.urlparse(u).path.lstrip('/')
+          X    return p+'index.html' if p=='' or p.endswith('/') else p
+          Xfiles=[path(u) for u in locs]
+          Xprint('MISSING_SITEMAP_FILES',[f for f in files if not os.path.exists(f)][:20])
+          Xar=re.compile(r'[\u0600-\u06FF][\u0600-\u06FF \u060C\u061F\u0640-\u065F]*')
+          Xfor pref in ['en/','fr/']:
+          X    pages=[];strings=collections.Counter();ctx={}
+          X    for f in files:
+          X        if not f.startswith(pref): continue
+          X        t=open(f,encoding='utf-8',errors='ignore').read()
+          X        ms=[m.group(0).strip() for m in ar.finditer(t)]
+          X        ms=[m for m in ms if m]
+          X        if ms: pages.append((f,len(ms)))
+          X        for m in ms:
+          X            strings[m]+=1
+          X            if m not in ctx:
+          X                i=t.find(m);ctx[m]=re.sub(r'\s+',' ',t[max(0,i-90):i+len(m)+90])
+          X    print('ARABIC_IN',pref,'pages',len(pages))
+          X    print(pages)
+          X    for s,c in strings.most_common(80): print(' STR',c,repr(s),'CTX',ctx[s][:240])
+          Xprint('FR_FAQ_USAGE',sum(open(f,encoding='utf-8',errors='ignore').read().count('Questions fréquentes') for f in files if f.startswith('fr/')),sum(open(f,encoding='utf-8',errors='ignore').read().count('>FAQ<') for f in files if f.startswith('fr/')))
+          Xlabels=['Guarantee','How to pay','Last updated','Garantie','Comment payer','Dernière mise à jour','Independent store','Boutique indépendante','Magasin indépendant']
+          Xfor lab in labels:
+          X    hits=[f for f in files if not f.startswith(('en/','fr/')) and lab in open(f,encoding='utf-8',errors='ignore').read()]
+          X    print('AR_PAGE_LABEL',lab,len(hits),hits[:5])
+          Xkeys=['abonnements-maroc','abonnements-algerie','abonnements-tunisie','abonnements-egypte','abonnements-golfe','europe-francophone','subscriptions-international','abonnements-international','subscriptions-morocco']
+          Xfor f in files:
+          X    t=open(f,encoding='utf-8',errors='ignore').read()
+          X    hl=re.findall(r'hreflang="([^"]+)"[^>]*href="([^"]+)"|href="([^"]+)"[^>]*hreflang="([^"]+)"',t)
+          X    pairs=[(a or d,b or c) for a,b,c,d in hl]
+          X    if any(any(k in h for k in keys) for _,h in pairs):
+          X        print('HREFLANG_PAGE',f,pairs)
+          Xfor m in re.finditer(r'<url>(.*?)</url>',sm,re.S):
+          X    b=m.group(1);loc=re.search(r'<loc>([^<]+)</loc>',b).group(1)
+          X    if any(k in loc for k in keys):
+          X        print('SITEMAP_HL',loc,re.findall(r'hreflang="([^"]+)" href="([^"]+)"',b),re.search(r'<lastmod>([^<]+)',b).group(1) if '<lastmod>' in b else '-')
+          Xfor f in ['abonnements-ia-maroc/index.html','fr/abonnements-ia-maroc/index.html','a-propos/index.html','fr/a-propos/index.html','produits/midjourney-maroc/index.html','en/blog/cheap-netflix/index.html']:
+          X    if os.path.exists(f):
+          X        t=open(f,encoding='utf-8',errors='ignore').read()
+          X        print('WA',f,[urllib.parse.unquote(x) for x in re.findall(r'https://wa\.me/[^"\'<> ]+',t)])
+          Xallhtml=glob.glob('**/*.html',recursive=True)
+          Xprint('ALL_HTML',len(allhtml))
+          Xbroken=collections.Counter();bex={}
+          Xfor f in allhtml:
+          X    t=open(f,encoding='utf-8',errors='ignore').read()
+          X    for href in re.findall(r'href="([^"]+)"',t):
+          X        h=html.unescape(href).split('#')[0].split('?')[0]
+          X        if not h or h.startswith(('http://','https://','mailto:','tel:','javascript:','data:')): continue
+          X        if h.startswith('//'): continue
+          X        p=urllib.parse.unquote(h)
+          X        if p.startswith('/'): rel=p.lstrip('/')
+          X        else: rel=os.path.normpath(os.path.join(os.path.dirname(f),p))
+          X        cand=[rel,rel.rstrip('/')+'/index.html'] if not rel.endswith('.html') else [rel]
+          X        if rel in ('','.'): cand=['index.html']
+          X        if not any(os.path.isfile(c) for c in cand):
+          X            broken[h]+=1;bex.setdefault(h,f)
+          Xprint('BROKEN_DISTINCT',len(broken),'TOTAL',sum(broken.values()))
+          Xfor h,c in broken.most_common(40): print(' BROKEN',c,h,'in',bex[h])
+          Xfor name,pat in [('TITLE',r'<title>(.*?)</title>'),('DESC',r'<meta name="description" content="([^"]*)"'),('DESC2',r'<meta content="([^"]*)" name="description"')]:
+          X    vals=collections.defaultdict(list)
+          X    for f in files:
+          X        t=open(f,encoding='utf-8',errors='ignore').read()
+          X        m=re.search(pat,t,re.S)
+          X        if m: vals[re.sub(r'\s+',' ',html.unescape(m.group(1))).strip()].append(f)
+          X    dups={k:v for k,v in vals.items() if len(v)>1}
+          X    print(name,'with',sum(len(v) for v in vals.values()),'dup_groups',len(dups),'dup_pages',sum(len(v) for v in dups.values()))
+          X    for k,v in sorted(dups.items(),key=lambda x:-len(x[1]))[:15]: print(' DUP',name,len(v),k[:160],v[:6])
+          PY
+          python3 /tmp/c.py
