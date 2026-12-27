@@ -9,10 +9,10 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - name: Apply batch
+      - name: Apply batch phase 2
         run: |
           python3 <<'PY'
-          import re, json, html as H
+          import re, json, html as H, difflib
           from pathlib import Path
           DOM='https://saiddigital.dpdns.org'
           edited=set(); rep=[]
@@ -36,7 +36,21 @@ jobs:
               return re.sub(r'\s+',' ',H.unescape(re.sub(r'<[^>]+>','',x))).strip()
           dirs=[p.parent for p in Path('.').rglob('index.html') if '.git' not in p.parts]
           existing=set(url_of(str(d/'index.html')) for d in dirs)
-          # 1 FAQ sync
+          HUB=['abonnements-maroc','abonnements-algerie','abonnements-tunisie','abonnements-egypte','abonnements-golfe','abonnements-europe-francophone','subscriptions-international']
+          def ishub(u): return any(h in u for h in HUB)
+          def affected(selfu,alts):
+              codes=[c for c,u in alts]
+              return (len(codes)!=len(set(codes))) or any(c in ('ar-DZ','ar-TN','ar-EG') for c in codes) or any(ishub(u) and u!=selfu for c,u in alts)
+          def keep_set(selfu):
+              rem=selfu[4:] if selfu.startswith('/fr/') or selfu.startswith('/en/') else selfu[1:]
+              cand=[('ar-MA','/'+rem),('fr','/fr/'+rem),('en','/en/'+rem)]
+              keep=[(c,u) for c,u in cand if u in existing]
+              if selfu not in [u for c,u in keep]:
+                  code='ar-MA' if not selfu.startswith(('/fr/','/en/')) else selfu[1:3]
+                  keep=[(code,selfu)]
+              xd=[u for c,u in keep if c=='ar-MA']
+              return keep+[('x-default',xd[0] if xd else selfu)]
+          # FAQ sync phase 2
           targets=[('ar','disney-plus'),('ar','gemini'),('ar','shahid-vip'),('ar','tod'),('fr','disney-plus'),('fr','gemini'),('fr','shahid-vip'),('fr','spotify-premium'),('fr','youtube-premium')]
           faq_done=0
           for lang,kw in targets:
@@ -46,11 +60,9 @@ jobs:
                   if lang=='ar' and len(parts)>=2 and parts[0]=='produits' and (parts[1]==kw or parts[1].startswith(kw+'-')): cands.append(d)
                   if lang=='fr' and len(parts)>=3 and parts[0]=='fr' and parts[1]=='produits' and (parts[2]==kw or parts[2].startswith(kw+'-')): cands.append(d)
               cands=sorted(cands,key=lambda d:len(str(d)))
-              if not cands:
-                  rep.append('FAQ NOTFOUND '+lang+' '+kw); continue
               p=cands[0]/'index.html'; old=p.read_text(encoding='utf-8'); s=old
               vis=[(clean(m.group(1)),clean(m.group(2))) for m in re.finditer(r'<details[^>]*>\s*<summary[^>]*>(.*?)</summary>(.*?)</details>',s,re.S)]
-              done=False; jcount='none'
+              done=False; ratios=[]; jcount='none'; added=''
               for m in re.finditer(r'(<script type="application/ld\+json">)(.*?)(</script>)',s,re.S):
                   try: data=json.loads(m.group(2))
                   except Exception: continue
@@ -64,93 +76,71 @@ jobs:
                   walk(data)
                   if not objs: continue
                   me=objs[0].get('mainEntity',[]); jcount=len(me)
+                  names=[clean(str(q.get('name',''))) for q in me]
+                  ratios=[round(max([difflib.SequenceMatcher(None,q,n).ratio() for n in names]+[0]),3) for q,a in vis]
                   if len(vis)==3 and len(me)==2:
-                      names=[clean(str(q.get('name',''))) for q in me]
-                      missing=[qa for qa in vis if qa[0] not in names]
-                      if len(missing)==1:
-                          me.append({'@type':'Question','name':missing[0][0],'acceptedAnswer':{'@type':'Answer','text':missing[0][1]}})
-                          s=s[:m.start(2)]+json.dumps(data,ensure_ascii=False)+s[m.end(2):]; done=True; faq_done+=1
+                      idx=min(range(3),key=lambda i:ratios[i])
+                      me.append({'@type':'Question','name':vis[idx][0],'acceptedAnswer':{'@type':'Answer','text':vis[idx][1]}})
+                      added=vis[idx][0]
+                      s=s[:m.start(2)]+json.dumps(data,ensure_ascii=False)+s[m.end(2):]; done=True; faq_done+=1
                   break
-              rep.append('FAQ '+str(p)+' candidates='+','.join(str(c) for c in cands)+' visible='+str(len(vis))+' jsonld='+str(jcount)+' synced='+str(done))
+              rep.append('FAQ2 '+str(p)+' visible='+str(len(vis))+' jsonld='+str(jcount)+' ratios='+str(ratios)+' synced='+str(done)+' added='+added)
               s=wa(s,url_of(str(p))); save(p,old,s)
-          rep.append('FAQ synced count='+str(faq_done))
-          # 2 EN blog
+          rep.append('FAQ2 synced count='+str(faq_done))
+          # EN blog phase 2
           p=Path('en/blog/cheap-chatgpt-plus/index.html'); old=p.read_text(encoding='utf-8'); s=old
-          for pref in ['The official free tier','At Said Digital: ChatGPT Plus as a private ready account']:
+          for pref in ['ChatGPT has an official free tier','At Said Digital: ChatGPT Plus as a private ready account']:
               seen=[0]
               def df(m,pref=pref,seen=seen):
                   if clean(m.group(1)).startswith(pref):
                       seen[0]+=1
-                      return m.group(0) if seen[0]==1 else ''
+                      return '' if seen[0]==1 else m.group(0)
                   return m.group(0)
               s=re.sub(r'<p[^>]*>(.*?)</p>',df,s,flags=re.S)
-              rep.append('ENBLOG dedupe '+pref+' occurrences='+str(seen[0]))
-          for u in ['/en/products/chatgpt-plus/','/en/products/canva-pro/','/en/prices/','/en/guarantee/','/en/faq/','/en/blog/','/en/how-to-pay/']:
-              rep.append('ENBLOG target '+u+' exists='+str(u in existing))
+              rep.append('ENBLOG2 removed-first-body-p '+pref+' p_occurrences='+str(seen[0]))
           if '/en/products/chatgpt-plus/' not in s:
               block='<p><strong>Useful links:</strong> <a href="/en/products/chatgpt-plus/">ChatGPT Plus product page</a> \u00b7 <a href="/en/products/canva-pro/">Canva Pro product page</a> \u00b7 <a href="/en/prices/">Prices</a> \u00b7 <a href="/en/guarantee/">Guarantee</a> \u00b7 <a href="/en/faq/">FAQ</a></p>\n<p>Confirmed prices: Canva Pro is 30 MAD/year on your own email in Morocco; in developed countries it is 9 USD/EUR/GBP/year, with payment outside Morocco confirmed on WhatsApp before payment.</p>\n'
-              if '<p><strong>See also:</strong>' in s: s=s.replace('<p><strong>See also:</strong>',block+'<p><strong>See also:</strong>',1)
-              else: s=s.replace('</main>',block+'</main>',1)
-          m=re.search(r'See also:.*?</p>',s,re.S)
+              s=s.replace('<h2>See also</h2>',block+'<h2>See also</h2>',1)
+          m=re.search(r'<h2>See also</h2>.*?</p>',s,re.S)
           if m:
               seg=m.group(0)
               for a,b in [('href="/blog/"','href="/en/blog/"'),('href="/comment-payer/"','href="/en/how-to-pay/"'),('href="/garantie/"','href="/en/guarantee/"'),('href="/faq/"','href="/en/faq/"')]:
                   seg=seg.replace(a,b)
               s=s[:m.start()]+seg+s[m.end():]
           s=wa(s,'/en/blog/cheap-chatgpt-plus/'); save(p,old,s)
-          rep.append('ENBLOG changed='+str(str(p) in edited))
-          # 3 hreflang
-          HUB=['abonnements-maroc','abonnements-algerie','abonnements-tunisie','abonnements-egypte','abonnements-golfe','abonnements-europe-francophone','subscriptions-international']
-          def ishub(u): return any(h in u for h in HUB)
-          def alternates(s):
-              out=[]
-              for t in re.findall(r'<link[^>]*rel="alternate"[^>]*>',s):
-                  hm=re.search(r'hreflang="([^"]*)"',t); um=re.search(r'href="([^"]*)"',t)
-                  if hm and um: out.append((hm.group(1),um.group(1).replace(DOM,'')))
-              return out
-          def affected(selfu,alts):
-              codes=[c for c,u in alts]
-              return (len(codes)!=len(set(codes))) or any(c in ('ar-DZ','ar-TN','ar-EG') for c in codes) or any(ishub(u) and u!=selfu for c,u in alts)
-          fixed=0; samples=[]; hubpages=0
-          for d in sorted(dirs,key=str):
-              p=d/'index.html'; selfu=url_of(str(p))
-              if ishub(selfu): hubpages+=1; continue
-              old=p.read_text(encoding='utf-8'); alts=alternates(old)
-              if not alts or not affected(selfu,alts): continue
-              rem=selfu[4:] if selfu.startswith('/fr/') or selfu.startswith('/en/') else selfu[1:]
-              cand=[('ar-MA','/'+rem),('fr','/fr/'+rem),('en','/en/'+rem)]
-              keep=[(c,u) for c,u in cand if u in existing]
-              if selfu not in [u for c,u in keep]: keep=[('ar-MA' if not selfu.startswith(('/fr/','/en/')) else selfu[1:3],selfu)]
-              xd=[u for c,u in keep if c=='ar-MA']
-              keep2=keep+[('x-default',xd[0] if xd else selfu)]
-              tags='\n'.join('<link rel="alternate" hreflang="'+c+'" href="'+DOM+u+'" />' for c,u in keep2)
-              cnt=[0]
-              def rf(m,cnt=cnt,tags=tags):
-                  cnt[0]+=1
-                  return tags+'\n' if cnt[0]==1 else ''
-              s=re.sub(r'<link[^>]*rel="alternate"[^>]*>\n?',rf,old)
-              if save(p,old,s):
-                  fixed+=1
-                  if len(samples)<6: samples.append(selfu+' => '+', '.join(c+' '+u for c,u in keep2))
-          remaining=0
+          rep.append('ENBLOG2 changed='+str(str(p) in edited)+' links_present='+str(all(u in s for u in ['/en/products/chatgpt-plus/','/en/products/canva-pro/','/en/prices/','/en/guarantee/','/en/faq/','/en/blog/','/en/how-to-pay/'])))
+          # verify page hreflang remaining
+          rem_pages=0
           for d in dirs:
-              p=d/'index.html'; selfu=url_of(str(p))
+              pp=d/'index.html'; selfu=url_of(str(pp))
               if ishub(selfu): continue
-              if affected(selfu,alternates(p.read_text(encoding='utf-8'))): remaining+=1
-          rep.append('HREFLANG fixed='+str(fixed)+' remaining_nonhub_affected='+str(remaining)+' hub_pages_skipped='+str(hubpages))
-          for x in samples: rep.append('HREFLANG sample '+x)
-          # sitemap
+              alts=[]
+              for t in re.findall(r'<link[^>]*rel="alternate"[^>]*>',pp.read_text(encoding='utf-8')):
+                  hm=re.search(r'hreflang="([^"]*)"',t); um=re.search(r'href="([^"]*)"',t)
+                  if hm and um: alts.append((hm.group(1),um.group(1).replace(DOM,'')))
+              if affected(selfu,alts): rem_pages+=1
+          rep.append('HREFLANG2 remaining_nonhub_affected_pages='+str(rem_pages))
+          # sitemap hreflang rebuild + lastmod
           sp=Path('sitemap.xml'); sold=sp.read_text(encoding='utf-8'); s=sold
-          rep.append('SITEMAP loc_before='+str(s.count('<loc>'))+' xhtml_hreflang='+str(s.count('hreflang')))
-          if 'hreflang' in s:
-              def ub(m):
-                  blk=m.group(0); seen=set()
-                  def xf(x):
-                      t=x.group(0); hm=re.search(r'hreflang="([^"]*)"',t); c=hm.group(1) if hm else ''
-                      if c in ('ar-DZ','ar-TN','ar-EG') or c in seen or ishub(t): return ''
-                      seen.add(c); return t
-                  return re.sub(r'<xhtml:link[^>]*/>',xf,blk)
-              s=re.sub(r'<url>.*?</url>',ub,s,flags=re.S)
+          rep.append('SITEMAP2 loc_before='+str(s.count('<loc>'))+' xhtml_before='+str(s.count('hreflang')))
+          fixed_sm=[0]
+          def ub(m):
+              blk=m.group(0); lm=re.search(r'<loc>([^<]+)</loc>',blk)
+              if not lm: return blk
+              selfu=lm.group(1).replace(DOM,'')
+              alts=[]
+              for t in re.findall(r'<xhtml:link[^>]*/>',blk):
+                  hm=re.search(r'hreflang="([^"]*)"',t); um=re.search(r'href="([^"]*)"',t)
+                  if hm and um: alts.append((hm.group(1),um.group(1).replace(DOM,'')))
+              if alts and not ishub(selfu) and affected(selfu,alts):
+                  tags=''.join('<xhtml:link rel="alternate" hreflang="'+c+'" href="'+DOM+u+'"/>' for c,u in keep_set(selfu))
+                  cnt=[0]
+                  def xf(x,cnt=cnt,tags=tags):
+                      cnt[0]+=1
+                      return tags if cnt[0]==1 else ''
+                  blk=re.sub(r'<xhtml:link[^>]*/>',xf,blk); fixed_sm[0]+=1
+              return blk
+          s=re.sub(r'<url>.*?</url>',ub,s,flags=re.S)
           eurls=set(url_of(x) for x in edited if x.endswith('index.html'))
           def sb(m):
               blk=m.group(0); lm=re.search(r'<loc>([^<]+)</loc>',blk)
@@ -160,10 +150,21 @@ jobs:
               return blk
           s=re.sub(r'<url>.*?</url>',sb,s,flags=re.S)
           save(sp,sold,s)
-          rep.append('SITEMAP loc_after='+str(s.count('<loc>'))+' edited_urls_lastmod='+str(len(eurls)))
-          rep.append('EDITED files='+str(len(edited)))
-          rep.append('EDITED list='+','.join(sorted(edited)))
-          out='SEO/conversion fix batch 2026-12-27\n\n'+'\n'.join(rep)+'\n'
+          # sitemap remaining affected
+          rem_sm=0
+          for blk in re.findall(r'<url>.*?</url>',s,re.S):
+              lm=re.search(r'<loc>([^<]+)</loc>',blk)
+              if not lm: continue
+              selfu=lm.group(1).replace(DOM,'')
+              if ishub(selfu): continue
+              alts=[]
+              for t in re.findall(r'<xhtml:link[^>]*/>',blk):
+                  hm=re.search(r'hreflang="([^"]*)"',t); um=re.search(r'href="([^"]*)"',t)
+                  if hm and um: alts.append((hm.group(1),um.group(1).replace(DOM,'')))
+              if affected(selfu,alts): rem_sm+=1
+          rep.append('SITEMAP2 entries_rebuilt='+str(fixed_sm[0])+' remaining_affected='+str(rem_sm)+' loc_after='+str(s.count('<loc>'))+' xhtml_after='+str(s.count('hreflang')))
+          rep.append('EDITED2 files='+str(len(edited))+' list='+','.join(sorted(edited)))
+          out='SEO/conversion fix batch phase 2 2026-12-27\n\n'+'\n'.join(rep)+'\n'
           Path('/tmp/report.txt').write_text(out,encoding='utf-8'); print(out)
           PY
       - name: Commit and push
@@ -173,4 +174,3 @@ jobs:
           git add -A
           if git diff --cached --quiet; then echo "no changes"; else git commit -F /tmp/report.txt && git push; fi
           cat /tmp/report.txt >> "$GITHUB_STEP_SUMMARY"
-
