@@ -1,0 +1,40 @@
+name: fix-batch-20261227c
+on:
+  push:
+    paths: ['.github/workflows/fix-batch-20261227c.yml']
+permissions:
+  contents: write
+jobs:
+  fix:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Correct EN product links in cheap pages and audit
+        run: |
+          python3 - <<'PY'
+          import glob,re,os
+          cheap=['en/blog/cheap-canva-pro/index.html','en/blog/cheap-netflix/index.html','en/blog/cheap-spotify-premium/index.html','en/blog/cheap-youtube-premium/index.html','en/blog/cheap-capcut-pro/index.html','en/blog/cheap-chatgpt-plus/index.html']
+          out=[]
+          for p in cheap:
+              t=open(p,encoding='utf-8').read(); o=t
+              t=t.replace('/en/products/chatgpt-plus-morocco/','/en/products/chatgpt-plus/').replace('/en/products/canva-pro-morocco/','/en/products/canva-pro/')
+              if t!=o: open(p,'w',encoding='utf-8').write(t)
+              wa=re.findall(r'https://wa\.me/212726634456[^\"]*',t)
+              path='/'+os.path.dirname(p)+'/'
+              see=re.search(r'See also(.{0,600})',t,re.S)
+              out.append(f"{path} changed={t!=o} useful={'Useful links' in t} wa={len(wa)} wa_tagged={sum(path in u for u in wa)} see_also_arabic={bool(see and re.search(r'[\\u0600-\\u06FF]',see.group(1)))} confirmed120={'120 MAD' in t} confirmed15={'15 USD' in t}")
+          allhtml=glob.glob('**/*.html',recursive=True)
+          wrong=sum(open(p,encoding='utf-8',errors='ignore').read().count('/en/products/chatgpt-plus-morocco/')+open(p,encoding='utf-8',errors='ignore').read().count('/en/products/canva-pro-morocco/') for p in allhtml)
+          out.append(f'sitewide_wrong_morocco_hrefs_remaining={wrong}')
+          sm=open('sitemap.xml',encoding='utf-8').read()
+          out.append(f"sitemap_loc={sm.count('<loc>')} lastmod_20261227={sm.count('<lastmod>2026-12-27</lastmod>')}")
+          txt='\n'.join(out); print(txt)
+          open(os.environ['GITHUB_STEP_SUMMARY'],'a',encoding='utf-8').write('```\n'+txt+'\n```\n')
+          PY
+      - name: Commit fixes
+        run: |
+          git config user.name github-actions[bot]
+          git config user.email github-actions[bot]@users.noreply.github.com
+          git add -A
+          git diff --cached --quiet || git commit -m "Correct EN product links in cheap pages 2026-12-27c"
+          git push
