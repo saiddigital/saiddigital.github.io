@@ -1,0 +1,176 @@
+name: fix-batch-20261227b
+on:
+  push:
+    paths: ['.github/workflows/fix-batch-20261227b.yml']
+permissions:
+  contents: write
+concurrency: fix-batch
+jobs:
+  fix:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Apply FAQ sync and conversion fixes
+        run: |
+          python3 - <<'PY'
+          import os,re,json,html,glob
+          def clean(s):
+              s=re.sub(r'<[^>]+>',' ',s or '')
+              return re.sub(r'\s+',' ',html.unescape(s)).strip()
+          def visible(t):
+              out=[]
+              for q,a in re.findall(r'<details[^>]*>\s*<summary[^>]*>(.*?)</summary>(.*?)</details>',t,re.S|re.I):
+                  q,a=clean(q),clean(a)
+                  if ('?' in q or '\u061f' in q) and q and a: out.append((q,a))
+              return out
+          def ld_blocks(t):
+              return list(re.finditer(r'<script type="application/ld\+json">(.*?)</script>',t,re.S|re.I))
+          def faq_objs(data):
+              out=[]
+              if isinstance(data,dict):
+                  if data.get('@type')=='FAQPage': out.append(data)
+                  for v in data.values(): out+=faq_objs(v)
+              elif isinstance(data,list):
+                  for v in data: out+=faq_objs(v)
+              return out
+          def ld_qa(t):
+              out=[]
+              for m in ld_blocks(t):
+                  try: data=json.loads(m.group(1))
+                  except Exception: continue
+                  for o in faq_objs(data):
+                      for e in o.get('mainEntity',[]):
+                          out.append((clean(e.get('name','')),clean((e.get('acceptedAnswer') or {}).get('text',''))))
+              return out
+          def url_of(p):
+              d=os.path.dirname(p)
+              return '/'+(d+'/' if d else '')
+          def source_tag(t,path):
+              n=[0]
+              def rep(m):
+                  u=m.group(1)
+                  if path in u: return m.group(0)
+                  n[0]+=1
+                  tag='(from%20'+path+')'
+                  if '?text=' in u: u=u+'%20'+tag
+                  elif '?' in u: u=u+'&text='+tag
+                  else: u=u+'?text='+tag
+                  return 'href="'+u+'"'
+              t=re.sub(r'href="(https://wa\.me/212726634456[^"]*)"',rep,t)
+              return t,n[0]
+          def insert_before_footer(t,block):
+              i=t.lower().rfind('<footer')
+              if i<0: i=t.lower().rfind('</body>')
+              return t[:i]+block+t[i:] if i>=0 else t+block
+          files=sorted([p for p in glob.glob('**/*.html',recursive=True) if not p.startswith('.github')])
+          orig={p:open(p,encoding='utf-8').read() for p in files}
+          before={p:(visible(orig[p]),ld_qa(orig[p])) for p in files}
+          mismatch_before=[p for p in files if before[p][0]!=before[p][1] and (before[p][0] or before[p][1])]
+          cur=dict(orig); notes=[]
+          pally=[('produits/midjourney-maroc/index.html',None,None),('blog/chatgpt-etudes-maroc/index.html','/prix-abonnements-maroc/','Prix des abonnements au Maroc'),('en/blog/cheap-canva-pro-morocco/index.html','/en/prices/','Prices')]
+          for p,link,label in pally:
+              if p not in cur: notes.append('PALLY MISSING '+p); continue
+              t=cur[p]; added='already'
+              if link and ('href="'+link+'"') not in t:
+                  t=insert_before_footer(t,'<p><a href="'+link+'">'+label+'</a></p>\n'); added='added'
+              t,n=source_tag(t,url_of(p)); cur[p]=t
+              notes.append(f'PALLY {url_of(p)} link={added} wa_tagged={n}')
+          cheap={'en/blog/cheap-canva-pro/index.html':('Canva Pro',['en/products/canva-pro-morocco/index.html']),'en/blog/cheap-netflix/index.html':('Netflix',['en/products/netflix-morocco/index.html','en/products/netflix/index.html']),'en/blog/cheap-spotify-premium/index.html':('Spotify Premium',['en/products/spotify-premium-morocco/index.html','en/products/spotify-morocco/index.html','en/products/spotify-premium/index.html']),'en/blog/cheap-youtube-premium/index.html':('YouTube Premium',['en/products/youtube-premium-morocco/index.html','en/products/youtube-morocco/index.html','en/products/youtube-premium/index.html']),'en/blog/cheap-capcut-pro/index.html':('CapCut Pro',['en/products/capcut-pro-morocco/index.html','en/products/capcut-morocco/index.html','en/products/capcut-pro/index.html']),'en/blog/cheap-chatgpt-plus/index.html':('ChatGPT Plus',['en/products/chatgpt-plus-morocco/index.html'])}
+          confirmed='<p>Confirmed prices: in Morocco, ChatGPT Plus is a private, ready account (not shared) at 120 MAD/month and Canva Pro is 30 MAD/year on your own email. In developed countries, ChatGPT Plus is 15 USD/EUR/GBP/month and Canva Pro is 9 USD/EUR/GBP/year; payment outside Morocco is confirmed on WhatsApp before payment.</p>\n'
+          arabic_map={'/blog/':('/en/blog/','Blog'),'/garantie/':('/en/guarantee/','Guarantee'),'/contact/':('/en/contact/','Contact'),'/faq/':('/en/faq/','FAQ'),'/produits/':('/en/products/','Products'),'/a-propos/':('/en/about/','About'),'/prix-abonnements-maroc/':('/en/prices/','Prices')}
+          for p,(label,cands) in cheap.items():
+              if p not in cur: notes.append('CHEAP MISSING '+p); continue
+              t=cur[p]; dedup=0
+              m=re.search(r'<p[^>]*>(?:(?!</p>).)*</p>\s*<div class="price-card">',t,re.S|re.I)
+              if m:
+                  para=re.search(r'<p[^>]*>(.*?)</p>',m.group(0),re.S|re.I)
+                  if para and len(clean(para.group(1)))>40:
+                      t=t[:m.start()]+t[m.start()+len(para.group(0)):]; dedup=1
+              if not dedup:
+                  seen={}
+                  for mm in list(re.finditer(r'<p[^>]*>(.*?)</p>',t,re.S|re.I)):
+                      c=clean(mm.group(1))
+                      if len(c)>60 and c in seen:
+                          t=t[:mm.start()]+t[mm.end():]; dedup=1; break
+                      seen[c]=1
+              def arep(mm):
+                  href,txt=mm.group(1),clean(mm.group(2))
+                  if href in arabic_map and re.search(r'[\u0600-\u06FF]',txt):
+                      nh,nl=arabic_map[href]; return '<a href="'+nh+'">'+nl+'</a>'
+                  return mm.group(0)
+              t2=re.sub(r'<a href="([^"]+)">([^<]*)</a>',arep,t); ar=1 if t2!=t else 0; t=t2
+              t=t.replace('\u0622\u062e\u0631 \u062a\u062d\u062f\u064a\u062b:','Last updated:').replace('\u0627\u0644\u0637\u0644\u0628 \u0648\u0627\u0644\u062f\u0639\u0645:','Orders and support:').replace('\u0648\u0627\u062a\u0633\u0627\u0628','WhatsApp')
+              conf='already'
+              if '120 MAD' not in t or '15 USD' not in t:
+                  t=insert_before_footer(t,confirmed); conf='added'
+              useful='already'
+              if 'Useful links' not in t:
+                  links=[]; seen=set()
+                  prod=next((c for c in cands if os.path.exists(c)),None)
+                  cand=[(url_of(prod),label+' in Morocco')] if prod else []
+                  cand+=[('/en/products/chatgpt-plus-morocco/','ChatGPT Plus in Morocco'),('/en/products/canva-pro-morocco/','Canva Pro in Morocco'),('/en/prices/','Prices'),('/en/guarantee/','Guarantee'),('/en/faq/','FAQ')]
+                  for h,l in cand:
+                      if h not in seen: seen.add(h); links.append('<li><a href="'+h+'">'+l+'</a></li>')
+                  t=insert_before_footer(t,'<h2>Useful links</h2><ul>'+''.join(links)+'</ul>\n'); useful='added product='+(url_of(prod) if prod else 'none')
+              t,n=source_tag(t,url_of(p)); cur[p]=t
+              notes.append(f'CHEAP {url_of(p)} dedup={dedup} arabic_fixed={ar} confirmed={conf} useful={useful} wa_tagged={n}')
+          add_visible={'en/prices/index.html','en/products/index.html','en/contact/index.html','en/about/index.html'}
+          for p in files:
+              if p=='index.html': continue
+              t=cur[p]; vis=visible(t); ld=ld_qa(t)
+              if vis and vis!=ld:
+                  done=False
+                  for m in list(ld_blocks(t))[::-1]:
+                      try: data=json.loads(m.group(1))
+                      except Exception: continue
+                      objs=faq_objs(data)
+                      if objs:
+                          objs[0]['mainEntity']=[{'@type':'Question','name':q,'acceptedAnswer':{'@type':'Answer','text':a}} for q,a in vis]
+                          for extra in objs[1:]: extra['mainEntity']=[]
+                          t=t[:m.start(1)]+json.dumps(data,ensure_ascii=False)+t[m.end(1):]; done=True; break
+                  if not done:
+                      block='<script type="application/ld+json">'+json.dumps({'@context':'https://schema.org','@type':'FAQPage','mainEntity':[{'@type':'Question','name':q,'acceptedAnswer':{'@type':'Answer','text':a}} for q,a in vis]},ensure_ascii=False)+'</script>\n'
+                      t=t.replace('</head>',block+'</head>',1) if '</head>' in t else block+t
+                  cur[p]=t
+              elif ld and not vis and p in add_visible:
+                  sec='<h2>Frequently asked questions</h2>'+''.join('<details><summary>'+html.escape(q)+'</summary><p>'+html.escape(a)+'</p></details>' for q,a in ld)+'\n'
+                  cur[p]=insert_before_footer(t,sec)
+          changed=[p for p in files if cur[p]!=orig[p]]
+          for p in changed: open(p,'w',encoding='utf-8').write(cur[p])
+          after={p:(visible(cur[p]),ld_qa(cur[p])) for p in files}
+          mismatch_after=[p for p in files if after[p][0]!=after[p][1] and (after[p][0] or after[p][1])]
+          sm=open('sitemap.xml',encoding='utf-8').read(); loc_before=sm.count('<loc>'); sm_changed=0; not_in=[]
+          for p in changed:
+              u='https://saiddigital.dpdns.org'+url_of(p)
+              pat=re.compile(r'(<loc>'+re.escape(u)+r'</loc>)(\s*<lastmod>[^<]*</lastmod>)?')
+              if pat.search(sm):
+                  sm2=pat.sub(r'\g<1><lastmod>2026-12-27</lastmod>',sm,count=1)
+                  if sm2!=sm: sm_changed+=1
+                  sm=sm2
+              else: not_in.append(url_of(p))
+          loc_after=sm.count('<loc>')
+          assert loc_before==loc_after, (loc_before,loc_after)
+          open('sitemap.xml','w',encoding='utf-8').write(sm)
+          def grp(paths): return ', '.join(url_of(p)+f' {len(before[p][0])}/{len(before[p][1])}->{len(after[p][0])}/{len(after[p][1])}' for p in paths)
+          policy=['en/prices/index.html','en/products/index.html','en/contact/index.html','en/about/index.html']
+          money=['en/faq/index.html','comment-payer/index.html','fr/comment-payer/index.html','garantie/index.html','en/guarantee/index.html','prix-abonnements-maroc/index.html','a-propos/index.html','fr/a-propos/index.html','abonnements-ia-maroc/index.html','fr/abonnements-ia-maroc/index.html']
+          prod=[p for p in mismatch_before if '/produits/' in '/'+p or '/products/' in '/'+p]
+          report=[]
+          report.append(f'FAQ mismatch before={len(mismatch_before)} after={len(mismatch_after)}')
+          report.append('POLICY '+grp(policy))
+          report.append('MONEY '+grp([p for p in money if p in before]))
+          report.append(f'PRODUCT mismatch before={len(prod)} still={len([p for p in prod if p in mismatch_after])}')
+          report.append('REMAINING '+(', '.join(url_of(p)+f' {len(after[p][0])}/{len(after[p][1])}' for p in mismatch_after) or 'none'))
+          report+=notes
+          report.append(f'FILES changed_html={len(changed)} sitemap_lastmod_updated={sm_changed} edited_not_in_sitemap={not_in} loc_before={loc_before} loc_after={loc_after}')
+          txt='\n'.join(report); print(txt)
+          sp=os.environ.get('GITHUB_STEP_SUMMARY')
+          if sp: open(sp,'a',encoding='utf-8').write('```\n'+txt+'\n```\n')
+          PY
+      - name: Commit fixes
+        run: |
+          git config user.name github-actions[bot]
+          git config user.email github-actions[bot]@users.noreply.github.com
+          git add -A
+          git diff --cached --quiet || git commit -m "FAQ sync and conversion fixes 2026-12-27b"
+          git push
