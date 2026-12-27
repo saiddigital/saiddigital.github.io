@@ -1,0 +1,145 @@
+name: fix-batch-20261227f
+on:
+  push:
+    paths: ['.github/workflows/fix-batch-20261227f.yml']
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  fix:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Apply SEO fix batch f
+        run: |
+          sed 's/^ *X//' > /tmp/f.py <<'PY'
+          Ximport re,os,collections,urllib.parse,html,glob
+          XBASE='https://saiddigital.dpdns.org'
+          Xsm=open('sitemap.xml',encoding='utf-8').read()
+          Xlocs=re.findall(r'<loc>([^<]+)</loc>',sm)
+          Xprint('SITEMAP_BEFORE',len(locs))
+          Xassert len(locs)==700
+          Xdef fpath(u):
+          X    p=urllib.parse.urlparse(u).path.lstrip('/')
+          X    return p+'index.html' if p=='' or p.endswith('/') else p
+          Xfiles=[fpath(u) for u in locs]
+          Xurl_of={fpath(u):u for u in locs}
+          XEN=[('متجر مستقل، ماشي موزع رسمي للشركات صاحبة المنتجات','is an independent store, not an official distributor of the companies that own the products'),('الأسماء والعلامات ديال أصحابها','Names and trademarks belong to their owners'),('الأسئلة الشائعة','FAQ'),('كيفاش تخلص','How to pay'),('آخر تحديث','Last updated'),('الطلب والدعم','Orders and support'),('تواصل معانا','Contact us'),('كل الاشتراكات','all subscriptions'),('باقي العالم','the rest of the world'),('المغرب','Morocco'),('الجزائر','Algeria'),('تونس','Tunisia'),('مصر','Egypt'),('الخليج','Gulf'),('الضمان','Guarantee'),('واتساب','WhatsApp'),('دجنبر','December')]
+          XFR=[('متجر مستقل، ماشي موزع رسمي للشركات صاحبة المنتجات','est une boutique indépendante, pas un distributeur officiel des entreprises propriétaires des produits'),('الأسماء والعلامات ديال أصحابها','Les noms et marques appartiennent à leurs propriétaires'),('كيفاش تخلص بلا كارطة دولية','Comment payer sans carte internationale'),('الأسئلة الشائعة','Questions fréquentes'),('أوروبا الفرنكوفونية','Europe francophone'),('كيفاش تخلص','Comment payer'),('آخر تحديث','Dernière mise à jour'),('الطلب والدعم','Commandes et support'),('تواصل معانا','Contactez-nous'),('كل الاشتراكات','tous les abonnements'),('المغرب','Maroc'),('الجزائر','Algérie'),('تونس','Tunisie'),('مصر','Égypte'),('الخليج','Golfe'),('الضمان','Garantie'),('الفرنسية','française'),('اليورو','euro'),('واتساب','WhatsApp'),('دجنبر','décembre')]
+          XTARGETS=sorted(set([a for a,b in EN+FR]+['المدونة']))
+          Xdef unintended(t): return [s for s in TARGETS if s in t and not (s=='المدونة' and t.count('المدونة')==t.count('المدونة بالدارجة'))]
+          Xedited=set();digits={}
+          Xdef load(f):
+          X    t=open(f,encoding='utf-8').read()
+          X    if f not in digits: digits[f]=re.findall(r'\d+',t)
+          X    return t
+          Xdef save(f,t):
+          X    old=open(f,encoding='utf-8').read()
+          X    if t!=old:
+          X        open(f,'w',encoding='utf-8').write(t);edited.add(f)
+          Xfor pref,reps in [('en/',EN),('fr/',FR)]:
+          X    before=[f for f in files if f.startswith(pref) and unintended(load(f))]
+          X    print('UNINTENDED_BEFORE',pref,len(before),before)
+          X    for f in files:
+          X        if not f.startswith(pref): continue
+          X        t=load(f);o=t
+          X        for a,b in reps: t=t.replace(a,b)
+          X        t=re.sub(r'المدونة(?! بالدارجة)','Blog',t)
+          X        if t!=o: save(f,t)
+          X    after=[f for f in files if f.startswith(pref) and unintended(open(f,encoding='utf-8').read())]
+          X    print('UNINTENDED_AFTER',pref,len(after),after)
+          X    assert not after
+          X    arpages=[f for f in files if f.startswith(pref) and re.search(r'[\u0600-\u06FF]',open(f,encoding='utf-8').read())]
+          X    print('REMAINING_ARABIC_PAGES_INTENTIONAL',pref,len(arpages))
+          XCLUSTER=[('ar-MA','/blog/abonnements-maroc/'),('ar-DZ','/blog/abonnements-algerie/'),('ar-TN','/blog/abonnements-tunisie/'),('ar-EG','/blog/abonnements-egypte/'),('ar','/blog/abonnements-golfe/'),('fr','/fr/blog/abonnements-europe-francophone/'),('en','/en/blog/subscriptions-international/'),('x-default','/blog/abonnements-maroc/')]
+          XEXTRA=['blog/garantie-abonnements-maroc/index.html','blog/remboursement-abonnements-maroc/index.html','blog/offres-abonnements-maroc/index.html','blog/comparatif-prix-abonnements-maroc/index.html']
+          Xdef hl_pairs(t):
+          X    return [(a or d,b or c) for a,b,c,d in re.findall(r'hreflang="([^"]+)"[^>]*href="([^"]+)"|href="([^"]+)"[^>]*hreflang="([^"]+)"',t)]
+          Xfor code,p in CLUSTER:
+          X    if code=='x-default': continue
+          X    f=p.lstrip('/')+'index.html';t=load(f)
+          X    print('HL_BEFORE',f,hl_pairs(t))
+          X    tags=''.join(f'<link rel="alternate" hreflang="{c}" href="{BASE}{q}" />' for c,q in CLUSTER)
+          X    t2=re.sub(r'<link[^>]*rel="alternate"[^>]*hreflang="[^"]+"[^>]*/>\s*','',t)
+          X    assert t2!=t,f
+          X    t2=t2.replace('</head>',tags+'</head>',1)
+          X    save(f,t2);print('HL_AFTER',f,hl_pairs(open(f,encoding='utf-8').read()))
+          Xfor f in EXTRA:
+          X    t=load(f);print('HL_EXTRA_BEFORE',f,hl_pairs(t))
+          X    selfurl=url_of[f]
+          X    tags=f'<link rel="alternate" hreflang="ar-MA" href="{selfurl}" /><link rel="alternate" hreflang="x-default" href="{selfurl}" />'
+          X    t2=re.sub(r'<link[^>]*rel="alternate"[^>]*hreflang="[^"]+"[^>]*/>\s*','',t)
+          X    t2=t2.replace('</head>',tags+'</head>',1);save(f,t2)
+          X    print('HL_EXTRA_AFTER',f,hl_pairs(open(f,encoding='utf-8').read()))
+          XWA=['abonnements-ia-maroc/index.html','fr/abonnements-ia-maroc/index.html','a-propos/index.html','fr/a-propos/index.html']
+          Xwacount=0
+          Xfor f in WA:
+          X    t=load(f);page='/'+f.replace('index.html','')
+          X    def repl(m):
+          X        global wacount
+          X        u=m.group(0)
+          X        if 'from%20' in u or '(from' in urllib.parse.unquote(u): return u
+          X        wacount+=1
+          X        return u+('%20(from%20'+page+')' if '?text=' in u else '?text=(from%20'+page+')')
+          X    t2=re.sub(r'https://wa\.me/[^"\'<> ]+',repl,t);save(f,t2)
+          X    print('WA_AFTER',f,[urllib.parse.unquote(x) for x in re.findall(r'https://wa\.me/[^"\'<> ]+',open(f,encoding='utf-8').read())])
+          Xprint('WA_TAGGED',wacount);assert wacount==14
+          Xfor f in sorted(edited):
+          X    now=re.findall(r'\d+',open(f,encoding='utf-8').read())
+          X    if now!=digits[f]: print('DIGITS_CHANGED',f)
+          Xprint('EDITED_HTML',len(edited),sorted(edited))
+          Xassert 'index.html' not in edited
+          Xalt=''.join(f'<xhtml:link rel="alternate" hreflang="{c}" href="{BASE}{q}"/>' for c,q in CLUSTER)
+          Xcluster_urls=set(BASE+p for c,p in CLUSTER)
+          Xedited_urls=set(url_of[f] for f in edited if f in url_of)
+          Xdef sm_repl(m):
+          X    b=m.group(0);loc=re.search(r'<loc>([^<]+)</loc>',b).group(1)
+          X    if loc in cluster_urls:
+          X        return f'<url><loc>{loc}</loc><lastmod>2026-12-27</lastmod>{alt}</url>'
+          X    if loc in edited_urls:
+          X        return re.sub(r'<lastmod>[^<]+</lastmod>','<lastmod>2026-12-27</lastmod>',b) if '<lastmod>' in b else b.replace('</loc>','</loc><lastmod>2026-12-27</lastmod>',1)
+          X    return b
+          Xsm2=re.sub(r'<url>.*?</url>',sm_repl,sm)
+          Xopen('sitemap.xml','w',encoding='utf-8').write(sm2)
+          Xprint('SITEMAP_AFTER',len(re.findall(r'<loc>',sm2)))
+          Xassert len(re.findall(r'<loc>',sm2))==700
+          Xfor m in re.finditer(r'<url>(.*?)</url>',sm2,re.S):
+          X    loc=re.search(r'<loc>([^<]+)</loc>',m.group(1)).group(1)
+          X    if loc in cluster_urls: print('SITEMAP_HL_AFTER',loc,re.findall(r'hreflang="([^"]+)" href="([^"]+)"',m.group(1)))
+          Xlabels=['Guarantee','How to pay','Last updated','Garantie','Comment payer','Dernière mise à jour']
+          Xfor lab in labels:
+          X    hits=[]
+          X    for f in files:
+          X        if f.startswith(('en/','fr/')): continue
+          X        t=open(f,encoding='utf-8',errors='ignore').read()
+          X        if lab in t:
+          X            i=t.find(lab);hits.append((f,re.sub(r'\s+',' ',t[max(0,i-70):i+90])))
+          X    print('AR_PAGE_LABEL_AFTER',lab,len(hits),hits[:3])
+                    Xallhtml=glob.glob('**/*.html',recursive=True);broken=collections.Counter();bex={}
+          Xfor f in allhtml:
+          X    t=open(f,encoding='utf-8',errors='ignore').read()
+          X    for href in re.findall(r'href="([^"]+)"',t):
+          X        h=html.unescape(href).split('#')[0].split('?')[0]
+          X        if not h or h.startswith(('http://','https://','mailto:','tel:','javascript:','data:','//')): continue
+          X        p=urllib.parse.unquote(h);rel=p.lstrip('/') if p.startswith('/') else os.path.normpath(os.path.join(os.path.dirname(f),p))
+          X        cand=[rel,rel.rstrip('/')+'/index.html'] if not rel.endswith('.html') else [rel]
+          X        if rel in ('','.'): cand=['index.html']
+          X        if not any(os.path.isfile(c) for c in cand): broken[h]+=1;bex.setdefault(h,f)
+                    Xprint('BROKEN_AFTER',len(broken),sum(broken.values()),[(h,c,bex[h]) for h,c in broken.most_common(10)])
+                    Xfor name,pat in [('TITLE',r'<title>(.*?)</title>'),('DESC',r'<meta name="description" content="([^"]*)"')]:
+          X    vals=collections.defaultdict(list)
+          X    for f in files:
+          X        m=re.search(pat,open(f,encoding='utf-8',errors='ignore').read(),re.S)
+          X        if m: vals[re.sub(r'\s+',' ',html.unescape(m.group(1))).strip()].append(f)
+          X    dups={k:v for k,v in vals.items() if len(v)>1}
+          X    print(name,'dup_groups',len(dups),'dup_pages',sum(len(v) for v in dups.values()),list(dups.items()))
+                            Xopen('/tmp/edited.txt','w').write('\n'.join(sorted(edited))+'\nsitemap.xml\n')
+          PY
+          python3 /tmp/f.py
+          git config user.name 'saiddigital-bot'
+          git config user.email 'bot@saiddigital.dpdns.org'
+          git add --pathspec-from-file=/tmp/edited.txt
+          git status --short
+          git diff --cached --stat | tail -5
+          git commit -m 'SEO fix batch 20261227f: EN/FR template language, country-hub hreflang, WhatsApp source tags'
+          git push
