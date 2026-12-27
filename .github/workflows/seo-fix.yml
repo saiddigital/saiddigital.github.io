@@ -22,7 +22,6 @@ jobs:
           for g in GROUPS:
               for p in g: pages[p]=open(fp(p),encoding='utf-8').read()
           orig=dict(pages)
-          # 1 hreflang
           for ar,fr,en in GROUPS:
               want=[('ar-MA',ar),('fr',fr),('en',en),('x-default',ar)]
               lines='\n'.join('<link rel="alternate" hreflang="%s" href="%s%s" />'%(c,BASE,u) for c,u in want)
@@ -34,7 +33,6 @@ jobs:
                   s,n=re.subn(r'(<link rel="canonical"[^>]*>)',r'\1'+'\n'+lines,s,count=1)
                   assert n==1,p
                   pages[p]=s
-          # 2 whatsapp tags
           TAGS=['/fr/faq/','/fr/contact/','/fr/prix-abonnements-maroc/','/fr/comment-payer/','/fr/garantie/','/contact/','/prix-abonnements-maroc/','/comment-payer/','/garantie/']
           for p in TAGS:
               greet='Bonjour%20Said%20Digital' if p.startswith('/fr/') else '%D8%B3%D9%84%D8%A7%D9%85%20Said%20Digital'
@@ -46,13 +44,20 @@ jobs:
                   return 'href="'+url+'?text='+txt+enc+'"'
               pages[p],n=re.subn(r'href="(https://wa\.me/\d+)(\?text=([^"]*))?"',rep,pages[p])
               print('wa links',p,n)
-          # faq helpers
+          clean=lambda x: html.unescape(re.sub(r'<[^>]+>','',x)).strip()
           def faq_json(s):
               for m in re.finditer(r'<script type="application/ld\+json">(.*?)</script>',s,re.S):
                   try: d=json.loads(m.group(1))
                   except Exception: continue
                   if d.get('@type')=='FAQPage': return m,d
               raise AssertionError('no FAQPage')
+          def sync_faq(p):
+              s=pages[p]
+              vis=re.findall(r'<details><summary>(.*?)</summary><p>(.*?)</p></details>',s,re.S)
+              m,d=faq_json(s)
+              print('sync faq',p,'visible',len(vis),'json before',len(d['mainEntity']))
+              d['mainEntity']=[{'@type':'Question','name':clean(q),'acceptedAnswer':{'@type':'Answer','text':clean(a)}} for q,a in vis]
+              pages[p]=s[:m.start(1)]+json.dumps(d,ensure_ascii=False)+s[m.end(1):]
           def add_faq(p,pairs):
               s=pages[p]
               for q,a in pairs:
@@ -62,11 +67,7 @@ jobs:
                       else:
                           i=s.rfind('</details>'); assert i>0; s=s[:i+10]+'\n'+block+s[i+10:]
                       print('added visible',p,q)
-              m,d=faq_json(s); names=[e['name'] for e in d['mainEntity']]
-              for q,a in pairs:
-                  if q not in names: d['mainEntity'].append({'@type':'Question','name':q,'acceptedAnswer':{'@type':'Answer','text':a}}); print('added json',p,q)
-              s=s[:m.start(1)]+json.dumps(d,ensure_ascii=False)+s[m.end(1):]
-              pages[p]=s
+              pages[p]=s; sync_faq(p)
           add_faq('/fr/faq/',[
            ("Combien de temps prend l'activation ?","Le délai d'activation vous est confirmé sur WhatsApp avant le paiement, avec le prix et le type de compte."),
            ("Y a-t-il un remboursement ?","Si l'abonnement s'arrête pendant la période payée, nous le réparons ou le remplaçons et les jours perdus sont ajoutés ; si ce n'est pas possible, le prix des jours restants de la période payée est remboursé.")])
@@ -74,16 +75,8 @@ jobs:
            ("Les jours perdus sont-ils ajoutés ?","Oui. Les jours perdus pendant une panne sont ajoutés à la période payée."),
            ("Y a-t-il un renouvellement automatique ?","Non. Aucune carte n'est liée à votre abonnement ; vous décidez à chaque période si vous renouvelez."),
            ("Que ne couvre pas la garantie ?","Said Digital est une boutique indépendante et n'est pas un distributeur officiel d'OpenAI ou de Canva. Le type de compte (privé, sur votre e-mail, ou autre) vous est toujours indiqué sur WhatsApp avant le paiement. La garantie couvre l'arrêt de l'abonnement pendant la période payée : réparation ou remplacement avec les jours perdus ajoutés, ou remboursement des jours restants si ce n'est pas possible.")])
-          # 5 contact AR sync from visible
-          s=pages['/contact/']
-          vis=re.findall(r'<details><summary>(.*?)</summary><p>(.*?)</p></details>',s,re.S)
-          print('contact visible',len(vis))
-          assert len(vis)==3
-          clean=lambda x: html.unescape(re.sub(r'<[^>]+>','',x)).strip()
-          m,d=faq_json(s)
-          d['mainEntity']=[{'@type':'Question','name':clean(q),'acceptedAnswer':{'@type':'Answer','text':clean(a)}} for q,a in vis]
-          pages['/contact/']=s[:m.start(1)]+json.dumps(d,ensure_ascii=False)+s[m.end(1):]
-          # 6 outside Morocco sections
+          sync_faq('/contact/')
+          assert len(re.findall(r'<details><summary>',pages['/contact/']))==3
           def add_section(p,block):
               s=pages[p]
               if 'id="outside-morocco"' in s: print('section exists',p); return
@@ -92,7 +85,6 @@ jobs:
               pages[p]=s[:h]+block+'\n'+s[h:]; print('section added',p)
           add_section('/fr/comment-payer/',"<h2 id=\"outside-morocco\">Hors du Maroc : payer depuis l'étranger</h2>\n<p>Vous êtes hors du Maroc, dans un pays développé ? ChatGPT Plus est à 15 par mois et Canva Pro à 9 par an (USD, EUR ou GBP). Le moyen de paiement est confirmé sur WhatsApp avant de payer — aucun paiement par carte internationale ou PayPal n'est promis. Pour les autres pays, le prix et le moyen de paiement sont confirmés sur WhatsApp avant de payer.</p>")
           add_section('/comment-payer/',"<h2 id=\"outside-morocco\">خارج المغرب: الدفع من الخارج</h2>\n<p>إذا كنت خارج المغرب، في دولة متقدمة، فثمن ChatGPT Plus هو 15 في الشهر وCanva Pro هو 9 في السنة (USD أو EUR أو GBP). يتم تأكيد وسيلة الدفع على WhatsApp قبل الدفع — لا نعد بالدفع ببطاقة دولية أو PayPal. بالنسبة لبقية الدول، يتم تأكيد الثمن ووسيلة الدفع على WhatsApp قبل الدفع.</p>")
-          # write changed + sitemap lastmod
           changed=[]
           for p,s in pages.items():
               if s!=orig[p]: open(fp(p),'w',encoding='utf-8').write(s); changed.append(p)
@@ -104,7 +96,6 @@ jobs:
               print('lastmod',p,n)
           assert sm.count('<loc>')==700, sm.count('<loc>')
           open('sitemap.xml','w',encoding='utf-8').write(sm)
-          # validation
           for ar,fr,en in GROUPS:
               want=[('ar-MA',ar),('fr',fr),('en',en),('x-default',ar)]
               for p in (ar,fr,en):
