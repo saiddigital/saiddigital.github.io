@@ -21,7 +21,7 @@ jobs:
            'en/blog/subscription-landscaping-gardening-company/index.html': ("Subscriptions for landscaping and gardening company in", "Subscriptions for landscaping companies | Said Digital"),
            'en/blog/subscription-activated-wrong-email/index.html': ("Activated on the wrong email? What happens and what to do", "Activated on the wrong email? What to do | Said Digital"),
            'fr/blog/abonnement-architecture-decoration-maroc/index.html': ("Abonnements pour studio d'architecture et | Said Digital", "Abonnements studio d'architecture au Maroc | Said Digital"),
-           'fr/blog/abonnement-entreprise-desinsectisation-maroc/index.html': ("Abonnements pour entreprise de | Said Digital", "Abonnements désinsectisation au Maroc | Said Digital"),
+           'fr/blog/abonnement-desinsectisation-maroc/index.html': ("Abonnements pour entreprise de | Said Digital", "Abonnements désinsectisation au Maroc | Said Digital"),
            'fr/blog/abonnement-magasin-electronique-informatique-maroc/index.html': ("Abonnements pour magasin d'électronique et | Said Digital", "Abonnements magasin d'électronique au Maroc | Said Digital"),
           }
           def esc(t): return t.replace('&','&amp;').replace('<','&lt;').replace('>','&gt;').replace('"','&quot;')
@@ -103,6 +103,6 @@ jobs:
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git rm -q .github/workflows/fix-batch7.yml fix-batch7-scan.txt
-          git add en/blog/losing-conversations-designs-subscription/index.html en/blog/subscription-landscaping-gardening-company/index.html en/blog/subscription-activated-wrong-email/index.html fr/blog/abonnement-architecture-decoration-maroc/index.html fr/blog/abonnement-entreprise-desinsectisation-maroc/index.html fr/blog/abonnement-magasin-electronique-informatique-maroc/index.html sitemap.xml fix-batch7.txt
+          git add en/blog/losing-conversations-designs-subscription/index.html en/blog/subscription-landscaping-gardening-company/index.html en/blog/subscription-activated-wrong-email/index.html fr/blog/abonnement-architecture-decoration-maroc/index.html fr/blog/abonnement-desinsectisation-maroc/index.html fr/blog/abonnement-magasin-electronique-informatique-maroc/index.html sitemap.xml fix-batch7.txt
           git commit -m "Fix truncated blog titles (batch 7)"
           git push
