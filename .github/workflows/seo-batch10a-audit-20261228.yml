@@ -1,0 +1,89 @@
+name: seo-batch10a-audit-20261228
+on:
+  push:
+    paths: ['.github/workflows/seo-batch10a-audit-20261228.yml']
+permissions:
+  contents: write
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Audit only, write report
+        run: |
+          python3 - <<'PY'
+          import os,re,html,hashlib
+          from collections import Counter
+          files=[]
+          for root,dirs,fs in os.walk('.'):
+           if '.git' in root: continue
+           for f in fs:
+            if f.endswith('.html'):
+             p=os.path.join(root,f)[2:]; files.append(p)
+          files.sort()
+          def lang(p): return 'fr' if p.startswith('fr/') else 'en' if p.startswith('en/') else 'ar'
+          def read(p): return open(p,encoding='utf-8',errors='ignore').read()
+          def body(s):
+           s=re.sub(r'<head.*?</head>','',s,flags=re.S|re.I)
+           s=re.sub(r'<(header|nav|footer|script|style)[^>]*>.*?</\1>','',s,flags=re.S|re.I)
+           return s
+          def text(s):
+           s=re.sub(r'<[^>]+>',' ',body(s)); return re.sub(r'\s+',' ',html.unescape(s)).strip()
+          def words(p): return len(text(read(p)).split())
+          def hrefs(p): return re.findall(r'href=["\']([^"\']+)',body(read(p)))
+          def esc(s): return s.encode('unicode_escape').decode()
+          sm=read('sitemap.xml'); urls=re.findall(r'<loc>([^<]+)</loc>',sm)
+          out=[f'SITEMAP count={len(urls)}','HTML files='+str(len(files))]
+          price_pat=r'\d[\d.,]*\s*(?:MAD|DH|dirhams?|USD|EUR|GBP|\$|€|£)'
+          allprices=[]
+          for p in files: allprices+=re.findall(price_pat,text(read(p)),flags=re.I)
+          out.append(f"PRICE tokens={len(allprices)} hash={hashlib.sha256('|'.join(sorted(allprices)).encode()).hexdigest()[:16]} counter={dict(Counter(allprices))}")
+          keys=['crunchyroll','grammarly','figma','claude-pro','claude-max']
+          targets=[p for p in files if any(k in p for k in keys) and ('produits/' in p or 'products/' in p)]
+          out.append('TARGETS '+repr(targets))
+          rel={'crunchyroll':['netflix','shahid','osn','disney','prime-video','youtube','streaming','anime','spotify','apple-tv','hbo','paramount'],'grammarly':['etudiant','student','freelance','chatgpt','claude','ecriture','writing','abonnements-ia','ai-subscriptions','createur','creator','outils','tools','microsoft-365','notion'],'figma':['canva','design','freelance','etudiant','student','adobe','createur','creator','outils','tools','sketch','miro']}
+          for p in targets:
+           s=read(p); t=text(s); hs=hrefs(p)
+           m=re.search(r'<meta[^>]+name=["\']description["\'][^>]+content=["\']([^"\']*)',s,re.I) or re.search(r'<meta[^>]+content=["\']([^"\']*)["\'][^>]+name=["\']description',s,re.I)
+           meta=html.unescape(m.group(1)) if m else ''
+           ti=re.search(r'<title>(.*?)</title>',s,re.S|re.I); title=html.unescape(re.sub(r'<[^>]+>','',ti.group(1))).strip() if ti else ''
+           h2=[re.sub(r'<[^>]+>','',x).strip() for x in re.findall(r'<h2[^>]*>(.*?)</h2>',body(s),flags=re.S|re.I)]
+           trust={k:any(k in h for h in hs) for k in ['garantie','guarantee','comment-payer','how-to-pay','contact','faq']}
+           out.append(f"\n== {p} lang={lang(p)} words={len(t.split())} h2={len(h2)} wa={sum('wa.me' in h for h in hs)} trust={trust}")
+           out.append(f"title_len={len(title)} title={esc(title)}")
+           out.append(f"meta_len={len(meta)} meta={esc(meta)}")
+           out.append('h2list='+repr([esc(x) for x in h2]))
+           out.append('prices_visible='+repr(re.findall(price_pat,t,flags=re.I)))
+           out.append('faq_details='+str(len(re.findall(r'<details',body(s),re.I))))
+           url='/'+p[:-len('index.html')] if p.endswith('index.html') else '/'+p
+           src=[]; src_nolist=[]
+           for q in files:
+            if q==p or lang(q)!=lang(p): continue
+            if any(url in h for h in hrefs(q)):
+             src.append(q)
+             if not q.endswith('/index.html') or q.count('/')>2: src_nolist.append(q)
+           out.append(f'INBOUND body_same_lang={len(src)} excl_hub_index={len(src_nolist)} sources={src}')
+           prod=[k for k in rel if k in p]
+           if prod:
+            cand=[]
+            for q in files:
+             if q==p or lang(q)!=lang(p) or q in src: continue
+             if any(k in q for k in rel[prod[0]]) and words(q)>120 and 'sitemap' not in q:
+              cand.append((q,words(q)))
+            out.append('DONOR_CANDIDATES '+repr(cand[:25]))
+          # claude concept matrix
+          concepts={'limits':['limite','حدود','usage limit'],'pro_vs_max':['Max'],'coding':['code','الكود','برمجة'],'projects':['projet','مشاريع','المشاريع'],'team':['equipe','équipe','team','فريق'],'renewal':['renouvel','تجديد'],'activation':['activation','تفعيل'],'delivery':['livraison','تسليم','استلام'],'free_vs_paid':['gratuite','المجانية','المجاني'],'own_account':['propre compte','حسابك الخاص','حساب خاص'],'shared':['partag','مشترك'],'documents':['document','وثائق','ملفات'],'models':['modele','modèle','نموذج','نماذج'],'support':['support','الدعم']}
+          for p in targets:
+           if 'claude' in p:
+            t=text(read(p)).lower()
+            out.append(f"CLAUDE_CONCEPTS {p} "+repr({k:any(w.lower() in t for w in v) for k,v in concepts.items()}))
+          open('seo-batch10a-audit-20261228.txt','w',encoding='utf-8').write('\n'.join(out)+'\n')
+          print('\n'.join(out))
+          PY
+      - name: Commit report
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git add seo-batch10a-audit-20261228.txt
+          git commit -m "SEO batch10a audit report 2026-12-28" || echo "nothing to commit"
+          git push
