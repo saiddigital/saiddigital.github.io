@@ -1,0 +1,141 @@
+name: seo-batch10-20261228
+on:
+  push:
+    paths: ['.github/workflows/seo-batch10-20261228.yml']
+permissions:
+  contents: write
+jobs:
+  fix:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Apply batch ten fixes
+        run: |
+          python3 - <<'PY'
+          import os,re,html,hashlib
+          from collections import Counter
+          files=[]
+          for root,dirs,fs in os.walk('.'):
+           if '.git' in root: continue
+           for f in fs:
+            if f.endswith('.html'): files.append(os.path.join(root,f)[2:])
+          files.sort()
+          def lang(p): return 'fr' if p.startswith('fr/') else 'en' if p.startswith('en/') else 'ar'
+          def read(p): return open(p,encoding='utf-8',errors='ignore').read()
+          def body(s):
+           s=re.sub(r'<head.*?</head>','',s,flags=re.S|re.I)
+           return re.sub(r'<(header|nav|footer|script|style)[^>]*>.*?</\1>','',s,flags=re.S|re.I)
+          def text(s): return re.sub(r'\s+',' ',html.unescape(re.sub(r'<[^>]+>',' ',body(s)))).strip()
+          def words(p): return len(text(read(p)).split())
+          def hrefs(p): return re.findall(r'href=["\']([^"\']+)',body(read(p)))
+          def url_of(p): return '/'+p[:-len('index.html')] if p.endswith('index.html') else '/'+p
+          price_pat=r'\d[\d.,]*\s*(?:MAD|DH|dirhams?|USD|EUR|GBP|\$|€|£)'
+          def prices():
+           a=[]
+           for p in files: a+=re.findall(price_pat,text(read(p)),flags=re.I)
+           return len(a),hashlib.sha256('|'.join(sorted(a)).encode()).hexdigest()[:16]
+          sm0=read('sitemap.xml'); urls0=re.findall(r'<loc>([^<]+)</loc>',sm0); price0=prices()
+          out=[f'BEFORE sitemap={len(urls0)} prices={price0}']
+          edited={}
+          def insert(p,chunk,label):
+           assert not re.search(r'\d',re.sub(r'href="[^"]*"','',chunk)),(label,chunk)
+           s=read(p)
+           if 'batch-ten-'+label in s: out.append(f'SKIP already {p} {label}'); return False
+           chunk='<!-- batch-ten-'+label+' -->'+chunk
+           i=s.rfind('<footer')
+           if i<0: i=s.rfind('</body>')
+           assert i>0,p
+           open(p,'w',encoding='utf-8').write(s[:i]+chunk+s[i:]); edited[p]=edited.get(p,[])+[label]; return True
+          prods=['crunchyroll','grammarly','figma']
+          targets={}
+          for prod in prods:
+           for p in files:
+            if prod in p and ('produits/' in p or 'products/' in p): targets.setdefault(prod,{})[lang(p)]=p
+          out.append('TARGETS '+repr(targets))
+          for prod in prods:
+           for lg,p in sorted(targets[prod].items()): out.append(f'AUDIT {prod} {lg} {p} words={words(p)}')
+          # FR meta fixes (only clear defects: truncated, below range)
+          metas={('crunchyroll','fr'):"Crunchyroll Premium au Maroc sans carte internationale : Fan ou Mega Fan, type de compte et catalogue confirmés sur WhatsApp avant tout paiement.",('figma','fr'):"Figma au Maroc sans carte internationale : plan, sièges éditeurs et type de compte confirmés sur WhatsApp avant tout paiement, en toute clarté.",('grammarly','fr'):"Grammarly au Maroc sans carte internationale : plan Pro, type de compte et durée confirmés sur WhatsApp avant tout paiement, sans engagement."}
+          for (prod,lg),new in metas.items():
+           p=targets[prod][lg]; s=read(p)
+           m=re.search(r'(<meta[^>]+name=["\']description["\'][^>]+content=["\'])([^"\']*)',s,re.I)
+           assert m,p; assert 120<=len(new)<=160 and not re.search(r'\d',new),len(new)
+           out.append(f'META {p} {len(m.group(2))} -> {len(new)}')
+           open(p,'w',encoding='utf-8').write(s[:m.start(2)]+new+s[m.end(2):]); edited[p]=edited.get(p,[])+['meta']
+          # contact trust link in body where missing
+          contact={'ar':('/contact/','تواصل معانا','عندك سؤال قبل ما تطلب؟ شوف صفحة'),'fr':('/fr/contact/','page contact',"Une question avant de commander ? Voir la"),'en':('/en/contact/','contact page','A question before ordering? See our')}
+          for prod in prods:
+           for lg,p in sorted(targets[prod].items()):
+            if any('contact' in h for h in hrefs(p)): out.append(f'CONTACT present {p}'); continue
+            href,anchor,pre=contact[lg]
+            assert os.path.exists(href[1:]+'index.html'),href
+            insert(p,f'<p>{pre} <a href="{href}">{anchor}</a>.</p>','contact-'+prod)
+          # inbound editorial links to reach three per language
+          pref={'crunchyroll':['anime','netflix','streaming','shahid','disney','youtube-premium','spotify'],'grammarly':['etudiant','student','freelance','abonnements-ia','ai-tools','chatgpt','ecriture','writing','createur','creator'],'figma':['design','canva','freelance','etudiant','student','createur','creator','adobe']}
+          linktext={('crunchyroll','ar'):('Crunchyroll Premium في المغرب','إلا كنتي كتقلب على الأنمي بلا إعلانات، شوف صفحة'),('crunchyroll','fr'):('Crunchyroll Premium au Maroc',"Pour l'anime sans publicité, voir notre page"),('crunchyroll','en'):('Crunchyroll Premium in Morocco','For ad-free anime streaming, see our'),('grammarly','ar'):('Grammarly في المغرب','باش تصحح الكتابة بالإنجليزية بثقة أكبر، شوف صفحة'),('grammarly','fr'):('Grammarly au Maroc',"Pour corriger vos textes en anglais avec plus d'assurance, voir notre page"),('grammarly','en'):('Grammarly in Morocco','To check your English writing with more confidence, see our'),('figma','ar'):('Figma في المغرب','للتصميم والتعاون على الواجهات، شوف صفحة'),('figma','fr'):('Figma au Maroc',"Pour le design d'interfaces en équipe, voir notre page"),('figma','en'):('Figma in Morocco','For interface design and team collaboration, see our')}
+          def inbound(p):
+           u=url_of(p); return [q for q in files if q!=p and lang(q)==lang(p) and any(u in h for h in hrefs(q))]
+          for prod in prods:
+           for lg,p in sorted(targets[prod].items()):
+            src=inbound(p); out.append(f'INBOUND_BEFORE {prod} {lg} {len(src)} {src}')
+            need=max(0,3-len(src))
+            cand=[]
+            for q in files:
+             if q==p or lang(q)!=lg or q in src or q=='index.html': continue
+             if q.count('/')<2 or words(q)<=150: continue
+             hits=[i for i,k in enumerate(pref[prod]) if k in q]
+             if hits: cand.append((min(hits),0 if '/blog/' in '/'+q or q.startswith('blog/') else 1,q))
+            cand.sort()
+            anchor,pre=linktext[(prod,lg)]
+            for _,_,q in cand[:need]:
+             if insert(q,f'<p>{pre} <a href="{url_of(p)}">{anchor}</a>.</p>','inbound-'+prod): out.append(f'DONOR {prod} {lg} {q}')
+          # expansions on thinnest page per product
+          exp={
+          'crunchyroll':{
+          'ar':'<section><h2>Fan ولا Mega Fan؟ شنو تختار قبل ما تخلص</h2><p>خطة Fan كافية إلا كنتي كتفرج غير في جهاز واحد وبشكل عادي. Mega Fan كيزيد المشاهدة بلا إنترنت والمشاهدة على أجهزة متعددة في نفس الوقت، وهادشي مفيد إلا كنتي كتسافر ولا كتشارك المشاهدة في الدار.</p><p>انتبه للفرق بين بروفايل داخل حساب مشترك وحساب كامل خاص بيك: البروفايل كيعطيك بلاصتك داخل حساب ديال شخص آخر، أما الحساب الكامل كيعطيك تحكم أكبر في الإعدادات والدخول. الكتالوج والترجمة كيتبدلو حسب البلد والعنوان، فماشي كل أنمي متوفر في كل بلد ولا بكل ترجمة. قبل ما تخلص، أكد في واتساب نوع الحساب والخطة واش هي Fan ولا Mega Fan.</p></section>',
+          'fr':"<section><h2>Fan ou Mega Fan : quoi vérifier avant de payer</h2><p>Le plan Fan suffit si vous regardez surtout sur un seul appareil. Mega Fan ajoute le visionnage hors ligne et sur plusieurs appareils en même temps, ce qui aide en déplacement ou à la maison.</p><p>Distinguez aussi un profil dans un compte partagé, où vous occupez une place dans le compte de quelqu'un d'autre, d'un compte complet qui vous donne plus de contrôle. Le catalogue et les sous-titres varient selon le pays et le titre, donc tout anime n'est pas disponible partout ni avec chaque sous-titre. Avant de payer, confirmez sur WhatsApp le type de compte et le plan exact, Fan ou Mega Fan.</p></section>",
+          'en':'<section><h2>Fan or Mega Fan: what to check before paying</h2><p>The Fan plan is enough if you mainly watch on one device. Mega Fan adds offline viewing and watching on several devices at the same time, which helps when travelling or sharing at home.</p><p>Also distinguish a profile inside a shared account, where you hold a place in someone else account, from a full account that gives you more control. The catalogue and subtitles vary by country and title, so not every anime is available everywhere or with every subtitle option. Before paying, confirm on WhatsApp the account type and the exact plan, Fan or Mega Fan.</p></section>'},
+          'grammarly':{
+          'ar':'<section><h2>Premium ولى Pro: شنو تبدل؟</h2><p>Grammarly بدلات اسم الخطة المدفوعة في الويب وولات كتسميها Pro، بينما خطط متاجر التطبيقات قد تبقى مكتوبة Premium. الاسم بوحدو ما كيعنيش أن المزايا تبدلات، ولكن خاصك تعرف شنو كتشري بالضبط.</p><p>النسخة المجانية كتصحح الأساسيات، والمدفوعة كتعطي اقتراحات أعمق في الأسلوب والوضوح. العربية ليست لغة تدقيق معلنة عند Grammarly، فالأداة كتصحح الكتابة بالإنجليزية ماشي النصوص بالعربية. قبل ما تخلص، أكد في واتساب اسم الخطة ونوع الحساب واش التفعيل على حسابك ولا حساب جاهز.</p></section>',
+          'fr':"<section><h2>Premium devient Pro : ce qui change</h2><p>Grammarly appelle désormais son plan payant Pro sur le web, alors que les plans des boutiques d'applications peuvent encore afficher Premium. Le nom seul ne dit pas que les fonctions ont changé, mais il faut savoir exactement ce que vous achetez.</p><p>La version gratuite corrige l'essentiel, tandis que la version payante propose des suggestions plus poussées sur le style et la clarté. L'arabe n'est pas une langue de correction annoncée par Grammarly : l'outil vérifie l'écriture en anglais, pas les textes en arabe. Avant de payer, confirmez sur WhatsApp le nom du plan et le type de compte, activation sur votre compte ou compte prêt.</p></section>",
+          'en':'<section><h2>Premium is now Pro: what changed</h2><p>Grammarly now calls its paid plan Pro on the web, while app-store plans may still say Premium. The name alone does not mean the features changed, but you should know exactly what you are buying.</p><p>The free version fixes the basics, while the paid version gives deeper suggestions on style and clarity. Arabic is not an announced Grammarly proofreading language: the tool checks English writing, not Arabic texts. Before paying, confirm on WhatsApp the plan name and account type, activation on your own account or a ready account.</p></section>'},
+          'figma':{
+          'ar':'<section><h2>Education ولا Professional؟</h2><p>وصول Education موجه للطلبة والأساتذة المؤهلين ولاستعمال غير تجاري، بينما Professional موجه للخدمة التجارية والعملاء. إلا كنتي كتخدم على مشاريع مدفوعة، ما تعتمدش على وصول تعليمي بلا ما تتأكد من الأهلية.</p><p>مقاعد المحررين هي اللي كتأثر بزاف في تكلفة الخطة، حيث كل محرر إضافي كيتحسب، بينما المشاهدين والمعلقين ماشي بحال المحررين. قبل ما تخلص، أكد في واتساب نوع الحساب والأهلية وعدد المقاعد اللي محتاجها فريقك فعلا.</p></section>',
+          'fr':"<section><h2>Education ou Professional ?</h2><p>L'accès Education vise les étudiants et enseignants éligibles, pour un usage non commercial, tandis que Professional vise le travail commercial et les clients. Si vous travaillez sur des projets payés, ne comptez pas sur un accès éducation sans vérifier votre éligibilité.</p><p>Ce sont les sièges éditeurs qui font surtout varier le coût du plan, car chaque éditeur supplémentaire compte, alors que les spectateurs et commentateurs ne sont pas des éditeurs. Avant de payer, confirmez sur WhatsApp le type de compte, votre éligibilité et les sièges dont votre équipe a vraiment besoin.</p></section>",
+          'en':'<section><h2>Education or Professional?</h2><p>Education access is for eligible students and teachers and non-commercial use, while Professional is for commercial work and clients. If you work on paid projects, do not rely on education access without checking your eligibility.</p><p>Editor seats are what mainly drive the cost of a plan, because each extra editor counts, while viewers and commenters are not editors. Before paying, confirm on WhatsApp the account type, your eligibility and the seats your team genuinely needs.</p></section>'}}
+          for prod in prods:
+           thin=min(targets[prod].items(),key=lambda kv:words(kv[1]))
+           lg,p=thin; before=words(p)
+           insert(p,exp[prod][lg],'expand-'+prod)
+           out.append(f'EXPAND {prod} thinnest={lg} {p} words {before} -> {words(p)}')
+          # Claude Pro AR missing sections vs Max AR / Pro FR: limits + Pro vs Max, projects
+          cp='produits/claude-pro-maroc/index.html'
+          before=words(cp); h2b=len(re.findall(r'<h2',body(read(cp)),re.I))
+          claude='<section><h2>Claude Pro ولا Claude Max؟ حدود الاستعمال</h2><p>الفرق العملي بين Pro وMax كيبان في حدود الاستعمال: Max موجه للي كيخدم بزاف كل نهار وكيوصل للحدود بسرعة، بينما Pro كافي لمعظم الناس اللي كيكتبو وكيحللو وكيبرمجو بشكل منتظم بلا ضغط كبير. إلا كنتي كتوقف بزاف بسبب الحدود، فكر في Max، وإلا بقى مع Pro.</p><p>قبل ما تخلص، أكد في واتساب الخطة بالضبط ونوع الحساب، حيث الاسم بوحدو ما كيضمنش نفس الحدود ولا نفس طريقة التفعيل.</p></section><section><h2>المشاريع والملفات الطويلة</h2><p>المشاريع كتخليك تجمع الوثائق والتعليمات ديال خدمة وحدة في بلاصة وحدة، باش Claude يبقى فاهم السياق بلا ما تعاود تشرح كل مرة. هادشي مفيد للبحث، كتابة التقارير، وتحليل ملفات طويلة.</p><p>باش تستافد مزيان، خلي كل مشروع مركز على موضوع واحد، وراجع الردود قبل ما تعتمد عليها في خدمة مهمة، حيث المساعد يقدر يغلط حتى وهو واثق.</p></section>'
+          insert(cp,claude,'claude-sections')
+          out.append(f'CLAUDE_PRO_AR h2 {h2b} -> {len(re.findall(chr(60)+"h2",body(read(cp)),re.I))} words {before} -> {words(cp)}')
+          # sitemap lastmod for edited only
+          sm=sm0
+          for p in sorted(edited):
+           u='https://saiddigital.dpdns.org'+url_of(p)
+           pat=re.compile(r'(<loc>'+re.escape(u)+r'</loc>\s*<lastmod>)[^<]+(</lastmod>)')
+           sm,n=pat.subn(r'\g<1>2026-12-28\g<2>',sm)
+           out.append(f'LASTMOD {p} updated={n}')
+          open('sitemap.xml','w',encoding='utf-8').write(sm)
+          urls1=re.findall(r'<loc>([^<]+)</loc>',sm)
+          out.append(f'AFTER sitemap={len(urls1)} url_set_identical={set(urls0)==set(urls1)} prices={prices()} price_unchanged={prices()==price0}')
+          assert len(urls1)==700 and set(urls0)==set(urls1) and prices()==price0
+          assert 'index.html' not in edited
+          for prod in prods:
+           for lg,p in sorted(targets[prod].items()): out.append(f'INBOUND_AFTER {prod} {lg} {len(inbound(p))} {inbound(p)}')
+          out.append('EDITED '+repr(edited))
+          open('seo-batch10-report-20261228.txt','w',encoding='utf-8').write('\n'.join(out)+'\n')
+          print('\n'.join(out))
+          PY
+      - name: Commit changes
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git add -A
+          git commit -m "SEO batch10 Crunchyroll Grammarly Figma Claude 2026-12-28" || echo "nothing to commit"
+          git push
