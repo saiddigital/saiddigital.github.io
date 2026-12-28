@@ -1,0 +1,26 @@
+blog/abonnements-etudiants-maroc/index.html | اشتراكات الطلبة في المغرب بالدرهم بلا بطاقة دولية | اشتراك الطلبة بالمغرب بالدرهم بلا بطاقة دولية | 60 | 
+blog/acheter-sans-mot-de-passe-maroc/index.html | شراء ChatGPT Plus وCanva Pro بلا ما تعطي كلمة السر | شراء ChatGPT Plus وCanva Pro بلا ما تعطي كلمة السر | 65 | FAIL>45,UNCHANGED
+blog/activation-email-incorrect-maroc/index.html | غلطت في الإيميل ديال التفعيل؟ شنو كيوقع وشنو تدير | غلطت في الإيميل ديال التفعيل\1 | 45 | QLOST
+blog/alternatives-chatgpt-gratuit/index.html | بدائل ChatGPT المجانية — Claude وGemini وChatGPT Free | بدائل ChatGPT المجانية — Claude وGemini وChatGPT Free | 68 | FAIL>45,UNCHANGED
+blog/canva-pro-gratuit-maroc/index.html | كيفاش تاخذ Canva Pro مجاناً في المغرب؟ الحقيقة بلا نصب | Canva Pro مجاناً بالمغرب؟ الحقيقة بلا نصب | 56 | 
+blog/capcut-pro-gratuit-maroc/index.html | كيفاش تاخذ CapCut Pro مجاناً في المغرب؟ الحقيقة بلا نصب | CapCut Pro مجاناً بالمغرب؟ الحقيقة بلا نصب | 57 | 
+blog/carte-marocaine-refusee-en-ligne-abonnement/index.html | البطاقة المغربية ترفضات أونلاين ملي شريتي اشتراك؟ | البطاقة المغربية ترفضات أونلاين ملي شريتي اشتراك؟ | 64 | FAIL>45,UNCHANGED
+blog/chatgpt-etudes-maroc/index.html | ChatGPT في الدراسة — كيفاش تستعملو بلا ما يضرك | ChatGPT بالدراسة — كيفاش تستعملو بلا ما يضرك | 59 | 
+blog/chatgpt-gratuit-ou-plus-maroc/index.html | ChatGPT المجاني ولا Plus في المغرب — واش يستاهل؟ | ChatGPT المجاني أو Plus بالمغرب — واش يستاهل؟ | 60 | 
+blog/claude-gratuit-maroc/index.html | كيفاش تاخذ Claude مجاناً في المغرب؟ الحقيقة بلا نصب | Claude مجاناً بالمغرب؟ الحقيقة بلا نصب | 53 | 
+blog/garantie-abonnements-maroc/index.html | الضمان في الاشتراكات الرقمية — شنو كيوقع إلا وقف؟ | الضمان بالاشتراك الرقمية — شنو كيوقع إلا وقف؟ | 60 | 
+blog/gemini-gratuit-maroc/index.html | كيفاش تاخذ Gemini مجاناً في المغرب؟ الحقيقة بلا نصب | Gemini مجاناً بالمغرب؟ الحقيقة بلا نصب | 53 | 
+blog/meilleurs-outils-ia-maroc/index.html | أفضل أدوات الذكاء الاصطناعي في المغرب — حسب الخدمة | أفضل أدوات الذكاء الاصطناعي بالمغرب — حسب الخدمة | 63 | FAIL>45
+blog/netflix-gratuit-maroc/index.html | كيفاش تاخذ Netflix مجاناً في المغرب؟ الحقيقة بلا نصب | Netflix مجاناً بالمغرب؟ الحقيقة بلا نصب | 54 | 
+blog/netflix-profil-pin-vs-compte-prive-maroc/index.html | بروفايل Netflix بـ PIN ولا حساب خاص؟ شنو الفرق | بروفايل Netflix بـ PIN أو حساب خاص؟ شنو الفرق | 60 | 
+blog/offrir-abonnement-cadeau-maroc/index.html | إهداء اشتراك Canva Pro ولا ChatGPT Plus لشخص آخر | إهداء اشتراك Canva Pro أو ChatGPT Plus لشخص آخر | 62 | FAIL>45
+blog/perdre-conversations-designs-abonnement-maroc/index.html | واش غادي نضيع المحادثات والتصاميم إلا سالى الاشتراك؟ | واش غادي نضيع المحادثات والتصاميم إلا سالى الاشتراك؟ | 67 | FAIL>45,UNCHANGED
+blog/renouvellement-abonnement-chatgpt-canva-maroc/index.html | تجديد اشتراك ChatGPT Plus وCanva Pro في المغرب | تجديد اشتراك ChatGPT Plus وCanva Pro بالمغرب | 59 | 
+blog/vendeur-peut-voir-compte-maroc/index.html | شنو يقدر البائع يشوف في حسابي؟ الخصوصية بصراحة | شنو يقدر البائع يشوف في حسابي\1 | 46 | QLOST
+blog/youtube-premium-place-famille-vs-individuel-maroc/index.html | YouTube Premium بلاصة عائلية ولا فردي؟ شنو الفرق | YouTube Premium بلاصة عائلية أو فردي\1 | 53 | QLOST
+en/blog/buying-subscription-during-sale-promo/index.html | Buying during a sale: does the price stay fixed? | Buying during a sale | 35 | QLOST
+en/blog/canva-pro-own-email-vs-team-invite/index.html | Canva Pro on your email vs team invite — the difference | Canva Pro on your email vs team invite — the difference | 70 | FAIL>45,UNCHANGED
+en/blog/changing-phone-keeping-subscription/index.html | I changed my phone, will my subscription keep working? | I changed my phone, will my subscription keep working? | 69 | FAIL>45,UNCHANGED
+en/blog/chatgpt-canva-subscription-renewal/index.html | Renew ChatGPT Plus and Canva Pro — keep your work | Renew ChatGPT Plus and Canva Pro — keep your work | 64 | FAIL>45,UNCHANGED
+en/blog/chatgpt-plus-private-vs-shared-account/index.html | ChatGPT Plus private vs shared account — the difference | ChatGPT Plus private vs shared account — the difference | 70 | FAIL>45,UNCHANGED
+en/blog/cheap-canva-pro/index.html | Cheap Canva Pro — free option, limits and safe buying | Cheap Canva Pro — free option, limits and safe buying | 68 | FAIL>45,UNCHANGED
