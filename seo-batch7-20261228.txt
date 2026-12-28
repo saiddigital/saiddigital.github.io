@@ -1,0 +1,11 @@
+blog/meilleurs-outils-ia-maroc/index.html blocks=1 footer_at=6944 block_at=[7382]
+blog/abonnements-etudiants-maroc/index.html blocks=1 footer_at=8880 block_at=[9320]
+fr/blog/abonnement-etudiant-enseignant-maroc/index.html blocks=1 footer_at=9917 block_at=[10227]
+fr/blog/abonnements-etudiants-maroc/index.html blocks=2 footer_at=9339 block_at=[9945, 10138]
+fr/produits/claude-pro-maroc/index.html blocks=1 footer_at=7686 block_at=[7977]
+en/blog/student-teacher-subscription/index.html blocks=1 footer_at=10132 block_at=[10412]
+en/blog/subscription-for-freelancer-solo-worker/index.html blocks=2 footer_at=10447 block_at=[10727, 10903]
+en/products/osn-plus/index.html blocks=1 footer_at=7717 block_at=[8001]
+en/products/claude-pro/index.html blocks=1 footer_at=7373 block_at=[7741]
+en/products/capcut-pro/index.html blocks=1 footer_at=6595 block_at=[6963]
+edited=['blog/meilleurs-outils-ia-maroc/index.html', 'blog/abonnements-etudiants-maroc/index.html', 'fr/blog/abonnement-etudiant-enseignant-maroc/index.html', 'fr/blog/abonnements-etudiants-maroc/index.html', 'fr/produits/claude-pro-maroc/index.html', 'en/blog/student-teacher-subscription/index.html', 'en/blog/subscription-for-freelancer-solo-worker/index.html', 'en/products/osn-plus/index.html', 'en/products/claude-pro/index.html', 'en/products/capcut-pro/index.html'] sitemap=700 same_locs=True prices_same=True price_hash=66beeaf10a1bebf7
