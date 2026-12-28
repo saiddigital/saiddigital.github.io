@@ -1,0 +1,65 @@
+name: fix-batch7-scan
+"on":
+  push:
+    branches: [main]
+    paths: ['.github/workflows/fix-batch7.yml']
+permissions:
+  contents: write
+jobs:
+  scan:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Scan titles
+        run: |
+          python3 - <<'PY'
+          import glob,re,html,os
+          SUF=' | Said Digital'
+          DANG={'if','in','and','or','for','to','the','a','de','du','des','et','ou','pour','في','و','أو','على','من','إلى','إلا'}
+          files=sorted(glob.glob('**/*.html',recursive=True))
+          out=[]; checked=0; flagged=[]; noindex=[]; notitle=[]
+          for f in files:
+              s=open(f,encoding='utf-8',errors='ignore').read()
+              if re.search(r'<meta[^>]+name=["\']robots["\'][^>]*noindex',s,re.I) or re.search(r'<meta[^>]+noindex[^>]*name=["\']robots',s,re.I):
+                  noindex.append(f)
+              m=re.search(r'<title[^>]*>(.*?)</title>',s,re.I|re.S)
+              if not m:
+                  notitle.append(f); continue
+              checked+=1
+              t=' '.join(html.unescape(m.group(1)).split())
+              core=t[:-len(SUF)].rstrip() if t.endswith(SUF) else t
+              words=core.rstrip(' ?!.…:;،').split()
+              last=words[-1].strip('.,:;?!()[]"\'«»').lower() if words else ''
+              reasons=[]
+              if last in DANG: reasons.append('dangling:'+last)
+              if not t.endswith(SUF): reasons.append('missing-suffix')
+              if len(t)>60: reasons.append('over60')
+              if reasons:
+                  og=''
+                  mo=re.search(r'<meta[^>]+property=["\']og:title["\'][^>]+content=["\']([^"\']*)',s,re.I) or re.search(r'<meta[^>]+content=["\']([^"\']*)["\'][^>]+property=["\']og:title',s,re.I)
+                  if mo: og=html.unescape(mo.group(1))
+                  tw=''
+                  mt=re.search(r'<meta[^>]+name=["\']twitter:title["\'][^>]+content=["\']([^"\']*)',s,re.I) or re.search(r'<meta[^>]+content=["\']([^"\']*)["\'][^>]+name=["\']twitter:title',s,re.I)
+                  if mt: tw=html.unescape(mt.group(1))
+                  flagged.append((f,len(t),','.join(reasons),t,og,tw))
+          sm=open('sitemap.xml',encoding='utf-8').read() if os.path.exists('sitemap.xml') else ''
+          locs=re.findall(r'<loc>(.*?)</loc>',sm)
+          out.append(f'html_files={len(files)} titles_checked={checked} no_title={len(notitle)} flagged={len(flagged)}')
+          out.append(f"dangling={sum(1 for x in flagged if 'dangling' in x[2])} missing_suffix={sum(1 for x in flagged if 'missing-suffix' in x[2])} over60={sum(1 for x in flagged if 'over60' in x[2])}")
+          out.append(f'sitemap_urls={len(locs)}')
+          out.append('noindex_files='+repr(noindex))
+          out.append('noindex_in_sitemap='+repr([f for f in noindex if any(f.replace(chr(92),'/').removesuffix('index.html') in u for u in locs)]))
+          out.append('notitle='+repr(notitle))
+          for f,n,r,t,og,tw in flagged:
+              out.append(f'{f} | len={n} | {r} | title={t!r} | og={og!r} | twitter={tw!r}')
+          open('fix-batch7-scan.txt','w',encoding='utf-8').write('\n'.join(out)+'\n')
+          print('\n'.join(out))
+          PY
+      - name: Commit scan report
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git rm -q .github/workflows/fix-batch7.yml
+          git add fix-batch7-scan.txt
+          git commit -m "Scan titles for fix batch 7"
+          git push
