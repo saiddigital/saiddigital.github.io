@@ -1,0 +1,170 @@
+product_pages_total=123
+by_lang_total={'en': 41, 'fr': 41, 'ar': 41}
+missing_contact_before=76
+missing_contact_before_by_lang={'en': 20, 'fr': 27, 'ar': 29}
+missing_guarantee_before=0
+missing_payment_before=0
+missing_contact_before_grouped_family_lang:
+  adobe-creative-cloud ar 1
+  adobe-creative-cloud en 1
+  adobe-creative-cloud fr 1
+  apple-tv-plus ar 1
+  apple-tv-plus en 1
+  apple-tv-plus fr 1
+  bitdefender ar 1
+  bitdefender en 1
+  bitdefender fr 1
+  canva-pro ar 1
+  capcut-pro ar 1
+  capcut-pro fr 1
+  chatgpt-plus ar 1
+  chatgpt-pro ar 1
+  chatgpt-pro en 1
+  chatgpt-pro fr 1
+  claude-max-5x ar 1
+  claude-max-5x en 1
+  claude-max-5x fr 1
+  claude-pro ar 1
+  claude-pro fr 1
+  coursera ar 1
+  coursera en 1
+  coursera fr 1
+  cursor-pro ar 1
+  cursor-pro en 1
+  cursor-pro fr 1
+  edx ar 1
+  edx en 1
+  edx fr 1
+  gemini ar 1
+  gemini fr 1
+  google-ai-plus ar 1
+  google-ai-plus en 1
+  google-ai-plus fr 1
+  google-ai-pro ar 1
+  google-ai-pro en 1
+  google-ai-pro fr 1
+  grok ar 1
+  grok en 1
+  grok fr 1
+  leonardo-ai ar 1
+  leonardo-ai en 1
+  leonardo-ai fr 1
+  lovable-pro ar 1
+  lovable-pro en 1
+  lovable-pro fr 1
+  malwarebytes ar 1
+  malwarebytes en 1
+  malwarebytes fr 1
+  midjourney ar 1
+  midjourney en 1
+  midjourney fr 1
+  netflix ar 1
+  netflix fr 1
+  nordvpn ar 1
+  nordvpn en 1
+  nordvpn fr 1
+  notion-plus ar 1
+  notion-plus en 1
+  notion-plus fr 1
+  osn-plus ar 1
+  osn-plus en 1
+  osn-plus fr 1
+  packs-abonnements ar 1
+  packs-abonnements fr 1
+  peacock ar 1
+  peacock en 1
+  peacock fr 1
+  perplexity-pro ar 1
+  perplexity-pro fr 1
+  subscription-bundles en 1
+  surfshark-vpn ar 1
+  surfshark-vpn fr 1
+  youtube-premium ar 1
+  youtube-premium fr 1
+edited_pages=76
+edited_by_lang={'en': 20, 'fr': 27, 'ar': 29}
+families_edited=adobe-creative-cloud,apple-tv-plus,bitdefender,canva-pro,capcut-pro,chatgpt-plus,chatgpt-pro,claude-max-5x,claude-pro,coursera,cursor-pro,edx,gemini,google-ai-plus,google-ai-pro,grok,leonardo-ai,lovable-pro,malwarebytes,midjourney,netflix,nordvpn,notion-plus,osn-plus,packs-abonnements,peacock,perplexity-pro,subscription-bundles,surfshark-vpn,youtube-premium
+links_added_contact=76 guarantee=0 payment=0
+missing_contact_after=0
+missing_guarantee_after=0
+missing_payment_after=0
+remaining_guarantee_or_payment_pages=
+sitemap_urls=700 lastmod_updated=73 sitemap_missing_edited=https://saiddigital.dpdns.org/en/products/subscription-bundles/,https://saiddigital.dpdns.org/fr/produits/packs-abonnements-maroc/,https://saiddigital.dpdns.org/produits/packs-abonnements-maroc/
+price_tokens_unchanged=all_product_pages homepages_unchanged=en/index.html,fr/index.html,index.html
+edited_list:
+  en/products/adobe-creative-cloud/index.html lang=en family=adobe-creative-cloud added=contact
+  en/products/apple-tv-plus/index.html lang=en family=apple-tv-plus added=contact
+  en/products/bitdefender/index.html lang=en family=bitdefender added=contact
+  en/products/chatgpt-pro/index.html lang=en family=chatgpt-pro added=contact
+  en/products/claude-max-5x/index.html lang=en family=claude-max-5x added=contact
+  en/products/coursera/index.html lang=en family=coursera added=contact
+  en/products/cursor-pro/index.html lang=en family=cursor-pro added=contact
+  en/products/edx/index.html lang=en family=edx added=contact
+  en/products/google-ai-plus/index.html lang=en family=google-ai-plus added=contact
+  en/products/google-ai-pro/index.html lang=en family=google-ai-pro added=contact
+  en/products/grok/index.html lang=en family=grok added=contact
+  en/products/leonardo-ai/index.html lang=en family=leonardo-ai added=contact
+  en/products/lovable-pro/index.html lang=en family=lovable-pro added=contact
+  en/products/malwarebytes/index.html lang=en family=malwarebytes added=contact
+  en/products/midjourney/index.html lang=en family=midjourney added=contact
+  en/products/nordvpn/index.html lang=en family=nordvpn added=contact
+  en/products/notion-plus/index.html lang=en family=notion-plus added=contact
+  en/products/osn-plus/index.html lang=en family=osn-plus added=contact
+  en/products/peacock/index.html lang=en family=peacock added=contact
+  en/products/subscription-bundles/index.html lang=en family=subscription-bundles added=contact
+  fr/produits/adobe-creative-cloud-maroc/index.html lang=fr family=adobe-creative-cloud added=contact
+  fr/produits/apple-tv-plus-maroc/index.html lang=fr family=apple-tv-plus added=contact
+  fr/produits/bitdefender-maroc/index.html lang=fr family=bitdefender added=contact
+  fr/produits/capcut-pro-maroc/index.html lang=fr family=capcut-pro added=contact
+  fr/produits/chatgpt-pro-maroc/index.html lang=fr family=chatgpt-pro added=contact
+  fr/produits/claude-max-5x-maroc/index.html lang=fr family=claude-max-5x added=contact
+  fr/produits/claude-pro-maroc/index.html lang=fr family=claude-pro added=contact
+  fr/produits/coursera-maroc/index.html lang=fr family=coursera added=contact
+  fr/produits/cursor-pro-maroc/index.html lang=fr family=cursor-pro added=contact
+  fr/produits/edx-maroc/index.html lang=fr family=edx added=contact
+  fr/produits/gemini-maroc/index.html lang=fr family=gemini added=contact
+  fr/produits/google-ai-plus-maroc/index.html lang=fr family=google-ai-plus added=contact
+  fr/produits/google-ai-pro-maroc/index.html lang=fr family=google-ai-pro added=contact
+  fr/produits/grok-maroc/index.html lang=fr family=grok added=contact
+  fr/produits/leonardo-ai-maroc/index.html lang=fr family=leonardo-ai added=contact
+  fr/produits/lovable-pro-maroc/index.html lang=fr family=lovable-pro added=contact
+  fr/produits/malwarebytes-maroc/index.html lang=fr family=malwarebytes added=contact
+  fr/produits/midjourney-maroc/index.html lang=fr family=midjourney added=contact
+  fr/produits/netflix-maroc/index.html lang=fr family=netflix added=contact
+  fr/produits/nordvpn-maroc/index.html lang=fr family=nordvpn added=contact
+  fr/produits/notion-plus-maroc/index.html lang=fr family=notion-plus added=contact
+  fr/produits/osn-plus-maroc/index.html lang=fr family=osn-plus added=contact
+  fr/produits/packs-abonnements-maroc/index.html lang=fr family=packs-abonnements added=contact
+  fr/produits/peacock-maroc/index.html lang=fr family=peacock added=contact
+  fr/produits/perplexity-pro-maroc/index.html lang=fr family=perplexity-pro added=contact
+  fr/produits/surfshark-vpn-maroc/index.html lang=fr family=surfshark-vpn added=contact
+  fr/produits/youtube-premium-maroc/index.html lang=fr family=youtube-premium added=contact
+  produits/adobe-creative-cloud-maroc/index.html lang=ar family=adobe-creative-cloud added=contact
+  produits/apple-tv-plus-maroc/index.html lang=ar family=apple-tv-plus added=contact
+  produits/bitdefender-maroc/index.html lang=ar family=bitdefender added=contact
+  produits/canva-pro-maroc/index.html lang=ar family=canva-pro added=contact
+  produits/capcut-pro-maroc/index.html lang=ar family=capcut-pro added=contact
+  produits/chatgpt-plus-maroc/index.html lang=ar family=chatgpt-plus added=contact
+  produits/chatgpt-pro-maroc/index.html lang=ar family=chatgpt-pro added=contact
+  produits/claude-max-5x-maroc/index.html lang=ar family=claude-max-5x added=contact
+  produits/claude-pro-maroc/index.html lang=ar family=claude-pro added=contact
+  produits/coursera-maroc/index.html lang=ar family=coursera added=contact
+  produits/cursor-pro-maroc/index.html lang=ar family=cursor-pro added=contact
+  produits/edx-maroc/index.html lang=ar family=edx added=contact
+  produits/gemini-maroc/index.html lang=ar family=gemini added=contact
+  produits/google-ai-plus-maroc/index.html lang=ar family=google-ai-plus added=contact
+  produits/google-ai-pro-maroc/index.html lang=ar family=google-ai-pro added=contact
+  produits/grok-maroc/index.html lang=ar family=grok added=contact
+  produits/leonardo-ai-maroc/index.html lang=ar family=leonardo-ai added=contact
+  produits/lovable-pro-maroc/index.html lang=ar family=lovable-pro added=contact
+  produits/malwarebytes-maroc/index.html lang=ar family=malwarebytes added=contact
+  produits/midjourney-maroc/index.html lang=ar family=midjourney added=contact
+  produits/netflix-maroc/index.html lang=ar family=netflix added=contact
+  produits/nordvpn-maroc/index.html lang=ar family=nordvpn added=contact
+  produits/notion-plus-maroc/index.html lang=ar family=notion-plus added=contact
+  produits/osn-plus-maroc/index.html lang=ar family=osn-plus added=contact
+  produits/packs-abonnements-maroc/index.html lang=ar family=packs-abonnements added=contact
+  produits/peacock-maroc/index.html lang=ar family=peacock added=contact
+  produits/perplexity-pro-maroc/index.html lang=ar family=perplexity-pro added=contact
+  produits/surfshark-vpn-maroc/index.html lang=ar family=surfshark-vpn added=contact
+  produits/youtube-premium-maroc/index.html lang=ar family=youtube-premium added=contact
