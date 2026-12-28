@@ -1,0 +1,132 @@
+SITEMAP loc=700
+HTML files=704
+
+== coursera ar /produits/coursera-maroc/ file=produits/coursera-maroc/index.html exists=True
+title_len=51 title=Coursera في المغرب — بلا بطاقة دولية | Said Digital
+meta_len=158 meta=اشتراك Coursera في المغرب (Coursera Maroc prix): كورسات جامعية وشهادات مهنية — والشهادة خاصها تكون باسمك وعلى حسابك نتا. خلاص بالدرهم بلا بطاقة دولية، والنوع.
+trust=['/garantie/', '/garantie/', '/faq/'] whatsapp=3 ['https://wa.me/212726634456', 'https://wa.me/212726634456?text=%D8%B3%D9%84%D8%A7%D9%85%D8%8C%20%D8%A8%D8%BA%D9%8A%D8%AA%20Coursera.%20%D8%A3%D9%86%D8%A7%20%D9%81%D9%8A%20%D8%A7%D9%84%D9%85%D8%BA%D8%B1%D8%A8%D8%8C%20%D8%B4%D9%86%D9%88%20%D8%A7%D9%84%D8%AB%D9%85%D9%86%20%D9%88%D8%A7%D9%84%D9%85%D8%AF%D8%A9%20%D9%88%D9%86%D9%88%D8%B9%20%D8%A7%D9%84%D8%AD%D8%B3%D8%A7%D8%A8%D8%9F%20(from%20/produits/coursera-maroc/)']
+price_tokens=['120 درهم', '30 درهم'] digits={'120': 1, '30': 1}
+body_words=370 details=3 h2=['شنو غادي يتأكد ليك قبل الخلاص؟', 'علاش نوع الحساب مهم؟', 'المجاني ولا المدفوع؟', 'كيفاش تخلص في المغرب؟', 'بغيتي ثمن مؤكد دابا؟', 'أسئلة كتتعاود']
+inbound_editorial=0 sources=[]
+inbound_excluded_index=['produits/index.html x1']
+sitemap_lastmod=2026-12-28
+
+== coursera fr /fr/produits/coursera-maroc/ file=fr/produits/coursera-maroc/index.html exists=True
+title_len=60 title=Coursera au Maroc — sans carte internationale | Said Digital
+meta_len=160 meta=Abonnement Coursera au Maroc (prix Coursera Maroc) : cours universitaires et certificats professionnels — le certificat doit être à votre nom, sur votre propre.
+trust=['/fr/garantie/', '/fr/garantie/', '/fr/faq/'] whatsapp=3 ['https://wa.me/212726634456', 'https://wa.me/212726634456?text=Bonjour%2C%20je%20veux%20Coursera.%20Je%20suis%20au%20Maroc%2C%20quel%20est%20le%20prix%2C%20la%20dur%C3%A9e%20et%20le%20type%20de%20compte%20%3F%20(from%20/fr/produits/coursera-maroc/)']
+price_tokens=['120 MAD', '30 MAD'] digits={'120': 1, '30': 1}
+body_words=486 details=3 h2=['Ce qui est confirmé avant le paiement', 'Pourquoi le type de compte compte', 'Gratuit ou payant ?', 'Comment payer au Maroc ?', 'Vous voulez un prix confirmé tout de suite ?', 'Questions fréquentes']
+inbound_editorial=0 sources=[]
+inbound_excluded_index=['fr/produits/index.html x1']
+sitemap_lastmod=2026-12-28
+
+== coursera en /en/products/coursera/ file=en/products/coursera/index.html exists=True
+title_len=46 title=Cheap Coursera subscription — price by country
+meta_len=154 meta=Coursera subscription: university courses and professional certificates — and the certificate must be in your name, on your own account. Price by country.
+trust=['/en/guarantee/', '/en/guarantee/', '/en/faq/'] whatsapp=3 ['https://wa.me/212726634456', 'https://wa.me/212726634456?text=Hello%2C%20I%20want%20Coursera.%20My%20country%20is%3A%20___.%20What%20is%20the%20price%2C%20duration%20and%20account%20type%3F%20(from%20/en/products/coursera/)']
+price_tokens=['120 MAD', '30 MAD', '15 USD', '9 USD', '15 USD', '120 MAD', '9 USD', '30 MAD'] digits={'120': 2, '30': 2, '15': 2, '9': 2}
+body_words=515 details=2 h2=['Confirmed before you pay', 'Why the account type matters', 'Free or paid?', 'How do I pay?', 'Want a confirmed price right now?', 'Common questions']
+inbound_editorial=0 sources=[]
+inbound_excluded_index=['en/products/index.html x1']
+sitemap_lastmod=2026-12-28
+
+== edx ar /produits/edx-maroc/ file=produits/edx-maroc/index.html exists=True
+title_len=46 title=edX في المغرب — بلا بطاقة دولية | Said Digital
+meta_len=157 meta=اشتراك edX في المغرب (edX Maroc prix): كورسات جامعية أونلاين — والشهادة الموثقة خاصها تكون باسمك وعلى حسابك نتا. خلاص بالدرهم بلا بطاقة دولية، والنوع والثمن.
+trust=['/garantie/', '/garantie/', '/faq/'] whatsapp=3 ['https://wa.me/212726634456', 'https://wa.me/212726634456?text=%D8%B3%D9%84%D8%A7%D9%85%D8%8C%20%D8%A8%D8%BA%D9%8A%D8%AA%20edX.%20%D8%A3%D9%86%D8%A7%20%D9%81%D9%8A%20%D8%A7%D9%84%D9%85%D8%BA%D8%B1%D8%A8%D8%8C%20%D8%B4%D9%86%D9%88%20%D8%A7%D9%84%D8%AB%D9%85%D9%86%20%D9%88%D8%A7%D9%84%D9%85%D8%AF%D8%A9%20%D9%88%D9%86%D9%88%D8%B9%20%D8%A7%D9%84%D8%AD%D8%B3%D8%A7%D8%A8%D8%9F%20(from%20/produits/edx-maroc/)']
+price_tokens=['120 درهم', '30 درهم'] digits={'120': 1, '30': 1}
+body_words=370 details=3 h2=['شنو غادي يتأكد ليك قبل الخلاص؟', 'علاش نوع الحساب مهم؟', 'المجاني ولا المدفوع؟', 'كيفاش تخلص في المغرب؟', 'بغيتي ثمن مؤكد دابا؟', 'أسئلة كتتعاود']
+inbound_editorial=0 sources=[]
+inbound_excluded_index=['produits/index.html x1']
+sitemap_lastmod=2026-12-28
+
+== edx fr /fr/produits/edx-maroc/ file=fr/produits/edx-maroc/index.html exists=True
+title_len=55 title=edX au Maroc — sans carte internationale | Said Digital
+meta_len=151 meta=Abonnement edX au Maroc (prix edX Maroc) : des cours universitaires en ligne — et le certificat vérifié doit être à votre nom, sur votre propre compte.
+trust=['/fr/garantie/', '/fr/garantie/', '/fr/faq/'] whatsapp=3 ['https://wa.me/212726634456', 'https://wa.me/212726634456?text=Bonjour%2C%20je%20veux%20edX.%20Je%20suis%20au%20Maroc%2C%20quel%20est%20le%20prix%2C%20la%20dur%C3%A9e%20et%20le%20type%20de%20compte%20%3F%20(from%20/fr/produits/edx-maroc/)']
+price_tokens=['120 MAD', '30 MAD'] digits={'120': 1, '30': 1}
+body_words=490 details=3 h2=['Ce qui est confirmé avant le paiement', 'Pourquoi le type de compte compte', 'Gratuit ou payant ?', 'Comment payer au Maroc ?', 'Vous voulez un prix confirmé tout de suite ?', 'Questions fréquentes']
+inbound_editorial=0 sources=[]
+inbound_excluded_index=['fr/produits/index.html x1']
+sitemap_lastmod=2026-12-28
+
+== edx en /en/products/edx/ file=en/products/edx/index.html exists=True
+title_len=56 title=Cheap edX subscription — price by country | Said Digital
+meta_len=160 meta=edX subscription: university courses online — and a verified certificate must be in your name, on your own account. Price by country and account type confirmed.
+trust=['/en/guarantee/', '/en/guarantee/', '/en/faq/'] whatsapp=3 ['https://wa.me/212726634456', 'https://wa.me/212726634456?text=Hello%2C%20I%20want%20edX.%20My%20country%20is%3A%20___.%20What%20is%20the%20price%2C%20duration%20and%20account%20type%3F%20(from%20/en/products/edx/)']
+price_tokens=['120 MAD', '30 MAD', '15 USD', '9 USD', '15 USD', '120 MAD', '9 USD', '30 MAD'] digits={'120': 2, '30': 2, '15': 2, '9': 2}
+body_words=519 details=2 h2=['Confirmed before you pay', 'Why the account type matters', 'Free or paid?', 'How do I pay?', 'Want a confirmed price right now?', 'Common questions']
+inbound_editorial=0 sources=[]
+inbound_excluded_index=['en/products/index.html x1']
+sitemap_lastmod=2026-12-28
+
+== netflix ar /produits/netflix-maroc/ file=produits/netflix-maroc/index.html exists=True
+title_len=56 title=Netflix في المغرب — بروفايل ولا حساب كامل | Said Digital
+meta_len=142 meta=اشتراك Netflix في المغرب (Netflix Maroc prix): بروفايل ولا حساب كامل، خلاص بالدرهم بلا بطاقة دولية. النوع والثمن كيتأكدو في واتساب قبل الخلاص.
+trust=['/garantie/', '/garantie/', '/faq/'] whatsapp=3 ['https://wa.me/212726634456?text=(from%20/produits/netflix-maroc/)', 'https://wa.me/212726634456?text=%D8%B3%D9%84%D8%A7%D9%85%D8%8C%20%D8%A8%D8%BA%D9%8A%D8%AA%20Netflix.%20%D8%A3%D9%86%D8%A7%20%D9%81%D9%8A%20%D8%A7%D9%84%D9%85%D8%BA%D8%B1%D8%A8%D8%8C%20%D8%B4%D9%86%D9%88%20%D8%A7%D9%84%D8%A3%D9%86%D9%88%D8%A7%D8%B9%20%D9%88%D8%A7%D9%84%D8%A3%D8%AB%D9%85%D9%86%D8%A9%20%D9%88%D8%A7%D9%84%D9%85%D8%AF%D8%A9%D8%9F%20(from%20/produits/netflix-maroc/)']
+price_tokens=['120 درهم', '30 درهم'] digits={'120': 1, '30': 1}
+body_words=222 details=2 h2=['الفرق بصراحة', 'كيفاش تخلص في المغرب؟', 'بغيتي ثمن مؤكد دابا؟', 'أسئلة كتتعاود']
+inbound_editorial=5 sources=['blog/ichtirak-netflix-maroc/index.html x1', 'blog/netflix-profil-pin-vs-compte-prive-maroc/index.html x1', 'produits/disney-plus-maroc/index.html x1', 'produits/prime-video-maroc/index.html x1', 'produits/shahid-vip-maroc/index.html x1']
+inbound_excluded_index=['produits/index.html x1']
+sitemap_lastmod=2026-12-28
+
+== netflix fr /fr/produits/netflix-maroc/ file=fr/produits/netflix-maroc/index.html exists=True
+title_len=58 title=Netflix au Maroc — profil ou compte complet | Said Digital
+meta_len=156 meta=Abonnement Netflix au Maroc (prix Netflix Maroc) : profil ou compte complet, payé en dirhams sans carte internationale. Type et prix confirmés sur WhatsApp.
+trust=['/fr/garantie/', '/fr/garantie/', '/fr/faq/'] whatsapp=3 ['https://wa.me/212726634456?text=(from%20/fr/produits/netflix-maroc/)', 'https://wa.me/212726634456?text=Bonjour%2C%20je%20veux%20Netflix.%20Je%20suis%20au%20Maroc%2C%20quels%20types%2C%20prix%20et%20dur%C3%A9es%20%3F%20(from%20/fr/produits/netflix-maroc/)']
+price_tokens=['120 MAD', '30 MAD'] digits={'120': 1, '30': 1}
+body_words=273 details=2 h2=['La différence, honnêtement', 'Comment payer au Maroc ?', 'Vous voulez un prix confirmé tout de suite ?', 'Questions fréquentes']
+inbound_editorial=4 sources=['fr/blog/netflix-profil-pin-vs-compte-prive-maroc/index.html x1', 'fr/produits/disney-plus-maroc/index.html x1', 'fr/produits/prime-video-maroc/index.html x1', 'fr/produits/shahid-vip-maroc/index.html x1']
+inbound_excluded_index=['fr/produits/index.html x1']
+sitemap_lastmod=2026-12-28
+
+== netflix en /en/products/netflix/ file=en/products/netflix/index.html exists=True
+title_len=46 title=Netflix subscription — profile or full account
+meta_len=156 meta=Netflix subscription: profile or full account, with the type, price for your country and duration confirmed on WhatsApp before payment. Morocco pays in MAD.
+trust=['/en/guarantee/', '/en/guarantee/', '/en/faq/', '/en/faq/'] whatsapp=2 ['https://wa.me/212726634456', 'https://wa.me/212726634456?text=Hello%2C%20I%20want%20Netflix.%20My%20country%20is%3A%20%E2%80%94%20what%20types%2C%20prices%20and%20durations%20are%20available%3F%20(from%20/en/products/netflix/)']
+price_tokens=[] digits={}
+body_words=260 details=2 h2=['The honest difference', 'Prices by country', 'FAQ']
+inbound_editorial=5 sources=['en/blog/cheap-netflix/index.html x1', 'en/blog/netflix-profile-pin-vs-private-account/index.html x1', 'en/products/disney-plus/index.html x1', 'en/products/prime-video/index.html x1', 'en/products/shahid-vip/index.html x1']
+inbound_excluded_index=['en/products/index.html x1']
+sitemap_lastmod=2026-12-28
+
+== CANDIDATES
+blog/abonnement-architecte-bureau-etudes-maroc/index.html | links=[] | اشتراكات مهندس معماري ولا مكتب دراسات بالمغرب | Said Digital
+blog/abonnement-auto-ecole-centre-formation-maroc/index.html | links=[] | اشتراكات لمدرسة سياقة ولا مركز تكوين بالمغرب | Said Digital
+blog/abonnement-classe-ecole-universite-maroc/index.html | links=[] | اشتراكات لقسم ولا طلبة جامعة؟ | Said Digital
+blog/abonnement-etudiant-enseignant-maroc/index.html | links=[] | اشتراك للطلبة والأساتذة: واش كاين تخفيض؟ | Said Digital
+blog/abonnement-freelance-travailleur-independant-maroc/index.html | links=[] | اشتراك للفريلانس ولا خدام بوحدك؟ | Said Digital
+blog/abonnements-etudiants-maroc/index.html | links=[] | اشتراك الطلبة بالمغرب بالدرهم بلا بطاقة دولية | Said Digital
+blog/abonnements-freelances-maroc/index.html | links=[] | اشتراكات الفريلانس في المغرب بالدرهم | Said Digital
+blog/chatgpt-etudes-maroc/index.html | links=[] | ChatGPT بالدراسة — كيفاش تستعملو بلا ما يضرك | Said Digital
+blog/comparatif-prix-abonnements-maroc/index.html | links=[] | مقارنة أثمنة الاشتراكات الرقمية في المغرب — بلا أثمنة مخترعة
+blog/prix-canva-pro-maroc/index.html | links=[] | ثمن Canva Pro في المغرب — 30 درهم/عام | Said Digital
+blog/prix-chatgpt-plus-maroc/index.html | links=[] | ثمن ChatGPT Plus في المغرب — 120 درهم/شهر | Said Digital
+blog/prix-renouvellement-change-maroc/index.html | links=[] | واش ثمن التجديد يقدر يتبدل؟ | Said Digital
+en/blog/price-change-at-renewal/index.html | links=[] | Can the renewal price change? | Said Digital
+en/blog/student-teacher-subscription/index.html | links=[] | Student/teacher subscription discount? | Said Digital
+en/blog/subscription-for-freelancer-solo-worker/index.html | links=[] | Subscription for a freelancer or solo worker? | Said Digital
+en/blog/subscription-for-school-university-class/index.html | links=[] | Subscriptions for a school class or university students?
+en/blog/subscription-prices-developed-countries/index.html | links=[] | Subscription prices for developed countries | Said Digital
+en/prices/index.html | links=[] | ChatGPT Plus & Canva Pro Prices | Said Digital
+en/products/coursera/index.html | links=[] | Cheap Coursera subscription — price by country
+fr/blog/abonnement-architecte-bureau-etudes-maroc/index.html | links=[] | Abonnements architecte/bureau d'études, Maroc | Said Digital
+fr/blog/abonnement-auto-ecole-centre-formation-maroc/index.html | links=[] | Abonnements auto-école/formation au Maroc | Said Digital
+fr/blog/abonnement-classe-ecole-universite-maroc/index.html | links=[] | Abonnements pour classe ou des étudiants ? | Said Digital
+fr/blog/abonnement-etudiant-enseignant-maroc/index.html | links=[] | Abonnement étudiant/enseignant : réduction ? | Said Digital
+fr/blog/abonnement-freelance-travailleur-independant-maroc/index.html | links=[] | Abonnement freelance ou travailleur solo ? | Said Digital
+fr/blog/abonnements-etudiants-maroc/index.html | links=[] | Abonnements étudiants au Maroc en dirhams | Said Digital
+fr/blog/abonnements-freelances-maroc/index.html | links=[] | Abonnements freelance au Maroc en dirhams | Said Digital
+fr/blog/prix-abonnements-pays-developpes/index.html | links=[] | Prix des abonnements pour les pays développés | Said Digital
+fr/blog/prix-canva-pro-maroc/index.html | links=[] | Prix Canva Pro au Maroc | Said Digital
+fr/blog/prix-chatgpt-plus-maroc/index.html | links=[] | Prix ChatGPT Plus au Maroc | Said Digital
+fr/blog/prix-netflix-maroc/index.html | links=[] | Prix Netflix au Maroc | Said Digital
+fr/blog/prix-renouvellement-change-maroc/index.html | links=[] | Le prix du renouvellement peut-il changer ? | Said Digital
+fr/prix-abonnements-maroc/index.html | links=[] | Prix des abonnements au Maroc | Said Digital
+fr/produits/coursera-maroc/index.html | links=[] | Coursera au Maroc — sans carte internationale | Said Digital
+prix-abonnements-maroc/index.html | links=[] | أثمنة الاشتراكات الرقمية في المغرب بالدرهم | Said Digital
+produits/coursera-maroc/index.html | links=[] | Coursera في المغرب — بلا بطاقة دولية | Said Digital
+
+== SITEWIDE PRICE TOKENS
+{'120 MAD': 934, '30 MAD': 932, '120 درهم': 629, '30 درهم': 617, '15 USD': 579, '9 USD': 457, '15 EUR': 11, '15 GBP': 10, '9 EUR': 10, '9 GBP': 8, '20 USD': 6}
