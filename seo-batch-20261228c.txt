@@ -1,0 +1,47 @@
+SITEMAP before=700 after=700 lastmod_updated=15 not_in_sitemap=[]
+PRICE TOKENS unchanged=True {'120 MAD': 934, '30 MAD': 932, '120 درهم': 629, '30 درهم': 617, '15 USD': 579, '9 USD': 457, '15 EUR': 11, '15 GBP': 10, '9 EUR': 10, '9 GBP': 8, '20 USD': 6}
+INBOUND coursera ar before=0 after=5 sources=['blog/abonnements-etudiants-maroc/index.html x1', 'blog/abonnements-freelances-maroc/index.html x1', 'blog/chatgpt-etudes-maroc/index.html x1', 'prix-abonnements-maroc/index.html x1', 'produits/edx-maroc/index.html x1']
+INBOUND coursera fr before=0 after=2 sources=['fr/prix-abonnements-maroc/index.html x1', 'fr/produits/edx-maroc/index.html x1']
+INBOUND coursera en before=0 after=2 sources=['en/prices/index.html x1', 'en/products/edx/index.html x1']
+INBOUND edx ar before=0 after=5 sources=['blog/abonnements-etudiants-maroc/index.html x1', 'blog/abonnements-freelances-maroc/index.html x1', 'blog/chatgpt-etudes-maroc/index.html x1', 'prix-abonnements-maroc/index.html x1', 'produits/coursera-maroc/index.html x1']
+INBOUND edx fr before=0 after=2 sources=['fr/prix-abonnements-maroc/index.html x1', 'fr/produits/coursera-maroc/index.html x1']
+INBOUND edx en before=0 after=2 sources=['en/prices/index.html x1', 'en/products/coursera/index.html x1']
+INBOUND netflix ar before=5 after=5 sources=['blog/ichtirak-netflix-maroc/index.html x1', 'blog/netflix-profil-pin-vs-compte-prive-maroc/index.html x1', 'produits/disney-plus-maroc/index.html x1', 'produits/prime-video-maroc/index.html x1', 'produits/shahid-vip-maroc/index.html x1']
+INBOUND netflix fr before=4 after=4 sources=['fr/blog/netflix-profil-pin-vs-compte-prive-maroc/index.html x1', 'fr/produits/disney-plus-maroc/index.html x1', 'fr/produits/prime-video-maroc/index.html x1', 'fr/produits/shahid-vip-maroc/index.html x1']
+INBOUND netflix en before=5 after=5 sources=['en/blog/cheap-netflix/index.html x1', 'en/blog/netflix-profile-pin-vs-private-account/index.html x1', 'en/products/disney-plus/index.html x1', 'en/products/prime-video/index.html x1', 'en/products/shahid-vip/index.html x1']
+NETFLIX WORDS ar before=222 after=403
+NETFLIX WORDS fr before=273 after=495
+NETFLIX WORDS en before=260 after=474
+EDITED count=15 files=['blog/abonnements-etudiants-maroc/index.html', 'blog/abonnements-freelances-maroc/index.html', 'blog/chatgpt-etudes-maroc/index.html', 'en/prices/index.html', 'en/products/coursera/index.html', 'en/products/edx/index.html', 'en/products/netflix/index.html', 'fr/prix-abonnements-maroc/index.html', 'fr/produits/coursera-maroc/index.html', 'fr/produits/edx-maroc/index.html', 'fr/produits/netflix-maroc/index.html', 'prix-abonnements-maroc/index.html', 'produits/coursera-maroc/index.html', 'produits/edx-maroc/index.html', 'produits/netflix-maroc/index.html']
+LASTMOD urls=['/blog/abonnements-etudiants-maroc/', '/blog/abonnements-freelances-maroc/', '/blog/chatgpt-etudes-maroc/', '/en/prices/', '/en/products/coursera/', '/en/products/edx/', '/en/products/netflix/', '/fr/prix-abonnements-maroc/', '/fr/produits/coursera-maroc/', '/fr/produits/edx-maroc/', '/fr/produits/netflix-maroc/', '/prix-abonnements-maroc/', '/produits/coursera-maroc/', '/produits/edx-maroc/', '/produits/netflix-maroc/']
+META produits/coursera-maroc/index.html len 158 -> 165
+META fr/produits/coursera-maroc/index.html len 160 -> 160
+META produits/edx-maroc/index.html len 157 -> 157
+PAYLINK SKIP no file /paiement/ for produits/coursera-maroc/index.html
+PAYLINK SKIP no file /fr/paiement/ for fr/produits/coursera-maroc/index.html
+PAYLINK SKIP no file /en/payment/ for en/products/coursera/index.html
+PAYLINK SKIP no file /paiement/ for produits/edx-maroc/index.html
+PAYLINK SKIP no file /fr/paiement/ for fr/produits/edx-maroc/index.html
+PAYLINK SKIP no file /en/payment/ for en/products/edx/index.html
+CROSS produits/coursera-maroc/index.html
+CROSS fr/produits/coursera-maroc/index.html
+CROSS en/products/coursera/index.html
+CROSS produits/edx-maroc/index.html
+CROSS fr/produits/edx-maroc/index.html
+CROSS en/products/edx/index.html
+SOURCE NO HREFLANG blog/abonnements-etudiants-maroc/index.html fr
+SOURCE NO HREFLANG blog/abonnements-etudiants-maroc/index.html en
+SOURCE NO HREFLANG blog/abonnements-freelances-maroc/index.html fr
+SOURCE NO HREFLANG blog/abonnements-freelances-maroc/index.html en
+SOURCE NO HREFLANG blog/chatgpt-etudes-maroc/index.html fr
+SOURCE NO HREFLANG blog/chatgpt-etudes-maroc/index.html en
+SOURCE MISSING blog/canva-education-maroc/index.html
+EDU ar blog/abonnements-etudiants-maroc/index.html
+EDU ar blog/abonnements-freelances-maroc/index.html
+EDU ar prix-abonnements-maroc/index.html
+EDU fr fr/prix-abonnements-maroc/index.html
+EDU en en/prices/index.html
+EDU ar blog/chatgpt-etudes-maroc/index.html
+NETFLIX produits/netflix-maroc/index.html faq_anchor=True
+NETFLIX fr/produits/netflix-maroc/index.html faq_anchor=True
+NETFLIX en/products/netflix/index.html faq_anchor=False
