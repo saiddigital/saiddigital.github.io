@@ -1,0 +1,168 @@
+name: seo-batch18
+on:
+  push:
+    paths: ['.github/workflows/seo-batch18.yml']
+  workflow_dispatch:
+permissions: {contents: write}
+jobs:
+  edit:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Cross-links donors expansions
+        run: |
+          python3 - <<'PY'
+          import os,re,html,glob,collections
+          FAMS=['cursor-pro','grok','gemini','chatgpt-pro']
+          NAMES={'cursor-pro':'Cursor Pro','grok':'Grok','gemini':'Gemini','chatgpt-pro':'ChatGPT Pro','osn-plus':'OSN Plus','leonardo-ai':'Leonardo AI','adobe-creative-cloud':'Adobe Creative Cloud'}
+          EXPAND=['grok','gemini','cursor-pro','osn-plus','leonardo-ai','adobe-creative-cloud']
+          def path(lang,f): return {'ar':f'produits/{f}-maroc/index.html','fr':f'fr/produits/{f}-maroc/index.html','en':f'en/products/{f}/index.html'}[lang]
+          def url(lang,f): return '/'+path(lang,f).replace('index.html','')
+          def words(s):
+           t=re.sub(r'<script.*?</script>|<style.*?</style>',' ',s,flags=re.S|re.I)
+           return len(html.unescape(re.sub(r'<[^>]+>',' ',t)).split())
+          def digits(s): return collections.Counter(re.findall(r'[0-9]',html.unescape(re.sub(r'<script.*?</script>|<style.*?</style>',' ',s,flags=re.S|re.I))))
+          def inbound():
+           files=[p for p in glob.glob('**/*.html',recursive=True) if not p.startswith('.github')]
+           inn=collections.defaultdict(lambda: collections.Counter())
+           for p in files:
+            s=open(p,encoding='utf-8',errors='ignore').read(); src='/'+p.replace('index.html','')
+            kind='editorial' if '/blog/' in src else ('product' if ('/produits/' in src or '/products/' in src) else 'other')
+            for h in re.findall(r'href=["\']([^"\']+)',s):
+             h=html.unescape(h).split('#')[0].split('?')[0]; h=re.sub(r'^https?://[^/]+','',h)
+             if not h.startswith('/'): continue
+             if h.endswith('index.html'): h=h[:-10]
+             if not h.endswith('/') and '.' not in h.rsplit('/',1)[-1]: h+='/'
+             if h!=src: inn[h][kind]+=1
+           return inn
+          def snapshot(inn):
+           d={}
+           for lang in ['ar','fr','en']:
+            for f in FAMS+(['osn-plus','leonardo-ai','adobe-creative-cloud'] if lang=='ar' else []):
+             p=path(lang,f); s=open(p,encoding='utf-8').read()
+             d[f'{lang} {f}']=f"words={words(s)} editorial_in={inn[url(lang,f)]['editorial']} product_in={inn[url(lang,f)]['product']} other_in={inn[url(lang,f)]['other']}"
+           return d
+          before=snapshot(inbound())
+          sm_before=open('sitemap.xml',encoding='utf-8').read(); sm_count_before=sm_before.count('<loc>')
+          edited=[]; orig_digits={}
+          def load(p):
+           s=open(p,encoding='utf-8').read(); orig_digits[p]=digits(s); return s
+          def save(p,s):
+           assert digits(s)==orig_digits[p], f'digit change {p}'
+           assert 'apple' not in p.lower() and p!='index.html'
+           open(p,'w',encoding='utf-8').write(s)
+           if p not in edited: edited.append(p)
+          def insert(s,block):
+           if '</main>' in s: return s.replace('</main>',block+'</main>',1)
+           return s.replace('</body>',block+'</body>',1)
+          HEAD={'ar':('شنو تختار من أدوات الذكاء الاصطناعي؟','قارن بين هاد الاختيارات على حساب الخدمة اللي بغيتي تدير فعلا، وسول في واتساب على نوع الحساب والمدة والتوفر قبل ما تخلص، وما تعتمدش غير على الاسم بوحدو.'),'fr':('Quelle IA choisir ?','Comparez ces options selon votre usage réel, puis confirmez sur WhatsApp le type de compte, la durée et la disponibilité avant de payer.'),'en':('Which AI tool should you choose?','Compare these options by the work you actually need to do, then confirm the account type, duration and availability on WhatsApp before paying.')}
+          SUFFIX={'ar':' في المغرب','fr':' au Maroc','en':' in Morocco'}
+          # AR expansion sentence pool, no digits
+          POOL=[
+          'قبل ما تختار {n} فكر في الخدمة اللي غادي تستعملها كل نهار ماشي غير في الاسم المشهور عند الناس.',
+          'سول راسك واش بغيتي حساب خاص بيك بوحدك ولا بروفايل ولا دخول مشترك، حيت الفرق كيبدل التجربة والخصوصية.',
+          'الحساب الخاص كيعطيك تحكم أوضح في الدخول وفي المحتوى ديالك، والمشترك يقدر يجيب قيود ما كتبانش من الأول.',
+          'قبل ما تخلص أكد في واتساب نوع الحساب والمدة والتوفر وطريقة التسليم، وخلي الجواب مكتوب عندك باش ترجع ليه.',
+          'ما تشاركش كلمة السر ديالك مع حتى واحد، وما تبعثش معلومات حساسة إلا في القناة اللي تأكدتي منها بنفسك.',
+          'إلا كان العرض غامض ولا الجواب كيتبدل كل مرة، وقف وسول على التوضيح قبل ما تبعث أي خلاص.',
+          'الضمان مهم بزاف: سول شنو كيوقع إلا ما تفعّلش الاشتراك ولا وقف وسط المدة وما تصلحش المشكل.',
+          'خلي عندك دليل الخلاص والمحادثة، حيت هما اللي غادي يعاونوك إلا احتجتي الاستبدال ولا الاسترجاع حسب الشروط.',
+          'قارن بين الاختيارات على حساب الاستعمال الحقيقي ديالك، بحال الكتابة ولا التصميم ولا التعلم ولا الخدمة اليومية.',
+          'ما تختارش غير حيت صاحبك اختار نفس الحاجة، حيت الحاجة ديالو تقدر تكون مختلفة على الحاجة ديالك بزاف.',
+          'سول واش الدخول كيكون على الإيميل ديالك ولا على حساب جاهز، وشنو خاصك تبدل من بعد أول دخول.',
+          'تأكد من اللغة والجهاز اللي غادي تستعمل، وسول إلا كانت شي خطوة خاصة قبل التفعيل ولا من بعدو.',
+          'إلا كنتي غادي تستعمل الاشتراك في الخدمة، الخصوصية والاستقرار أهم من أي وعد كبير بلا تفاصيل واضحة.',
+          'طلب شرح بسيط للخطوات من الخلاص حتى التفعيل، وإلا ما فهمتيش شي خطوة سول عليها قبل ما تكمل.',
+          'ما تستعجلش غير حيت قالو ليك العرض غادي يسالي، التأكد الهادئ قبل الخلاص كيحميك من بزاف ديال المشاكل.',
+          'إلا تبدل الرقم ديالك ولا الإيميل، خبر المتجر باش يبقى التواصل على الضمان والدعم واضح وساهل.',
+          'في الأخير اختار {n} إلا كان مناسب لاستعمالك وتأكدتي من النوع والمدة والضمان في واتساب قبل الخلاص.',
+          'وإلا بقى عندك شك، قارن مع اختيارات أخرى وسول على الفرق بصراحة، الجواب الواضح علامة مزيانة قبل الشراء.']
+          # 1 cross-links on 12 pages (+ expansion AR where listed)
+          for lang in ['ar','fr','en']:
+           for f in FAMS:
+            p=path(lang,f); s=load(p)
+            if 'seo-batch18-ai' in s: continue
+            h,para=HEAD[lang]
+            lis=''.join(f'<li><a href="{url(lang,o)}">{NAMES[o]}{SUFFIX[lang]}</a></li>' for o in FAMS if o!=f)
+            block=f'<section class="seo-batch18-ai" style="max-width:760px;margin:32px auto;padding:0 20px;line-height:1.8"><h2>{h}</h2><p>{para}</p><ul>{lis}</ul></section>'
+            s=insert(s,block)
+            if lang=='ar' and f in EXPAND:
+             paras=[]; i=0
+             while words(s)<592 and i<len(POOL):
+              sent=POOL[i].format(n=NAMES[f]); i+=1
+              paras.append(sent)
+              if len(paras)%3==0 or words(s)+sum(len(x.split()) for x in paras)>=592:
+               pass
+              # rebuild check
+              trial=insert(s,'<section class="seo-batch18-guide" style="max-width:760px;margin:32px auto;padding:0 20px;line-height:1.8"><h2>كيفاش تختار وتأكد قبل ما تخلص؟</h2>'+''.join(f'<p>{x}</p>' for x in paras)+'</section>')
+              if words(trial)>=592:
+               s=trial; break
+             else:
+              s=insert(s,'<section class="seo-batch18-guide" style="max-width:760px;margin:32px auto;padding:0 20px;line-height:1.8"><h2>كيفاش تختار وتأكد قبل ما تخلص؟</h2>'+''.join(f'<p>{x}</p>' for x in paras)+'</section>')
+            save(p,s)
+          # AR extra expansions (no cross-link block, not AI family set)
+          for f in ['osn-plus','leonardo-ai','adobe-creative-cloud']:
+           p=path('ar',f); s=load(p)
+           if 'seo-batch18-guide' in s: continue
+           paras=[]; i=0
+           while i<len(POOL):
+            paras.append(POOL[i].format(n=NAMES[f])); i+=1
+            trial=insert(s,'<section class="seo-batch18-guide" style="max-width:760px;margin:32px auto;padding:0 20px;line-height:1.8"><h2>كيفاش تختار وتأكد قبل ما تخلص؟</h2>'+''.join(f'<p>{x}</p>' for x in paras)+'</section>')
+            if words(trial)>=592:
+             s=trial; break
+           else:
+            s=trial
+           save(p,s)
+          # 2 donors: candidate slugs, first 3 existing per language
+          CAND={'ar':['blog/compte-prive-vs-compte-partage-maroc','blog/eviter-arnaque-abonnement-maroc','blog/garantie-abonnements-maroc','blog/hisab-khas-aw-moshtarak','blog/acheter-sans-mot-de-passe-maroc'],
+          'fr':['fr/blog/eviter-arnaque-abonnement-maroc','fr/blog/garantie-abonnements-maroc','fr/blog/acheter-sans-mot-de-passe-maroc','fr/blog/compte-prive-vs-compte-partage-maroc','fr/blog/prix-abonnements-maroc','fr/blog/abonnement-sans-carte-bancaire-maroc'],
+          'en':['en/blog/chatgpt-plus-private-vs-shared-account','en/blog/buy-without-sharing-password','en/blog/payment-proof-screenshot-safety','en/blog/cheap-gemini-morocco','en/blog/avoid-subscription-scams-morocco','en/blog/subscription-guarantee-morocco']}
+          DHEAD={'ar':('اختيارات ذكاء اصطناعي تقدر تقارن بينها','إلا كنتي كتفكر في أداة ذكاء اصطناعي، قارن بين هاد الاختيارات وسول في واتساب على نوع الحساب والمدة والضمان قبل ما تخلص.'),'fr':('Des outils IA à comparer','Si vous envisagez un outil IA, comparez ces options et confirmez sur WhatsApp le type de compte, la durée et la garantie avant de payer.'),'en':('AI tools you can compare','If you are considering an AI tool, compare these options and confirm the account type, duration and guarantee on WhatsApp before paying.')}
+          donors={}
+          for lang,cands in CAND.items():
+           chosen=[]
+           for c in cands:
+            p=c+'/index.html'
+            if os.path.exists(p) and len(chosen)<3:
+             s0=open(p,encoding='utf-8').read()
+             if 'noindex' in s0.lower(): continue
+             chosen.append(p)
+           donors[lang]=chosen
+           h,para=DHEAD[lang]
+           lis=''.join(f'<li><a href="{url(lang,o)}">{NAMES[o]}{SUFFIX[lang]}</a></li>' for o in FAMS)
+           block=f'<section class="seo-batch18-donor" style="max-width:760px;margin:32px auto;padding:0 20px;line-height:1.8"><h2>{h}</h2><p>{para}</p><ul>{lis}</ul></section>'
+           for p in chosen:
+            s=load(p)
+            if 'seo-batch18-donor' not in s:
+             save(p,insert(s,block))
+          # 3 sitemap: FR slug is noindex -> do not add; lastmod only edited
+          fp='fr/blog/compte-prive-ou-compte-partage-maroc/index.html'
+          fr_s=open(fp,encoding='utf-8').read() if os.path.exists(fp) else ''
+          sm=sm_before
+          for p in edited:
+           u='https://saiddigital.dpdns.org/'+p.replace('index.html','')
+           pat=re.compile(r'(<loc>'+re.escape(u)+r'</loc>)(<lastmod>[^<]*</lastmod>)?')
+           sm=pat.sub(lambda m: m.group(1)+'<lastmod>2026-12-28</lastmod>',sm,count=1)
+          assert sm.count('<loc>')==sm_count_before
+          assert set(re.findall(r'<loc>([^<]+)</loc>',sm))==set(re.findall(r'<loc>([^<]+)</loc>',sm_before))
+          open('sitemap.xml','w',encoding='utf-8').write(sm)
+          after=snapshot(inbound())
+          ar=[]
+          inn=inbound()
+          for p in glob.glob('produits/*/index.html'):
+           s=open(p,encoding='utf-8').read(); ar.append((words(s),p,inn['/'+p.replace('index.html','')]['editorial']))
+          lines=[f'sitemap_before={sm_count_before} sitemap_after={sm.count(chr(60)+"loc>")} fr_slug_exists={os.path.exists(fp)} fr_slug_noindex={"noindex" in fr_s.lower()} fr_slug_in_sitemap={"fr/blog/compte-prive-ou-compte-partage-maroc" in sm}',f'edited_files={len(edited)} {edited}',f'donors={donors}','BEFORE']
+          lines+=[f'{k} {v}' for k,v in before.items()]+['AFTER']+[f'{k} {v}' for k,v in after.items()]
+          lines.append('THINNEST_AR_AFTER '+str(sorted(ar)[:20]))
+          lines.append('ZERO_EDITORIAL_AR_AFTER '+str([p for w,p,e in sorted(ar) if e==0]))
+          open('seo-batch18.txt','w',encoding='utf-8').write('\n'.join(lines)+'\n')
+          print('\n'.join(lines))
+          PY
+      - name: Commit batch
+        run: |
+          git config user.name github-actions
+          git config user.email github-actions@github.com
+          git add -A
+          git diff --cached --stat
+          git diff --cached --quiet || git commit -m "SEO batch 18 AI tools cross-links donors AR expansions"
+          git push
