@@ -1,0 +1,63 @@
+name: fix-batch4b-20261228
+on:
+  push:
+    paths: ['.github/workflows/fix-batch4b-20261228.yml']
+permissions:
+  contents: write
+jobs:
+  fix:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Apply SEO batch4 revised
+        run: |
+          python3 - <<'OUTER' > fix-batch4.txt 2>&1 || echo FAILED >> fix-batch4.txt
+          import re
+          y=open('.github/workflows/fix-batch4-20261228.yml',encoding='utf-8').read()
+          code=y.split("<<'PY'",1)[1].split('\n          PY',1)[0]
+          lines=[l[10:] if l.startswith('          ') else l for l in code.splitlines()]
+          code='\n'.join(lines)
+          code=code.replace("'compte-prive-vs-compte-partage-maroc'","'/fr/blog/compte-prive-vs-compte-partage-maroc/'")
+          code=code.replace(r"r'(\.\s+|;\s+|,\s+|:\s+|\s+—\s+)'",r"r'(\.\s+|;\s+|,\s+|:\s+|\s+—\s+|،\s*|؛\s*|؟\s*)'")
+          old=''' cls=list(clauses); keep=list(range(len(clauses)))
+           while len(build(keep,cls))>160:
+            cand=[i for i in keep if not prot[i] and len(cls[i].split())>3]
+            if not cand: break
+            i=max(cand,key=lambda x:len(cls[x])); cls[i]=' '.join(cls[i].split()[:-1]).rstrip(' ,;:')
+           out=build(keep,cls)
+           return out'''
+          new=''' cls=list(clauses); keep=list(range(len(clauses)))
+           cur={'MAD','DH','USD','EUR','GBP','درهم','شهرياً','سنوياً','month','year','mois','an','par','per'}
+           def droppable(i,w):
+            if re.search(PRICE,w) or re.search(CLAIM,w,re.I) or w.strip('.,;:؟،') in cur: return False
+            if i!=0 and re.search(CLAIM,clauses[i],re.I) and len(cls[i])<=90: return False
+            return True
+           while len(build(keep,cls))>158:
+            cand=[]
+            for i in keep:
+             ws=cls[i].split(); idx=[j for j,w in enumerate(ws) if droppable(i,w) and not (i==0 and j<4)]
+             if len(ws)>3 and idx: cand.append((len(cls[i]),i,idx[-1]))
+            if not cand: break
+            _,i,j=max(cand); ws=cls[i].split(); del ws[j]; cls[i]=' '.join(ws).strip(' ,;:،')
+            if not cls[i]: keep.remove(i)
+           out=build(keep,cls)
+           if len(out)<150:
+            base=out.rstrip('.')
+            for w in ' '.join(clauses).split():
+             cand=base+' '+w
+             if len(cand+'.')>160: break
+             base=cand
+             if len(base+'.')>=152: break
+            out=base+'.'
+           return out'''
+          assert old in code,'fallback segment not found'
+          code=code.replace(old,new)
+          exec(compile(code,'fix-batch4','exec'))
+          OUTER
+          cat fix-batch4.txt
+          grep -q ALL_ASSERTIONS_PASSED fix-batch4.txt
+          git config user.name github-actions
+          git config user.email actions@github.com
+          git add -A
+          git commit -m 'SEO batch4: guarantee links, blog meta and title trims' || echo nochange
+          git push
