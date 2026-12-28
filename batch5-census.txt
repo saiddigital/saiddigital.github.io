@@ -1,0 +1,130 @@
+import re,html,glob,collections,os,subprocess,json
+FILLER=set('très vraiment simplement facilement rapidement notamment également aussi bien tout toute tous toutes complet complète détaillé détaillée ultime meilleur meilleure meilleurs facilement enfin alors donc ainsi plutôt assez plus moins très very really simply easily quickly also complete detailed ultimate comprehensive full best easily finally actually just جدا بسهولة بسرعة أيضا كامل شامل مفصل أفضل تماما حقا فعلا'.split())
+STOP=set('le la les de des du au aux en et ou à pour par avec sur dans un une est sont ce cet cette ces qui que dont où the a an and or for with in on of to is are this that your you في من إلى على و أو مع عند لدى هذا هذه ما لا لم لن هو هي أن إن'.split())
+KEY=set('chatgpt canva plus pro maroc morocco المغرب prix price ثمن سعر prive privé private partagé shared مشترك خاص abonnement abonnements subscription subscriptions اشتراك dirham dirhams mad درهم mois month شهر année an year سنة paiement payment دفع carte card بطاقة banque bank بنك cih attijariwafabank bmce paypal midjourney netflix spotify youtube capcut grammarly notion claude gemini'.split())
+CONJ=set('et ou mais car donc alors avec pour par dans sur en au aux de des du le la les un une and or but with for in on of to the a an و أو مع في من إلى على'.split())
+def clean(s,orig=''):
+....s=re.sub(r'\s+',' ',s).strip()
+....s=re.sub(r'\s+([.,;:!?،])',r'\1',s)
+....s=re.sub(r'([,;:])\s*([.,;:])',r'\2',s)
+....s=s.replace('..','.').replace(' .','.')
+....while s and s[-1] in ',;:—-–':
+........s=s[:-1].rstrip()
+....parts=s.split()
+....while parts and parts[-1].strip('.,;:').lower() in CONJ:
+........parts.pop()
+....s=' '.join(parts)
+....if s and s[-1] not in '.!?؟' and orig.strip().endswith(('.','!','؟')):
+........s=s+'.'
+....return s
+def imp(w):
+....x=w.strip('.,;:!?()[]«»"').lower()
+....if any(c.isdigit() for c in w) or x in ('mad','usd','eur','gbp','درهم','said','digital') or any(c in w for c in '€$£'):
+........return 1000
+....if x in KEY: return 60
+....if x in FILLER: return 1
+....if x in STOP: return 3
+....if w[:1].isupper() and len(w)>2: return 35
+....return 12
+def prices(s):
+....return collections.Counter(re.findall(r'\d[\d.,]*\s*(?:MAD|USD|EUR|GBP|درهم|€|\$|£)',s))
+def nums(s):
+....return collections.Counter(re.findall(r'\d[\d.,]*',s))
+def valid(old,new,lo,hi):
+....if not (lo<=len(new)<=hi): return False
+....if prices(old)!=prices(new): return False
+....if nums(old)!=nums(new): return False
+....for k in ('chatgpt','canva'):
+........if k in old.lower() and k not in new.lower(): return False
+....if new.count('(')!=new.count(')'): return False
+....return True
+def trim(text,lo,hi):
+....bases=[text]
+....for a,b in [(' et ',' & '),(' and ',' & '),(' : ',': '),(' — ',' – ')]:
+........if a in text: bases.append(text.replace(a,b))
+....cands=[]
+....for base in bases:
+........words=base.split()
+........n=len(words)
+........for i in range(n):
+............for j in range(i+1,n+1):
+................removed=words[i:j]
+................if any(imp(w)>=1000 for w in removed): continue
+................new=clean(' '.join(words[:i]+words[j:]),text)
+................if not valid(text,new,lo,hi): continue
+................score=sum(imp(w) for w in removed)+(hi-len(new))*0.7
+................if i==0: score+=90
+................if j<n: score+=18
+................if i>0 and words[i-1][-1:] in ',;:.': score-=22
+................if j==n and i>0 and words[i-1][-1:] in ',;:.': score-=15
+................if j<n and removed[-1][-1:] in ',;:': score-=10
+................cands.append((score,new,'seg:'+' '.join(removed)))
+........cur=base;removed=[]
+........while len(clean(cur,text))>hi:
+............ws=cur.split();best=None
+............for i,w in enumerate(ws):
+................if imp(w)>3: continue
+................trial=clean(' '.join(ws[:i]+ws[i+1:]),text)
+................if len(trial)<lo: continue
+................sc=imp(w)+(0 if len(trial)<=hi else 5)
+................if best is None or sc<best[0]: best=(sc,i,trial,w)
+............if best is None: break
+............removed.append(best[3]);cur=best[2]
+............if len(cur)<=hi: break
+........if removed and valid(text,clean(cur,text),lo,hi):
+............cands.append((sum(imp(w) for w in removed)+(hi-len(clean(cur,text)))*0.7-25,clean(cur,text),'filler:'+' '.join(removed)))
+....if not cands: return None
+....cands.sort(key=lambda x:x[0])
+....return cands[0]
+def get(pat,s):
+....m=re.search(pat,s,re.I|re.S)
+....return m.group(1) if m else None
+files=sorted(glob.glob('**/*.html',recursive=True))
+blog=[p for p in files if '/blog/' in '/'+p and not p.endswith('blog/index.html')]
+out=[];mf=[];tf=[];msamp=collections.Counter();tsamp=collections.Counter();mlens=[];tlens=[];brandlost=0;jsonsnip=[]
+for p in blog:
+....s=open(p,encoding='utf-8',errors='ignore').read()
+....lang=p.split('/')[0] if p.split('/')[0] in ('fr','en') else 'ar'
+....d=get(r'<meta[^>]+name="description"[^>]+content="([^"]*)"',s) or get(r'<meta[^>]+content="([^"]*)"[^>]+name="description"',s)
+....t=get(r'<title[^>]*>(.*?)</title>',s)
+....if d is not None:
+........dec=html.unescape(d).strip()
+........if 161<=len(dec)<=200:
+............r=trim(dec,150,160)
+............if r is None: mf.append(p+' :: '+dec)
+............else:
+................mlens.append(len(r[1]))
+................if msamp[lang]<6:
+....................out.append('META %s %s->%s [%s] BEFORE %s AFTER %s'%(p,len(dec),len(r[1]),r[2],dec,r[1]));msamp[lang]+=1
+....if t is not None:
+........dec=html.unescape(t).strip()
+........if 61<=len(dec)<=70:
+............suffix=' | Said Digital'
+............main=dec[:-len(suffix)] if dec.endswith(suffix) else dec
+............r=trim(main,42,60-len(suffix)) if dec.endswith(suffix) else trim(dec,50,60)
+............if r is None:
+................r2=trim(dec,45,60)
+................if r2 is None: tf.append(p+' :: '+dec)
+................else: brandlost+=1;r=r2;new=r[1]
+............else:
+................new=r[1]+suffix if dec.endswith(suffix) else r[1]
+............if r is not None:
+................tlens.append(len(new))
+................if tsamp[lang]<6:
+....................out.append('TITLE %s %s->%s [%s] BEFORE %s AFTER %s'%(p,len(dec),len(new),r[2],dec,new));tsamp[lang]+=1
+....if len(jsonsnip)<3 and '"description"' in s:
+........i=s.find('"description"');jsonsnip.append(p+' :: '+s[i:i+260].replace(chr(10),' '))
+out.append('meta_fail=%s title_fail=%s brandlost=%s'%(len(mf),len(tf),brandlost))
+out.append('meta_new_lens='+str(collections.Counter(mlens)))
+out.append('title_new_lens='+str(collections.Counter(tlens)))
+out.append('META_FAILS '+str(mf))
+out.append('TITLE_FAILS '+str(tf))
+out.append('JSONSNIP '+str(jsonsnip))
+open('dry-batch5.txt','w',encoding='utf-8').write(chr(10).join(out)+chr(10))
+for f in ['batch5-census.txt','.github/workflows/batch5.yml']:
+....if os.path.exists(f): os.remove(f)
+subprocess.run(['git','config','user.name','github-actions'],check=True)
+subprocess.run(['git','config','user.email','github-actions@github.com'],check=True)
+subprocess.run(['git','add','-A'],check=True)
+subprocess.run(['git','commit','-m','Dry run batch5 trims'],check=True)
+subprocess.run(['git','push'],check=True)
