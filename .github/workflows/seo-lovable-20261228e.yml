@@ -1,0 +1,30 @@
+name: seo-lovable-20261228e
+on: {push: {paths: ['.github/workflows/seo-lovable-20261228e.yml']}}
+permissions: {contents: write}
+jobs:
+  fix:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Fix FR meta apostrophe inside single-quoted attribute
+        run: |
+          python3 - <<'PY'
+          import re
+          p='fr/produits/lovable-pro-maroc/index.html'
+          s=open(p,encoding='utf-8').read()
+          old="avec l'IA. Prix confirmé"
+          assert s.count(old)==2, s.count(old)
+          s=s.replace(old,'avec l’IA. Prix confirmé')
+          open(p,'w',encoding='utf-8').write(s)
+          d=re.search(r"name=['\"]description['\"]\\s+content=['\"]([^'\"]*)",s)
+          line=f'FR lovable meta fixed len={len(d.group(1))} meta={d.group(1)}'
+          print(line)
+          open('seo-lovable-20261228.txt','a',encoding='utf-8').write('\n'+line)
+          PY
+      - name: Commit
+        run: |
+          git config user.name github-actions
+          git config user.email actions@github.com
+          git add -A
+          git commit -m 'Fix FR Lovable meta apostrophe 2026-12-28'
+          git push
