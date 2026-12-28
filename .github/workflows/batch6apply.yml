@@ -67,15 +67,16 @@ jobs:
                       m=re.match(r'Cheap (.+)$',cand)
                       if m and ':' not in cand and len(cand+': free option, limits, safety')<=45: cand=cand+': free option, limits, safety'
                   titles[p[0]]=cand; oldcore[p[0]]=p[1]
-          MFIX=[('وعناوينهم',''),('والموديلات',''),('ومعالجة البقعة','والبقعة'),('ولا أرقام','وأرقام'),('الطبية ','') ,('المتوقعة ','') ,
+          MSHORT=[('وعناوينهم',''),('والموديلات',''),('ومعالجة البقعة','والبقعة'),('ولا أرقام','وأرقام'),('الطبية ','') ,('المتوقعة ','') ,
           ('السفر القصير ماشي هو الانتقال','السفر ماشي الانتقال'),('بلاد الخلاص وبلاد الاستعمال','بلادي الخلاص والاستعمال'),
-          ('إلغاء تلقائي مع الأيام الضائعة','إلغاء والأيام الضائعة'),('إلا ما كانش ممكن','إلا تعذر'),
+          ('استرجاع تلقائي مضمون','استرجاع مضمون'),('مع الأيام الضائعة','والأيام الضائعة'),('إلا ما كانش ممكن','إلا تعذر'),
           ('ضريبية ','') ,('عندك في المحادثة','عندك بالمحادثة'),('One account per person','One account each'),
           ('Do not pay',"Don't pay"),('higher or lower','higher/lower'),('Un compte par personne','Un compte chacun'),
-          ('sans renouvellement automatique','sans renouvellement auto'),('، بلا.','، بلا وعد.'),
+          ('sans renouvellement automatique','sans renouvellement auto')]
+          MDAMAGE=[('، بلا.','، بلا وعد.'),
           ('إلا تفعّل الاشتراك على إيميل غلط.','إلا تفعّل الاشتراك على إيميل غلط، شنو يوقع؟'),(' حرف بحرف',''),('على إيميل الزبون','بإيميل الزبون'),
           ('والمزايا المدفوعة كتوقف التجديد','والمزايا المدفوعة كتوقف، والتجديد ماشي تلقائي'),
-          ('Canva بإيميلك 30 درهم/عام وChatGPT 120 درهم/شهر بالمغرب','بالمغرب 30 درهم/عام و120 درهم/شهر'),
+          ('Canva بإيميلك 30 درهم/عام وChatGPT 120 درهم/شهر بالمغرب','في المغرب 30 درهم/عام و120 درهم/شهر'),
           ('ما تصيفط واحد رقم البطاقة','ما تصيفط حتى رقم البطاقة'),('مدرسةة','مدرسة')]
           metas={}
           for fn in sorted(glob.glob('mcand-*.txt')):
@@ -83,7 +84,11 @@ jobs:
                   p=[x.strip() for x in line.rstrip('\n').split(' | ')]
                   if len(p)<3: continue
                   cand=p[2]
-                  for a,b in MFIX: cand=cand.replace(a,b)
+                  for a,b in MDAMAGE: cand=cand.replace(a,b)
+                  if len(cand)>160:
+                      for a,b in MSHORT:
+                          cand2=cand.replace(a,b)
+                          if len(cand2)>=150: cand=cand2
                   cand=re.sub(r'  +',' ',cand).strip()
                   metas[p[0]]=cand
           errors=[]
@@ -94,26 +99,20 @@ jobs:
               if not (150<=len(c)<=160): errors.append('meta len '+p+' '+str(len(c))+' '+c)
           if errors:
               print('\n'.join(errors)); sys.exit(1)
-          edited=set(); log=[]; tcount=0; ogt=0; mcount=0; ogd=0; jld=0; numdiff=[]
-          before={}
-          for p in set(list(titles)+list(metas)):
-              before[p]=open(p,encoding='utf-8').read()
+          edited=set(); tcount=0; ogt=0; mcount=0; ogd=0; jld=0; numdiff=[]; before={}
+          for p in set(list(titles)+list(metas)): before[p]=open(p,encoding='utf-8').read()
           for p,cand in titles.items():
               s=open(p,encoding='utf-8').read(); cur=get_title(s); new=cand+S
               if cur!=new:
                   s2,n=re.subn(r'<title>.*?</title>','<title>'+esc(new)+'</title>',s,count=1,flags=re.S|re.I)
                   assert n==1,p; s=s2; tcount+=1; edited.add(p)
-              s,n=set_meta(s,'property','og:title',new,only_if_in={cur,oldcore[p]+S,new})
-              ogt+=n
+              s,n=set_meta(s,'property','og:title',new,only_if_in={cur,oldcore[p]+S,new}); ogt+=n
               if s!=open(p,encoding='utf-8').read(): open(p,'w',encoding='utf-8').write(s); edited.add(p)
           for p,cand in metas.items():
               s=open(p,encoding='utf-8').read(); cur=get_meta(s,'name','description')
               if cur!=cand:
-                  s,n=set_meta(s,'name','description',cand)
-                  assert n>=1,p; mcount+=1; edited.add(p)
-              s,n=set_meta(s,'property','og:description',cand,only_if_in={cur,cand})
-              ogd+=n
-              # JSON-LD description mirroring current meta
+                  s,n=set_meta(s,'name','description',cand); assert n>=1,p; mcount+=1; edited.add(p)
+              s,n=set_meta(s,'property','og:description',cand,only_if_in={cur,cand}); ogd+=n
               def jrepl(m):
                   global jld
                   try: val=json.loads('"'+m.group(1)+'"')
@@ -123,7 +122,6 @@ jobs:
                   return m.group(0)
               s=re.sub(r'"description"\s*:\s*"((?:[^"\\]|\\.)*)"',jrepl,s)
               if s!=open(p,encoding='utf-8').read(): open(p,'w',encoding='utf-8').write(s); edited.add(p)
-          # hreflang groups
           GROUPS=[(['a-propos/index.html','fr/a-propos/index.html','en/about/index.html'],[('ar-MA','/a-propos/'),('fr','/fr/a-propos/'),('en','/en/about/'),('x-default','/a-propos/')]),
           (['produits/index.html','fr/produits/index.html','en/products/index.html'],[('ar-MA','/produits/'),('fr','/fr/produits/'),('en','/en/products/'),('x-default','/produits/')]),
           (['produits/capcut-pro-maroc/index.html','fr/produits/capcut-pro-maroc/index.html','en/products/capcut-pro/index.html'],[('ar-MA','/produits/capcut-pro-maroc/'),('fr','/fr/produits/capcut-pro-maroc/'),('en','/en/products/capcut-pro/'),('x-default','/produits/capcut-pro-maroc/')]),
@@ -137,10 +135,7 @@ jobs:
                   tags=list(re.finditer(r'[ \t]*<link\b[^>]*hreflang[^>]*>\n?',s,re.I))
                   assert tags,p
                   s2=s[:tags[0].start()]+block+'\n'+s[tags[-1].end():]
-                  # remove any remaining stray alternate tags outside block (none expected)
-                  if s2!=s:
-                      open(p,'w',encoding='utf-8').write(s2); hcount+=1; edited.add(p)
-          # sitemap lastmod for edited urls
+                  if s2!=s: open(p,'w',encoding='utf-8').write(s2); hcount+=1; edited.add(p)
           def urlpath(p):
               d=os.path.dirname(p); return '/'+(d+'/' if d else '')
           edited_urls={urlpath(p) for p in edited}
@@ -154,7 +149,6 @@ jobs:
               return block
           sm=re.sub(r'<url>.*?</url>',smrepl,sm,flags=re.S)
           open('sitemap.xml','w',encoding='utf-8').write(sm)
-          # validation sitewide
           over=[]; pages={}
           for p in glob.glob('**/*.html',recursive=True):
               s=open(p,encoding='utf-8',errors='ignore').read(); t=get_title(s)
@@ -163,8 +157,8 @@ jobs:
               for m in re.finditer(r'<link\b[^>]*>',s,re.I):
                   tg=m.group(0)
                   if 'hreflang' in tg:
-                      h=re.search(r'hreflang="([^"]+)"',tg); href=re.search(r'href="([^"]+)"',tg)
-                      if h and href: alts.append(re.sub(r'^https?://[^/]+','',href.group(1)))
+                      href=re.search(r'href="([^"]+)"',tg)
+                      if href: alts.append(re.sub(r'^https?://[^/]+','',href.group(1)))
               if alts: pages[urlpath(p)]=set(alts)
           non=[]
           for src,targets in pages.items():
