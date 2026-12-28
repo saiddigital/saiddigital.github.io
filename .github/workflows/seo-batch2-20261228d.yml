@@ -1,0 +1,39 @@
+name: seo-batch2-20261228d
+on:
+  push:
+    paths: ['.github/workflows/seo-batch2-20261228d.yml']
+permissions:
+  contents: write
+jobs:
+  fix:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Fix Surfshark dangling meta
+        run: |
+          python3 - <<'PY'
+          import re,html
+          fp='produits/surfshark-vpn-maroc/index.html'
+          s=open(fp,encoding='utf-8').read()
+          def meta(x):
+           m=re.search(r'<meta[^>]+name="description"[^>]+content="([^"]*)"',x)
+           return html.unescape(m.group(1)) if m else None
+          b=meta(s);s2=s.replace('خلاص بالدرهم بلا.','خلاص بالدرهم.')
+          assert s!=s2
+          open(fp,'w',encoding='utf-8').write(s2)
+          a=meta(s2)
+          sm=open('sitemap.xml',encoding='utf-8').read()
+          sm2,n=re.subn(re.escape('https://saiddigital.dpdns.org/produits/surfshark-vpn-maroc/')+r'</loc>\s*<lastmod>[^<]+</lastmod>','https://saiddigital.dpdns.org/produits/surfshark-vpn-maroc/</loc><lastmod>2026-12-28</lastmod>',sm)
+          open('sitemap.xml','w',encoding='utf-8').write(sm2)
+          assert sm2.count('<loc>')==700
+          out='SURFSHARK meta %d -> %d lastmod_updated=%d sitemap=%d after=%s'%(len(b),len(a),n,sm2.count('<loc>'),a)
+          open('seo-batch2-20261228d.txt','w',encoding='utf-8').write(out)
+          print(out)
+          PY
+      - name: Commit fix
+        run: |
+          git config user.name github-actions
+          git config user.email actions@github.com
+          git add -A
+          git commit -m 'SEO batch 2 fix: Surfshark dangling meta' || echo nothing
+          git push
