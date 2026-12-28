@@ -1,8 +1,7 @@
-name: seo-batch17-audit
+name: seo-batch17-audit2
 on:
   push:
     paths: ['.github/workflows/seo-batch17.yml']
-  workflow_dispatch:
 permissions:
   contents: write
 jobs:
@@ -11,10 +10,10 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - name: Audit security families
+      - name: Targeted audit
         run: |
           python3 - <<'PY'
-          import os,re,html,hashlib,collections,json
+          import os,re,html,hashlib
           files=[]
           for r,d,fs in os.walk('.'):
            if '/.git' in r: continue
@@ -22,67 +21,38 @@ jobs:
             if f.endswith('.html'): files.append(os.path.join(r,f)[2:])
           def read(p): return open(p,encoding='utf-8',errors='ignore').read()
           def lang(p): return 'fr' if p.startswith('fr/') else 'en' if p.startswith('en/') else 'ar'
-          def url(p): return '/'+p[:-10] if p.endswith('index.html') else '/'+p
-          def text(s):
-           s=re.sub(r'<script.*?</script>|<style.*?</style>|<head.*?</head>',' ',s,flags=re.S|re.I)
-           return re.sub(r'\s+',' ',html.unescape(re.sub(r'<[^>]+>',' ',s))).strip()
-          def maintext(s):
-           m=re.search(r'<main.*?</main>',s,re.S|re.I)
-           return text(m.group(0)) if m else ''
           def hrefs(s): return re.findall(r'href=["\']([^"\']+)',s)
-          fams=['nordvpn','surfshark','bitdefender','malwarebytes']
-          prods=[p for p in files if re.search(r'(^|/)(produits|products)/[^/]+/index\.html$',p)]
-          targets={fam:sorted([p for p in prods if fam in p.lower()]) for fam in fams}
           out=[]
-          out.append('TOPDIRS '+str(sorted(collections.Counter(p.split('/')[0] for p in files))))
-          out.append('PRODCOUNT '+str(len(prods)))
-          donors=[p for p in files if re.search(r'(^|/)(blog|articles|guides)/.+index\.html$',p)]
-          out.append('DONORCOUNT '+str(len(donors))+' sample '+str(donors[:5]))
-          for fam in fams:
-           for p in targets[fam]:
-            u=url(p); s=read(p); t=text(s); mt=maintext(s); hs=hrefs(s)
-            ed=[d for d in donors if lang(d)==lang(p) and any(u in h for h in hrefs(read(d)))]
-            pc=[d for d in prods if d!=p and lang(d)==lang(p) and any(u in h for h in hrefs(read(d)))]
-            pay=[h for h in hs if re.search(r'paiement|payment',h,re.I)]
-            con=[h for h in hs if 'contact' in h.lower()]
-            gua=[h for h in hs if re.search(r'garantie|guarantee|warranty',h,re.I)]
-            digits=re.findall(r'.{0,25}\d[\d\s.,]*.{0,25}',t)
-            out.append(f"PAGE {p} lang={lang(p)} words_body={len(t.split())} words_main={len(mt.split())} editorial_in={len(ed)} {ed} product_in={len(pc)} {pc}")
-            out.append(f" LINKS pay={pay} contact={con} guarantee={gua}")
-            out.append(f" ALLHREF {sorted(set(h for h in hs if not h.startswith('#')))}")
-            out.append(f" DIGITS {digits[:12]}")
-            heads=re.findall(r'<h[123][^>]*>(.*?)</h[123]>',s,re.S|re.I)
-            out.append(' HEADS '+str([text(h) for h in heads]))
+          donors=sorted([p for p in files if re.search(r'(^|/)blog/.+index\.html$',p)])
+          kw=re.compile(r'vpn|antivirus|virus|malware|secur|protection|phishing|password|mot-de-passe|privacy|confidential|wifi|arnaque|scam|pirat|hack|compte|account|garantie|guarantee|payer|paiement|payment',re.I)
+          for d in donors:
+           slug=d.split('/')[-2]
+           if kw.search(slug): out.append('DONOR '+d)
+          prods=[p for p in files if re.search(r'(^|/)(produits|products)/[^/]+/index\.html$',p)]
           names='adobe-creative-cloud apple-tv-plus bitdefender chatgpt-pro claude-max-5x coursera cursor-pro edx google-ai-plus google-ai-pro grok leonardo-ai lovable-pro malwarebytes midjourney nordvpn notion-plus osn-plus peacock subscription-bundles'.split()
+          miss=0; tot=0
           for n in names:
            for p in sorted([p for p in prods if n in p.lower()]):
-            pay=[h for h in hrefs(read(p)) if re.search(r'paiement|payment',h,re.I)]
+            tot+=1; pay=[h for h in hrefs(read(p)) if 'comment-payer' in h or 'how-to-pay' in h]
+            if not pay: miss+=1
             out.append(f"WIDE {n} {p} pay={pay}")
-          kw=re.compile(r'vpn|antivirus|secur|protection|malware|phishing|mot-de-passe|password|compte|account|abonnement|subscription|paiement|payment|garantie|guarantee|arnaque|scam|confidential|privacy|internet|wifi|reseau|network',re.I)
-          for d in sorted(donors):
-           if kw.search(d):
-            hs=hrefs(read(d)); linked=[f for f in fams if any(f in h.lower() for h in hs)]
-            title=re.search(r'<title>(.*?)</title>',read(d),re.S|re.I)
-            out.append(f"DONOR {d} lang={lang(d)} linked={linked} title={text(title.group(1)) if title else ''}")
-          for p in sorted(files):
-           if re.search(r'paiement|payment|garantie|guarantee|contact',p,re.I) and p.count('/')<=3:
-            out.append('SPECIALPAGE '+p)
+          out.append(f"WIDE_TOTAL pages={tot} missing_payment={miss}")
+          for p in ['produits/nordvpn-maroc/index.html','produits/surfshark-vpn-maroc/index.html']:
+           s=read(p); out.append('STRUCT '+p+' len='+str(len(s)))
+           out.append('CLASSES '+str(sorted(set(re.findall(r'class="([^"]+)"',s)))))
+           body=re.sub(r'<script.*?</script>','',s,flags=re.S)
+           out.append('TAIL '+body[-3500:])
           sm=read('sitemap.xml'); urls=re.findall(r'<loc>(.*?)</loc>',sm)
           out.append(f"SITEMAP {len(urls)} hash={hashlib.sha256(chr(10).join(sorted(urls)).encode()).hexdigest()}")
-          for hp in ['index.html','fr/index.html','en/index.html']:
-           if os.path.exists(hp): out.append(f"HOME {hp} {hashlib.sha256(open(hp,'rb').read()).hexdigest()}")
-          for fam in fams:
-           ar=[p for p in targets[fam] if lang(p)=='ar']
-           if ar:
-            s=read(ar[0]); m=re.search(r'<main.*?</main>',s,re.S|re.I)
-            out.append(f"ARMAIN_TAIL {ar[0]} "+(m.group(0)[-2500:] if m else s[-2500:]))
-          open('seo-batch17-audit.txt','w',encoding='utf-8').write(chr(10).join(out))
-          print(chr(10).join(out[:60]))
+          lm=re.findall(r'<loc>([^<]*(?:nordvpn|surfshark|bitdefender|malwarebytes)[^<]*)</loc>\s*<lastmod>([^<]*)',sm)
+          out.append('SITEMAP_SECURITY '+str(lm))
+          open('seo-batch17-audit2.txt','w',encoding='utf-8').write(chr(10).join(out))
+          print(chr(10).join(out))
           PY
       - name: Commit report
         run: |
           git config user.name github-actions[bot]
           git config user.email github-actions[bot]@users.noreply.github.com
-          git add seo-batch17-audit.txt
-          git diff --cached --quiet || git commit -m "SEO batch17 audit report"
+          git add seo-batch17-audit2.txt
+          git diff --cached --quiet || git commit -m "SEO batch17 donor audit"
           git push
