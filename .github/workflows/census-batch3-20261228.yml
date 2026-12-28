@@ -1,0 +1,51 @@
+name: census-batch3-20261228
+on: {workflow_dispatch: {}}
+jobs:
+  census:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          python3 - <<'PY'
+          import re,glob,html,collections,os
+          q=chr(34)
+          def read(f): return open(f,encoding='utf-8').read()
+          def title(s):
+           m=re.search(r'<title>(.*?)</title>',s,re.S|re.I); return html.unescape(m.group(1).strip()) if m else ''
+          def meta(s):
+           m=re.search(r'name='+q+'description'+q+r'[^>]*content='+q+'([^'+q+r']*)'+q,s,re.I)
+           if not m: m=re.search(r'content='+q+'([^'+q+r']*)'+q+r'[^>]*name='+q+'description'+q,s,re.I)
+           return html.unescape(m.group(1)) if m else ''
+          def body(s):
+           s=re.sub(r'<header.*?</header>','',s,flags=re.S|re.I); return re.sub(r'<footer.*?</footer>','',s,flags=re.S|re.I)
+          files=sorted(glob.glob('**/index.html',recursive=True))
+          print('HTML_FILES',len(files))
+          print('EN_DIRS',sorted(os.listdir('en')) if os.path.isdir('en') else [])
+          groups={'AR':('produits/*/index.html','/faq/'),'FR':('fr/produits/*/index.html','/fr/faq/'),'EN1':('en/products/*/index.html','/en/faq/'),'EN2':('en/produits/*/index.html','/en/faq/')}
+          for k,(pat,faq) in groups.items():
+           fs=sorted(glob.glob(pat)); miss=[f for f in fs if 'href='+q+faq+q not in body(read(f))]
+           print('FAQ',k,'total',len(fs),'missing',len(miss))
+           for f in miss: print(' FAQMISS',k,f)
+           pats=collections.Counter()
+           for f in fs:
+            b=body(read(f))
+            for p in re.findall(r'<p[^>]*>.*?</p>',b,re.S|re.I):
+             if any(x in p for x in ['Voir aussi','See also','شوف حتى','شاهد','أيضا','أيضاً']): pats[p.strip()]+=1
+           for p,c in pats.most_common(12): print(' SEEALSO',k,c,repr(p[:400]))
+          def isblog(f): return '/blog/' in '/'+f
+          nb=[f for f in files if not isblog(f)]; bl=[f for f in files if isblog(f)]
+          print('NONBLOG',len(nb),'BLOG',len(bl))
+          for f in nb:
+           s=read(f); t=title(s); m=meta(s)
+           if len(m)>160: print('NB_META',len(m),f,repr(m))
+           if len(t)>60: print('NB_TITLE',len(t),f,repr(t))
+          print('BLOG_META_GT250',sum(1 for f in bl if len(meta(read(f)))>250))
+          print('BLOG_META_GT160',sum(1 for f in bl if len(meta(read(f)))>160))
+          print('BLOG_TITLE_GT80',sum(1 for f in bl if len(title(read(f)))>80))
+          print('BLOG_TITLE_GT60',sum(1 for f in bl if len(title(read(f)))>60))
+          for f in bl:
+           s=read(f); t=title(s); m=meta(s)
+           if len(m)>250: print('B_META',len(m),f,repr(m))
+           if len(t)>80: print('B_TITLE',len(t),f,repr(t))
+          sm=read('sitemap.xml'); print('SITEMAP_URLS',sm.count('<loc>'),'STUB_IN_SITEMAP','/fr/blog/compte-prive-vs-compte-partage-maroc/' in sm,'STUB_EXISTS',os.path.exists('fr/blog/compte-prive-vs-compte-partage-maroc/index.html'))
+          PY
