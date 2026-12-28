@@ -93,7 +93,8 @@ jobs:
               if not loc: return b
               p=loc.group(1)
               if p in prix:
-                  b,n=re.subn(r'    <xhtml:link rel="alternate" hreflang="en"[^>]*/>',smx,b,count=1); assert n==1,p
+                  b,n=re.subn(r'\s*<xhtml:link[^>]*hreflang="en"[^>]*/>','
+'+smx,b,count=1); assert n==1,p
               if p in edited:
                   b=re.sub(r'<lastmod>[^<]*</lastmod>','<lastmod>2026-12-28</lastmod>',b,count=1) if '<lastmod>' in b else b.replace('</loc>','</loc>\n    <lastmod>2026-12-28</lastmod>',1)
               return b
