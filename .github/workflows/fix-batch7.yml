@@ -40,13 +40,13 @@ jobs:
               s=open(path,encoding='utf-8').read()
               cur=title_of(s)
               assert cur==old,(path,cur,old)
-              nums_before=re.findall(r'\d+(?:[.,]\d+)?',s)
+              nums_before=re.findall(r'\d+(?:[.,]\d+)?',html.unescape(s))
               s2,n=re.subn(r'(<title[^>]*>).*?(</title>)',lambda m:m.group(1)+esc(new)+m.group(2),s,count=1,flags=re.I|re.S)
               assert n==1,path
               s2,og_n=set_meta(s2,'property','og:title',new)
               s2,tw_n=set_meta(s2,'name','twitter:title',new)
               assert title_of(s2)==new,path
-              assert re.findall(r'\d+(?:[.,]\d+)?',s2)==nums_before,('numbers changed',path)
+              assert re.findall(r'\d+(?:[.,]\d+)?',html.unescape(s2))==nums_before,('numbers changed',path)
               open(path,'w',encoding='utf-8').write(s2)
               report.append(f'{path} | og_synced={og_n} twitter_synced={tw_n} numbers_unchanged=True | old({len(old)})={old!r} -> new({len(new)})={new!r}')
           sm=open('sitemap.xml',encoding='utf-8').read()
