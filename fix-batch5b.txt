@@ -1,0 +1,8 @@
+en/blog/cheap-canva-pro/index.html raw63->58 dec59->58 Cheap Canva Pro — free option, limits, safe | Said Digital
+en/blog/cheap-capcut-pro/index.html raw64->59 dec60->59 Cheap CapCut Pro — free option, limits, safe | Said Digital
+en/blog/subscription-logistics-company/index.html raw64->59 dec60->59 Subscriptions a logistics, transport company | Said Digital
+en/blog/subscription-metalwork-workshop/index.html raw64->59 dec60->59 Subscriptions a metalwork, ironwork workshop | Said Digital
+en/blog/subscription-no-auto-renewal/index.html raw63->58 dec59->58 Subscription no auto-renewal, no commitment | Said Digital
+fr/blog/abonnement-location-robes-maroc/index.html raw64->59 dec60->59 Abonnements location robes, caftans au Maroc | Said Digital
+fr/blog/abonnement-telephonie-accessoires-maroc/index.html raw64->59 dec60->59 Abonnements téléphonie, accessoires au Maroc | Said Digital
+changed=7 title_raw_61_70=0 title_dec_61_70=0
