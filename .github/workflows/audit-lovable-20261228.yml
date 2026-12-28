@@ -1,0 +1,75 @@
+name: audit-lovable-20261228
+on: {push: {paths: ['.github/workflows/audit-lovable-20261228.yml']}}
+permissions: {contents: write}
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Audit
+        run: |
+          python3 - <<'PY'
+          import os,re,html,glob
+          out=[]
+          def log(x=''):
+           out.append(str(x)); print(x)
+          def read(p):
+           return open(p,encoding='utf-8',errors='ignore').read() if os.path.exists(p) else ''
+          def body(s):
+           s=re.sub(r'<(header|footer|nav)\b.*?</\1>',' ',s,flags=re.I|re.S)
+           return s
+          def text(s):
+           s=re.sub(r'<(script|style)\b.*?</\1>',' ',s,flags=re.I|re.S)
+           s=re.sub(r'<[^>]+>',' ',s); return re.sub(r'\s+',' ',html.unescape(s)).strip()
+          def hrefs(s): return re.findall(r'href=["\']([^"\']+)',s)
+          files=sorted([p for p in glob.glob('**/*.html',recursive=True) if not p.startswith('.github')])
+          log(f'HTML files: {len(files)}')
+          sm=read('sitemap.xml'); locs=re.findall(r'<loc>([^<]+)</loc>',sm)
+          log(f'Sitemap URLs: {len(locs)}')
+          noindex=[p for p in files if re.search(r'name=["\']robots["\'][^>]*noindex|noindex[^>]*name=["\']robots',read(p),re.I)]
+          log(f'Noindex files: {len(noindex)}')
+          for p in noindex: log(' NOINDEX '+p)
+          targets={'AR':'/produits/lovable-pro-maroc/','FR':'/fr/produits/lovable-pro-maroc/','EN':'/en/products/lovable-pro/'}
+          for lang,t in targets.items():
+           src=[]; tot=0
+           for p in files:
+            s=read(p); b=body(s)
+            n=sum(1 for h in hrefs(b) if h.rstrip('/')==t.rstrip('/') or h.rstrip('/')==('https://saiddigital.dpdns.org'+t).rstrip('/'))
+            if n and t.strip('/') not in p.replace('index.html','').strip('/'):
+             src.append((p,n,'noindex' if p in noindex else '')); tot+=n
+           log(f'INBOUND {lang} {t}: distinct={len(src)} total_body_links={tot}')
+           for p,n,x in src: log(f'  {p} x{n} {x}')
+          kw=['lovable','perplexity','chatgpt','abonnements-ia','etudiant','student','freelance','prix','price','claude','alternatives','meilleurs-outils','outils-ia','ai-tools','talaba']
+          log('CANDIDATES:')
+          for p in files:
+           if any(k in p.lower() for k in kw):
+            b=body(read(p)); lov=[h for h in hrefs(b) if 'lovable' in h]
+            log(f' {p} lovable_body={lov}')
+          for home in ['index.html','fr/index.html','en/index.html']:
+           log(f'HOME HREFS {home}: '+', '.join(sorted(set(h for h in hrefs(read(home)) if h.startswith('/')))))
+          pages={'AR lovable':'produits/lovable-pro-maroc/index.html','FR lovable':'fr/produits/lovable-pro-maroc/index.html','EN lovable':'en/products/lovable-pro/index.html','AR perplexity':'produits/perplexity-pro-maroc/index.html'}
+          for name,p in pages.items():
+           s=read(p); log(f'PAGE {name} {p} exists={bool(s)} words={len(text(body(s)).split())} words_all={len(text(s).split())}')
+           m=re.search(r'<title>(.*?)</title>',s,re.I|re.S); log(' title len=%s %s'%(len(m.group(1).strip()) if m else 0,m.group(1).strip() if m else ''))
+           m=re.search(r'name=["\']description["\']\s+content=["\']([^"\']*)',s,re.I) or re.search(r'content=["\']([^"\']*)["\']\s+name=["\']description',s,re.I)
+           log(' meta len=%s %s'%(len(m.group(1)) if m else 0,m.group(1) if m else 'MISSING'))
+           log(' wa.me='+str('wa.me' in s)+' hrefs='+', '.join(sorted(set(hrefs(s)))))
+           t=text(s)
+           toks=re.findall(r'.{0,35}\d[\d.,]*\s*(?:MAD|درهم|USD|EUR|GBP|\$|€|£).{0,15}',t)+re.findall(r'.{0,20}(?:MAD|USD|EUR|GBP|\$|€|£)\s*\d[\d.,]*.{0,25}',t)
+           log(' price_tokens='+repr(toks))
+          for p in files:
+           if 'chatgpt' in p and 'produits' in p and not p.startswith(('fr/','en/')):
+            log(f'CHATGPT AR candidate {p} words_body={len(text(body(read(p))).split())}')
+          log('PERPLEXITY AR TEXT START')
+          log(text(body(read(pages['AR perplexity']))))
+          log('PERPLEXITY AR TEXT END')
+          log('PERPLEXITY AR HEADINGS: '+repr(re.findall(r'<h[23][^>]*>(.*?)</h[23]>',read(pages['AR perplexity']),re.I|re.S)))
+          open('audit-lovable-20261228.txt','w',encoding='utf-8').write('\n'.join(out))
+          PY
+      - name: Commit report
+        run: |
+          git config user.name github-actions
+          git config user.email actions@github.com
+          git add audit-lovable-20261228.txt
+          git commit -m 'Audit Lovable inbound links 2026-12-28' || exit 0
+          git push
