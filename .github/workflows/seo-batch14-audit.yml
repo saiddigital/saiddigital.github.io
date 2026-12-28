@@ -1,0 +1,58 @@
+name: seo-batch14-audit
+on:
+  push:
+    paths: ['.github/workflows/seo-batch14-audit.yml']
+permissions:
+  contents: read
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Audit
+        run: |
+          python3 - <<'PY'
+          import os,re,hashlib,collections,html
+          files=[]
+          for r,d,fs in os.walk('.'):
+           if '.git' in r: continue
+           for f in fs:
+            p=os.path.relpath(os.path.join(r,f))
+            if p.endswith('.html'): files.append(p)
+          files.sort()
+          print('HTML',len(files))
+          keys=['microsoft','duolingo','spotify','disney','prime','tod','shahid']
+          cand=[p for p in files if any(k in p.lower() for k in keys)]
+          print('CANDIDATES')
+          for p in cand: print(p)
+          sm=open('sitemap.xml',encoding='utf-8',errors='ignore').read()
+          urls=re.findall(r'<loc>(.*?)</loc>',sm)
+          print('SITEMAP',len(urls),hashlib.sha256('\n'.join(sorted(urls)).encode()).hexdigest())
+          price=re.compile(r'\d[\d\s.,]*\s*(?:MAD|DH|dirhams?|درهم)|(?:MAD|DH)\s*\d[\d\s.,]*',re.I)
+          toks=[]; texts={}
+          for p in files:
+           t=open(p,encoding='utf-8',errors='ignore').read(); texts[p]=t
+           toks += [re.sub(r'\s+',' ',x.strip().lower()) for x in price.findall(t)]
+          print('PRICES',len(toks),hashlib.sha256('\n'.join(sorted(toks)).encode()).hexdigest(),collections.Counter(toks).most_common(25))
+          def url_of(p):
+           return '/'+p[:-10] if p.endswith('index.html') else '/'+p
+          def strip(t):
+           t=re.sub(r'<script.*?</script>|<style.*?</style>',' ',t,flags=re.S|re.I)
+           return html.unescape(re.sub(r'<[^>]+>',' ',t))
+          for p in cand:
+           t=texts[p]; words=len(strip(t).split())
+           m=re.search(r'<meta[^>]+name=["\']description["\'][^>]+content=["\']([^"\']*)',t,re.I) or re.search(r'<meta[^>]+content=["\']([^"\']*)["\'][^>]+name=["\']description',t,re.I)
+           desc=m.group(1) if m else 'NONE'
+           hrefs=re.findall(r'href=["\']([^"\']+)',t,re.I)
+           contact=[h for h in hrefs if 'contact' in h.lower()]
+           trust=[h for h in hrefs if any(x in h.lower() for x in ['paiement','payment','garantie','guarantee','confiance','trust','conditions','terms'])]
+           u=url_of(p); inbound=[]
+           for q,qt in texts.items():
+            if q==p: continue
+            hs=[h.replace('https://saiddigital.dpdns.org','').split('#')[0].split('?')[0] for h in re.findall(r'href=["\']([^"\']+)',qt,re.I)]
+            if u in hs or u.rstrip('/') in [h.rstrip('/') for h in hs]: inbound.append(q)
+           print('\nPAGE',p,'URL',u,'WORDS',words,'META_LEN',len(desc))
+           print('META',desc[:320])
+           print('CONTACT',contact[:5],'TRUST',trust[:8])
+           print('INBOUND',len(inbound),inbound[:40])
+          PY
