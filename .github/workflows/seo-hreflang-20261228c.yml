@@ -1,0 +1,37 @@
+name: seo-hreflang-20261228c
+on:
+  push:
+    paths: ['.github/workflows/seo-hreflang-20261228c.yml']
+permissions:
+  contents: write
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Run hreflang fix with exact stub check
+        run: |
+          python3 <<'PY'
+          import re
+          src=open('.github/workflows/seo-hreflang-20261228.yml',encoding='utf-8').read()
+          m=re.search(r"python3 <<'PY'\n(.*?)\n\s*PY\n",src,re.S)
+          code=m.group(1)
+          lines=[re.sub(r'^          ','',l) for l in code.split('\n')]
+          code='\n'.join(lines)
+          old="for stub in ['compte-prive-ou-compte-partage','compte-prive-vs-compte-partage','audit-tech-20261228','hreflang-fix-20261228']:"
+          new="for stub in ['audit-tech-20261228','hreflang-fix-20261228']:"
+          assert old in code
+          code=code.replace(old,new)
+          code=code.replace("open('sitemap.xml','w'","assert BASE+'/fr/blog/compte-prive-ou-compte-partage-maroc/' not in urls and BASE+'/fr/blog/compte-prive-vs-compte-partage-maroc/' not in urls\nopen('sitemap.xml','w'")
+          open('/tmp/fix.py','w',encoding='utf-8').write(code)
+          print('extracted',len(code))
+          PY
+          python3 /tmp/fix.py
+      - name: Commit and push
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          git diff --cached --stat | tail -5
+          git commit -m "Fix hreflang reciprocity and add Perplexity article links 2026-12-28" || echo "nothing to commit"
+          git push
