@@ -1,0 +1,78 @@
+name: seo-batch18-final
+on:
+  push:
+    paths: ['.github/workflows/seo-batch18-final.yml']
+  workflow_dispatch:
+permissions: {contents: write}
+jobs:
+  final:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with: {fetch-depth: 5}
+      - name: Extra FR donor and final audit
+        run: |
+          python3 - <<'PY'
+          import os,re,html,glob,collections,subprocess
+          FAMS=['cursor-pro','grok','gemini','chatgpt-pro']
+          NAMES={'cursor-pro':'Cursor Pro','grok':'Grok','gemini':'Gemini','chatgpt-pro':'ChatGPT Pro'}
+          KW=['arnaque','garantie','compte-prive','compte-partage','payer','paiement','sans-carte','whatsapp','chatgpt','gemini','acheter','verification','securite','confiance','mot-de-passe','abonnement']
+          cands=[]
+          for p in sorted(glob.glob('fr/blog/*/index.html')):
+           s=open(p,encoding='utf-8',errors='ignore').read()
+           score=sum(k in p for k in KW)
+           cands.append((score,p,'noindex' in s.lower(),'seo-batch18-donor' in s))
+          print('FR_CANDS',sorted(cands,reverse=True)[:15])
+          chosen=None
+          for score,p,noindex,donor in sorted(cands,reverse=True):
+           if score>=2 and not noindex and not donor:
+            chosen=p; break
+          print('CHOSEN_FR_DONOR',chosen)
+          if chosen:
+           s=open(chosen,encoding='utf-8').read()
+           lis=''.join(f'<li><a href="/fr/produits/{o}-maroc/">{NAMES[o]} au Maroc</a></li>' for o in FAMS)
+           block=f'<section class="seo-batch18-donor" style="max-width:760px;margin:32px auto;padding:0 20px;line-height:1.8"><h2>Des outils IA à comparer</h2><p>Si vous envisagez un outil IA, comparez ces options et confirmez sur WhatsApp le type de compte, la durée et la garantie avant de payer.</p><ul>{lis}</ul></section>'
+           s=s.replace('</main>',block+'</main>',1) if '</main>' in s else s.replace('</body>',block+'</body>',1)
+           open(chosen,'w',encoding='utf-8').write(s)
+           sm=open('sitemap.xml',encoding='utf-8').read()
+           u='https://saiddigital.dpdns.org/'+chosen.replace('index.html','')
+           sm=re.sub(r'(<loc>'+re.escape(u)+r'</loc>)(<lastmod>[^<]*</lastmod>)?',lambda m:m.group(1)+'<lastmod>2026-12-28</lastmod>',sm,count=1)
+           open('sitemap.xml','w',encoding='utf-8').write(sm)
+          def words(s):
+           t=re.sub(r'<script.*?</script>|<style.*?</style>',' ',s,flags=re.S|re.I)
+           return len(html.unescape(re.sub(r'<[^>]+>',' ',t)).split())
+          inn=collections.defaultdict(lambda: collections.Counter())
+          for p in glob.glob('**/*.html',recursive=True):
+           if p.startswith('.github'): continue
+           s=open(p,encoding='utf-8',errors='ignore').read(); src='/'+p.replace('index.html','')
+           kind='editorial' if '/blog/' in src else ('product' if ('/produits/' in src or '/products/' in src) else 'other')
+           for h in re.findall(r'href=["\']([^"\']+)',s):
+            h=re.sub(r'^https?://[^/]+','',html.unescape(h).split('#')[0].split('?')[0])
+            if not h.startswith('/'): continue
+            if h.endswith('index.html'): h=h[:-10]
+            if not h.endswith('/') and '.' not in h.rsplit('/',1)[-1]: h+='/'
+            if h!=src: inn[h][kind]+=1
+          out=[f'chosen_fr_donor={chosen}',f"sitemap_urls={open('sitemap.xml',encoding='utf-8').read().count('<loc>')}"]
+          for lang in ['ar','fr','en']:
+           for f in FAMS+(['osn-plus','leonardo-ai','adobe-creative-cloud'] if lang=='ar' else []):
+            p={'ar':f'produits/{f}-maroc/index.html','fr':f'fr/produits/{f}-maroc/index.html','en':f'en/products/{f}/index.html'}[lang]
+            u='/'+p.replace('index.html','')
+            out.append(f"{lang} {f} words={words(open(p,encoding='utf-8').read())} editorial_in={inn[u]['editorial']} product_in={inn[u]['product']} other_in={inn[u]['other']}")
+          ar=[]
+          for p in glob.glob('produits/*/index.html'):
+           ar.append((words(open(p,encoding='utf-8').read()),p,inn['/'+p.replace('index.html','')]['editorial']))
+          out.append('THINNEST_AR '+str(sorted(ar)[:20]))
+          out.append('ZERO_EDITORIAL_AR '+str([p for w,p,e in sorted(ar) if e==0]))
+          out.append('BATCH_COMMIT_FILES '+subprocess.check_output(['git','diff','--name-only','HEAD~1','HEAD'],text=True).replace(chr(10),' | '))
+          open('seo-batch18-final.txt','w',encoding='utf-8').write('\n'.join(out)+'\n')
+          print('\n'.join(out))
+          PY
+      - name: Commit final
+        run: |
+          git config user.name github-actions
+          git config user.email github-actions@github.com
+          git add -A
+          git add -f seo-batch18-final.txt
+          git diff --cached --stat
+          git diff --cached --quiet || git commit -m "SEO batch 18 extra FR donor final audit"
+          git push
