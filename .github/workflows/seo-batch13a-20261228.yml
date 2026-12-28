@@ -1,0 +1,128 @@
+name: seo-batch13a-audit-20261228
+on:
+  push:
+    paths: ['.github/workflows/seo-batch13a-20261228.yml']
+permissions:
+  contents: write
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Audit only, no site edits
+        run: |
+          python3 - <<'PY'
+          import re,os,html,hashlib,glob,urllib.parse,collections
+          out=[]
+          def log(*a): out.append(' '.join(str(x) for x in a))
+          sm=open('sitemap.xml',encoding='utf-8',errors='ignore').read()
+          locs=re.findall(r'<loc>([^<]+)</loc>',sm)
+          log('SITEMAP count',len(locs),'unique',len(set(locs)))
+          def path_of(u):
+              p=urllib.parse.urlparse(u).path
+              if p.endswith('/'): p+='index.html'
+              return p.lstrip('/')
+          def lang_of(u):
+              seg=urllib.parse.urlparse(u).path.strip('/').split('/')[0]
+              return seg if seg in ('ar','fr','en') else 'root'
+          def clean(s):
+              s=re.sub(r'<script.*?</script>|<style.*?</style>',' ',s,flags=re.S|re.I)
+              s=re.sub(r'<[^>]+>',' ',s)
+              return re.sub(r'\s+',' ',html.unescape(s)).strip()
+          def body(s):
+              return re.sub(r'<header.*?</header>|<footer.*?</footer>|<nav.*?</nav>',' ',s,flags=re.S|re.I)
+          def links(s,base):
+              r=[]
+              for href,inner in re.findall(r'<a[^>]+href=["\']([^"\']+)["\'][^>]*>(.*?)</a>',s,flags=re.S|re.I):
+                  r.append((urllib.parse.urljoin(base,html.unescape(href)),clean(inner)[:90]))
+              return r
+          def norm(u):
+              p=urllib.parse.urlparse(u)
+              return p.netloc+p.path.rstrip('/')
+          pages={}
+          for u in locs:
+              f=path_of(u)
+              if os.path.exists(f): pages[u]=open(f,encoding='utf-8',errors='ignore').read()
+          log('pages readable',len(pages))
+          for f in ['index.html','ar/index.html','fr/index.html','en/index.html']:
+              if os.path.exists(f): log('HOMEHASH',f,hashlib.sha256(open(f,'rb').read()).hexdigest())
+          stub=[]
+          for f in glob.glob('**/*.html',recursive=True):
+              t=open(f,encoding='utf-8',errors='ignore').read()
+              if 'noindex' in t.lower(): stub.append(f)
+          log('NOINDEX files',stub[:20])
+          keys={'microsoft':['microsoft','office-365','microsoft-365'],'duolingo':['duolingo'],'spotify':['spotify']}
+          targets=[]
+          for prod,ks in keys.items():
+              cand=[u for u in locs if any(k in u.lower() for k in ks)]
+              log('\nMATCHING',prod,len(cand))
+              for u in cand: log(' ',lang_of(u),u)
+              # product page guess: shortest slug per language containing key
+              for lg in ['root','ar','fr','en']:
+                  c=[u for u in cand if lang_of(u)==lg]
+                  if c:
+                      best=min(c,key=lambda u:len(urllib.parse.urlparse(u).path))
+                      targets.append((prod,lg,best))
+          log('\nTARGET GUESSES')
+          for t in targets: log(t)
+          # inbound body distinct donors
+          inbound={norm(u):[] for _,_,u in targets}
+          inbound_all={norm(u):set() for _,_,u in targets}
+          for u,s in pages.items():
+              bl=links(body(s),u); al=links(s,u)
+              seen=set()
+              for href,anch in bl:
+                  n=norm(href)
+                  if n in inbound and norm(u)!=n and n not in seen:
+                      inbound[n].append((u,anch)); seen.add(n)
+              for href,anch in al:
+                  n=norm(href)
+                  if n in inbound_all and norm(u)!=n: inbound_all[n].add(u)
+          for prod,lg,u in targets:
+              s=pages.get(u,'')
+              title=re.search(r'<title>(.*?)</title>',s,re.S|re.I)
+              meta=re.search(r'<meta[^>]+name=["\']description["\'][^>]+content=["\']([^"\']*)',s,re.I) or re.search(r'<meta[^>]+content=["\']([^"\']*)["\'][^>]+name=["\']description',s,re.I)
+              ogt=re.search(r'property=["\']og:title["\'][^>]+content=["\']([^"\']*)',s,re.I)
+              ogd=re.search(r'property=["\']og:description["\'][^>]+content=["\']([^"\']*)',s,re.I)
+              h1=re.findall(r'<h1[^>]*>(.*?)</h1>',s,re.S|re.I)
+              heads=re.findall(r'<h([23])[^>]*>(.*?)</h\1>',s,re.S|re.I)
+              txt=clean(body(s))
+              bl=links(body(s),u)
+              trust=[x for x in bl if re.search(r'garant|guarantee|payment|paiement|faq|contact|daman|ضمان|دفع|تواصل|أسئلة',x[0]+' '+x[1],re.I)]
+              wa=[x for x in links(s,u) if 'wa.me' in x[0] or 'whatsapp' in x[0].lower()]
+              nums=collections.Counter(re.findall(r'\d+(?:[.,]\d+)?',clean(s)))
+              log('\n===',prod,lg,u,'file',path_of(u))
+              log('TITLE len',len(clean(title.group(1))) if title else None,repr(clean(title.group(1)) if title else ''))
+              log('META len',len(html.unescape(meta.group(1))) if meta else None,repr(html.unescape(meta.group(1)) if meta else ''))
+              log('OGT',repr(html.unescape(ogt.group(1)) if ogt else ''),'OGD len',len(html.unescape(ogd.group(1))) if ogd else None,repr(html.unescape(ogd.group(1)) if ogd else ''))
+              log('H1',[clean(x) for x in h1])
+              log('WORDS body',len(txt.split()))
+              log('HEADINGS',[(a,clean(b)) for a,b in heads])
+              log('WA count',len(wa),wa[:3])
+              log('TRUST body links',trust)
+              log('BODY links total',len(bl))
+              for x in bl: log('  BL',x)
+              log('NUMBERS',dict(nums))
+              log('INBOUND body distinct donors',len(inbound[norm(u)]),'all distinct',len(inbound_all[norm(u)]))
+              for d in inbound[norm(u)]: log('  IN',d)
+          log('\nTRUST PAGE CANDIDATES')
+          for u in locs:
+              if re.search(r'garant|guarantee|payment|paiement|faq|contact|daman|warranty|refund|rembours',u,re.I): log(lang_of(u),u)
+          log('\nDONOR CANDIDATES')
+          dk=r'student|etudiant|freelanc|office|productiv|bureau|travail|language|langue|music|musique|streaming|apple-music|learn|apprendre|study|ecole|universit|remote|telework|télétravail'
+          for u,s in pages.items():
+              if re.search(dk,u,re.I):
+                  t=re.search(r'<title>(.*?)</title>',s,re.S|re.I)
+                  bl={norm(h) for h,a in links(body(s),u)}
+                  hit=[x[2] for x in targets if norm(x[2]) in bl]
+                  log(lang_of(u),u,'words',len(clean(body(s)).split()),'title',clean(t.group(1))[:110] if t else '','linksTargets',hit)
+          open('seo-batch13-audit-20261228.txt','w',encoding='utf-8').write('\n'.join(out))
+          print('\n'.join(out[:60]))
+          PY
+      - name: Commit report
+        run: |
+          git config user.name github-actions
+          git config user.email github-actions@github.com
+          git add seo-batch13-audit-20261228.txt
+          git commit -m 'seo batch13 audit report' || exit 0
+          git push
