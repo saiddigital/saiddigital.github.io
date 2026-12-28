@@ -1,0 +1,58 @@
+BEFORE INBOUND AR /produits/lovable-pro-maroc/: distinct=1 same_lang=1 total_body_links=1
+  produits/index.html x1
+BEFORE INBOUND FR /fr/produits/lovable-pro-maroc/: distinct=1 same_lang=1 total_body_links=1
+  fr/produits/index.html x1
+BEFORE INBOUND EN /en/products/lovable-pro/: distinct=1 same_lang=1 total_body_links=1
+  en/products/index.html x1
+EDIT link abonnements-ia-maroc/index.html
+EDIT link blog/abonnements-etudiants-maroc/index.html
+EDIT link blog/abonnements-freelances-maroc/index.html
+EDIT link prix-abonnements-maroc/index.html
+EDIT link produits/chatgpt-plus-maroc/index.html
+EDIT link blog/alternatives-chatgpt-gratuit/index.html
+EDIT link blog/meilleurs-outils-ia-maroc/index.html
+EDIT link blog/claude-vs-chatgpt-maroc/index.html
+EDIT link fr/abonnements-ia-maroc/index.html
+EDIT link fr/blog/abonnements-etudiants-maroc/index.html
+EDIT link fr/blog/abonnements-freelances-maroc/index.html
+EDIT link fr/prix-abonnements-maroc/index.html
+EDIT link fr/produits/chatgpt-plus-maroc/index.html
+EDIT link en/blog/student-teacher-subscription/index.html
+EDIT link en/blog/subscription-for-freelancer-solo-worker/index.html
+EDIT link en/prices/index.html
+EDIT link en/products/chatgpt-plus/index.html
+EDIT FR lovable meta occurrences=2 new_len=159
+PERPLEXITY words_before_body=343
+EDIT perplexity comparison+2FAQ
+PRICE TOKENS unchanged on all edited pages
+EDITED URLS: /abonnements-ia-maroc/, /blog/abonnements-etudiants-maroc/, /blog/abonnements-freelances-maroc/, /blog/alternatives-chatgpt-gratuit/, /blog/claude-vs-chatgpt-maroc/, /blog/meilleurs-outils-ia-maroc/, /en/blog/student-teacher-subscription/, /en/blog/subscription-for-freelancer-solo-worker/, /en/prices/, /en/products/chatgpt-plus/, /fr/abonnements-ia-maroc/, /fr/blog/abonnements-etudiants-maroc/, /fr/blog/abonnements-freelances-maroc/, /fr/prix-abonnements-maroc/, /fr/produits/chatgpt-plus-maroc/, /fr/produits/lovable-pro-maroc/, /prix-abonnements-maroc/, /produits/chatgpt-plus-maroc/, /produits/perplexity-pro-maroc/
+SITEMAP before=700
+SITEMAP after=700
+NOINDEX files=3 in_sitemap=[]
+AFTER INBOUND AR /produits/lovable-pro-maroc/: distinct=9 same_lang=9 total_body_links=9
+  abonnements-ia-maroc/index.html x1
+  blog/abonnements-etudiants-maroc/index.html x1
+  blog/abonnements-freelances-maroc/index.html x1
+  blog/alternatives-chatgpt-gratuit/index.html x1
+  blog/claude-vs-chatgpt-maroc/index.html x1
+  blog/meilleurs-outils-ia-maroc/index.html x1
+  prix-abonnements-maroc/index.html x1
+  produits/chatgpt-plus-maroc/index.html x1
+  produits/index.html x1
+AFTER INBOUND FR /fr/produits/lovable-pro-maroc/: distinct=6 same_lang=6 total_body_links=6
+  fr/abonnements-ia-maroc/index.html x1
+  fr/blog/abonnements-etudiants-maroc/index.html x1
+  fr/blog/abonnements-freelances-maroc/index.html x1
+  fr/prix-abonnements-maroc/index.html x1
+  fr/produits/chatgpt-plus-maroc/index.html x1
+  fr/produits/index.html x1
+AFTER INBOUND EN /en/products/lovable-pro/: distinct=5 same_lang=5 total_body_links=5
+  en/blog/student-teacher-subscription/index.html x1
+  en/blog/subscription-for-freelancer-solo-worker/index.html x1
+  en/prices/index.html x1
+  en/products/chatgpt-plus/index.html x1
+  en/products/index.html x1
+PERPLEXITY words_after_body=531 wa=True prices={'120 درهم': 2, '30 درهم': 1}
+AR lovable title_len=54 meta_len=154 meta=اشتراك Lovable Pro في المغرب (Lovable Pro Maroc prix): منصة كتصاوب مواقع وتطبيقات ويب بالذكاء الاصطناعي من وصف بسيط. خلاص بالدرهم بلا بطاقة دولية، والنوع. wa=True prices={'120 درهم': 1, '30 درهم': 1} trust=['/comment-payer/', '/faq/', '/garantie/', '/prix-abonnements-maroc/']
+FR lovable title_len=48 meta_len=90 meta=Abonnement Lovable Pro au Maroc : plateforme qui crée des sites et applications web avec l wa=True prices={'120 MAD': 1, '30 MAD': 1} trust=['/fr/comment-payer/', '/fr/faq/', '/fr/garantie/', '/fr/prix-abonnements-maroc/', 'https://wa.me/212726634456?text=Bonjour%2C%20je%20veux%20Lovable%20Pro.%20Je%20suis%20au%20Maroc%2C%20quel%20est%20le%20prix%2C%20la%20dur%C3%A9e%20et%20le%20type%20de%20compte%20%3F%20(from%20/fr/produits/lovable-pro-maroc/)']
+EN lovable title_len=49 meta_len=150 meta=Lovable Pro subscription: a platform that builds websites and web apps with AI from a simple description. Price by country and account type confirmed. wa=True prices={'120 MAD': 2, '30 MAD': 2, '15 USD': 2, '9 USD': 2} trust=['/en/faq/', '/en/guarantee/', '/en/how-to-pay/', '/en/prices/']
