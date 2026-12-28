@@ -1,0 +1,164 @@
+name: seo-batch9-20261228
+on:
+  push:
+    paths: ['.github/workflows/seo-batch9-20261228.yml']
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Apply batch nine
+        run: |
+          python3 - <<'PY'
+          import re,os,hashlib,glob,html
+          R=[]; edited=set()
+          def read(p): return open(p,encoding='utf-8',errors='ignore').read() if os.path.exists(p) else None
+          def write(p,s):
+              open(p,'w',encoding='utf-8').write(s); edited.add(p)
+          def strip(s):
+              s=re.sub(r'<script.*?</script>|<style.*?</style>',' ',s,flags=re.S|re.I)
+              return html.unescape(re.sub(r'<[^>]+>',' ',s))
+          def words(s): return len(strip(s).split())
+          def meta(s):
+              m=re.search(r'<meta[^>]+name=["\']description["\'][^>]*content=["\']([^"\']*)',s,re.I) or re.search(r'<meta[^>]+content=["\']([^"\']*)["\'][^>]*name=["\']description',s,re.I)
+              return m.group(1) if m else ''
+          PRICE=re.compile(r'\d+(?:[.,]\d+)?\s*(?:MAD|DH|USD|EUR|GBP|درهم)|(?:\$|€|£)\s*\d+(?:[.,]\d+)?')
+          def prices():
+              out=[]
+              for p in sorted(glob.glob('**/*.html',recursive=True)):
+                  for m in PRICE.finditer(read(p)): out.append(p+'|'+m.group(0))
+              return out
+          def sitemap():
+              s=read('sitemap.xml'); return s,re.findall(r'<loc>([^<]+)</loc>',s)
+          sm0,loc0=sitemap(); pr0=prices()
+          R.append(f'sitemap_before={len(loc0)} loc_hash={hashlib.sha256(chr(10).join(sorted(loc0)).encode()).hexdigest()}')
+          R.append(f'price_tokens_before={len(pr0)} price_hash={hashlib.sha256(chr(10).join(pr0).encode()).hexdigest()}')
+          def audit(label,p):
+              s=read(p)
+              if s is None: R.append(f'{label} {p} MISSING'); return None
+              low=s.lower(); t=strip(s)
+              R.append(f"{label} {p} words={words(s)} meta_len={len(meta(s))} meta={meta(s)!r} whatsapp={'wa.me' in low} guarantee={bool(re.search(r'ضمان|garantie|guarantee',low))} faq={bool(re.search(r'faq|أسئلة شائعة|questions fréquentes|frequently',low))} h2={len(re.findall(r'<h2',low))} price_tokens={PRICE.findall(s)}")
+              return s
+          def insert(p,block,marker):
+              s=read(p)
+              if marker in s: R.append(f'skip existing {marker} {p}'); return False
+              vis=strip(block); assert not re.search(r'\d',vis),('digit in added',p,vis)
+              if '<footer' in s: s=s.replace('<footer',block+'\n<footer',1)
+              elif '</main>' in s: s=s.replace('</main>',block+'</main>',1)
+              else: s=s.replace('</body>',block+'</body>',1)
+              write(p,s); R.append(f'inserted {marker} into {p}'); return True
+          OSN={'ar':'produits/osn-plus-maroc/index.html','fr':'fr/produits/osn-plus-maroc/index.html','en':'en/products/osn-plus/index.html'}
+          YT={'ar':'produits/youtube-premium-maroc/index.html','fr':'fr/produits/youtube-premium-maroc/index.html','en':'en/products/youtube-premium/index.html'}
+          for lang,p in OSN.items(): audit('OSN_'+lang,p)
+          for lang,p in YT.items(): audit('YT_'+lang,p)
+          ang=[p for p in glob.glob('**/*.html',recursive=True) if 'anghami' in p.lower() or 'anghami' in read(p).lower()]
+          R.append(f'anghami_files={ang}')
+          # OSN defect fixes only if missing
+          fix={'ar':'<section data-b9="osn-fix"><h2>الضمان والأسئلة الشائعة</h2><p>يشمل كل اشتراك ضمانا طوال مدة الاشتراك، وإذا توقفت الخدمة نصلح الوصول أو نستبدله. اطلب عبر واتساب وسنؤكد التوفر وطريقة التفعيل قبل أي دفع.</p></section>',
+          'fr':'<section data-b9="osn-fix"><h2>Garantie et questions fréquentes</h2><p>Chaque abonnement est couvert par une garantie pendant toute sa durée : si le service s arrête, nous réparons ou remplaçons l accès. Commandez sur WhatsApp, nous confirmons la disponibilité avant tout paiement.</p></section>',
+          'en':'<section data-b9="osn-fix"><h2>Guarantee and frequently asked questions</h2><p>Every subscription is covered by a guarantee for its full term: if the service stops, we repair or replace the access. Order on WhatsApp and we confirm availability before any payment.</p></section>'}
+          for lang,p in OSN.items():
+              s=read(p)
+              if s and not ('wa.me' in s.lower() and re.search(r'ضمان|garantie|guarantee',s.lower()) and re.search(r'faq|أسئلة شائعة|questions fréquentes|frequently',s.lower())):
+                  insert(p,fix[lang],'data-b9="osn-fix"'); R.append(f'OSN defect fixed {lang}')
+          # editorial inbound counts
+          TARGET={'ar':'/produits/osn-plus-maroc/','fr':'/fr/produits/osn-plus-maroc/','en':'/en/products/osn-plus/'}
+          def editorial(lang):
+              pages=[]; total=0
+              for p in sorted(glob.glob('**/*.html',recursive=True)):
+                  pl='fr' if p.startswith('fr/') else 'en' if p.startswith('en/') else 'ar'
+                  if pl!=lang or p==OSN[lang]: continue
+                  s=read(p); s=re.sub(r'<(header|footer|nav)\b.*?</\1>',' ',s,flags=re.S|re.I)
+                  n=s.count(TARGET[lang])
+                  if n: pages.append(p); total+=n
+              return total,pages
+          before={}
+          for lang in OSN:
+              before[lang]=editorial(lang); R.append(f'osn_editorial_before {lang} links={before[lang][0]} pages={before[lang][1]}')
+          CAND={'ar':['produits/netflix-maroc/index.html','produits/shahid-vip-maroc/index.html','produits/prime-video-maroc/index.html','produits/disney-plus-maroc/index.html','produits/spotify-premium-maroc/index.html','produits/youtube-premium-maroc/index.html'],
+          'fr':['fr/produits/netflix-maroc/index.html','fr/produits/shahid-vip-maroc/index.html','fr/produits/prime-video-maroc/index.html','fr/produits/disney-plus-maroc/index.html','fr/produits/spotify-premium-maroc/index.html','fr/produits/youtube-premium-maroc/index.html'],
+          'en':['en/products/netflix/index.html','en/products/shahid-vip/index.html','en/products/prime-video/index.html','en/products/disney-plus/index.html','en/products/spotify-premium/index.html','en/products/youtube-premium/index.html']}
+          LINK={'ar':'<p data-b9="osn-link">إذا كنت تقارن بين خدمات البث المتاحة في المغرب، فاطلع أيضا على <a href="/produits/osn-plus-maroc/">اشتراك OSN+ في المغرب</a> لمعرفة المحتوى العربي والعالمي المتاح وطريقة الطلب عبر واتساب قبل أن تقرر.</p>',
+          'fr':'<p data-b9="osn-link">Si vous comparez les services de streaming disponibles au Maroc, regardez aussi notre page <a href="/fr/produits/osn-plus-maroc/">OSN+ au Maroc</a> pour le catalogue arabe et international et la commande sur WhatsApp avant de décider.</p>',
+          'en':'<p data-b9="osn-link">If you are comparing streaming services, also see our <a href="/en/products/osn-plus/">OSN+ subscription page</a> for the Arabic and international catalogue and how ordering on WhatsApp works before you decide.</p>'}
+          for lang in OSN:
+              need=max(2,3-len(before[lang][1])); added=0
+              for p in CAND[lang]:
+                  if added>=need: break
+                  if not os.path.exists(p) or p in before[lang][1]: continue
+                  if insert(p,LINK[lang],'data-b9="osn-link"'): added+=1
+              R.append(f'osn_links_added {lang}={added}')
+          # Claude AR h2
+          cl='produits/claude-pro-maroc/index.html'
+          for lang,p in [('ar',cl),('fr','fr/produits/claude-pro-maroc/index.html'),('en','en/products/claude-pro/index.html')]: audit('CLAUDE_'+lang,p)
+          h2b=len(re.findall(r'<h2',read(cl).lower()))
+          insert(cl,'<section data-b9="claude-h2"><h2>قبل اختيار Claude Pro</h2><p>قبل أن تقرر، قارن بين احتياجك اليومي في الكتابة والبرمجة وتحليل المستندات وبين ما تقدمه الخطة المدفوعة، وتأكد من بلد حسابك ولغة الواجهة التي تفضلها.</p><p>إذا كنت مترددا بين أكثر من مساعد ذكاء اصطناعي، راسلنا على واتساب واشرح استخدامك وسنرشح لك الخيار الأنسب بصراحة، دون أي التزام بالشراء.</p></section>','data-b9="claude-h2"')
+          R.append(f'claude_ar_h2 before={h2b} after={len(re.findall(chr(60)+"h2",read(cl).lower()))}')
+          # YouTube thinnest expansion
+          counts={lang:words(read(p)) for lang,p in YT.items() if read(p)}
+          R.append(f'yt_words_before={counts}')
+          thin=min(counts,key=counts.get); R.append(f'yt_thinnest={thin} {YT[thin]}')
+          GUIDE={
+          'ar':'<section data-b9="yt-guide"><h2>دليل المشتري قبل طلب YouTube Premium</h2><p>الفرق الأساسي بين الحساب الشخصي والحساب المشترك هو التحكم: الحساب الشخصي يبقى مرتبطا ببريدك وسجل مشاهدتك وقوائمك، بينما الحساب المشترك قد يقيد تغيير الإعدادات ويعرضك لفقدان الوصول إذا غير صاحبه كلمة المرور. اسأل دائما قبل الدفع عن نوع الحساب الذي ستحصل عليه.</p><p>مقارنة بالنسخة المجانية، تزيل الخطة المدفوعة الإعلانات وتتيح التشغيل في الخلفية والتنزيل للمشاهدة دون اتصال، وهي مزايا تظهر قيمتها في التنقل والسفر والاستماع اليومي. إذا كنت تشاهد نادرا، فقد تكفيك النسخة المجانية.</p><p>يتم التفعيل بعد تأكيد الدفع عبر واتساب: نرسل لك خطوات القبول أو بيانات الدخول حسب نوع الحساب، ونتأكد معك أن الخدمة تعمل على جهازك قبل إغلاق الطلب. احتفظ بلقطة تأكيد الدفع حتى يكتمل التفعيل.</p><p>انتبه إلى بلد الحساب: قد تختلف المزايا والمحتوى حسب منطقة الحساب، وتغيير البلد لاحقا قد يكون مقيدا. أخبرنا ببلد إقامتك وبلد حسابك الحالي قبل الطلب حتى لا تفاجأ بقيود المنطقة.</p></section>',
+          'fr':'<section data-b9="yt-guide"><h2>Guide d achat avant de commander YouTube Premium</h2><p>La différence essentielle entre un compte personnel et un compte partagé est le contrôle : le compte personnel reste lié à votre adresse, votre historique et vos listes, tandis qu un compte partagé limite les réglages et peut disparaître si son propriétaire change le mot de passe. Demandez toujours le type de compte avant de payer.</p><p>Par rapport à la version gratuite, l offre payante retire les publicités et ajoute la lecture en arrière-plan et les téléchargements hors ligne, utiles en déplacement et au quotidien. Si vous regardez rarement, la version gratuite peut suffire.</p><p>L activation suit la confirmation du paiement sur WhatsApp : nous envoyons les étapes d acceptation ou les accès selon le type de compte, puis nous vérifions avec vous que le service fonctionne sur votre appareil avant de clore la commande. Gardez la preuve de paiement jusqu à la fin de l activation.</p><p>Attention au pays du compte : les avantages et le catalogue varient selon la région, et changer de pays ensuite peut être limité. Indiquez votre pays de résidence et celui de votre compte actuel avant de commander.</p></section>',
+          'en':'<section data-b9="yt-guide"><h2>Buyer guide before ordering YouTube Premium</h2><p>The key difference between your own account and a shared account is control: your own account stays tied to your email, watch history and playlists, while a shared account limits settings changes and can vanish if its owner changes the password. Always ask which type you are getting before you pay.</p><p>Compared with the free version, the paid plan removes adverts and adds background play and offline downloads, which matter most for commuting, travel and daily listening. If you only watch occasionally, the free version may honestly be enough.</p><p>Activation follows payment confirmation on WhatsApp: we send the acceptance steps or sign-in details for your account type, then check with you that the service works on your device before closing the order. Keep your payment confirmation until activation is complete.</p><p>Mind the account country: benefits and catalogue vary by region, and changing country later can be restricted. Tell us your country of residence and your current account country before ordering so region limits do not surprise you.</p></section>'}
+          insert(YT[thin],GUIDE[thin],'data-b9="yt-guide"')
+          R.append(f'yt_words_after_thinnest={words(read(YT[thin]))}')
+          # meta fixes for touched pages
+          def fit(t,lang):
+              pad={'ar':' — طلب وتأكيد عبر واتساب قبل أي دفع مع ضمان طوال مدة الاشتراك.','fr':' — commande et confirmation sur WhatsApp avant tout paiement, garantie incluse.','en':' — order and confirmation on WhatsApp before any payment, guarantee included.'}[lang]
+              while len(t)<120: t=t.rstrip('.')+pad
+              if len(t)>160: t=t[:157].rsplit(' ',1)[0]+'.'
+              return t
+          META={}
+          for lang in OSN: META[OSN[lang]]={'ar':'اشتراك OSN+ في المغرب بلا بطاقة دولية: أفلام ومسلسلات عربية وعالمية، تفعيل سريع وضمان طوال المدة وطلب عبر واتساب','fr':'OSN+ au Maroc sans carte internationale : films et séries arabes et internationaux, activation rapide, garantie et commande sur WhatsApp','en':'OSN+ subscription with Arabic and international films and series, fast activation, full-term guarantee and easy ordering on WhatsApp'}[lang]
+          for lang in YT: META[YT[lang]]={'ar':'اشتراك YouTube Premium في المغرب بلا بطاقة دولية: بلا إعلانات وتشغيل في الخلفية وتنزيل دون اتصال، مع ضمان وطلب عبر واتساب','fr':'YouTube Premium au Maroc sans carte internationale : sans publicités, lecture en arrière-plan et hors ligne, garantie et commande WhatsApp','en':'YouTube Premium without adverts, with background play and offline downloads, fast activation, full-term guarantee and WhatsApp ordering'}[lang]
+          META[cl]='اشتراك Claude Pro في المغرب بلا بطاقة دولية: مساعد ذكاء اصطناعي للكتابة والبرمجة وتحليل المستندات، مع ضمان وطلب عبر واتساب'
+          for p in sorted(list(edited)):
+              s=read(p); old=meta(s); lang='fr' if p.startswith('fr/') else 'en' if p.startswith('en/') else 'ar'
+              if 120<=len(old)<=160: R.append(f'meta_ok {p} len={len(old)}'); continue
+              if PRICE.search(old): R.append(f'meta_skip_price_freeze {p} len={len(old)}'); continue
+              if p in META: new=fit(META[p],lang)
+              else:
+                  title=re.search(r'<title>([^<]+)</title>',s); name=(title.group(1).split('—')[0].split('|')[0].strip() if title else 'Said Digital')
+                  name=re.sub(r'\d+','',name).strip()
+                  base={'ar':f'{name} في المغرب بلا بطاقة دولية: تفعيل سريع وضمان طوال مدة الاشتراك وطلب سهل عبر واتساب مع تأكيد قبل الدفع','fr':f'{name} au Maroc sans carte internationale : activation rapide, garantie pendant toute la durée et commande sur WhatsApp','en':f'{name} with fast activation, a full-term guarantee and easy ordering on WhatsApp with confirmation before any payment'}[lang]
+                  new=fit(base,lang)
+              assert not re.search(r'\d',new)
+              s2=re.sub(r'(<meta[^>]+name=["\']description["\'][^>]*content=["\'])[^"\']*',r'\g<1>'+new.replace('\\','\\\\'),s,count=1,flags=re.I)
+              if s2==s: s2=re.sub(r'(<meta[^>]+content=["\'])[^"\']*(["\'][^>]*name=["\']description)',r'\g<1>'+new+r'\g<2>',s,count=1,flags=re.I)
+              if s2!=s: write(p,s2); R.append(f'meta_fixed {p} before={len(old)} after={len(new)} new={new!r}')
+              else: R.append(f'meta_NOT_fixed {p} len={len(old)}')
+          # after counts
+          for lang in OSN:
+              a=editorial(lang); R.append(f'osn_editorial_after {lang} links={a[0]} pages={a[1]}')
+          for lang,p in OSN.items(): audit('OSN_AFTER_'+lang,p)
+          for lang,p in YT.items(): audit('YT_AFTER_'+lang,p)
+          # sitemap lastmod for edited only
+          sm=read('sitemap.xml')
+          for p in sorted(edited):
+              if p=='sitemap.xml': continue
+              url='https://saiddigital.dpdns.org/'+(p[:-len('index.html')] if p.endswith('index.html') else p)
+              pat=re.compile(r'(<loc>'+re.escape(url)+r'</loc>\s*<lastmod>)[^<]*(</lastmod>)')
+              if pat.search(sm): sm=pat.sub(r'\g<1>2026-12-28\g<2>',sm,count=1); R.append(f'lastmod_updated {url}')
+              else: R.append(f'lastmod_NOT_FOUND {url}')
+          open('sitemap.xml','w',encoding='utf-8').write(sm); edited.add('sitemap.xml')
+          sm1,loc1=sitemap(); pr1=prices()
+          R.append(f'sitemap_after={len(loc1)} identical_set={sorted(loc0)==sorted(loc1)}')
+          R.append(f'price_tokens_after={len(pr1)} unchanged={pr0==pr1} price_hash_after={hashlib.sha256(chr(10).join(pr1).encode()).hexdigest()}')
+          R.append('edited='+','.join(sorted(edited)))
+          assert len(loc1)==700 and sorted(loc0)==sorted(loc1)
+          assert pr0==pr1
+          open('seo-batch9-report-20261228.txt','w',encoding='utf-8').write('\n'.join(R)+'\n')
+          print('\n'.join(R))
+          PY
+      - name: Commit
+        run: |
+          git config user.name saiddigital
+          git config user.email saiddigital@users.noreply.github.com
+          git add -A
+          git diff --cached --quiet || git commit -m "seo batch9 OSN links Claude h2 YouTube guide"
+          git push
