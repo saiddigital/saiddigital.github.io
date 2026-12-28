@@ -1,0 +1,131 @@
+name: seo-batch15
+on:
+  workflow_dispatch:
+  push:
+    paths: ['.github/workflows/seo-batch15.yml']
+permissions:
+  contents: write
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Publish TOD Shahid fixes
+        run: |
+          python3 - <<'PY'
+          import os,re,html,hashlib,collections
+          files=[]
+          for r,d,fs in os.walk('.'):
+           if r.startswith('./.git'): continue
+           for f in fs:
+            if f.endswith('.html'): files.append(os.path.normpath(os.path.join(r,f)))
+          files=sorted(files)
+          C={p:open(p,encoding='utf-8',errors='ignore').read() for p in files}
+          def text(s):
+           s=re.sub(r'<script.*?</script>',' ',s,flags=re.S|re.I);s=re.sub(r'<style.*?</style>',' ',s,flags=re.S|re.I);s=re.sub(r'<[^>]+>',' ',s);return re.sub(r'\s+',' ',html.unescape(s)).strip()
+          def hrefs(s): return re.findall(r'href=["\']([^"\']+)["\']',s,re.I)
+          def lang(p): return 'fr' if p.startswith('fr/') else 'en' if p.startswith('en/') else 'ar'
+          def slug(p): return '/'+p.replace('index.html','')
+          targets={'ar':{'tod':'produits/tod-maroc/index.html','shahid':'produits/shahid-vip-maroc/index.html'},'fr':{'tod':'fr/produits/tod-maroc/index.html','shahid':'fr/produits/shahid-vip-maroc/index.html'},'en':{'tod':'en/products/tod-morocco/index.html','shahid':'en/products/shahid-vip-morocco/index.html'}}
+          trust={'ar':[('/contact/','اتصل بنا'),('/garantie/','الضمان'),('/comment-payer/','طرق الدفع')],'fr':[('/fr/contact/','contactez-nous'),('/fr/garantie/','garantie'),('/fr/comment-payer/','modes de paiement')],'en':[('/en/contact/','contact us'),('/en/guarantee/','guarantee'),('/en/how-to-pay/','payment methods')]}
+          intro={'ar':'قبل الطلب يمكنك مراجعة ','fr':'Avant de commander, vous pouvez consulter ','en':'Before ordering, you can review '}
+          def editorial(p,contents):
+           out=[]
+           for q,s in contents.items():
+            if q==p: continue
+            if lang(q)!=lang(p): continue
+            if '/blog/' not in '/'+q: continue
+            if any(slug(p) in h for h in hrefs(s)): out.append(q)
+           return sorted(out)
+          def prices(contents):
+           c=collections.Counter()
+           for s in contents.values(): c.update(re.findall(r'\d+(?:[.,]\d+)?\s*(?:MAD|DH|dirham)',s,re.I))
+           return c
+          homes=['index.html','ar/index.html','fr/index.html','en/index.html']
+          home_before={p:hashlib.sha256(open(p,'rb').read()).hexdigest() for p in homes if os.path.exists(p)}
+          sm_before=open('sitemap.xml',encoding='utf-8').read();urls_before=re.findall(r'<loc>([^<]+)</loc>',sm_before)
+          assert len(urls_before)==700, len(urls_before)
+          price_before=prices(C)
+          before={};words_before={}
+          for lg in targets:
+           for k,p in targets[lg].items():
+            assert p in C,p
+            before[p]=editorial(p,C);words_before[p]=len(text(C[p]).split())
+          edited=set()
+          def insert(p,block):
+           s=C[p]
+           if 'seo-batch-tod-shahid' in s and block.split('-->')[0] in s: return
+           for anchor in ['</main>','<footer','</body>']:
+            if anchor in s:
+             C[p]=s.replace(anchor,block+anchor,1);edited.add(p);return
+           raise AssertionError('no anchor '+p)
+          expansions={
+          'produits/tod-maroc/index.html':'<!-- seo-batch-tod-shahid-expansion --><section><h2>قبل اختيار اشتراك TOD في المغرب</h2><p>تختلف تجربة المشاهدة حسب الجهاز ونوع الباقة، فالعرض المخصص للهاتف لا يعطي دائما نفس الإمكانات على شاشة التلفاز، وقد تختلف جودة الصورة والصوت وطريقة تسجيل الدخول من جهاز إلى آخر. قبل الطلب حدد الجهاز الذي ستشاهد عليه فعلا في المنزل، واسأل هل يناسبه العرض المعروض أم أنك تحتاج إلى صيغة مخصصة للتلفاز، حتى لا تكتشف بعد التفعيل أن المشاهدة على شاشتك المفضلة غير متاحة.</p><p>توفر الخدمة والمحتوى مرتبط أيضا ببلد الاستعمال وحقوق البث، لذلك تحقق قبل الشراء أن الاستعمال سيكون داخل المغرب وأن العرض صالح لهذا البلد. السفر أو تغيير بلد الإقامة قد يغير القنوات والمباريات والبرامج المتاحة، وقد تتوقف بعض المحتويات عند الاستعمال خارج المنطقة المشمولة. توضيح بلد الاستعمال من البداية يساعد على اختيار الصيغة الصحيحة وتجنب سوء الفهم.</p><p>حقوق الرياضة المباشرة تتغير حسب البطولة والموسم والمنطقة، فوجود بطولة معينة في موسم سابق لا يعني بالضرورة أنها مشمولة في الموسم الحالي، كما قد تختلف القنوات الناقلة من بلد إلى آخر. إذا كان هدفك متابعة بطولة أو فريق بعينه، اذكر ذلك صراحة قبل الدفع واسأل عن التوفر الحالي، وراجع جدول المباريات المعلن، لأن الاعتماد على عنوان عام للخدمة وحده قد لا يكفي لاتخاذ القرار.</p></section>',
+          'produits/shahid-vip-maroc/index.html':'<!-- seo-batch-tod-shahid-expansion --><section><h2>قبل اختيار Shahid VIP في المغرب</h2><p>من المهم التمييز بين ملف شخصي داخل حساب مشترك وحساب كامل خاص بك، ففي الحالة الأولى تستعمل ملفا مخصصا لك داخل حساب يديره شخص آخر، بينما يمنحك الحساب الكامل تحكما أوسع في الإعدادات وبيانات الدخول وقائمة المشاهدة. قبل الطلب اسأل بوضوح عما ستستلمه بالضبط، وكيف سيكون تسجيل الدخول، وما حدود التحكم المتاحة لك، حتى تختار الصيغة التي تناسب استعمالك وتوقعاتك.</p><p>تختلف العروض أيضا حسب الجهاز، فبعض الصيغ مخصصة للهاتف فقط، بينما تسمح صيغ أخرى بالمشاهدة على التلفاز والحاسوب وأجهزة أخرى. فكر في الشاشة التي تستعملها فعلا في المنزل، وإذا كانت المشاهدة العائلية على التلفاز مهمة لك فتأكد أن العرض يشمل هذا الجهاز قبل الدفع، لأن صيغة الهاتف وحدها قد لا تلبي حاجتك رغم أنها تبدو مناسبة عند المقارنة السريعة.</p><p>النسخة المجانية المدعومة بالإعلانات تختلف عن VIP من حيث حجم المكتبة وتجربة المشاهدة، فقد يكون المحتوى المتاح مجانا محدودا ومتقطعا بالإعلانات، بينما يفتح الاشتراك المدفوع أعمالا أوسع ومشاهدة أكثر راحة حسب العرض. قارن بين ما تريد مشاهدته فعلا من مسلسلات وأفلام وبرامج عربية وبين ما تشمله كل صيغة، واسأل عن أي عمل محدد يهمك قبل إتمام الطلب.</p></section>'}
+          for p,block in expansions.items():
+           assert not re.search(r'\d',text(block)),p
+           if 'seo-batch-tod-shahid-expansion' not in C[p]: insert(p,block)
+          for lg in targets:
+           for k,p in targets[lg].items():
+            hs=hrefs(C[p]);missing=[(u,label) for u,label in trust[lg] if u not in hs]
+            if missing:
+             links='، '.join('<a href="%s">%s</a>'%(u,label) for u,label in missing) if lg=='ar' else ', '.join('<a href="%s">%s</a>'%(u,label) for u,label in missing)
+             block='<!-- seo-batch-tod-shahid-trust --><p>'+intro[lg]+links+'.</p>'
+             assert not re.search(r'\d',text(block))
+             if 'seo-batch-tod-shahid-trust' not in C[p]: insert(p,block)
+          donor_text={
+          'ar':['إذا كنت تقارن بين منصات المشاهدة في المغرب، فقد يهمك أيضا الاطلاع على {tod} لمحبي الرياضة المباشرة وعلى {shahid} للمسلسلات والأفلام العربية، ثم اختيار الصيغة التي تناسب جهازك وطريقة مشاهدتك.','إلى جانب الخيارات المذكورة في هذا الدليل، يمكنك مقارنة {tod} إذا كانت المباريات المباشرة أولويتك، و{shahid} إذا كنت تبحث أساسا عن المحتوى العربي، مع التحقق دائما من الجهاز وبلد الاستعمال قبل الطلب.','قبل اتخاذ القرار، قارن بين اهتمامك بالرياضة والمحتوى العربي: راجع {tod} للبث الرياضي المباشر و{shahid} للدراما والبرامج العربية، واختر ما يناسب شاشتك وعادات مشاهدتك في المنزل.'],
+          'fr':['Si vous comparez les plateformes de streaming au Maroc, regardez aussi {tod} pour le sport en direct et {shahid} pour les séries et films arabes, puis choisissez la formule adaptée à votre écran et à vos habitudes.','En plus des options présentées dans ce guide, comparez {tod} si les matchs en direct sont votre priorité et {shahid} si vous cherchez surtout du contenu arabe, en vérifiant toujours l appareil et le pays d utilisation avant de commander.','Avant de décider, distinguez sport et contenu arabe : consultez {tod} pour le direct sportif et {shahid} pour les séries et programmes arabes, puis retenez la formule qui convient à votre téléviseur ou à votre téléphone.'],
+          'en':['If you are comparing streaming platforms in Morocco, also look at {tod} for live sport and {shahid} for Arabic series and films, then choose the plan that suits your screen and viewing habits.','Alongside the options in this guide, compare {tod} if live matches are your priority and {shahid} if Arabic content matters most, always checking your device and country of use before ordering.','Before deciding, separate live sport from Arabic entertainment: review {tod} for live sports coverage and {shahid} for Arabic drama and programmes, then pick the format that fits your television or phone.']}
+          anchor_label={'ar':{'tod':'اشتراك TOD في المغرب','shahid':'اشتراك Shahid VIP في المغرب'},'fr':{'tod':'abonnement TOD au Maroc','shahid':'abonnement Shahid VIP au Maroc'},'en':{'tod':'TOD subscription in Morocco','shahid':'Shahid VIP subscription in Morocco'}}
+          preferred={'ar':['blog/meilleur-abonnement-streaming-maroc/index.html','blog/abonnement-streaming-maroc/index.html','blog/comparatif-plateformes-streaming-maroc/index.html','blog/prix-netflix-maroc/index.html','blog/abonnement-netflix-maroc/index.html','blog/netflix-pas-cher-maroc/index.html'],'fr':['fr/blog/meilleur-abonnement-streaming-maroc/index.html','fr/blog/abonnement-streaming-maroc/index.html','fr/blog/comparatif-plateformes-streaming-maroc/index.html','fr/blog/prix-netflix-maroc/index.html','fr/blog/abonnement-netflix-maroc/index.html','fr/blog/netflix-pas-cher-maroc/index.html'],'en':['en/blog/best-streaming-subscription-morocco/index.html','en/blog/streaming-subscription-morocco/index.html','en/blog/cheap-streaming-subscription-morocco/index.html','en/blog/cheap-netflix-morocco/index.html','en/blog/netflix-price-morocco/index.html','en/blog/best-netflix-plan-morocco/index.html']}
+          donors={}
+          for lg in targets:
+           cand=[p for p in preferred[lg] if p in C]
+           extra=sorted([p for p in C if lang(p)==lg and '/blog/' in '/'+p and re.search(r'streaming|netflix|disney|osn|prime-video|bein',p) and p not in cand])
+           cand=cand+extra
+           chosen=[]
+           for p in cand:
+            if len(chosen)>=3: break
+            if slug(targets[lg]['tod']) in C[p] and slug(targets[lg]['shahid']) in C[p]: continue
+            chosen.append(p)
+           assert len(chosen)==3,(lg,cand)
+           donors[lg]=chosen
+           for i,p in enumerate(chosen):
+            if 'seo-batch-tod-shahid-editorial' in C[p]: continue
+            tod='<a href="%s">%s</a>'%(slug(targets[lg]['tod']),anchor_label[lg]['tod'])
+            sh='<a href="%s">%s</a>'%(slug(targets[lg]['shahid']),anchor_label[lg]['shahid'])
+            para=donor_text[lg][i].replace('{tod}',tod).replace('{shahid}',sh)
+            block='<!-- seo-batch-tod-shahid-editorial --><p>'+para+'</p>'
+            assert not re.search(r'\d',text(block))
+            insert(p,block)
+          for p in edited: open(p,'w',encoding='utf-8').write(C[p])
+          sm=sm_before
+          for p in sorted(edited):
+           url='https://saiddigital.dpdns.org'+slug(p)
+           sm2=re.sub(r'(<loc>'+re.escape(url)+r'</loc>\s*<lastmod>)[^<]+',r'\g<1>2026-12-28',sm)
+           sm=sm2
+          urls_after=re.findall(r'<loc>([^<]+)</loc>',sm)
+          assert urls_after==urls_before and len(urls_after)==700
+          if sm!=sm_before: open('sitemap.xml','w',encoding='utf-8').write(sm)
+          assert prices(C)==price_before,'price tokens changed'
+          home_after={p:hashlib.sha256(open(p,'rb').read()).hexdigest() for p in home_before}
+          assert home_after==home_before,'homepage changed'
+          lines=['seo batch15 TOD Shahid report','sitemap_urls_before %d after %d identical_set %s'%(len(urls_before),len(urls_after),urls_before==urls_after),'price_tokens_unchanged %s total %d'%(prices(C)==price_before,sum(price_before.values())),'homepages_unchanged %s'% (home_after==home_before),'edited_pages '+repr(sorted(edited))]
+          for lg in targets:
+           lines.append('donors_%s %r'%(lg,donors[lg]))
+           for k,p in targets[lg].items():
+            after=editorial(p,C);hs=hrefs(C[p])
+            trust_ok=all(u in hs for u,label in trust[lg])
+            lines.append('%s editorial_before %d %r editorial_after %d %r words_before %d words_after %d contact_guarantee_payment %s'%(p,len(before[p]),before[p],len(after),after,words_before[p],len(text(C[p]).split()),trust_ok))
+            assert len(after)>=3 and trust_ok,p
+          open('seo-batch15-report.txt','w',encoding='utf-8').write('\n'.join(lines)+'\n')
+          print('\n'.join(lines))
+          PY
+      - name: Commit changes
+        run: |
+          git config user.name github-actions
+          git config user.email github-actions@github.com
+          git add -A
+          git diff --cached --quiet || git commit -m 'SEO batch15 TOD Shahid contact editorial links Arabic expansions'
+          git push
