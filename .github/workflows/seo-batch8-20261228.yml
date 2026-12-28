@@ -1,0 +1,51 @@
+name: seo-batch8-20261228
+on:
+  push:
+    paths: ['.github/workflows/seo-batch8-20261228.yml']
+permissions:
+  contents: write
+jobs:
+  batch:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: EN product trust links to EN
+        run: |
+          python3 - <<'PY'
+          import os,re,collections,hashlib
+          R=[]; edited=[]
+          def log(s=''):
+           R.append(str(s)); print(s)
+          files=[]
+          for dp,dn,fn in os.walk('.'):
+           dn[:]=[d for d in dn if d!='.git']
+           for f in fn:
+            if f.endswith('.html'): files.append(os.path.relpath(os.path.join(dp,f),'.'))
+          def read(f): return open(f,encoding='utf-8',errors='ignore').read()
+          price_re=re.compile(r'\d[\d\s.,]*\s*(?:MAD|DH|USD|EUR|GBP|\$|€|£)')
+          def prices():
+           c=collections.Counter()
+           for f in files:
+            for m in price_re.findall(read(f)): c[re.sub(r'\s+',' ',m.strip())]+=1
+           return c
+          targets=['en/products/capcut-pro/index.html','en/products/claude-pro/index.html','en/products/claude-max-5x/index.html','en/products/osn-plus/index.html']
+          p0=prices(); locs0=re.findall(r'<loc>([^<]+)</loc>',read('sitemap.xml'))
+          total=0
+          for f in targets:
+           h=read(f); orig=h
+           for old,new in [('href="/garantie/"','href="/en/guarantee/"'),('href="/faq/"','href="/en/faq/"'),("href='/garantie/'","href='/en/guarantee/'"),("href='/faq/'","href='/en/faq/'")]:
+            n=h.count(old); total+=n; h=h.replace(old,new)
+           log(f'{f} changed={h!=orig}')
+           if h!=orig: open(f,'w',encoding='utf-8').write(h); edited.append(f)
+          p1=prices(); locs1=re.findall(r'<loc>([^<]+)</loc>',read('sitemap.xml'))
+          log(f'retargeted={total} edited={edited} sitemap={len(locs1)} same={locs0==locs1} prices_same={p0==p1}')
+          assert len(locs1)==700 and locs0==locs1 and p0==p1
+          open('seo-batch8-20261228.txt','w',encoding='utf-8').write('\n'.join(R)+'\n')
+          PY
+      - name: Commit batch
+        run: |
+          git config user.name 'seo-batch'
+          git config user.email 'seo-batch@users.noreply.github.com'
+          git add -A
+          git commit -m 'SEO batch8 2026-12-28: EN product guarantee/FAQ links to EN' || echo 'nothing to commit'
+          git push
