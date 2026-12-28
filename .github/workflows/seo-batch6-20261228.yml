@@ -1,0 +1,83 @@
+name: seo-batch6-20261228
+on:
+  push:
+    paths: ['.github/workflows/seo-batch6-20261228.yml']
+permissions:
+  contents: write
+jobs:
+  batch:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Retarget remaining EN cheap blog links
+        run: |
+          python3 - <<'PY'
+          import os,re,collections,hashlib
+          R=[]; edited=set()
+          def log(s=''):
+           R.append(str(s)); print(s)
+          files=[]
+          for dp,dn,fn in os.walk('.'):
+           dn[:]=[d for d in dn if d!='.git']
+           for f in fn:
+            if f.endswith('.html'): files.append(os.path.relpath(os.path.join(dp,f),'.'))
+          files.sort()
+          def read(f): return open(f,encoding='utf-8',errors='ignore').read()
+          def hrefs(h): return re.findall(r'href=["\']([^"\']+)',h)
+          price_re=re.compile(r'\d[\d\s.,]*\s*(?:MAD|DH|USD|EUR|GBP|\$|€|£)')
+          def prices():
+           c=collections.Counter()
+           for f in files:
+            for m in price_re.findall(read(f)): c[re.sub(r'\s+',' ',m.strip())]+=1
+           return c
+          cheap=[f for f in files if f.startswith('en/') and 'cheap-' in f]
+          def trust():
+           c=collections.Counter()
+           for f in cheap:
+            for x in hrefs(read(f)):
+             if re.match(r'^/(garantie|faq|blog)(/|$)',x): c[x]+=1
+           return c
+          p0=prices(); t0=trust(); sm0=read('sitemap.xml'); locs0=re.findall(r'<loc>([^<]+)</loc>',sm0)
+          log(f'BEFORE cheap={len(cheap)} ar_trust={sum(t0.values())} {dict(t0)} sitemap={len(locs0)} price_hash={hashlib.sha256(repr(sorted(p0.items())).encode()).hexdigest()[:16]}')
+          log('en_blog_dirs='+repr(sorted(os.listdir('en/blog')) if os.path.isdir('en/blog') else []))
+          cand={
+          '/blog/':['en/blog/index.html'],
+          '/blog/abonnements-maroc/':['en/blog/subscriptions-morocco/index.html','en/blog/cheap-subscriptions-morocco/index.html'],
+          '/blog/abonnements-algerie/':['en/blog/subscriptions-algeria/index.html','en/blog/cheap-subscriptions-algeria/index.html'],
+          '/blog/abonnements-tunisie/':['en/blog/subscriptions-tunisia/index.html','en/blog/cheap-subscriptions-tunisia/index.html'],
+          '/blog/abonnements-egypte/':['en/blog/subscriptions-egypt/index.html','en/blog/cheap-subscriptions-egypt/index.html'],
+          '/blog/abonnements-golfe/':['en/blog/subscriptions-gulf/index.html','en/blog/subscriptions-gulf-countries/index.html','en/blog/cheap-subscriptions-gulf/index.html']}
+          mapping={}
+          for old,opts in cand.items():
+           for o in opts:
+            if os.path.exists(o):
+             mapping[old]='/'+o[:-10]; break
+           log(f'MAP {old} -> {mapping.get(old,"NONE left")}')
+          for f in cheap:
+           h=read(f); orig=h
+           for old,new in mapping.items():
+            h=h.replace('href="'+old+'"','href="'+new+'"').replace("href='"+old+"'","href='"+new+"'")
+           if h!=orig: open(f,'w',encoding='utf-8').write(h); edited.add(f)
+          t1=trust(); p1=prices()
+          log(f'AFTER ar_trust={sum(t1.values())} retargeted={sum(t0.values())-sum(t1.values())} left={dict(t1)} prices_same={p0==p1} edited_files={len(edited)}')
+          sm=read('sitemap.xml')
+          def upd(m):
+           block=m.group(0); loc=re.search(r'<loc>([^<]+)</loc>',block).group(1); path=re.sub(r'^https?://[^/]+','',loc)
+           for f in edited:
+            if path=='/'+f[:-10]:
+             return re.sub(r'<lastmod>[^<]*</lastmod>','<lastmod>2026-12-28</lastmod>',block) if '<lastmod>' in block else block.replace('</loc>','</loc><lastmod>2026-12-28</lastmod>')
+           return block
+          sm2=re.sub(r'(?s)<url>.*?</url>',upd,sm)
+          if sm2!=sm: open('sitemap.xml','w',encoding='utf-8').write(sm2); edited.add('sitemap.xml')
+          locs1=re.findall(r'<loc>([^<]+)</loc>',read('sitemap.xml'))
+          log(f'sitemap_after={len(locs1)} loc_set_same={set(locs0)==set(locs1)} edited={sorted(edited)}')
+          assert len(locs1)==700 and set(locs0)==set(locs1) and p0==p1
+          open('seo-batch6-20261228.txt','w',encoding='utf-8').write('\n'.join(R)+'\n')
+          PY
+      - name: Commit batch
+        run: |
+          git config user.name 'seo-batch'
+          git config user.email 'seo-batch@users.noreply.github.com'
+          git add -A
+          git commit -m 'SEO batch6 2026-12-28: EN cheap blog trust links to EN equivalents' || echo 'nothing to commit'
+          git push
