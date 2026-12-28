@@ -1,0 +1,30 @@
+name: seo-lovable-20261228f
+on: {push: {paths: ['.github/workflows/seo-lovable-20261228f.yml']}}
+permissions: {contents: write}
+jobs:
+  fix:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Fix FR meta apostrophe
+        run: |
+          python3 - <<'PY'
+          p='fr/produits/lovable-pro-maroc/index.html'
+          s=open(p,encoding='utf-8').read()
+          old="avec l'IA. Prix confirmé"
+          print('occurrences',s.count(old))
+          assert s.count(old)>=1
+          s=s.replace(old,'avec l’IA. Prix confirmé')
+          open(p,'w',encoding='utf-8').write(s)
+          meta='Abonnement Lovable Pro au Maroc : plateforme qui crée des sites et applications web avec l’IA. Prix confirmé selon le pays et le type de compte avant paiement.'
+          line=f'FR lovable meta fixed len={len(meta)} meta={meta}'
+          print(line)
+          open('seo-lovable-20261228.txt','a',encoding='utf-8').write(chr(10)+line)
+          PY
+      - name: Commit
+        run: |
+          git config user.name github-actions
+          git config user.email actions@github.com
+          git add -A
+          git commit -m 'Fix FR Lovable meta apostrophe 2026-12-28'
+          git push
