@@ -1,0 +1,27 @@
+SITEMAP after=700 lastmod_updated=['/fr/blog/abonnements-etudiants-maroc/', '/fr/blog/abonnements-freelances-maroc/', '/produits/coursera-maroc/', '/produits/edx-maroc/']
+PRICE unchanged=True
+INBOUND /produits/coursera-maroc/ =5 ['blog/abonnements-etudiants-maroc/index.html x1', 'blog/abonnements-freelances-maroc/index.html x1', 'blog/chatgpt-etudes-maroc/index.html x1', 'prix-abonnements-maroc/index.html x1', 'produits/edx-maroc/index.html x1']
+INBOUND /fr/produits/coursera-maroc/ =4 ['fr/blog/abonnements-etudiants-maroc/index.html x1', 'fr/blog/abonnements-freelances-maroc/index.html x1', 'fr/prix-abonnements-maroc/index.html x1', 'fr/produits/edx-maroc/index.html x1']
+INBOUND /en/products/coursera/ =2 ['en/prices/index.html x1', 'en/products/edx/index.html x1']
+INBOUND /produits/edx-maroc/ =5 ['blog/abonnements-etudiants-maroc/index.html x1', 'blog/abonnements-freelances-maroc/index.html x1', 'blog/chatgpt-etudes-maroc/index.html x1', 'prix-abonnements-maroc/index.html x1', 'produits/coursera-maroc/index.html x1']
+INBOUND /fr/produits/edx-maroc/ =4 ['fr/blog/abonnements-etudiants-maroc/index.html x1', 'fr/blog/abonnements-freelances-maroc/index.html x1', 'fr/prix-abonnements-maroc/index.html x1', 'fr/produits/coursera-maroc/index.html x1']
+INBOUND /en/products/edx/ =2 ['en/prices/index.html x1', 'en/products/coursera/index.html x1']
+INBOUND /produits/netflix-maroc/ =5 ['blog/ichtirak-netflix-maroc/index.html x1', 'blog/netflix-profil-pin-vs-compte-prive-maroc/index.html x1', 'produits/disney-plus-maroc/index.html x1', 'produits/prime-video-maroc/index.html x1', 'produits/shahid-vip-maroc/index.html x1']
+INBOUND /fr/produits/netflix-maroc/ =4 ['fr/blog/netflix-profil-pin-vs-compte-prive-maroc/index.html x1', 'fr/produits/disney-plus-maroc/index.html x1', 'fr/produits/prime-video-maroc/index.html x1', 'fr/produits/shahid-vip-maroc/index.html x1']
+INBOUND /en/products/netflix/ =5 ['en/blog/cheap-netflix/index.html x1', 'en/blog/netflix-profile-pin-vs-private-account/index.html x1', 'en/products/disney-plus/index.html x1', 'en/products/prime-video/index.html x1', 'en/products/shahid-vip/index.html x1']
+EDITED 4 ['fr/blog/abonnements-etudiants-maroc/index.html', 'fr/blog/abonnements-freelances-maroc/index.html', 'produits/coursera-maroc/index.html', 'produits/edx-maroc/index.html']
+EDU fr fr/blog/abonnements-etudiants-maroc/index.html
+EDU fr fr/blog/abonnements-freelances-maroc/index.html
+SOURCE GROUP MISSING fr ['fr/blog/abonnements-enseignants-maroc/index.html', 'fr/blog/chatgpt-etudes-maroc/index.html', 'fr/blog/canva-education-maroc/index.html']
+SOURCE GROUP MISSING en ['en/blog/student-teacher-subscriptions-morocco/index.html', 'en/blog/subscriptions-for-students-morocco/index.html']
+SOURCE GROUP MISSING en ['en/blog/subscription-for-freelancer-morocco/index.html', 'en/blog/freelancer-subscriptions-morocco/index.html']
+SOURCE GROUP MISSING en ['en/blog/subscription-for-school-morocco/index.html', 'en/blog/chatgpt-for-studies-morocco/index.html', 'en/blog/canva-education-morocco/index.html']
+PAYMENT CANDIDATES ['blog/capture-preuve-paiement-securite-maroc/index.html', 'blog/paiement-en-plusieurs-fois-maroc/index.html']
+PAYLINK produits/coursera-maroc/index.html -> /blog/paiement-en-plusieurs-fois-maroc/
+PAYLINK produits/edx-maroc/index.html -> /blog/paiement-en-plusieurs-fois-maroc/
+PAYLINK NO PAGE fr/produits/coursera-maroc/index.html
+PAYLINK NO PAGE fr/produits/edx-maroc/index.html
+PAYLINK NO PAGE en/products/coursera/index.html
+PAYLINK NO PAGE en/products/edx/index.html
+META coursera ar len=154
+EN NETFLIX section=True faq_h2=[]
