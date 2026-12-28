@@ -1,0 +1,117 @@
+name: seo-batch-20261228d
+on:
+  push:
+    paths: ['.github/workflows/seo-batch-20261228d.yml']
+permissions:
+  contents: write
+jobs:
+  fix:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Fix metas and wrong-language product links
+        run: |
+          python3 - <<'PY'
+          import os,re,html,collections
+          notes=[];edited=set()
+          def files():
+           out=[]
+           for r,d,fs in os.walk('.'):
+            if '/.git' in r: continue
+            for f in fs:
+             if f.endswith('.html'): out.append(os.path.join(r,f)[2:])
+           return sorted(out)
+          def read(p): return open(p,encoding='utf-8',errors='ignore').read() if os.path.exists(p) else ''
+          def save(p,s):
+           if read(p)!=s: open(p,'w',encoding='utf-8').write(s);edited.add(p)
+          def chrome(s):
+           s=re.sub(r'<head.*?</head>','',s,flags=re.S|re.I)
+           for tag in ['header','footer','nav','script','style']:
+            s=re.sub(r'<%s\b.*?</%s>'%(tag,tag),'',s,flags=re.S|re.I)
+           return s
+          def textof(s): return html.unescape(re.sub(r'\s+',' ',re.sub(r'<[^>]+>',' ',chrome(s)))).strip()
+          def meta(s):
+           m=re.search(r'<meta[^>]+name="description"[^>]+content="([^"]*)"',s) or re.search(r'<meta[^>]+content="([^"]*)"[^>]+name="description"',s)
+           return html.unescape(m.group(1)) if m else None
+          def prices():
+           c=collections.Counter()
+           for f in files():
+            for p in re.findall(r'\d+[\d.,]*\s*(?:MAD|USD|EUR|GBP|درهم|dh\b|\$|€|£)',textof(read(f))): c[p]+=1
+           return c
+          pb=prices()
+          lov='fr/produits/lovable-pro-maroc/index.html';s=read(lov);old=meta(s)
+          new='Abonnement Lovable Pro au Maroc : créez des sites et applications web avec l’IA à partir d’une simple description, prix confirmé avant paiement sur WhatsApp.'
+          assert 150<=len(new)<=160,len(new)
+          assert old and old in s
+          save(lov,s.replace(old,new))
+          notes.append('LOVABLE meta %d -> %d'%(len(old),len(new)))
+          notes.append('LOVABLE before=%s'%old)
+          notes.append('LOVABLE after=%s'%new)
+          notes.append('LOVABLE og_matches=%s'%(new in read(lov)))
+          for fp in ['produits/spotify-premium-maroc/index.html','produits/prime-video-maroc/index.html','produits/surfshark-maroc/index.html']:
+           s=read(fp);b=meta(s);s2=s.replace('خلاص بالدرهم بلا.','خلاص بالدرهم.')
+           save(fp,s2);a=meta(read(fp))
+           notes.append('META FIX %s %d -> %d changed=%s after=%s'%(fp,len(b or ''),len(a or ''),s!=s2,a))
+          cheap=[f for f in files() if re.match(r'en/blog/cheap-[^/]+/index\.html$',f)]
+          changed=0;occ=0
+          for fp in cheap:
+           s=read(fp);n=s.count('href="/produits/"')+s.count('href="https://saiddigital.dpdns.org/produits/"')
+           if n:
+            occ+=n;changed+=1
+            save(fp,s.replace('href="/produits/"','href="/en/products/"').replace('href="https://saiddigital.dpdns.org/produits/"','href="https://saiddigital.dpdns.org/en/products/"'))
+          notes.append('EN CHEAP files=%d changed=%d occurrences=%d remaining_produits_index=%d'%(len(cheap),changed,occ,sum(read(f).count('href="/produits/"') for f in cheap)))
+          notes.append('EN CHEAP changed_files=%s'%[f for f in cheap if f in edited])
+          fp='blog/compte-prive-vs-compte-partage-maroc/index.html';s=read(fp)
+          for a,b in [('href="/fr/produits/canva-pro-maroc/"','href="/produits/canva-pro-maroc/"'),('href="/fr/produits/chatgpt-plus-maroc/"','href="/produits/chatgpt-plus-maroc/"'),('href="/fr/produits/"','href="/produits/"')]:
+           notes.append('COMPTE retarget %s count=%d'%(a,s.count(a)));s=s.replace(a,b)
+          save(fp,s)
+          sm=read('sitemap.xml');updated=[]
+          for fp in sorted(edited):
+           url='/'+fp[:-len('index.html')]
+           sm2,n=re.subn(re.escape('https://saiddigital.dpdns.org'+url)+r'</loc>\s*<lastmod>[^<]+</lastmod>','https://saiddigital.dpdns.org'+url+'</loc><lastmod>2026-12-28</lastmod>',sm)
+           if n: sm=sm2;updated.append(url)
+          save('sitemap.xml',sm)
+          assert sm.count('<loc>')==700,sm.count('<loc>')
+          pa=prices();assert pb==pa,'price tokens changed'
+          urls=re.findall(r'<loc>https://saiddigital\.dpdns\.org(/[^<]*)</loc>',sm)
+          DANG={'de','à','et','ou','avec','sur','votre','le','la','les','des','du','au','aux','en','par','pour','qui','que','the','and','or','with','your','to','of','in','on','for','a','an','و','في','من','إلى','على','باش','ولا','ديال','مع','بلا'}
+          over=[];dang=[]
+          for u in urls:
+           fp=(u.strip('/')+'/index.html') if u.strip('/') else 'index.html'
+           m=meta(read(fp))
+           if m is None: continue
+           if len(m)>160: over.append((u,len(m)))
+           last=m.strip().rstrip('.!?…').split()[-1].strip('.,:;') if m.strip() else ''
+           if (m.strip() and m.strip()[-1] not in '.!?…»"\')') or last.lower() in DANG or re.search(r"\.'[A-Za-zÀ-ÿ]",m): dang.append((u,len(m),m))
+          def lang_of(p):
+           return 'fr' if p.startswith('/fr/') else 'en' if p.startswith('/en/') else 'ar'
+          def flang(f):
+           return 'fr' if f.startswith('fr/') else 'en' if f.startswith('en/') else 'ar'
+          LABEL=['en français','in english','بالفرنسية','بالدارجة','بالعربية','version française','english version']
+          wrong=[];labelled=[]
+          for f in files():
+           for href,anchor in re.findall(r'<a[^>]+href="([^"]+)"[^>]*>(.*?)</a>',chrome(read(f)),re.S):
+            h=href.replace('https://saiddigital.dpdns.org','')
+            if not re.match(r'^/(fr/|en/)?(produits|products)/',h): continue
+            if lang_of(h)==flang(f): continue
+            a=re.sub(r'\s+',' ',html.unescape(re.sub(r'<[^>]+>',' ',anchor))).strip()
+            rec='%s (%s) -> %s anchor=%r'%(f,flang(f),h,a[:80])
+            (labelled if any(x in a.lower() for x in LABEL) else wrong).append(rec)
+          out=['SITEMAP after=%d lastmod_updated=%d %s'%(sm.count('<loc>'),len(updated),updated),'PRICE unchanged=%s %s'%(pb==pa,dict(pa.most_common())),'META after over160=%d %s dangling=%d %s'%(len(over),over,len(dang),dang),'PRODUCT WRONG-LANG body after unlabelled=%d labelled=%d'%(len(wrong),len(labelled))]
+          out+=['REMAINING '+w for w in wrong]
+          out+=['LABELLED '+w for w in labelled]
+          for fp in ['en/products/netflix/index.html','en/products/coursera/index.html','en/products/edx/index.html']:
+           bh=re.findall(r'href="([^"]+)"',chrome(read(fp)))
+           out.append('EN GUARANTEE body %s guarantee=%s faq=%s'%(fp,'/en/guarantee/' in bh,'/en/faq/' in bh))
+          out.append('EDITED %d %s'%(len(edited),sorted(edited)))
+          out+=notes
+          open('seo-batch-20261228d.txt','w',encoding='utf-8').write('\n'.join(out))
+          print('\n'.join(out))
+          PY
+      - name: Commit batch
+        run: |
+          git config user.name github-actions
+          git config user.email actions@github.com
+          git add -A
+          git commit -m 'SEO batch 2: Lovable meta, dangling metas, wrong-language product links' || echo nothing
+          git push
