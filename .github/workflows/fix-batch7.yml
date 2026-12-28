@@ -1,0 +1,110 @@
+name: fix-batch7
+"on":
+  push:
+    branches: [main]
+    paths: ['.github/workflows/fix-batch7.yml']
+permissions:
+  contents: write
+jobs:
+  fix:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Fix titles and validate
+        run: |
+          python3 - <<'PY'
+          import glob,re,html,os,sys
+          SUF=' | Said Digital'
+          DANG={'if','in','and','or','for','to','the','a','de','du','des','et','ou','pour','في','و','أو','على','من','إلى','إلا'}
+          FIXES={
+           'en/blog/losing-conversations-designs-subscription/index.html': ("Will I lose my conversations and designs if | Said Digital", "Will I lose my chats and designs if it ends? | Said Digital"),
+           'en/blog/subscription-landscaping-gardening-company/index.html': ("Subscriptions for landscaping and gardening company in", "Subscriptions for landscaping companies | Said Digital"),
+           'en/blog/subscription-activated-wrong-email/index.html': ("Activated on the wrong email? What happens and what to do", "Activated on the wrong email? What to do | Said Digital"),
+           'fr/blog/abonnement-architecture-decoration-maroc/index.html': ("Abonnements pour studio d'architecture et | Said Digital", "Abonnements pour studio d'architecture au Maroc | Said Digital"),
+           'fr/blog/abonnement-entreprise-desinsectisation-maroc/index.html': ("Abonnements pour entreprise de | Said Digital", "Abonnements désinsectisation au Maroc | Said Digital"),
+           'fr/blog/abonnement-magasin-electronique-informatique-maroc/index.html': ("Abonnements pour magasin d'électronique et | Said Digital", "Abonnements magasin d'électronique au Maroc | Said Digital"),
+          }
+          def esc(t): return t.replace('&','&amp;').replace('<','&lt;').replace('>','&gt;').replace('"','&quot;')
+          def title_of(s):
+              m=re.search(r'<title[^>]*>(.*?)</title>',s,re.I|re.S)
+              return ' '.join(html.unescape(m.group(1)).split()) if m else None
+          def set_meta(s,attr,key,new):
+              pat=re.compile(r'(<meta[^>]+'+attr+r'=["\']'+re.escape(key)+r'["\'][^>]*?content=["\'])([^"\']*)(["\'])',re.I)
+              s2,n=pat.subn(lambda m:m.group(1)+esc(new)+m.group(3),s,count=1)
+              if n: return s2,n
+              pat2=re.compile(r'(<meta[^>]+content=["\'])([^"\']*)(["\'][^>]*?'+attr+r'=["\']'+re.escape(key)+r'["\'])',re.I)
+              return pat2.subn(lambda m:m.group(1)+esc(new)+m.group(3),s,count=1)
+          report=[]
+          for path,(old,new) in FIXES.items():
+              assert len(new)<=60,(path,len(new))
+              s=open(path,encoding='utf-8').read()
+              cur=title_of(s)
+              assert cur==old,(path,cur,old)
+              nums_before=re.findall(r'\d+(?:[.,]\d+)?',s)
+              s2,n=re.subn(r'(<title[^>]*>).*?(</title>)',lambda m:m.group(1)+esc(new)+m.group(2),s,count=1,flags=re.I|re.S)
+              assert n==1,path
+              s2,og_n=set_meta(s2,'property','og:title',new)
+              s2,tw_n=set_meta(s2,'name','twitter:title',new)
+              assert title_of(s2)==new,path
+              assert re.findall(r'\d+(?:[.,]\d+)?',s2)==nums_before,('numbers changed',path)
+              open(path,'w',encoding='utf-8').write(s2)
+              report.append(f'{path} | og_synced={og_n} twitter_synced={tw_n} numbers_unchanged=True | old({len(old)})={old!r} -> new({len(new)})={new!r}')
+          # sitemap lastmod only on edited URLs
+          sm=open('sitemap.xml',encoding='utf-8').read()
+          edited={'https://saiddigital.dpdns.org/'+p.removesuffix('index.html') for p in FIXES}
+          def lm_map(x):
+              d={}
+              for b in re.findall(r'<url>.*?</url>',x,re.S):
+                  loc=re.search(r'<loc>(.*?)</loc>',b).group(1).strip()
+                  m=re.search(r'<lastmod>(.*?)</lastmod>',b)
+                  d[loc]=m.group(1).strip() if m else None
+              return d
+          before=lm_map(sm)
+          assert len(before)==700,len(before)
+          def fix_block(m):
+              b=m.group(0)
+              loc=re.search(r'<loc>(.*?)</loc>',b).group(1).strip()
+              if loc not in edited: return b
+              if '<lastmod>' in b:
+                  return re.sub(r'<lastmod>.*?</lastmod>','<lastmod>2026-12-28</lastmod>',b,count=1)
+              return b.replace('</loc>','</loc><lastmod>2026-12-28</lastmod>',1)
+          sm2=re.sub(r'<url>.*?</url>',fix_block,sm,flags=re.S)
+          after=lm_map(sm2)
+          assert len(after)==700
+          assert all(after[u]=='2026-12-28' for u in edited),[u for u in edited if after.get(u)!='2026-12-28']
+          changed=[u for u in before if before[u]!=after[u]]
+          assert set(changed)<=edited,changed
+          open('sitemap.xml','w',encoding='utf-8').write(sm2)
+          # rescan all titles
+          files=sorted(glob.glob('**/*.html',recursive=True)); checked=dang=miss=over=0; noindex=[]
+          for f in files:
+              s=open(f,encoding='utf-8',errors='ignore').read()
+              if re.search(r'<meta[^>]+name=["\']robots["\'][^>]*noindex',s,re.I) or re.search(r'<meta[^>]+noindex[^>]*name=["\']robots',s,re.I): noindex.append(f)
+              t=title_of(s)
+              if t is None: continue
+              checked+=1
+              core=t[:-len(SUF)].rstrip() if t.endswith(SUF) else t
+              words=core.rstrip(' ?!.…:;،').split()
+              last=words[-1].strip('.,:;?!()[]"\'«»').lower() if words else ''
+              if last in DANG: dang+=1; print('STILL DANGLING',f,t)
+              if not t.endswith(SUF): miss+=1
+              if len(t)>60: over+=1; print('STILL OVER60',f,t)
+          assert dang==0 and over==0,(dang,over)
+          stub='fr/blog/compte-prive-ou-compte-partage-maroc/index.html'
+          assert os.path.exists(stub) and stub in noindex
+          assert not any('compte-prive-ou-compte-partage-maroc' in u for u in after)
+          report.append(f'before: titles_checked=703 dangling=5 missing_suffix_raw=140 over60=0')
+          report.append(f'after: html_files={len(files)} titles_checked={checked} dangling={dang} missing_suffix_raw={miss} over60={over}')
+          report.append(f'sitemap_urls={len(after)} lastmod_changed={sorted(changed)}')
+          report.append(f'noindex_files={noindex} stub_in_sitemap=False')
+          open('fix-batch7.txt','w',encoding='utf-8').write('\n'.join(report)+'\n')
+          print('\n'.join(report))
+          PY
+      - name: Commit fixes
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git rm -q .github/workflows/fix-batch7.yml fix-batch7-scan.txt
+          git add en/blog/losing-conversations-designs-subscription/index.html en/blog/subscription-landscaping-gardening-company/index.html en/blog/subscription-activated-wrong-email/index.html fr/blog/abonnement-architecture-decoration-maroc/index.html fr/blog/abonnement-entreprise-desinsectisation-maroc/index.html fr/blog/abonnement-magasin-electronique-informatique-maroc/index.html sitemap.xml fix-batch7.txt
+          git commit -m "Fix truncated blog titles (batch 7)"
+          git push
