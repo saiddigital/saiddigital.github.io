@@ -1,0 +1,675 @@
+html_files=704
+sitemap_loc=700 sitemap_lastmod_20261228=696
+price_tokens_total=4968 distinct=14 hash=66beeaf10a1bebf7
+price_counter=[('120 DH', 181), ('120 MAD', 1689), ('15 9 USD', 2), ('15 EUR', 15), ('15 GBP', 10), ('15 USD', 638), ('20 USD', 7), ('20DH', 4), ('20MAD', 2), ('30 DH', 146), ('30 MAD', 1683), ('9 EUR', 15), ('9 GBP', 8), ('9 USD', 568)]
+TARGET_PATHS_BEGIN
+blog/capcut-pro-compte-vs-votre-compte-maroc/index.html
+blog/capcut-pro-gratuit-maroc/index.html
+blog/capcut-pro-montage-maroc/index.html
+blog/chatgpt-claude-pack-maroc/index.html
+blog/claude-gratuit-maroc/index.html
+blog/claude-travail-maroc/index.html
+blog/claude-vs-chatgpt-maroc/index.html
+en/blog/capcut-pro-account-vs-your-account/index.html
+en/blog/cheap-capcut-pro-morocco/index.html
+en/blog/cheap-capcut-pro/index.html
+en/blog/cheap-claude-morocco/index.html
+en/blog/cheap-claude/index.html
+en/products/capcut-pro/index.html
+en/products/claude-max-5x/index.html
+en/products/claude-pro/index.html
+en/products/osn-plus/index.html
+fr/blog/capcut-pro-compte-vs-votre-compte-maroc/index.html
+fr/produits/capcut-pro-maroc/index.html
+fr/produits/claude-max-5x-maroc/index.html
+fr/produits/claude-pro-maroc/index.html
+fr/produits/osn-plus-maroc/index.html
+produits/capcut-pro-maroc/index.html
+produits/claude-max-5x-maroc/index.html
+produits/claude-pro-maroc/index.html
+produits/osn-plus-maroc/index.html
+TARGET_PATHS_END
+
+== blog/capcut-pro-compte-vs-votre-compte-maroc/index.html lang=root words=452 bytes=9347
+meta_len=122 meta='الفرق بين CapCut Pro بحساب جاهز والتفعيل على حسابك في المغرب: المشاريع، التحكم، الأجهزة، وشنو كيتأكد في واتساب قبل الخلاص.'
+whatsapp=4 guarantee_links=['/garantie/'] faq=True
+prices=[] h2=['شكون يناسبك؟', 'قبل ما تخلص، تأكد في واتساب من هاد النقاط', 'أسئلة كتتعاود', 'مقارنات أخرى كتهم الزبناء']
+has_main_close=False disclaimer_words=False
+body_tail=الي المدة، ولا ختار التفعيل على حسابك إلا كانت مشاريعك مهمة. واش نقدر نبدل كلمة سر الحساب الجاهز باش يولي ديالي؟ لا، إلا تقال ليك العكس في واتساب قبل الخلاص. تبديل إيميل ولا كلمة سر حساب جاهز يقدر يوقف الوصول. واش خاصني بطاقة دولية؟ لا. الخلاص في المغرب بالدرهم: تحويل بنكي (CIH، Attijariwafa، Banque Populaire، Barid Bank، BMCE) ولا Cash Plus ولا Wafacash. الثمن والنوع والمدة كيتأكدو في واتساب قبل الخلاص. شوف صفحة CapCut Pro في المغرب · كيفاش تخلص بلا بطاقة دولية · الضمان مقارنات أخرى كتهم الزبناء بروفايل Netflix بـ PIN ولا حساب خاص؟ شنو الفرق · Spotify Premium مشترك ولا حساب خاص بيك؟ شنو الفرق
+inbound_same_lang_all=3 editorial=3 editorial_from=['blog/index.html', 'blog/netflix-profil-pin-vs-compte-prive-maroc/index.html', 'blog/spotify-partage-vs-compte-maroc/index.html']
+
+== blog/capcut-pro-gratuit-maroc/index.html lang=root words=405 bytes=8879
+meta_len=133 meta='واش CapCut Pro مجاني في المغرب؟ الطريقة الرسمية المجانية أو التجربة، الحدود، وتحذير من الحسابات المسروقة، مع عرض Said Digital الصريح.'
+whatsapp=3 guarantee_links=['/garantie/'] faq=True
+prices=[] h2=['شنو المجاني الرسمي؟', 'فين كيوقف المجاني؟', 'تحذير قبل ما تقلب على الفابور', 'إلا بغيتي المدفوع بلا بطاقة دولية', 'أسئلة شائعة', 'شوف حتى']
+has_main_close=False disclaimer_words=False
+body_tail=في واتساب +212726634456 أسئلة شائعة واش CapCut Pro مجاني بالصح؟ CapCut عندو أدوات مونتاج مجانية قوية. التجربة الرسمية ديال Pro كتكون عادة 7 أيام للمستخدمين الجدد المؤهلين في بلدان مدعومة، وكتطلب وسيلة دفع وكتتجدد إلا ما لغيتيهاش. إمتى خاصني نخلص على CapCut Pro؟ غير ملي الحدود ديال المجاني كتولي تعطلك بانتظام. إلا كان الاستعمال قليل، المجاني كافي. كيفاش نطلب عند Said Digital؟ صيفط سمية الاشتراك والمدة في واتساب +212726634456، وغادي يتأكد ليك الثمن والتوفر ونوع الحساب قبل الخلاص. شوف حتى المدونة · Cheap subscriptions · ChatGPT Plus · Canva Pro · CapCut Pro · كيفاش تخلص · الضمان · الأسئلة الشائعة
+inbound_same_lang_all=2 editorial=2 editorial_from=['blog/index.html', 'produits/capcut-pro-maroc/index.html']
+
+== blog/capcut-pro-montage-maroc/index.html lang=root words=163 bytes=6798
+meta_len=95 meta='المجاني قوي للمونتاج الأساسي. Pro كيبان في القوالب والتأثيرات وأدوات الذكاء الاصطناعي والتصدير.'
+whatsapp=3 guarantee_links=['/garantie/'] faq=True
+prices=[] h2=['قبل ما تخلص', 'الطلب', 'أسئلة شائعة', 'شوف حتى']
+has_main_close=False disclaimer_words=False
+body_tail=من كيتأكدو في واتساب. الطلب الطلب في واتساب +212726634456: الثمن والتوفر ونوع الحساب كيتأكدو قبل الخلاص. في المغرب الخلاص بالدرهم بتحويل بنكي أو Cash Plus أو Wafacash، بلا بطاقة دولية وبلا تجديد تلقائي. شوف كيفاش تخلص و الضمان . ChatGPT Plus 120 درهم/شهر · Canva Pro 30 درهم/عام الثمن والتوفر ونوع الحساب كيتأكدو في واتساب قبل الخلاص، بلا التزام. طلب في واتساب +212726634456 أسئلة شائعة شنو المؤكد؟ ChatGPT Plus 120 درهم/شهر وCanva Pro 30 درهم/عام. كيفاش نطلب؟ واتساب +212726634456. شوف حتى المدونة · Cheap subscriptions · ChatGPT Plus · Canva Pro · CapCut Pro · كيفاش تخلص · الضمان · الأسئلة الشائعة
+inbound_same_lang_all=2 editorial=2 editorial_from=['blog/index.html', 'produits/capcut-pro-maroc/index.html']
+
+== blog/chatgpt-claude-pack-maroc/index.html lang=root words=176 bytes=6898
+meta_len=108 meta='بزاف ديال الناس يكفيهم واحد. بجوج كيستاهلو غير إلا خدمتك كتقسم بين الكتابة الطويلة والاستعمال اليومي الواسع.'
+whatsapp=3 guarantee_links=['/garantie/'] faq=True
+prices=[] h2=['الجواب العملي', 'الطلب', 'أسئلة شائعة', 'شوف حتى']
+has_main_close=False disclaimer_words=False
+body_tail=باقة منشور حتى يتأكد. الطلب الطلب في واتساب +212726634456: الثمن والتوفر ونوع الحساب كيتأكدو قبل الخلاص. في المغرب الخلاص بالدرهم بتحويل بنكي أو Cash Plus أو Wafacash، بلا بطاقة دولية وبلا تجديد تلقائي. شوف كيفاش تخلص و الضمان . ChatGPT Plus 120 درهم/شهر · Canva Pro 30 درهم/عام الثمن والتوفر ونوع الحساب كيتأكدو في واتساب قبل الخلاص، بلا التزام. طلب في واتساب +212726634456 أسئلة شائعة شنو المؤكد؟ ChatGPT Plus 120 درهم/شهر وCanva Pro 30 درهم/عام. كيفاش نطلب؟ واتساب +212726634456. شوف حتى المدونة · Cheap subscriptions · ChatGPT Plus · Canva Pro · CapCut Pro · كيفاش تخلص · الضمان · الأسئلة الشائعة
+inbound_same_lang_all=2 editorial=2 editorial_from=['blog/index.html', 'produits/chatgpt-plus-maroc/index.html']
+
+== blog/claude-gratuit-maroc/index.html lang=root words=384 bytes=8667
+meta_len=129 meta='واش Claude مجاني في المغرب؟ الطريقة الرسمية المجانية أو التجربة، الحدود، وتحذير من الحسابات المسروقة، مع عرض Said Digital الصريح.'
+whatsapp=3 guarantee_links=['/garantie/'] faq=True
+prices=[] h2=['شنو المجاني الرسمي؟', 'فين كيوقف المجاني؟', 'تحذير قبل ما تقلب على الفابور', 'إلا بغيتي المدفوع بلا بطاقة دولية', 'أسئلة شائعة', 'شوف حتى']
+has_main_close=False disclaimer_words=False
+body_tail=كيتأكدو في واتساب قبل الخلاص، بلا التزام. طلب في واتساب +212726634456 أسئلة شائعة واش Claude مجاني بالصح؟ Claude عندو خطة مجانية رسمية للمحادثة والبحث والملفات والمشاريع بحدود. Pro مدفوع، وما كايناش طريقة قانونية تخلي Pro دائم فابور. إمتى خاصني نخلص على Claude؟ غير ملي الحدود ديال المجاني كتولي تعطلك بانتظام. إلا كان الاستعمال قليل، المجاني كافي. كيفاش نطلب عند Said Digital؟ صيفط سمية الاشتراك والمدة في واتساب +212726634456، وغادي يتأكد ليك الثمن والتوفر ونوع الحساب قبل الخلاص. شوف حتى المدونة · Cheap subscriptions · ChatGPT Plus · Canva Pro · CapCut Pro · كيفاش تخلص · الضمان · الأسئلة الشائعة
+inbound_same_lang_all=2 editorial=2 editorial_from=['blog/index.html', 'produits/claude-pro-maroc/index.html']
+
+== blog/claude-travail-maroc/index.html lang=root words=164 bytes=6749
+meta_len=89 meta='Claude قوي في الكتابة الطويلة وتحليل الملفات، والمجاني ديالو محدود كل 5 ساعات وكل سيمانة.'
+whatsapp=3 guarantee_links=['/garantie/'] faq=True
+prices=[] h2=['إمتى المدفوع؟', 'الطلب', 'أسئلة شائعة', 'شوف حتى']
+has_main_close=False disclaimer_words=False
+body_tail=الخاص بـ120 درهم/شهر. الطلب الطلب في واتساب +212726634456: الثمن والتوفر ونوع الحساب كيتأكدو قبل الخلاص. في المغرب الخلاص بالدرهم بتحويل بنكي أو Cash Plus أو Wafacash، بلا بطاقة دولية وبلا تجديد تلقائي. شوف كيفاش تخلص و الضمان . ChatGPT Plus 120 درهم/شهر · Canva Pro 30 درهم/عام الثمن والتوفر ونوع الحساب كيتأكدو في واتساب قبل الخلاص، بلا التزام. طلب في واتساب +212726634456 أسئلة شائعة شنو المؤكد؟ ChatGPT Plus 120 درهم/شهر وCanva Pro 30 درهم/عام. كيفاش نطلب؟ واتساب +212726634456. شوف حتى المدونة · Cheap subscriptions · ChatGPT Plus · Canva Pro · CapCut Pro · كيفاش تخلص · الضمان · الأسئلة الشائعة
+inbound_same_lang_all=2 editorial=2 editorial_from=['blog/index.html', 'produits/chatgpt-plus-maroc/index.html']
+
+== blog/claude-vs-chatgpt-maroc/index.html lang=root words=243 bytes=7398
+meta_len=122 meta='مقارنة Claude وChatGPT للدراسة والخدمة: المجاني، الحدود، الكتابة والبرمجة، وثمن ChatGPT Plus الخاص 120 درهم/شهر في المغرب.'
+whatsapp=3 guarantee_links=['/garantie/'] faq=True
+prices=[] h2=['إمتى Claude يناسبك؟', 'إمتى ChatGPT يناسبك؟', 'الخلاصة العملية', 'أسئلة شائعة', 'شوف حتى']
+has_main_close=False disclaimer_words=False
+body_tail=اب كيتأكدو في واتساب قبل الخلاص، بلا التزام. طلب في واتساب +212726634456 أسئلة شائعة شكون أحسن؟ حسب الخدمة: جرب المجاني ديال بجوج وقارن فين كتوقف. شحال ChatGPT Plus؟ 120 درهم/شهر حساب خاص جاهز. شوف حتى المدونة · Cheap subscriptions · ChatGPT Plus · Canva Pro · CapCut Pro · كيفاش تخلص · الضمان · الأسئلة الشائعة ومن الخيارات اللي كتجاوب بالمصادر، شوف Perplexity Pro في المغرب ؛ الثمن والمدة ونوع الحساب كيتأكدو فواتساب قبل الخلاص. وإلا كان الهدف ديالك تبني موقع ولا تطبيق ويب بالذكاء الاصطناعي بلا ما تبدا من الصفر في الكود، شوف Lovable Pro في المغرب — الثمن كيتأكد حسب البلد ونوع الحساب قبل أي خلاص.
+inbound_same_lang_all=3 editorial=3 editorial_from=['blog/index.html', 'produits/claude-pro-maroc/index.html', 'produits/perplexity-pro-maroc/index.html']
+
+== en/blog/capcut-pro-account-vs-your-account/index.html lang=en words=542 bytes=9628
+meta_len=155 meta='CapCut Pro ready account or activation on your own account: projects, control, devices, and what is confirmed on WhatsApp before payment. Price by country.'
+whatsapp=4 guarantee_links=['/en/guarantee/'] faq=True
+prices=['120 MAD', '30 MAD', '15 USD', '9 USD'] h2=['Which one suits you?', 'Before you pay, confirm these points on WhatsApp', 'Common questions', 'Other comparisons buyers ask about']
+has_main_close=False disclaimer_words=False
+body_tail=ount's password to make it mine? No, unless you are told otherwise on WhatsApp before payment. Changing a ready account's email or password can cut access. How do I pay? In Morocco: bank transfer (CIH, Attijariwafa, Banque Populaire, Barid Bank, BMCE), Cash Plus or Wafacash, in dirhams with no international card. Outside Morocco, payment is confirmed on WhatsApp before you pay. See the CapCut Pro page · how to pay · guarantee Other comparisons buyers ask about Netflix PIN profile vs private account — what is the difference? · Spotify Premium shared vs your own account — what is the difference?
+inbound_same_lang_all=3 editorial=3 editorial_from=['en/blog/index.html', 'en/blog/netflix-profile-pin-vs-private-account/index.html', 'en/blog/spotify-shared-vs-own-account/index.html']
+
+== en/blog/cheap-capcut-pro-morocco/index.html lang=en words=418 bytes=9110
+meta_len=144 meta='Looking for cheap CapCut Pro in Morocco? Official free option, limits, shared-account warnings, and Said Digital&#x27;s clear offer on WhatsApp.'
+whatsapp=3 guarantee_links=['/garantie/'] faq=True
+prices=[] h2=['Start with the official free option', 'Why some cheap offers are risky', 'Said Digital offer', 'FAQ', 'See also']
+has_main_close=False disclaimer_words=False
+body_tail= tools. An official Pro trial, usually 7 days, may be available to eligible new users in supported regions and normally requires a payment method. Is Said Digital the cheapest CapCut Pro seller? We do not claim to be the cheapest in Morocco or the world without proof. We state the account type and confirmed price clearly before payment. How do I order? Message WhatsApp +212726634456 with the subscription name and duration. Price, availability and account type are confirmed before you pay. See also Blog · Cheap subscriptions · ChatGPT Plus · Canva Pro · CapCut Pro · How to pay · Guarantee · FAQ
+inbound_same_lang_all=2 editorial=2 editorial_from=['en/blog/cheap-subscriptions-morocco/index.html', 'en/blog/index.html']
+
+== en/blog/cheap-capcut-pro/index.html lang=en words=444 bytes=9502
+meta_len=142 meta='Cheap CapCut Pro without scams: official free tier or trial, limits, shared-account risks, and how to ask Said Digital for your country price.'
+whatsapp=3 guarantee_links=['/en/guarantee/'] faq=True
+prices=['120 MAD', '30 MAD', '15 USD', '9 USD'] h2=['The official free route', "What 'cheap' can hide", 'Buying through Said Digital from your country', 'Full developed-country price list', 'FAQ', 'See also', 'Useful links']
+has_main_close=False disclaimer_words=False
+body_tail=il or ready account, exact duration, and what happens if the subscription stops. See also Blog · Cheap subscriptions · ChatGPT Plus · Canva Pro · CapCut Pro · How to pay · Guarantee · FAQ Confirmed prices: in Morocco, ChatGPT Plus is a private, ready account (not shared) at 120 MAD/month and Canva Pro is 30 MAD/year on your own email. In developed countries, ChatGPT Plus is 15 USD/EUR/GBP/month and Canva Pro is 9 USD/EUR/GBP/year; payment outside Morocco is confirmed on WhatsApp before payment. Useful links CapCut Pro in Morocco ChatGPT Plus in Morocco Canva Pro in Morocco Prices Guarantee FAQ
+inbound_same_lang_all=6 editorial=6 editorial_from=['en/blog/cheap-capcut-pro-morocco/index.html', 'en/blog/cheap-subscriptions-morocco/index.html', 'en/blog/cheap-subscriptions/index.html', 'en/blog/index.html', 'en/index.html', 'en/products/capcut-pro/index.html']
+
+== en/blog/cheap-claude-morocco/index.html lang=en words=409 bytes=8962
+meta_len=140 meta='Looking for cheap Claude in Morocco? Official free option, limits, shared-account warnings, and Said Digital&#x27;s clear offer on WhatsApp.'
+whatsapp=3 guarantee_links=['/garantie/'] faq=True
+prices=[] h2=['Start with the official free option', 'Why some cheap offers are risky', 'Said Digital offer', 'FAQ', 'See also']
+has_main_close=False disclaimer_words=False
+body_tail=get Claude? Claude has an official free plan for chat, search, files and projects with limits. Pro is paid; there is no legitimate permanent free Pro. Is Said Digital the cheapest Claude seller? We do not claim to be the cheapest in Morocco or the world without proof. We state the account type and confirmed price clearly before payment. How do I order? Message WhatsApp +212726634456 with the subscription name and duration. Price, availability and account type are confirmed before you pay. See also Blog · Cheap subscriptions · ChatGPT Plus · Canva Pro · CapCut Pro · How to pay · Guarantee · FAQ
+inbound_same_lang_all=2 editorial=2 editorial_from=['en/blog/cheap-subscriptions-morocco/index.html', 'en/blog/index.html']
+
+== en/blog/cheap-claude/index.html lang=en words=423 bytes=9100
+meta_len=138 meta='Cheap Claude without scams: official free tier or trial, limits, shared-account risks, and how to ask Said Digital for your country price.'
+whatsapp=3 guarantee_links=['/garantie/'] faq=True
+prices=[] h2=['The official free route', "What 'cheap' can hide", 'Buying through Said Digital from your country', 'Full developed-country price list', 'FAQ', 'See also']
+has_main_close=False disclaimer_words=False
+body_tail=eloped countries FAQ Can I get Claude free? Claude has an official free plan for chat, search, files and projects with limits. Pro is paid; there is no legitimate permanent free Pro. Do you sell outside Morocco? Ask on WhatsApp +212726634456 with your country. Availability, price in your currency and payment method are confirmed before any payment. What should I check before paying? Private or shared, your email or ready account, exact duration, and what happens if the subscription stops. See also Blog · Cheap subscriptions · ChatGPT Plus · Canva Pro · CapCut Pro · How to pay · Guarantee · FAQ
+inbound_same_lang_all=6 editorial=6 editorial_from=['en/blog/cheap-claude-morocco/index.html', 'en/blog/cheap-subscriptions-morocco/index.html', 'en/blog/cheap-subscriptions/index.html', 'en/blog/index.html', 'en/index.html', 'en/products/claude-pro/index.html']
+
+== en/products/capcut-pro/index.html lang=en words=259 bytes=7001
+meta_len=157 meta='CapCut Pro subscription for video editing and reels. Price depends on your country, duration and account type, confirmed on WhatsApp before payment; Morocco.'
+whatsapp=2 guarantee_links=['/en/guarantee/'] faq=True
+prices=['9 USD', '30 MAD'] h2=['Confirmed before you pay', 'Free CapCut or Pro?', 'FAQ']
+has_main_close=False disclaimer_words=True
+body_tail=o on your own email — 9 USD/EUR/GBP per year in developed countries, 30 MAD/year in Morocco for thumbnails and covers. FAQ Why is no price shown here? Because it depends on duration, account type, availability and your country. Outside Morocco, availability and the payment method are confirmed on WhatsApp first; international cards and PayPal are not promised. Is this an official CapCut licence? No. Said Digital is an independent shop, not an official distributor. You buy the subscription of the type described before payment, with the guarantee. See also: all products · prices by country · FAQ
+inbound_same_lang_all=21 editorial=21 editorial_from=['en/blog/capcut-pro-account-vs-your-account/index.html', 'en/blog/cheap-canva-pro-morocco/index.html', 'en/blog/cheap-canva-pro/index.html', 'en/blog/cheap-capcut-pro-morocco/index.html', 'en/blog/cheap-capcut-pro/index.html', 'en/blog/cheap-chatgpt-plus-morocco/index.html', 'en/blog/cheap-chatgpt-plus/index.html', 'en/blog/cheap-claude-morocco/index.html', 'en/blog/cheap-claude/index.html', 'en/blog/cheap-gemini-morocco/index.html', 'en/blog/cheap-gemini/index.html', 'en/blog/cheap-netflix-morocco/index.html', 'en/blog/cheap-netflix/index.html', 'en/blog/cheap-spotify-premium-morocco/index.html', 'en/blog/cheap-spotify-premium/index.html', 'en/blog/cheap-subscriptions-morocco/index.html', 'en/blog/cheap-subscriptions/index.html', 'en/blog/cheap-youtube-premium-morocco/index.html', 'en/blog/cheap-youtube-premium/index.html', 'en/blog/subscriptions-international/index.html', 'en/products/index.html']
+
+== en/products/claude-max-5x/index.html lang=en words=523 bytes=8309
+meta_len=159 meta='Claude Max 5x subscription: much higher usage limits than Claude Pro, for daily coding, writing and long research. Price by country and account type confirmed.'
+whatsapp=3 guarantee_links=['/en/guarantee/'] faq=True
+prices=['120 MAD', '30 MAD', '15 USD', '9 USD', '15 USD', '120 MAD', '9 USD', '30 MAD'] h2=['Confirmed before you pay', 'Why the account type matters', 'Free or paid?', 'How do I pay?', 'Want a confirmed price right now?', 'Common questions']
+has_main_close=False disclaimer_words=True
+body_tail=u pay; international cards and PayPal are not promised. (This product's price is confirmed on WhatsApp before you pay.) Common questions Is the price shown here? No, because it depends on your country, the duration, the account type and availability. It is confirmed on WhatsApp before payment, with no obligation if it does not suit you. Is this an official Claude Max 5x sale? No. Said Digital is an independent shop, not an official distributor. You buy the subscription in the exact form described before payment, with guarantee. See also: all subscriptions · prices by country · how to pay · FAQ
+inbound_same_lang_all=1 editorial=1 editorial_from=['en/products/index.html']
+
+== en/products/claude-pro/index.html lang=en words=339 bytes=7785
+meta_len=160 meta='Claude Pro subscription for long writing, document analysis and coding. Price depends on your country and is confirmed on WhatsApp before payment; Morocco pays.'
+whatsapp=2 guarantee_links=['/en/guarantee/'] faq=True
+prices=['15 USD', '120 MAD', '15 USD', '120 MAD', '9 USD', '30 MAD'] h2=['Confirmed before you pay', 'Claude or ChatGPT Plus?', 'Want a confirmed price right now?', 'FAQ']
+has_main_close=False disclaimer_words=True
+body_tail=price is confirmed on WhatsApp before you pay.) FAQ Why is no price shown here? Because it depends on duration, account type, availability and your country. It is confirmed on WhatsApp before payment. Outside Morocco, availability and the payment method are also confirmed first; international cards and PayPal are not promised. Is this an official Anthropic licence? No. Said Digital is an independent shop, not an official distributor. You buy the subscription of the type described before payment, with the guarantee. See also: all products · prices by country · developed-country price list · FAQ
+inbound_same_lang_all=2 editorial=2 editorial_from=['en/products/index.html', 'en/products/perplexity-pro/index.html']
+
+== en/products/osn-plus/index.html lang=en words=465 bytes=8017
+meta_len=159 meta='OSN+ subscription: international and Arabic series and films, including HBO content, on TV and mobile. Price by country and account type confirmed on WhatsApp.'
+whatsapp=3 guarantee_links=['/en/guarantee/'] faq=True
+prices=['120 MAD', '30 MAD', '15 USD', '9 USD', '15 USD', '120 MAD', '9 USD', '30 MAD'] h2=['Confirmed before you pay', 'Why the account type matters', 'Free or paid?', 'How do I pay?', 'Want a confirmed price right now?', 'Common questions']
+has_main_close=False disclaimer_words=True
+body_tail=before you pay; international cards and PayPal are not promised. (This product's price is confirmed on WhatsApp before you pay.) Common questions Is the price shown here? No, because it depends on your country, the duration, the account type and availability. It is confirmed on WhatsApp before payment, with no obligation if it does not suit you. Is this an official OSN+ sale? No. Said Digital is an independent shop, not an official distributor. You buy the subscription in the exact form described before payment, with guarantee. See also: all subscriptions · prices by country · how to pay · FAQ
+inbound_same_lang_all=1 editorial=1 editorial_from=['en/products/index.html']
+
+== fr/blog/capcut-pro-compte-vs-votre-compte-maroc/index.html lang=fr words=550 bytes=9773
+meta_len=149 meta='CapCut Pro en compte prêt ou activation sur votre compte au Maroc : projets, contrôle, appareils, et ce qui est confirmé sur WhatsApp avant paiement.'
+whatsapp=4 guarantee_links=['/fr/garantie/'] faq=True
+prices=['120 MAD', '30 MAD'] h2=['Lequel vous convient ?', 'Avant de payer, confirmez ces points sur WhatsApp', 'Questions fréquentes', 'Autres comparaisons utiles']
+has_main_close=False disclaimer_words=False
+body_tail=Non, sauf si on vous dit le contraire sur WhatsApp avant le paiement. Changer l'e-mail ou le mot de passe d'un compte prêt peut couper l'accès. Faut-il une carte internationale ? Non. Paiement au Maroc en dirhams : virement bancaire (CIH, Attijariwafa, Banque Populaire, Barid Bank, BMCE), Cash Plus ou Wafacash. Prix, type et durée confirmés sur WhatsApp avant le paiement. Voir la page CapCut Pro au Maroc · comment payer sans carte internationale · garantie Autres comparaisons utiles Profil Netflix PIN ou compte privé ? La différence · Spotify Premium partagé ou compte personnel ? La différence
+inbound_same_lang_all=3 editorial=3 editorial_from=['fr/blog/index.html', 'fr/blog/netflix-profil-pin-vs-compte-prive-maroc/index.html', 'fr/blog/spotify-partage-vs-compte-maroc/index.html']
+
+== fr/produits/capcut-pro-maroc/index.html lang=fr words=749 bytes=13538
+meta_len=139 meta='CapCut Pro au Maroc pour le montage et les Reels, paiement en dirhams sans carte internationale. Prix confirmé sur WhatsApp avant paiement.'
+whatsapp=4 guarantee_links=['/fr/garantie/'] faq=True
+prices=['120 MAD', '30 MAD', '120 DH', '30 DH'] h2=["CapCut Pro, c'est quoi et qu'est-ce que vous recevez ?", 'Pourquoi commander chez Said Digital ?', 'Comment commander ?', 'Garantie et remboursement', 'Vous voulez un prix confirmé tout de suite ?', 'Questions fréquentes', 'Voir aussi']
+has_main_close=False disclaimer_words=True
+body_tail=e débloque des outils, modèles et effets supplémentaires. Les détails exacts sont confirmés sur WhatsApp avant le paiement, car CapCut modifie souvent la version gratuite. Said Digital est-il un distributeur officiel de CapCut ? Non. Said Digital est une boutique marocaine indépendante, pas un distributeur officiel de CapCut. CapCut est une marque de son propriétaire. Voir aussi ChatGPT Plus au Maroc — compte privé prêt à 120 DH/mois , Canva Pro au Maroc — 30 DH/an sur votre e-mail , prix des abonnements au Maroc , ou tous les abonnements Said Digital . · FAQ Abonnements IA au Maroc en dirhams
+inbound_same_lang_all=19 editorial=19 editorial_from=['fr/blog/abonnement-pas-cher-maroc/index.html', 'fr/blog/abonnement-pas-cher/index.html', 'fr/blog/abonnements-boutiques-vente-en-ligne-maroc/index.html', 'fr/blog/abonnements-createur-contenu-maroc/index.html', 'fr/blog/abonnements-europe-francophone/index.html', 'fr/blog/abonnements-freelances-maroc/index.html', 'fr/blog/acheter-chatgpt-plus-maroc/index.html', 'fr/blog/acheter-chatgpt-plus/index.html', 'fr/blog/canva-pro-pas-cher-maroc/index.html', 'fr/blog/capcut-pro-compte-vs-votre-compte-maroc/index.html', 'fr/blog/chatgpt-plus-pas-cher-maroc/index.html', 'fr/blog/compte-prive-chatgpt-plus/index.html', 'fr/blog/prix-canva-pro-maroc/index.html', 'fr/blog/prix-chatgpt-plus-maroc/index.html', 'fr/blog/prix-netflix-maroc/index.html', 'fr/faq/index.html', 'fr/index.html', 'fr/prix-abonnements-maroc/index.html', 'fr/produits/index.html']
+
+== fr/produits/claude-max-5x-maroc/index.html lang=fr words=492 bytes=8471
+meta_len=76 meta='Abonnement Claude Max 5x au Maroc (prix Claude Max 5x Maroc) : des limites d'
+whatsapp=3 guarantee_links=['/fr/garantie/'] faq=True
+prices=['120 MAD', '30 MAD'] h2=['Ce qui est confirmé avant le paiement', 'Pourquoi le type de compte compte', 'Gratuit ou payant ?', 'Comment payer au Maroc ?', 'Vous voulez un prix confirmé tout de suite ?', 'Questions fréquentes']
+has_main_close=False disclaimer_words=True
+body_tail=ent.) Questions fréquentes Le prix est-il affiché ici ? Non, car il dépend de la durée, du type de compte et de la disponibilité. Il est confirmé sur WhatsApp avant le paiement, sans engagement si cela ne vous convient pas. Faut-il une carte internationale ? Non. Paiement en dirhams : virement bancaire, Cash Plus ou Wafacash. Est-ce une vente officielle de Claude Max 5x ? Non. Said Digital est une boutique indépendante, pas un distributeur officiel. Vous achetez l'abonnement au type décrit avant le paiement, avec garantie. Voir aussi : tous les abonnements · prix au Maroc · comment payer · FAQ
+inbound_same_lang_all=1 editorial=1 editorial_from=['fr/produits/index.html']
+
+== fr/produits/claude-pro-maroc/index.html lang=fr words=351 bytes=7831
+meta_len=61 meta='Abonnement Claude Pro au Maroc (prix Claude Pro Maroc) pour l'
+whatsapp=3 guarantee_links=['/fr/garantie/'] faq=True
+prices=['120 DH', '120 MAD', '30 MAD'] h2=['Ce qui est confirmé avant le paiement', 'Comment payer au Maroc ?', 'Claude ou ChatGPT Plus ?', 'Vous voulez un prix confirmé tout de suite ?', 'Questions fréquentes']
+has_main_close=False disclaimer_words=True
+body_tail=nt le paiement.) Questions fréquentes Le prix est-il affiché ici ? Non, car il dépend de la durée, du type de compte et de la disponibilité. Il est confirmé sur WhatsApp avant le paiement, sans engagement si cela ne vous convient pas. Faut-il une carte internationale ? Non. Paiement en dirhams : virement bancaire, Cash Plus ou Wafacash. Est-ce une licence officielle Anthropic ? Non. Said Digital est une boutique indépendante, pas un distributeur officiel. Vous achetez l'abonnement du type décrit avant le paiement, avec la garantie. Voir aussi : abonnements IA au Maroc · tous les produits · FAQ
+inbound_same_lang_all=1 editorial=1 editorial_from=['fr/produits/index.html']
+
+== fr/produits/osn-plus-maroc/index.html lang=fr words=418 bytes=8031
+meta_len=157 meta='Abonnement OSN+ au Maroc (prix OSN+ Maroc) : séries et films internationaux et arabes, dont du contenu HBO, sur TV et mobile. Paiement en dirhams sans carte.'
+whatsapp=3 guarantee_links=['/fr/garantie/'] faq=True
+prices=['120 MAD', '30 MAD'] h2=['Ce qui est confirmé avant le paiement', 'Pourquoi le type de compte compte', 'Gratuit ou payant ?', 'Comment payer au Maroc ?', 'Vous voulez un prix confirmé tout de suite ?', 'Questions fréquentes']
+has_main_close=False disclaimer_words=True
+body_tail= le paiement.) Questions fréquentes Le prix est-il affiché ici ? Non, car il dépend de la durée, du type de compte et de la disponibilité. Il est confirmé sur WhatsApp avant le paiement, sans engagement si cela ne vous convient pas. Faut-il une carte internationale ? Non. Paiement en dirhams : virement bancaire, Cash Plus ou Wafacash. Est-ce une vente officielle de OSN+ ? Non. Said Digital est une boutique indépendante, pas un distributeur officiel. Vous achetez l'abonnement au type décrit avant le paiement, avec garantie. Voir aussi : tous les abonnements · prix au Maroc · comment payer · FAQ
+inbound_same_lang_all=1 editorial=1 editorial_from=['fr/produits/index.html']
+
+== produits/capcut-pro-maroc/index.html lang=root words=604 bytes=12124
+meta_len=154 meta='اشتراك CapCut Pro في المغرب (CapCut Pro Maroc prix) للمونتاج والريلز، خلاص بالدرهم بلا بطاقة دولية. الثمن والمدة كيتأكدو في واتساب قبل الخلاص، بلا التزام.'
+whatsapp=4 guarantee_links=['/garantie/'] faq=True
+prices=[] h2=['شنو هو CapCut Pro وشنو كتاخد؟', 'علاش تطلب من Said Digital؟', 'كيفاش تطلب؟', 'الضمان والاسترجاع', 'بغيتي ثمن مؤكد دابا؟', 'أسئلة كيسولوها المغاربة', 'شوف حتى هادو']
+has_main_close=False disclaimer_words=True
+body_tail=حسب نسخة دجنبر 2026، النسخة المدفوعة كتفتح أدوات وقوالب ومؤثرات إضافية. التفاصيل بالضبط كيتأكدو في واتساب قبل الخلاص حيت CapCut كيبدل النسخة المجانية بزاف. واش Said Digital موزع رسمي ديال CapCut؟ لا. Said Digital متجر مغربي مستقل، ماشي تابع لـCapCut ولا موزع رسمي ديالها. CapCut علامة ديال صاحبها. شوف حتى هادو ChatGPT Plus في المغرب — حساب خاص جاهز بـ120 درهم/شهر ، Canva Pro في المغرب — عام كامل بـ30 درهم على إيميلك ، أثمنة الاشتراكات في المغرب ، ولا كل الاشتراكات في Said Digital . CapCut Pro مجاناً في المغرب — الحقيقة الكاملة · CapCut Pro للمونتاج في المغرب — دليل عملي شوف حتى: الأسئلة الشائعة
+inbound_same_lang_all=65 editorial=64 editorial_from=['blog/abonnement-sarrete-que-faire-maroc/index.html', 'blog/abonnements-algerie/index.html', 'blog/abonnements-boutiques-vente-en-ligne-maroc/index.html', 'blog/abonnements-createur-contenu-maroc/index.html', 'blog/abonnements-digitaux-agadir/index.html', 'blog/abonnements-digitaux-casablanca/index.html', 'blog/abonnements-digitaux-maroc/index.html', 'blog/abonnements-digitaux-marrakech/index.html', 'blog/abonnements-digitaux-rabat/index.html', 'blog/abonnements-digitaux-tanger/index.html', 'blog/abonnements-digitaux/index.html', 'blog/abonnements-egypte/index.html', 'blog/abonnements-enseignants-maroc/index.html', 'blog/abonnements-freelances-maroc/index.html', 'blog/abonnements-golfe/index.html', 'blog/abonnements-maroc/index.html', 'blog/abonnements-tunisie/index.html', 'blog/acheter-canva-pro-maroc/index.html', 'blog/activer-canva-pro-email-maroc/index.html', 'blog/alternatives-canva-pro/index.html', 'blog/alternatives-chatgpt-gratuit/index.html', 'blog/canva-pro-design-maroc/index.html', 'blog/canva-pro-gratuit-maroc/index.html', 'blog/capcut-pro-compte-vs-votre-compte-maroc/index.html', 'blog/capcut-pro-gratuit-maroc/index.html', 'blog/capcut-pro-montage-maroc/index.html', 'blog/chatgpt-claude-pack-maroc/index.html', 'blog/chatgpt-etudes-maroc/index.html', 'blog/chatgpt-kiwqef-f-nass-maroc/index.html', 'blog/chatgpt-plus-gratuit-maroc/index.html', 'blog/claude-gratuit-maroc/index.html', 'blog/claude-travail-maroc/index.html', 'blog/claude-vs-chatgpt-maroc/index.html', 'blog/commander-whatsapp-maroc/index.html', 'blog/comparatif-prix-abonnements-maroc/index.html', 'blog/compte-chatgpt-plus-prive-maroc/index.html', 'blog/compte-prive-abonnement-maroc/index.html', 'blog/delai-activation-abonnement-maroc/index.html', 'blog/garantie-abonnements-maroc/index.html', 'blog/gemini-gratuit-maroc/index.html', 'blog/hisab-canva-pro-maroc/index.html', 'blog/hisab-canva-pro/index.html', 'blog/ichtirak-chatgpt-maroc/index.html', 'blog/ichtirak-chatgpt-plus/index.html', 'blog/ichtirak-netflix-maroc/index.html', 'blog/limites-chatgpt-gratuit-maroc/index.html', 'blog/meilleurs-outils-ia-maroc/index.html', 'blog/netflix-gratuit-maroc/index.html', 'blog/offres-abonnements-maroc/index.html', 'blog/outils-createur-contenu-maroc/index.html', 'blog/packs-ia-maroc/index.html', 'blog/payer-abonnement-cash-plus-maroc/index.html', 'blog/payer-abonnement-cih-maroc/index.html', 'blog/payer-abonnement-virement-maroc/index.html', 'blog/payer-abonnement-wafacash-maroc/index.html', 'blog/payer-cash-plus-abonnement-maroc/index.html', 'blog/remboursement-abonnements-maroc/index.html', 'blog/said-digital-mowthouq/index.html', 'blog/spotify-premium-gratuit-maroc/index.html', 'blog/tafil-youtube-premium-maroc/index.html', 'blog/youtube-premium-gratuit-maroc/index.html', 'faq/index.html', 'prix-abonnements-maroc/index.html', 'produits/index.html']
+
+== produits/claude-max-5x-maroc/index.html lang=root words=410 bytes=7806
+meta_len=160 meta='اشتراك Claude Max 5x في المغرب (Claude Max 5x Maroc prix): حدود استعمال أكبر بزاف من Claude Pro، للبرمجة والكتابة والبحث الطويل كل نهار. خلاص بالدرهم بلا بطاقة.'
+whatsapp=3 guarantee_links=['/garantie/'] faq=True
+prices=[] h2=['شنو غادي يتأكد ليك قبل الخلاص؟', 'علاش نوع الحساب مهم؟', 'المجاني ولا المدفوع؟', 'كيفاش تخلص في المغرب؟', 'بغيتي ثمن مؤكد دابا؟', 'أسئلة كتتعاود']
+has_main_close=False disclaimer_words=True
+body_tail=ابا؟ ChatGPT Plus: حساب خاص بيك، ماشي مشترك، 120 درهم فالشهر Canva Pro: على إيميلك، 30 درهم للعام كامل (ثمن هاد المنتوج كيتأكد فواتساب قبل ما تخلص.) أسئلة كتتعاود واش الثمن معلن هنا؟ لا، حيت الثمن كيتبدل على حساب المدة ونوع الحساب والتوفر. كيتأكد ليك في واتساب قبل الخلاص، وإلا ما عجبكش ما كاين حتى التزام. واش خاصني بطاقة دولية؟ لا. الخلاص بالدرهم: تحويل بنكي، Cash Plus ولا Wafacash. واش هادا بيع رسمي من Claude Max 5x؟ لا. Said Digital متجر مستقل، ماشي موزع رسمي. اللي كتشريه هو الاشتراك بنوعو الموصوف قبل الخلاص مع الضمان. شوف حتى: كل الاشتراكات · الأثمنة في المغرب · كيفاش تخلص · الأسئلة الشائعة
+inbound_same_lang_all=1 editorial=1 editorial_from=['produits/index.html']
+
+== produits/claude-pro-maroc/index.html lang=root words=302 bytes=7608
+meta_len=156 meta='اشتراك Claude Pro في المغرب (Claude Pro Maroc prix) للكتابة والتحليل والبرمجة، خلاص بالدرهم بلا بطاقة دولية. الثمن ونوع الحساب كيتأكدو في واتساب قبل الخلاص.'
+whatsapp=3 guarantee_links=['/garantie/'] faq=True
+prices=[] h2=['شنو غادي يتأكد ليك قبل الخلاص؟', 'كيفاش تخلص في المغرب؟', 'Claude ولا ChatGPT Plus؟', 'بغيتي ثمن مؤكد دابا؟', 'أسئلة كتتعاود']
+has_main_close=False disclaimer_words=True
+body_tail= درهم فالشهر Canva Pro: على إيميلك، 30 درهم للعام كامل (ثمن هاد المنتوج كيتأكد فواتساب قبل ما تخلص.) أسئلة كتتعاود واش الثمن معلن هنا؟ لا، حيت الثمن كيتبدل على حساب المدة ونوع الحساب والتوفر. كيتأكد ليك في واتساب قبل الخلاص، وإلا ما عجبكش ما كاين حتى التزام. واش خاصني بطاقة دولية؟ لا. الخلاص بالدرهم: تحويل بنكي، Cash Plus ولا Wafacash. واش هادا ترخيص رسمي من Anthropic؟ لا. Said Digital متجر مستقل، ماشي موزع رسمي. اللي كتشريه هو الاشتراك بنوعو الموصوف قبل الخلاص مع الضمان. شوف حتى: اشتراكات الذكاء الاصطناعي في المغرب · Claude مجاناً في المغرب: شنو الفرق مع Pro؟ · كل الاشتراكات · الأسئلة الشائعة
+inbound_same_lang_all=1 editorial=1 editorial_from=['produits/index.html']
+
+== produits/osn-plus-maroc/index.html lang=root words=351 bytes=7425
+meta_len=153 meta='اشتراك OSN+ في المغرب (OSN+ Maroc prix): مسلسلات وأفلام عالمية وعربية، ومنها محتوى HBO، على التلفزة والهاتف. خلاص بالدرهم بلا بطاقة دولية، والنوع والثمن.'
+whatsapp=3 guarantee_links=['/garantie/'] faq=True
+prices=[] h2=['شنو غادي يتأكد ليك قبل الخلاص؟', 'علاش نوع الحساب مهم؟', 'المجاني ولا المدفوع؟', 'كيفاش تخلص في المغرب؟', 'بغيتي ثمن مؤكد دابا؟', 'أسئلة كتتعاود']
+has_main_close=False disclaimer_words=True
+body_tail=من مؤكد دابا؟ ChatGPT Plus: حساب خاص بيك، ماشي مشترك، 120 درهم فالشهر Canva Pro: على إيميلك، 30 درهم للعام كامل (ثمن هاد المنتوج كيتأكد فواتساب قبل ما تخلص.) أسئلة كتتعاود واش الثمن معلن هنا؟ لا، حيت الثمن كيتبدل على حساب المدة ونوع الحساب والتوفر. كيتأكد ليك في واتساب قبل الخلاص، وإلا ما عجبكش ما كاين حتى التزام. واش خاصني بطاقة دولية؟ لا. الخلاص بالدرهم: تحويل بنكي، Cash Plus ولا Wafacash. واش هادا بيع رسمي من OSN+؟ لا. Said Digital متجر مستقل، ماشي موزع رسمي. اللي كتشريه هو الاشتراك بنوعو الموصوف قبل الخلاص مع الضمان. شوف حتى: كل الاشتراكات · الأثمنة في المغرب · كيفاش تخلص · الأسئلة الشائعة
+inbound_same_lang_all=1 editorial=1 editorial_from=['produits/index.html']
+
+EN_CHEAP files=18
+en_cheap_to_ar_trust_total=0 distinct=0
+EN trust candidates:
+  en/blog/buy-in-one-country-use-in-another/index.html
+  en/blog/buy-without-sharing-password/index.html
+  en/blog/buying-subscription-during-sale-promo/index.html
+  en/blog/cancel-order-before-activation/index.html
+  en/blog/cancel-refund-after-activation/index.html
+  en/blog/canva-pro-own-email-vs-team-invite/index.html
+  en/blog/capcut-pro-account-vs-your-account/index.html
+  en/blog/change-email-after-activation/index.html
+  en/blog/change-email-phone-on-account/index.html
+  en/blog/changing-phone-keeping-subscription/index.html
+  en/blog/chatgpt-canva-subscription-renewal/index.html
+  en/blog/chatgpt-plus-private-vs-shared-account/index.html
+  en/blog/cheap-canva-pro-morocco/index.html
+  en/blog/cheap-canva-pro/index.html
+  en/blog/cheap-capcut-pro-morocco/index.html
+  en/blog/cheap-capcut-pro/index.html
+  en/blog/cheap-chatgpt-plus-morocco/index.html
+  en/blog/cheap-chatgpt-plus/index.html
+  en/blog/cheap-claude-morocco/index.html
+  en/blog/cheap-claude/index.html
+  en/blog/cheap-gemini-morocco/index.html
+  en/blog/cheap-gemini/index.html
+  en/blog/cheap-netflix-morocco/index.html
+  en/blog/cheap-netflix/index.html
+  en/blog/cheap-spotify-premium-morocco/index.html
+  en/blog/cheap-spotify-premium/index.html
+  en/blog/cheap-subscriptions-morocco/index.html
+  en/blog/cheap-subscriptions/index.html
+  en/blog/cheap-youtube-premium-morocco/index.html
+  en/blog/cheap-youtube-premium/index.html
+  en/blog/company-team-subscriptions/index.html
+  en/blog/family-plan-verification-subscription/index.html
+  en/blog/forgot-password-locked-out-subscription/index.html
+  en/blog/gift-a-subscription/index.html
+  en/blog/gift-subscription-chosen-date/index.html
+  en/blog/how-to-order-said-digital/index.html
+  en/blog/index.html
+  en/blog/invoice-receipt-for-subscription/index.html
+  en/blog/losing-conversations-designs-subscription/index.html
+  en/blog/moroccan-card-declined-online-subscription/index.html
+  en/blog/netflix-profile-pin-vs-private-account/index.html
+  en/blog/one-month-only-pause-subscription/index.html
+  en/blog/paid-but-subscription-not-activated/index.html
+  en/blog/paid-wrong-amount-overpaid-underpaid/index.html
+  en/blog/paid-wrong-beneficiary-subscription/index.html
+  en/blog/pause-subscription-holiday/index.html
+  en/blog/pay-from-someone-elses-account/index.html
+  en/blog/pay-in-installments/index.html
+  en/blog/payment-proof-screenshot-safety/index.html
+  en/blog/phone-lost-stolen-subscription/index.html
+  en/blog/price-change-at-renewal/index.html
+  en/blog/renew-subscription-before-it-ends/index.html
+  en/blog/spotify-shared-vs-own-account/index.html
+  en/blog/student-teacher-subscription/index.html
+  en/blog/subscription-accounting-office/index.html
+  en/blog/subscription-activated-wrong-email/index.html
+  en/blog/subscription-air-conditioning-company/index.html
+  en/blog/subscription-aluminium-glazing-workshop/index.html
+  en/blog/subscription-appliance-shop/index.html
+  en/blog/subscription-architect-design-office/index.html
+  en/blog/subscription-architecture-interior-design/index.html
+  en/blog/subscription-auto-parts-shop/index.html
+  en/blog/subscription-bailiff-office/index.html
+  en/blog/subscription-bakery/index.html
+  en/blog/subscription-bank-branch/index.html
+  en/blog/subscription-bedding-shop/index.html
+  en/blog/subscription-bookshop-stationery/index.html
+  en/blog/subscription-building-material-shop/index.html
+  en/blog/subscription-building-painting-company/index.html
+  en/blog/subscription-butcher/index.html
+  en/blog/subscription-car-rental/index.html
+  en/blog/subscription-car-wash/index.html
+  en/blog/subscription-carpentry-workshop/index.html
+  en/blog/subscription-carpet-shop/index.html
+  en/blog/subscription-catering-bakery/index.html
+  en/blog/subscription-cleaning-company/index.html
+  en/blog/subscription-clinic-dental-practice/index.html
+  en/blog/subscription-clothing-shop/index.html
+  en/blog/subscription-copy-shop/index.html
+  en/blog/subscription-curtains-blinds-shop/index.html
+  en/blog/subscription-dental-clinic/index.html
+  en/blog/subscription-dietitian/index.html
+  en/blog/subscription-dress-rental/index.html
+  en/blog/subscription-driving-school-training-centre/index.html
+  en/blog/subscription-droguerie-shop/index.html
+  en/blog/subscription-dry-cleaner-laundry/index.html
+  en/blog/subscription-electronics-shop/index.html
+  en/blog/subscription-event-hall/index.html
+  en/blog/subscription-farm-agriculture/index.html
+  en/blog/subscription-fishmonger/index.html
+  en/blog/subscription-florist/index.html
+  en/blog/subscription-for-company-small-team/index.html
+  en/blog/subscription-for-freelancer-solo-worker/index.html
+  en/blog/subscription-for-parent-elderly-relative/index.html
+  en/blog/subscription-for-school-university-class/index.html
+  en/blog/subscription-furniture-store/index.html
+  en/blog/subscription-garage-car-repair/index.html
+  en/blog/subscription-garden-centre/index.html
+  en/blog/subscription-grocery/index.html
+  en/blog/subscription-gym-fitness-coach/index.html
+  en/blog/subscription-haberdashery/index.html
+  en/blog/subscription-hair-beauty-salon/index.html
+  en/blog/subscription-hardware-tool-shop/index.html
+  en/blog/subscription-hearing-aid-clinic/index.html
+  en/blog/subscription-herbalist-shop/index.html
+  en/blog/subscription-insurance-agency/index.html
+  en/blog/subscription-internet-cafe/index.html
+  en/blog/subscription-jewellery-watch-shop/index.html
+  en/blog/subscription-job-search-cv-interview/index.html
+  en/blog/subscription-landscaping-gardening-company/index.html
+  en/blog/subscription-lawyer-accountant-firm/index.html
+  en/blog/subscription-leather-goods-shop/index.html
+  en/blog/subscription-lingerie-shop/index.html
+  en/blog/subscription-locksmith/index.html
+  en/blog/subscription-logistics-company/index.html
+  en/blog/subscription-marble-granite-workshop/index.html
+  en/blog/subscription-marketing-agency-print-shop/index.html
+  en/blog/subscription-medical-equipment-shop/index.html
+  en/blog/subscription-medical-laboratory/index.html
+  en/blog/subscription-metalwork-workshop/index.html
+  en/blog/subscription-midwife/index.html
+  en/blog/subscription-minor-parental-consent/index.html
+  en/blog/subscription-moving-company/index.html
+  en/blog/subscription-multiple-devices/index.html
+  en/blog/subscription-music-instrument-shop/index.html
+  en/blog/subscription-no-auto-renewal/index.html
+  en/blog/subscription-notary-office/index.html
+  en/blog/subscription-offline-without-internet/index.html
+  en/blog/subscription-optician-shop/index.html
+  en/blog/subscription-optician/index.html
+  en/blog/subscription-perfume-cosmetics-shop/index.html
+  en/blog/subscription-pest-control/index.html
+  en/blog/subscription-pharmacy-parapharmacy/index.html
+  en/blog/subscription-phone-shop/index.html
+  en/blog/subscription-physiotherapy-clinic/index.html
+  en/blog/subscription-plumber-electrician/index.html
+  en/blog/subscription-podiatrist/index.html
+  en/blog/subscription-prices-developed-countries/index.html
+  en/blog/subscription-private-school-nursery/index.html
+  en/blog/subscription-psychologist-clinic/index.html
+  en/blog/subscription-ramadan-eid/index.html
+  en/blog/subscription-real-estate-agency/index.html
+  en/blog/subscription-restaurant-cafe/index.html
+  en/blog/subscription-riad-hotel-guesthouse/index.html
+  en/blog/subscription-second-person-second-device/index.html
+  en/blog/subscription-security-guard-company/index.html
+  en/blog/subscription-shoe-repair/index.html
+  en/blog/subscription-shoe-shop/index.html
+  en/blog/subscription-small-association-ngo/index.html
+  en/blog/subscription-solar-panel-company/index.html
+  en/blog/subscription-speech-therapist/index.html
+  en/blog/subscription-sports-shop/index.html
+  en/blog/subscription-supermarket/index.html
+  en/blog/subscription-swimming-pool-company/index.html
+  en/blog/subscription-sworn-translator/index.html
+  en/blog/subscription-tiling-company/index.html
+  en/blog/subscription-tobacco-newsagent/index.html
+  en/blog/subscription-toy-shop/index.html
+  en/blog/subscription-travel-agency-transport/index.html
+  en/blog/subscription-travel-moving-country/index.html
+  en/blog/subscription-vet-pet-shop/index.html
+  en/blog/subscription-wedding-event-photographer/index.html
+  en/blog/subscriptions-international/index.html
+  en/blog/upgrade-downgrade-mid-period/index.html
+  en/blog/what-can-seller-see-in-my-account/index.html
+  en/blog/what-happens-when-subscription-ends/index.html
+  en/blog/whatsapp-number-change-subscription/index.html
+  en/blog/youtube-premium-family-place-vs-individual/index.html
+  en/faq/index.html
+  en/guarantee/index.html
+AR trust candidates:
+  blog/abonnement-agence-bancaire-maroc/index.html
+  blog/abonnement-agence-immobiliere-maroc/index.html
+  blog/abonnement-agence-marketing-imprimerie-maroc/index.html
+  blog/abonnement-agence-voyage-transport-maroc/index.html
+  blog/abonnement-agriculture-maroc/index.html
+  blog/abonnement-aluminium-vitrerie-maroc/index.html
+  blog/abonnement-architecte-bureau-etudes-maroc/index.html
+  blog/abonnement-architecture-decoration-maroc/index.html
+  blog/abonnement-association-ong-maroc/index.html
+  blog/abonnement-assurance-maroc/index.html
+  blog/abonnement-audioprothesiste-maroc/index.html
+  blog/abonnement-auto-ecole-centre-formation-maroc/index.html
+  blog/abonnement-avocat-comptable-cabinet-maroc/index.html
+  blog/abonnement-bijouterie-horlogerie-maroc/index.html
+  blog/abonnement-boucherie-maroc/index.html
+  blog/abonnement-boulangerie-maroc/index.html
+  blog/abonnement-carrelage-maroc/index.html
+  blog/abonnement-classe-ecole-universite-maroc/index.html
+  blog/abonnement-climatisation-maroc/index.html
+  blog/abonnement-clinique-cabinet-dentaire-maroc/index.html
+  blog/abonnement-comptabilite-maroc/index.html
+  blog/abonnement-cordonnerie-maroc/index.html
+  blog/abonnement-cyber-maroc/index.html
+  blog/abonnement-demenagement-transporteur-maroc/index.html
+  blog/abonnement-dentiste-maroc/index.html
+  blog/abonnement-desinsectisation-maroc/index.html
+  blog/abonnement-deuxieme-personne-appareil-maroc/index.html
+  blog/abonnement-dieteticien-maroc/index.html
+  blog/abonnement-droguerie-maroc/index.html
+  blog/abonnement-ecole-privee-creche-maroc/index.html
+  blog/abonnement-electromenager-maroc/index.html
+  blog/abonnement-entreprise-petite-equipe-maroc/index.html
+  blog/abonnement-epicerie-maroc/index.html
+  blog/abonnement-etudiant-enseignant-maroc/index.html
+  blog/abonnement-ferronnerie-maroc/index.html
+  blog/abonnement-fleuriste-maroc/index.html
+  blog/abonnement-freelance-travailleur-independant-maroc/index.html
+  blog/abonnement-garage-reparation-auto-maroc/index.html
+  blog/abonnement-herboristerie-maroc/index.html
+  blog/abonnement-hors-ligne-maroc/index.html
+  blog/abonnement-huissier-justice-maroc/index.html
+  blog/abonnement-jardinage-paysagiste-maroc/index.html
+  blog/abonnement-jardinerie-maroc/index.html
+  blog/abonnement-kinesitherapeute-maroc/index.html
+  blog/abonnement-laboratoire-analyses-maroc/index.html
+  blog/abonnement-lavage-auto-maroc/index.html
+  blog/abonnement-librairie-papeterie-maroc/index.html
+  blog/abonnement-location-robes-maroc/index.html
+  blog/abonnement-location-voitures-maroc/index.html
+  blog/abonnement-logistique-maroc/index.html
+  blog/abonnement-magasin-chaussures-maroc/index.html
+  blog/abonnement-magasin-electronique-informatique-maroc/index.html
+  blog/abonnement-magasin-instruments-musique-maroc/index.html
+  blog/abonnement-magasin-jouets-maroc/index.html
+  blog/abonnement-magasin-lingerie-maroc/index.html
+  blog/abonnement-magasin-literie-maroc/index.html
+  blog/abonnement-magasin-meubles-maroc/index.html
+  blog/abonnement-magasin-sport-maroc/index.html
+  blog/abonnement-magasin-tapis-maroc/index.html
+  blog/abonnement-magasin-vetements-maroc/index.html
+  blog/abonnement-marbre-granit-maroc/index.html
+  blog/abonnement-maroquinerie-maroc/index.html
+  blog/abonnement-materiaux-construction-maroc/index.html
+  blog/abonnement-materiel-medical-orthopedie-maroc/index.html
+  blog/abonnement-menuiserie-atelier-maroc/index.html
+  blog/abonnement-mercerie-couture-maroc/index.html
+  blog/abonnement-mineur-consentement-parental-maroc/index.html
+  blog/abonnement-nettoyage-entreprise-proprete-maroc/index.html
+  blog/abonnement-notaire-maroc/index.html
+  blog/abonnement-opticien-maroc/index.html
+  blog/abonnement-optique-maroc/index.html
+  blog/abonnement-orthophoniste-maroc/index.html
+  blog/abonnement-parfumerie-cosmetique-maroc/index.html
+  blog/abonnement-peinture-batiment-maroc/index.html
+  blog/abonnement-pharmacie-parapharmacie-maroc/index.html
+  blog/abonnement-photocopie-maroc/index.html
+  blog/abonnement-photographe-mariage-evenement-maroc/index.html
+  blog/abonnement-pieces-detachees-maroc/index.html
+  blog/abonnement-piscine-maroc/index.html
+  blog/abonnement-plomberie-electricien-maroc/index.html
+  blog/abonnement-plusieurs-appareils-maroc/index.html
+  blog/abonnement-podologue-maroc/index.html
+  blog/abonnement-poissonnerie-maroc/index.html
+  blog/abonnement-pour-parent-personne-agee-maroc/index.html
+  blog/abonnement-pressing-laverie-maroc/index.html
+  blog/abonnement-psychologue-maroc/index.html
+  blog/abonnement-quincaillerie-outillage-maroc/index.html
+  blog/abonnement-ramadan-aid-maroc/index.html
+  blog/abonnement-recherche-emploi-cv-entretien-maroc/index.html
+  blog/abonnement-restaurant-cafe-maroc/index.html
+  blog/abonnement-riad-hotel-maison-hotes-maroc/index.html
+  blog/abonnement-rideaux-stores-maroc/index.html
+  blog/abonnement-sage-femme-maroc/index.html
+  blog/abonnement-salle-des-fetes-maroc/index.html
+  blog/abonnement-salle-sport-coach-maroc/index.html
+  blog/abonnement-salon-coiffure-beaute-maroc/index.html
+  blog/abonnement-sans-renouvellement-automatique-maroc/index.html
+  blog/abonnement-sarrete-que-faire-maroc/index.html
+  blog/abonnement-securite-gardiennage-maroc/index.html
+  blog/abonnement-serrurerie-maroc/index.html
+  blog/abonnement-solaire-maroc/index.html
+  blog/abonnement-supermarche-maroc/index.html
+  blog/abonnement-tabac-presse-maroc/index.html
+  blog/abonnement-telephonie-accessoires-maroc/index.html
+  blog/abonnement-traducteur-assermente-maroc/index.html
+  blog/abonnement-traiteur-patisserie-maroc/index.html
+  blog/abonnement-un-mois-seulement-pause-maroc/index.html
+  blog/abonnement-veterinaire-animalerie-maroc/index.html
+  blog/abonnement-voyage-etranger-maroc/index.html
+  blog/abonnements-algerie/index.html
+  blog/abonnements-boutiques-vente-en-ligne-maroc/index.html
+  blog/abonnements-createur-contenu-maroc/index.html
+  blog/abonnements-digitaux-agadir/index.html
+  blog/abonnements-digitaux-casablanca/index.html
+  blog/abonnements-digitaux-maroc/index.html
+  blog/abonnements-digitaux-marrakech/index.html
+  blog/abonnements-digitaux-rabat/index.html
+  blog/abonnements-digitaux-tanger/index.html
+  blog/abonnements-digitaux/index.html
+  blog/abonnements-egypte/index.html
+  blog/abonnements-enseignants-maroc/index.html
+  blog/abonnements-entreprise-equipe-maroc/index.html
+  blog/abonnements-etudiants-maroc/index.html
+  blog/abonnements-freelances-maroc/index.html
+  blog/abonnements-golfe/index.html
+  blog/abonnements-maroc/index.html
+  blog/abonnements-tunisie/index.html
+  blog/achat-promo-soldes-abonnement-maroc/index.html
+  blog/acheter-canva-pro-maroc/index.html
+  blog/acheter-maroc-utiliser-autre-pays/index.html
+  blog/acheter-sans-mot-de-passe-maroc/index.html
+  blog/activation-email-incorrect-maroc/index.html
+  blog/activer-canva-pro-email-maroc/index.html
+  blog/alternatives-canva-pro/index.html
+  blog/alternatives-chatgpt-gratuit/index.html
+  blog/annuler-commande-avant-activation-maroc/index.html
+  blog/annuler-rembourser-apres-activation-maroc/index.html
+  blog/canva-gratuit-ou-pro-maroc/index.html
+  blog/canva-pro-design-maroc/index.html
+  blog/canva-pro-email-vs-invitation-equipe-maroc/index.html
+  blog/canva-pro-gratuit-maroc/index.html
+  blog/capcut-pro-compte-vs-votre-compte-maroc/index.html
+  blog/capcut-pro-gratuit-maroc/index.html
+  blog/capcut-pro-montage-maroc/index.html
+  blog/capture-preuve-paiement-securite-maroc/index.html
+  blog/carte-marocaine-refusee-en-ligne-abonnement/index.html
+  blog/changement-numero-whatsapp-abonnement-maroc/index.html
+  blog/changer-email-apres-activation-maroc/index.html
+  blog/changer-email-telephone-compte-maroc/index.html
+  blog/changer-plan-milieu-periode-maroc/index.html
+  blog/changer-telephone-garder-abonnement-maroc/index.html
+  blog/chatgpt-claude-pack-maroc/index.html
+  blog/chatgpt-etudes-maroc/index.html
+  blog/chatgpt-gratuit-ou-plus-maroc/index.html
+  blog/chatgpt-kiwqef-f-nass-maroc/index.html
+  blog/chatgpt-plus-compte-prive-vs-partage-maroc/index.html
+  blog/chatgpt-plus-gratuit-maroc/index.html
+  blog/claude-gratuit-maroc/index.html
+  blog/claude-travail-maroc/index.html
+  blog/claude-vs-chatgpt-maroc/index.html
+  blog/commander-whatsapp-maroc/index.html
+  blog/comment-commander-said-digital-maroc/index.html
+  blog/comparatif-prix-abonnements-maroc/index.html
+  blog/compte-chatgpt-plus-prive-maroc/index.html
+  blog/compte-prive-abonnement-maroc/index.html
+  blog/compte-prive-vs-compte-partage-maroc/index.html
+  blog/delai-activation-abonnement-maroc/index.html
+  blog/eviter-arnaque-abonnement-maroc/index.html
+  blog/facture-recu-abonnement-maroc/index.html
+  blog/fin-abonnement-que-se-passe-t-il-maroc/index.html
+  blog/garantie-abonnements-maroc/index.html
+  blog/gemini-gratuit-maroc/index.html
+  blog/hisab-canva-pro-maroc/index.html
+  blog/hisab-canva-pro/index.html
+  blog/hisab-khas-ou-moshtarak-maroc/index.html
+  blog/ichtirak-chatgpt-maroc/index.html
+  blog/ichtirak-chatgpt-plus/index.html
+  blog/ichtirak-netflix-maroc/index.html
+  blog/index.html
+  blog/limites-chatgpt-gratuit-maroc/index.html
+  blog/meilleurs-outils-ia-maroc/index.html
+  blog/montant-paye-erreur-trop-ou-pas-assez-maroc/index.html
+  blog/mot-de-passe-oublie-compte-bloque-maroc/index.html
+  blog/netflix-gratuit-maroc/index.html
+  blog/netflix-profil-pin-vs-compte-prive-maroc/index.html
+  blog/offres-abonnements-maroc/index.html
+  blog/offrir-abonnement-cadeau-maroc/index.html
+  blog/offrir-abonnement-date-choisie-maroc/index.html
+  blog/outils-createur-contenu-maroc/index.html
+  blog/packs-ia-maroc/index.html
+  blog/paiement-en-plusieurs-fois-maroc/index.html
+  blog/pause-abonnement-vacances-maroc/index.html
+  blog/paye-mais-pas-active-maroc/index.html
+  blog/payer-abonnement-cash-plus-maroc/index.html
+  blog/payer-abonnement-cih-maroc/index.html
+  blog/payer-abonnement-virement-maroc/index.html
+  blog/payer-abonnement-wafacash-maroc/index.html
+  blog/payer-cash-plus-abonnement-maroc/index.html
+  blog/payer-depuis-compte-autre-personne-maroc/index.html
+  blog/payer-mauvais-beneficiaire-abonnement-maroc/index.html
+  blog/perdre-conversations-designs-abonnement-maroc/index.html
+  blog/prix-canva-pro-maroc/index.html
+  blog/prix-chatgpt-plus-maroc/index.html
+  blog/prix-renouvellement-change-maroc/index.html
+  blog/remboursement-abonnements-maroc/index.html
+  blog/renouveler-abonnement-avant-fin-maroc/index.html
+  blog/renouvellement-abonnement-chatgpt-canva-maroc/index.html
+  blog/said-digital-mowthouq/index.html
+  blog/spotify-partage-vs-compte-maroc/index.html
+  blog/spotify-premium-gratuit-maroc/index.html
+  blog/tafil-youtube-premium-maroc/index.html
+  blog/telephone-perdu-vole-abonnement-maroc/index.html
+  blog/vendeur-peut-voir-compte-maroc/index.html
+  blog/verification-plan-famille-maroc/index.html
+  blog/youtube-premium-gratuit-maroc/index.html
+  blog/youtube-premium-place-famille-vs-individuel-maroc/index.html
+  faq/index.html
+  garantie/index.html
+HUB candidates:
+  blog/abonnement-etudiant-enseignant-maroc/index.html
+  blog/abonnement-freelance-travailleur-independant-maroc/index.html
+  blog/abonnement-quincaillerie-outillage-maroc/index.html
+  blog/abonnement-ramadan-aid-maroc/index.html
+  blog/abonnements-etudiants-maroc/index.html
+  blog/abonnements-freelances-maroc/index.html
+  blog/capcut-pro-montage-maroc/index.html
+  blog/comparatif-prix-abonnements-maroc/index.html
+  blog/delai-activation-abonnement-maroc/index.html
+  blog/meilleurs-outils-ia-maroc/index.html
+  blog/outils-createur-contenu-maroc/index.html
+  blog/prix-canva-pro-maroc/index.html
+  blog/prix-chatgpt-plus-maroc/index.html
+  blog/prix-renouvellement-change-maroc/index.html
+  en/blog/price-change-at-renewal/index.html
+  en/blog/student-teacher-subscription/index.html
+  en/blog/subscription-air-conditioning-company/index.html
+  en/blog/subscription-for-freelancer-solo-worker/index.html
+  en/blog/subscription-hardware-tool-shop/index.html
+  en/blog/subscription-hearing-aid-clinic/index.html
+  en/blog/subscription-prices-developed-countries/index.html
+  en/prices/index.html
+  en/products/google-ai-plus/index.html
+  en/products/google-ai-pro/index.html
+  en/products/leonardo-ai/index.html
+  en/products/openart-ai/index.html
+  en/products/prime-video/index.html
+  fr/blog/abonnement-etudiant-enseignant-maroc/index.html
+  fr/blog/abonnement-freelance-travailleur-independant-maroc/index.html
+  fr/blog/abonnement-quincaillerie-outillage-maroc/index.html
+  fr/blog/abonnement-ramadan-aid-maroc/index.html
+  fr/blog/abonnements-etudiants-maroc/index.html
+  fr/blog/abonnements-freelances-maroc/index.html
+  fr/blog/prix-abonnements-pays-developpes/index.html
+  fr/blog/prix-canva-pro-maroc/index.html
+  fr/blog/prix-chatgpt-plus-maroc/index.html
+  fr/blog/prix-netflix-maroc/index.html
+  fr/blog/prix-renouvellement-change-maroc/index.html
+  fr/prix-abonnements-maroc/index.html
+  fr/produits/google-ai-plus-maroc/index.html
+  fr/produits/google-ai-pro-maroc/index.html
+  fr/produits/leonardo-ai-maroc/index.html
+  fr/produits/openart-ai-maroc/index.html
+  fr/produits/prime-video-maroc/index.html
+  prix-abonnements-maroc/index.html
+  produits/google-ai-plus-maroc/index.html
+  produits/google-ai-pro-maroc/index.html
+  produits/leonardo-ai-maroc/index.html
+  produits/openart-ai-maroc/index.html
+  produits/prime-video-maroc/index.html
