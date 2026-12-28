@@ -1,0 +1,133 @@
+name: seo-batch12-20261228
+on:
+  push:
+    paths: ['.github/workflows/seo-batch12-20261228.yml']
+permissions:
+  contents: write
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Scan and fix long metas
+        run: |
+          python3 - <<'PY'
+          import textwrap
+          exec(textwrap.dedent(r'''
+          import re, html, hashlib, itertools, json
+          from pathlib import Path
+          from urllib.parse import urlparse, unquote
+          R=[]
+          sm=Path('sitemap.xml').read_text(encoding='utf-8')
+          locs=re.findall(r'<loc>([^<]+)</loc>',sm)
+          assert len(locs)==700, len(locs)
+          locset=set(locs)
+          home_hash=hashlib.sha256(Path('index.html').read_bytes()).hexdigest()
+          def path_of(u):
+              p=unquote(urlparse(u).path).strip('/')
+              return (p+'/index.html') if p else 'index.html'
+          def lang_of(path):
+              return 'fr' if path.startswith('fr/') else 'en' if path.startswith('en/') else 'ar'
+          def meta_of(s):
+              m=re.search(r'<meta[^>]+name=["\']description["\'][^>]+content=["\'](.*?)["\']',s,re.S|re.I) or re.search(r'<meta[^>]+content=["\'](.*?)["\'][^>]+name=["\']description["\']',s,re.S|re.I)
+              return html.unescape(m.group(1)).strip() if m else None
+          def title_of(s):
+              m=re.search(r'<title>(.*?)</title>',s,re.S|re.I)
+              return html.unescape(m.group(1)).strip() if m else ''
+          def visible(s):
+              s=re.sub(r'<(script|style)\b.*?</\1>',' ',s,flags=re.S|re.I)
+              return re.sub(r'\s+',' ',html.unescape(re.sub(r'<[^>]+>',' ',s)))
+          price_re=re.compile(r'\d+(?:[.,]\d+)?\s*(?:MAD|USD|EUR|GBP|درهم)|(?:MAD|USD|EUR|GBP)\s*\d+(?:[.,]\d+)?')
+          def prices(s): return sorted(price_re.findall(visible(s)))
+          rows=[]; missing=[]; nometa=[]
+          for u in locs:
+              p=path_of(u)
+              if not Path(p).exists(): missing.append((u,p)); continue
+              s=Path(p).read_text(encoding='utf-8',errors='ignore')
+              m=meta_of(s)
+              if m is None: nometa.append((u,p)); continue
+              rows.append((len(m),u,p,m,title_of(s)))
+          rows.sort(reverse=True)
+          R.append(f'SCAN sitemap_urls={len(locs)} scanned={len(rows)} missing_files={len(missing)} {missing} no_meta={len(nometa)} {nometa}')
+          R.append(f'SCAN max_len={rows[0][0]} max_url={rows[0][1]}')
+          R.append('SCAN top10='+str([(n,u) for n,u,p,m,t in rows[:10]]))
+          over=[r for r in rows if r[0]>160]
+          R.append(f'OVER160 count={len(over)}')
+          for n,u,p,m,t in over: R.append(f'OVER160 len={n} url={u} path={p} title={t!r} meta={m!r}')
+          suffix={'ar':[' مع دعم واضح قبل الشراء',' ونصيحة صادقة قبل الاختيار',' دون التزام قبل التأكيد',' وبكل وضوح'],'fr':[" avec un conseil clair avant l'achat",' sans engagement avant confirmation',' avec un support réactif'],'en':[' with clear advice before you buy',' with no obligation before confirmation',' and friendly support']}
+          def clean_core(t):
+              core=re.split(r'\s*[|—–]\s*',t)[0]
+              core=re.sub(r'\d+(?:[.,]\d+)?',' ',core)
+              core=re.sub(r'\b(?:MAD|USD|EUR|GBP)\b|درهم',' ',core)
+              core=re.sub(r'\s+',' ',core).strip(' -:،,')
+              return core
+          def make_meta(t,lg):
+              core=clean_core(t)
+              templates={'ar':'{c} عند Said Digital: خيارات واضحة وطريقة تفعيل ودفع مفهومة، مع تأكيد كل التفاصيل في واتساب قبل الشراء','fr':"{c} chez Said Digital : options claires, activation et paiement expliqués simplement, avec confirmation des détails sur WhatsApp avant l'achat",'en':'{c} from Said Digital: clear options, simple activation and payment explained, with every detail confirmed on WhatsApp before you buy'}
+              words=core.split()
+              cands=[]
+              for k in range(len(words),0,-1):
+                  c=' '.join(words[:k]).strip(' -:،,')
+                  if not c: continue
+                  base=templates[lg].format(c=c)
+                  opts=[base+'.']
+                  for n in (1,2):
+                      for combo in itertools.permutations(suffix[lg],n): opts.append(base+''.join(combo)+'.')
+                  cands += [o for o in opts if 140<=len(o)<=160 and not re.search(r'\d',o)]
+                  if cands: break
+              assert cands,(t,lg,core)
+              return min(cands,key=lambda o:abs(len(o)-150))
+          changed=[]
+          for n,u,p,old,t in over:
+              assert p!='index.html', 'homepage meta over limit - frozen, not editing'
+              s=Path(p).read_text(encoding='utf-8',errors='ignore')
+              before_prices=prices(s)
+              new=make_meta(t,lang_of(p))
+              assert 140<=len(new)<=160 and not re.search(r'\d',new)
+              cnt=[0]
+              def repl(mm):
+                  tag=mm.group(0)
+                  if not re.search(r'(name|property)=["\'](description|og:description|twitter:description)["\']',tag): return tag
+                  cm=re.search(r'content=(["\'])(.*?)\1',tag,re.S)
+                  if not cm or html.unescape(cm.group(2)).strip()!=old: return tag
+                  cnt[0]+=1
+                  return tag[:cm.start(2)]+html.escape(new,quote=True)+tag[cm.end(2):]
+              s2=re.sub(r'<meta\b[^>]*>',repl,s)
+              ld=[0]
+              def ldrepl(mm):
+                  block=mm.group(0); orig=block
+                  for variant,replv in [(old,new),(html.escape(old,quote=True),html.escape(new,quote=True)),(json.dumps(old,ensure_ascii=False)[1:-1],json.dumps(new,ensure_ascii=False)[1:-1])]:
+                      if variant and variant in block:
+                          ld[0]+=block.count(variant); block=block.replace(variant,replv)
+                  return block
+              s2=re.sub(r'<script[^>]+application/ld\+json[^>]*>.*?</script>',ldrepl,s2,flags=re.S|re.I)
+              assert cnt[0]>=1,(p,cnt)
+              assert meta_of(s2)==new,(p,meta_of(s2))
+              assert prices(s2)==before_prices,(p,before_prices,prices(s2))
+              Path(p).write_text(s2,encoding='utf-8')
+              changed.append((u,p))
+              R.append(f'FIX url={u} path={p} before={n} after={len(new)} meta_tags_synced={cnt[0]} jsonld_mirrors={ld[0]} price_tokens={before_prices} new={new!r}')
+                    upd=0
+          for u,p in changed:
+              pat=re.compile(r'(<loc>'+re.escape(u)+r'</loc>\s*<lastmod>)[^<]+(</lastmod>)')
+              sm,k=pat.subn(r'\g<1>2026-12-28\g<2>',sm)
+              if k==0:
+                  sm,k=re.subn(r'(<loc>'+re.escape(u)+r'</loc>)',r'\g<1><lastmod>2026-12-28</lastmod>',sm)
+              upd+=k; R.append(f'SITEMAP lastmod {u} updated={k}')
+          locs2=re.findall(r'<loc>([^<]+)</loc>',sm)
+          assert len(locs2)==700 and set(locs2)==locset
+          assert hashlib.sha256(Path('index.html').read_bytes()).hexdigest()==home_hash
+          R.append(f'VALIDATE sitemap_before={len(locs)} sitemap_after={len(locs2)} identical_set={set(locs2)==locset} lastmod_updated={upd} edited={len(changed)} homepage_untouched=True price_tokens_unchanged=True')
+          if changed: Path('sitemap.xml').write_text(sm,encoding='utf-8')
+          Path('seo-batch12-report-20261228.txt').write_text('\n'.join(R)+'\n',encoding='utf-8')
+          print('\n'.join(R))
+          '''))
+          PY
+      - name: Commit
+        run: |
+          git config user.name saiddigital
+          git config user.email saiddigital@users.noreply.github.com
+          git add -A
+          git diff --cached --stat
+          git commit -m "SEO batch 12 fix meta descriptions over 160 chars 2026-12-28" || echo nothing
+          git push
