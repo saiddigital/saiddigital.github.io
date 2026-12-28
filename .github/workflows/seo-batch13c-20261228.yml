@@ -1,0 +1,31 @@
+name: seo-batch13c-20261228
+on:
+  push:
+    paths: ['.github/workflows/seo-batch13c-20261228.yml']
+permissions:
+  contents: write
+jobs:
+  edit:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Apply batch13 with dynamic old-meta extraction
+        run: |
+          python3 - <<'PY'
+          import re
+          src=open('.github/workflows/seo-batch13b-20261228.yml',encoding='utf-8').read()
+          code=src.split("<<'PY'\n",1)[1].rsplit('\n          PY',1)[0]
+          code='\n'.join(l[10:] if l.startswith('          ') else l for l in code.split('\n'))
+          code,n1=re.subn(r"old='Duolingo[^\n]*", 'mm=re.search(r\'<meta name="description" content="([^"]*)"\',s); raw=mm.group(1); old=html.unescape(raw)', code)
+          code=code.replace("assert old in s,'old meta not found'",'assert len(old)<140,old')
+          code=code.replace('cnt=s.count(old); s=s.replace(old,new)','cnt=s.count(raw); s=s.replace(raw,new); s=s.replace(old,new)')
+          assert n1==1 and 'raw=mm.group(1)' in code
+          exec(compile(code,'batch13','exec'))
+          PY
+      - name: Commit batch
+        run: |
+          git config user.name github-actions
+          git config user.email github-actions@github.com
+          git add -A
+          git commit -m 'seo batch13 microsoft duolingo spotify'
+          git push
