@@ -2,7 +2,7 @@ blog/abonnement-agence-immobiliere-maroc/index.html | اشتراكات لوكا�
 blog/abonnement-agriculture-maroc/index.html | اشتراكات لـضيعة فلاحية ولا مشروع زراعي في المغرب | اشتراكات ضيعة فلاحية ولا مشروع زراعي بالمغرب | 59 | 
 blog/abonnement-architecte-bureau-etudes-maroc/index.html | اشتراكات لمهندس معماري ولا مكتب دراسات في المغرب | اشتراكات مهندس معماري ولا مكتب دراسات بالمغرب | 60 | 
 blog/abonnement-architecture-decoration-maroc/index.html | اشتراكات لـاستوديو الهندسة والديكور الداخلي في المغرب | اشتراك استوديو الهندسة وديكور الداخلي بالمغرب | 60 | 
-blog/abonnement-association-ong-maroc/index.html | اشتراكات لجمعية صغيرة ولا منظمة: شنو يتأكد قبل الخلاص؟ | اشتراك جمعية صغيرة أو منظمة | 42 | QLOST
+blog/abonnement-association-ong-maroc/index.html | اشتراكات لجمعية صغيرة ولا منظمة: شنو يتأكد قبل الخلاص؟ | اشتراكات جمعية صغيرة أو منظمة: شنو يتأكد؟ | 56 | 
 blog/abonnement-auto-ecole-centre-formation-maroc/index.html | اشتراكات لمدرسة سياقة ولا مركز تكوين في المغرب | اشتراكات لمدرسة سياقة ولا مركز تكوين بالمغرب | 59 | 
 blog/abonnement-avocat-comptable-cabinet-maroc/index.html | اشتراكات لمحامي ولا محاسب ولا مكتب استشارة في المغرب | اشتراك محامي أو محاسب أو مكتب استشارة بالمغرب | 60 | 
 blog/abonnement-carrelage-maroc/index.html | اشتراكات لـشركة تركيب الزليج والسيراميك في المغرب | اشتراكات شركة تركيب الزليج والسيراميك بالمغرب | 60 | 
@@ -22,5 +22,5 @@ blog/abonnement-riad-hotel-maison-hotes-maroc/index.html | اشتراكات لر
 blog/abonnement-salle-sport-coach-maroc/index.html | اشتراكات لقاعة رياضة ولا مدرب في المغرب: عروض ومحتوى | اشتراك قاعة رياضة أو مدرب بالمغرب | 48 | 
 blog/abonnement-salon-coiffure-beaute-maroc/index.html | اشتراكات لصالون حلاقة وتجميل في المغرب: عروض ومنشورات | اشتراك صالون حلاقة وتجميل بالمغرب | 48 | 
 blog/abonnement-solaire-maroc/index.html | اشتراكات لـشركة الطاقة الشمسية والألواح في المغرب | اشتراكات شركة الطاقة الشمسية والألواح بالمغرب | 60 | 
-blog/abonnement-voyage-etranger-maroc/index.html | واش الاشتراك كيبقى خدام إلا سافرت ولا بدلت البلاد؟ | واش الاشتراك كيبقى خدام إلا سافرت أو بدلت البلاد؟ | 64 | FAIL>45
+blog/abonnement-voyage-etranger-maroc/index.html | واش الاشتراك كيبقى خدام إلا سافرت ولا بدلت البلاد؟ | واش اشتراكك كيبقى خدام إلا سافرت للخارج؟ | 55 | 
 blog/abonnements-digitaux-casablanca/index.html | اشتراكات رقمية في الدار البيضاء — طلب وتفعيل أونلاين | اشتراك بالدار البيضاء — طلب وتفعيل أونلاين | 57 | 

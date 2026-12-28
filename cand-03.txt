@@ -6,7 +6,7 @@ en/blog/cheap-gemini/index.html | Cheap Gemini — free option, limits and safe 
 en/blog/cheap-netflix/index.html | Cheap Netflix — free option, limits and safe buying | Cheap Netflix | 28 | 
 en/blog/cheap-subscriptions/index.html | Cheap digital subscriptions — honest guides by product | Cheap digital subscriptions | 42 | 
 en/blog/forgot-password-locked-out-subscription/index.html | Forgot your password or locked out? What to do | Forgot your password or locked out? | 50 | 
-en/blog/gift-subscription-chosen-date/index.html | Gift a subscription starting on a chosen date? | Gift a subscription starting on a chosen date? | 61 | FAIL>45
+en/blog/gift-subscription-chosen-date/index.html | Gift a subscription starting on a chosen date? | Gift a subscription from a chosen date? | 54 | 
 en/blog/moroccan-card-declined-online-subscription/index.html | Moroccan card declined online for a subscription? | Moroccan card declined online subscription? | 58 | 
 en/blog/netflix-profile-pin-vs-private-account/index.html | Netflix PIN profile vs private account — the difference | Netflix PIN profile vs private account | 53 | 
 en/blog/one-month-only-pause-subscription/index.html | One month only, and can I pause the subscription? | One month only? | 30 | 

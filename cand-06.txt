@@ -1,17 +1,17 @@
 fr/blog/abonnement-podologue-maroc/index.html | Abonnements pour cabinet de podologue au Maroc | Abonnement pour cabinet de podologue au Maroc | 60 | 
 fr/blog/abonnement-pour-parent-personne-agee-maroc/index.html | Abonnement pour un parent âgé : quoi choisir ? | Abonnement pour parent âgé : quoi choisir ? | 58 | 
 fr/blog/abonnement-psychologue-maroc/index.html | Abonnements pour cabinet de psychologue au Maroc | Abonnement cabinet de psychologue au Maroc | 57 | 
-fr/blog/abonnement-quincaillerie-outillage-maroc/index.html | Abonnements pour quincaillerie et outillage au Maroc | Abonnement quincaillerie et outillage au Maroc | 61 | FAIL>45
+fr/blog/abonnement-quincaillerie-outillage-maroc/index.html | Abonnements pour quincaillerie et outillage au Maroc | Abonnement quincaillerie/outillage au Maroc | 58 | 
 fr/blog/abonnement-riad-hotel-maison-hotes-maroc/index.html | Riad, hôtel ou maison d'hôtes au Maroc : abonnements | Riad, hôtel ou maison d'hôtes au Maroc | 53 | 
 fr/blog/abonnement-rideaux-stores-maroc/index.html | Abonnements pour boutique de rideaux et stores au Maroc | Abonnement boutique de rideaux et stores au Maroc | 64 | FAIL>45
 fr/blog/abonnement-sage-femme-maroc/index.html | Abonnements pour cabinet de sage-femme au Maroc | Abonnement cabinet de sage-femme au Maroc | 56 | 
 fr/blog/abonnement-salle-sport-coach-maroc/index.html | Salle de sport / coach au Maroc : abonnements offres | Salle de sport / coach au Maroc | 46 | 
 fr/blog/abonnement-salon-coiffure-beaute-maroc/index.html | Salon coiffure/beauté au Maroc : abonnements offres | Salon coiffure/beauté au Maroc | 45 | 
-fr/blog/abonnement-sans-renouvellement-automatique-maroc/index.html | Abonnement sans renouvellement automatique au Maroc | Abonnement sans renouvellement automatique au Maroc | 66 | FAIL>45
+fr/blog/abonnement-sans-renouvellement-automatique-maroc/index.html | Abonnement sans renouvellement automatique au Maroc | Abonnement sans renouvellement au Maroc | 54 | SAMEASCUR
 fr/blog/abonnement-telephonie-accessoires-maroc/index.html | Abonnements pour téléphonie et accessoires au Maroc | Abonnement téléphonie et accessoires au Maroc | 60 | 
 fr/blog/abonnement-veterinaire-animalerie-maroc/index.html | Vétérinaire / animalerie au Maroc : abonnements | Vétérinaire / animalerie au Maroc | 48 | 
-fr/blog/abonnements-boutiques-vente-en-ligne-maroc/index.html | Abonnements boutiques et vente en ligne au Maroc | Abonnement boutiques et vente en ligne au Maroc | 62 | FAIL>45
-fr/blog/achat-promo-soldes-abonnement-maroc/index.html | Acheter pendant les soldes : le prix reste-t-il fixe ? | Acheter pendant les soldes | 41 | QLOST
+fr/blog/abonnements-boutiques-vente-en-ligne-maroc/index.html | Abonnements boutiques et vente en ligne au Maroc | Abonnements boutiques/vente en ligne, Maroc | 58 | 
+fr/blog/achat-promo-soldes-abonnement-maroc/index.html | Acheter pendant les soldes : le prix reste-t-il fixe ? | Acheter en soldes: le prix reste-t-il fixe? | 58 | 
 fr/blog/acheter-chatgpt-plus/index.html | Acheter ChatGPT Plus — compte privé, prix par pays | Acheter ChatGPT Plus | 35 | 
 fr/blog/acheter-maroc-utiliser-autre-pays/index.html | Acheter dans un pays, utiliser dans un autre ? | Acheter dans un pays? | 36 | 
 fr/blog/activation-email-incorrect-maroc/index.html | Activation sur le mauvais e-mail : que se passe-t-il ? | Activation sur le mauvais e-mail | 47 | QLOST

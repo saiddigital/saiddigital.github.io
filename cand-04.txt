@@ -12,15 +12,15 @@ en/blog/subscription-security-guard-company/index.html | Security / guard compan
 en/blog/subscription-tobacco-newsagent/index.html | Subscriptions for a tobacco and news shop in Morocco | Subscription tobacco and news shop in Morocco | 60 | 
 en/blog/subscription-travel-agency-transport/index.html | Subscriptions for a travel agency or transport company | Subscription travel agency or transport company | 62 | FAIL>45
 fr/blog/abonnement-agence-immobiliere-maroc/index.html | Agence immobilière au Maroc : abonnements annonces | Agence immobilière au Maroc | 42 | 
-fr/blog/abonnement-agence-marketing-imprimerie-maroc/index.html | Agence marketing / imprimerie au Maroc : abonnements | Agence marketing / imprimerie au Maroc | 53 | SAMEASCUR
+fr/blog/abonnement-agence-marketing-imprimerie-maroc/index.html | Agence marketing / imprimerie au Maroc : abonnements | Abonnements marketing/imprimerie au Maroc | 56 | 
 fr/blog/abonnement-agence-voyage-transport-maroc/index.html | Agence de voyage / transport au Maroc : abonnements | Agence de voyage / transport au Maroc | 52 | 
 fr/blog/abonnement-agriculture-maroc/index.html | Abonnements pour ferme ou projet agricole au Maroc | Abonnement ferme ou projet agricole au Maroc | 59 | 
 fr/blog/abonnement-aluminium-vitrerie-maroc/index.html | Abonnements pour aluminium et vitrerie au Maroc | Abonnement aluminium et vitrerie au Maroc | 56 | 
-fr/blog/abonnement-architecte-bureau-etudes-maroc/index.html | Architecte / bureau d’études au Maroc : abonnements | Architecte / bureau d’études au Maroc | 52 | SAMEASCUR
+fr/blog/abonnement-architecte-bureau-etudes-maroc/index.html | Architecte / bureau d’études au Maroc : abonnements | Abonnements architecte/bureau d'études, Maroc | 60 | 
 fr/blog/abonnement-audioprothesiste-maroc/index.html | Abonnements pour centre d'audioprothésiste au Maroc | Abonnement centre d'audioprothésiste au Maroc | 60 | 
-fr/blog/abonnement-auto-ecole-centre-formation-maroc/index.html | Auto-école / centre de formation au Maroc : abonnements | Auto-école / centre de formation au Maroc | 56 | SAMEASCUR
+fr/blog/abonnement-auto-ecole-centre-formation-maroc/index.html | Auto-école / centre de formation au Maroc : abonnements | Abonnements auto-école/formation au Maroc | 56 | 
 fr/blog/abonnement-avocat-comptable-cabinet-maroc/index.html | Avocat, comptable ou cabinet au Maroc : abonnements | Avocat, comptable ou cabinet au Maroc | 52 | 
 fr/blog/abonnement-bijouterie-horlogerie-maroc/index.html | Abonnements pour bijouterie et horlogerie au Maroc | Abonnement bijouterie et horlogerie au Maroc | 59 | 
 fr/blog/abonnement-classe-ecole-universite-maroc/index.html | Abonnements pour une classe ou des étudiants ? | Abonnements pour classe ou des étudiants ? | 57 | 
 fr/blog/abonnement-climatisation-maroc/index.html | Abonnements pour climatisation et froid au Maroc | Abonnement climatisation et froid au Maroc | 57 | 
-fr/blog/abonnement-clinique-cabinet-dentaire-maroc/index.html | Clinique / cabinet dentaire au Maroc : abonnements | Clinique / cabinet dentaire au Maroc | 51 | SAMEASCUR
+fr/blog/abonnement-clinique-cabinet-dentaire-maroc/index.html | Clinique / cabinet dentaire au Maroc : abonnements | Abonnements clinique/cabinet dentaire, Maroc | 59 | 
