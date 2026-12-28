@@ -80,8 +80,8 @@ jobs:
           metas={
           'en/index.html':'Cheap digital subscriptions: ChatGPT Plus private 15/month and Canva Pro 9/year in developed countries; 120 MAD/month and 30 MAD/year in Morocco.',
           'fr/index.html':'Abonnements pas chers au Maroc : ChatGPT Plus compte privé 120 DH/mois, Canva Pro 30 DH/an sur votre e-mail, type de compte et garantie avant paiement.',
-          'en/blog/index.html':'English guides to cheap ChatGPT Plus, Canva Pro, Netflix and Spotify. Developed countries: 15/month and 9/year. Morocco: 120 MAD/month, 30 MAD/year.',
-          'en/about/index.html':'Said Digital is an independent Moroccan shop for digital subscriptions: account type, guarantee and final price stated before payment on WhatsApp.',
+          'en/blog/index.html':'English guides to cheap ChatGPT Plus, Canva Pro, Netflix and Spotify. Developed countries: 15/month and 9/year. Morocco: 120 MAD/month, 30 MAD/year. Read now.',
+          'en/about/index.html':'Said Digital is an independent Moroccan shop for digital subscriptions: account type, guarantee and final price stated before payment on WhatsApp today.',
           'en/contact/index.html':'Contact Said Digital on WhatsApp to order: account type, guarantee and final price are confirmed before you pay. ChatGPT Plus 120 MAD/month in Morocco.'}
           for f,x in metas.items(): set_head(f,newm=fit_meta(x,f))
           titles={
@@ -112,7 +112,7 @@ jobs:
            tail=''
            if sents and len(sents[-1])<=75 and (price_tokens(sents[-1]) or any(k in sents[-1].lower() for k in ['guarantee','garantie','ضمان'])): tail=sents[-1]
            headsrc=' '.join(sents[:-1]) if tail else x
-           head=wtrim(headsrc,160-len(tail)-1 if tail else 160)
+           head=wtrim(headsrc,159-len(tail) if tail else 159)
            if head and head[-1] not in '.!؟': head=head+'.'
            out=(head+' '+tail).strip() if tail else head
            for tok in price_tokens(x):
@@ -120,7 +120,7 @@ jobs:
              m=re.search(r'[^.;]*\b'+tok+r'\b[^.;]*',x); phrase=(m.group(0).strip() if m else tok)
              phrase=wtrim(phrase,42)
              if phrase and phrase[-1] not in '.': phrase=phrase+'.'
-             head=wtrim(headsrc,160-len(tail)-len(phrase)-2)
+             head=wtrim(headsrc,159-len(tail)-len(phrase)-2)
              if head and head[-1] not in '.!؟': head=head+'.'
              out=(head+' '+phrase+' '+tail).strip()
            out=fit_meta(out,f) if len(out)<150 else out
