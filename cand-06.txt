@@ -7,19 +7,19 @@ fr/blog/abonnement-rideaux-stores-maroc/index.html | Abonnements pour boutique d
 fr/blog/abonnement-sage-femme-maroc/index.html | Abonnements pour cabinet de sage-femme au Maroc | Abonnement cabinet de sage-femme au Maroc | 56 | 
 fr/blog/abonnement-salle-sport-coach-maroc/index.html | Salle de sport / coach au Maroc : abonnements offres | Salle de sport / coach au Maroc | 46 | 
 fr/blog/abonnement-salon-coiffure-beaute-maroc/index.html | Salon coiffure/beauté au Maroc : abonnements offres | Salon coiffure/beauté au Maroc | 45 | 
-fr/blog/abonnement-sans-renouvellement-automatique-maroc/index.html | Abonnement sans renouvellement automatique au Maroc | Abonnement sans renouvellement automatique au Maroc | 66 | FAIL>45,UNCHANGED
+fr/blog/abonnement-sans-renouvellement-automatique-maroc/index.html | Abonnement sans renouvellement automatique au Maroc | Abonnement sans renouvellement automatique au Maroc | 66 | FAIL>45
 fr/blog/abonnement-telephonie-accessoires-maroc/index.html | Abonnements pour téléphonie et accessoires au Maroc | Abonnement téléphonie et accessoires au Maroc | 60 | 
 fr/blog/abonnement-veterinaire-animalerie-maroc/index.html | Vétérinaire / animalerie au Maroc : abonnements | Vétérinaire / animalerie au Maroc | 48 | 
 fr/blog/abonnements-boutiques-vente-en-ligne-maroc/index.html | Abonnements boutiques et vente en ligne au Maroc | Abonnement boutiques et vente en ligne au Maroc | 62 | FAIL>45
 fr/blog/achat-promo-soldes-abonnement-maroc/index.html | Acheter pendant les soldes : le prix reste-t-il fixe ? | Acheter pendant les soldes | 41 | QLOST
-fr/blog/acheter-chatgpt-plus/index.html | Acheter ChatGPT Plus — compte privé, prix par pays | Acheter ChatGPT Plus — compte privé, prix par pays | 65 | FAIL>45,UNCHANGED
-fr/blog/acheter-maroc-utiliser-autre-pays/index.html | Acheter dans un pays, utiliser dans un autre ? | Acheter dans un pays, utiliser dans un autre ? | 61 | FAIL>45,UNCHANGED
+fr/blog/acheter-chatgpt-plus/index.html | Acheter ChatGPT Plus — compte privé, prix par pays | Acheter ChatGPT Plus | 35 | 
+fr/blog/acheter-maroc-utiliser-autre-pays/index.html | Acheter dans un pays, utiliser dans un autre ? | Acheter dans un pays? | 36 | 
 fr/blog/activation-email-incorrect-maroc/index.html | Activation sur le mauvais e-mail : que se passe-t-il ? | Activation sur le mauvais e-mail | 47 | QLOST
 fr/blog/carte-marocaine-refusee-en-ligne-abonnement/index.html | Carte marocaine refusée en ligne pour un abonnement ? | Carte marocaine refusée en ligne abonnement ? | 60 | 
-fr/blog/chatgpt-plus-compte-prive-vs-partage-maroc/index.html | ChatGPT Plus compte privé ou partagé ? La différence | ChatGPT Plus compte privé ou partagé \1 | 54 | QLOST
-fr/blog/fin-abonnement-que-se-passe-t-il-maroc/index.html | Quand l'abonnement se termine, que se passe-t-il ? | Quand l'abonnement se termine, que se passe-t-il ? | 65 | FAIL>45,UNCHANGED
-fr/blog/mot-de-passe-oublie-compte-bloque-maroc/index.html | Mot de passe oublié ou compte bloqué ? Que faire | Mot de passe oublié ou compte bloqué \1 | 54 | QLOST
-fr/blog/netflix-profil-pin-vs-compte-prive-maroc/index.html | Profil Netflix PIN ou compte privé ? La différence | Profil Netflix PIN ou compte privé \1 | 52 | QLOST
-fr/blog/pause-abonnement-vacances-maroc/index.html | Mettre l'abonnement en pause pendant les vacances ? | Mettre l'abonnement en pause pendant les vacances ? | 66 | FAIL>45,UNCHANGED
-fr/blog/telephone-perdu-vole-abonnement-maroc/index.html | Téléphone perdu ou volé, que devient l'abonnement ? | Téléphone perdu ou volé, que devient l'abonnement ? | 66 | FAIL>45,UNCHANGED
+fr/blog/chatgpt-plus-compte-prive-vs-partage-maroc/index.html | ChatGPT Plus compte privé ou partagé ? La différence | ChatGPT Plus compte privé ou partagé ? | 53 | 
+fr/blog/fin-abonnement-que-se-passe-t-il-maroc/index.html | Quand l'abonnement se termine, que se passe-t-il ? | Quand l'abonnement se termine? | 45 | 
+fr/blog/mot-de-passe-oublie-compte-bloque-maroc/index.html | Mot de passe oublié ou compte bloqué ? Que faire | Mot de passe oublié ou compte bloqué ? | 53 | 
+fr/blog/netflix-profil-pin-vs-compte-prive-maroc/index.html | Profil Netflix PIN ou compte privé ? La différence | Profil Netflix PIN ou compte privé ? | 51 | 
+fr/blog/pause-abonnement-vacances-maroc/index.html | Mettre l'abonnement en pause pendant les vacances ? | Mettre l'abonnement en pause pendant les vacances ? | 66 | FAIL>45
+fr/blog/telephone-perdu-vole-abonnement-maroc/index.html | Téléphone perdu ou volé, que devient l'abonnement ? | Téléphone perdu ou volé? | 39 | 
 fr/blog/verification-plan-famille-maroc/index.html | Vérification du plan famille : la place est-elle sûre ? | Vérification du plan famille | 43 | QLOST

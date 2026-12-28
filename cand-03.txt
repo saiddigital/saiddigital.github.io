@@ -1,20 +1,20 @@
-en/blog/cheap-capcut-pro/index.html | Cheap CapCut Pro — free option, limits and safe buying | Cheap CapCut Pro — free option, limits and safe buying | 69 | FAIL>45,UNCHANGED
-en/blog/cheap-claude-morocco/index.html | Cheap Claude in Morocco — honest price and account type | Cheap Claude in Morocco — honest price and account type | 70 | FAIL>45,UNCHANGED
-en/blog/cheap-claude/index.html | Cheap Claude — free option, limits and safe buying | Cheap Claude — free option, limits and safe buying | 65 | FAIL>45,UNCHANGED
-en/blog/cheap-gemini-morocco/index.html | Cheap Gemini in Morocco — honest price and account type | Cheap Gemini in Morocco — honest price and account type | 70 | FAIL>45,UNCHANGED
-en/blog/cheap-gemini/index.html | Cheap Gemini — free option, limits and safe buying | Cheap Gemini — free option, limits and safe buying | 65 | FAIL>45,UNCHANGED
-en/blog/cheap-netflix/index.html | Cheap Netflix — free option, limits and safe buying | Cheap Netflix — free option, limits and safe buying | 66 | FAIL>45,UNCHANGED
-en/blog/cheap-subscriptions/index.html | Cheap digital subscriptions — honest guides by product | Cheap subscriptions — honest guides by product | 61 | FAIL>45
-en/blog/forgot-password-locked-out-subscription/index.html | Forgot your password or locked out? What to do | Forgot your password or locked out\1 | 51 | QLOST
-en/blog/gift-subscription-chosen-date/index.html | Gift a subscription starting on a chosen date? | Gift a subscription starting on a chosen date? | 61 | FAIL>45,UNCHANGED
+en/blog/cheap-capcut-pro/index.html | Cheap CapCut Pro — free option, limits and safe buying | Cheap CapCut Pro | 31 | 
+en/blog/cheap-claude-morocco/index.html | Cheap Claude in Morocco — honest price and account type | Cheap Claude in Morocco | 38 | 
+en/blog/cheap-claude/index.html | Cheap Claude — free option, limits and safe buying | Cheap Claude | 27 | 
+en/blog/cheap-gemini-morocco/index.html | Cheap Gemini in Morocco — honest price and account type | Cheap Gemini in Morocco | 38 | 
+en/blog/cheap-gemini/index.html | Cheap Gemini — free option, limits and safe buying | Cheap Gemini | 27 | 
+en/blog/cheap-netflix/index.html | Cheap Netflix — free option, limits and safe buying | Cheap Netflix | 28 | 
+en/blog/cheap-subscriptions/index.html | Cheap digital subscriptions — honest guides by product | Cheap digital subscriptions | 42 | 
+en/blog/forgot-password-locked-out-subscription/index.html | Forgot your password or locked out? What to do | Forgot your password or locked out? | 50 | 
+en/blog/gift-subscription-chosen-date/index.html | Gift a subscription starting on a chosen date? | Gift a subscription starting on a chosen date? | 61 | FAIL>45
 en/blog/moroccan-card-declined-online-subscription/index.html | Moroccan card declined online for a subscription? | Moroccan card declined online subscription? | 58 | 
-en/blog/netflix-profile-pin-vs-private-account/index.html | Netflix PIN profile vs private account — the difference | Netflix PIN profile vs private account — the difference | 70 | FAIL>45,UNCHANGED
-en/blog/one-month-only-pause-subscription/index.html | One month only, and can I pause the subscription? | One month only, and can I pause the subscription? | 64 | FAIL>45,UNCHANGED
-en/blog/paid-but-subscription-not-activated/index.html | Paid but subscription not activated? What to do | Paid but subscription not activated\1 | 52 | QLOST
+en/blog/netflix-profile-pin-vs-private-account/index.html | Netflix PIN profile vs private account — the difference | Netflix PIN profile vs private account | 53 | 
+en/blog/one-month-only-pause-subscription/index.html | One month only, and can I pause the subscription? | One month only? | 30 | 
+en/blog/paid-but-subscription-not-activated/index.html | Paid but subscription not activated? What to do | Paid but subscription not activated? | 51 | 
 en/blog/pay-from-someone-elses-account/index.html | Can someone else pay from their account for me? | Can someone else pay from their account me? | 58 | SAMEASCUR
 en/blog/pay-in-installments/index.html | Can I pay for the subscription in installments? | Can I pay for subscription in installments? | 58 | 
 en/blog/payment-proof-screenshot-safety/index.html | Payment-proof screenshot: what to show, what to hide? | Payment-proof screenshot | 39 | QLOST
-en/blog/spotify-shared-vs-own-account/index.html | Spotify Premium shared vs own account — the difference | Spotify Premium shared vs own account — the difference | 69 | FAIL>45,UNCHANGED
+en/blog/spotify-shared-vs-own-account/index.html | Spotify Premium shared vs own account — the difference | Spotify Premium shared vs own account | 52 | 
 en/blog/student-teacher-subscription/index.html | Student/teacher subscription: is there a discount? | Student/teacher subscription | 43 | QLOST
 en/blog/subscription-air-conditioning-company/index.html | Subscriptions for air conditioning company in Morocco | Subscription air conditioning company in Morocco | 63 | FAIL>45
 en/blog/subscription-architect-design-office/index.html | Subscriptions for an architect or design office | Subscriptions for architect or design office | 59 | 

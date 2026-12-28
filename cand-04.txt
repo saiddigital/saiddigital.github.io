@@ -1,14 +1,14 @@
 en/blog/subscription-farm-agriculture/index.html | Subscriptions for a farm or agricultural business | Subscription farm or agricultural business | 57 | 
-en/blog/subscription-lawyer-accountant-firm/index.html | Subscriptions for a lawyer, accountant or advisory firm | Subscription lawyer, accountant or advisory firm | 63 | FAIL>45
+en/blog/subscription-lawyer-accountant-firm/index.html | Subscriptions for a lawyer, accountant or advisory firm | Subscription lawyer | 34 | 
 en/blog/subscription-logistics-company/index.html | Subscriptions for a logistics and transport company | Subscription logistics and transport company | 59 | 
-en/blog/subscription-marketing-agency-print-shop/index.html | Marketing agency / print shop subscriptions in Morocco | Marketing agency / print shop subscriptions in Morocco | 69 | FAIL>45,UNCHANGED
+en/blog/subscription-marketing-agency-print-shop/index.html | Marketing agency / print shop subscriptions in Morocco | Marketing agency / print shop subscriptions in Morocco | 69 | FAIL>45
 en/blog/subscription-metalwork-workshop/index.html | Subscriptions for a metalwork and ironwork workshop | Subscription metalwork and ironwork workshop | 59 | 
 en/blog/subscription-minor-parental-consent/index.html | Subscription for a minor with parental consent? | Subscription for minor with parental consent? | 60 | 
-en/blog/subscription-no-auto-renewal/index.html | Subscription with no auto-renewal and no commitment | Subscription with no auto-renewal and no commitment | 66 | FAIL>45,UNCHANGED
-en/blog/subscription-plumber-electrician/index.html | Plumber / electrician subscriptions in Morocco | Plumber / electrician subscriptions in Morocco | 61 | FAIL>45,UNCHANGED
-en/blog/subscription-private-school-nursery/index.html | Private school / nursery subscriptions in Morocco | Private school / nursery subscriptions in Morocco | 64 | FAIL>45,UNCHANGED
-en/blog/subscription-restaurant-cafe/index.html | Subscriptions for a restaurant or cafe: menu and posts | Subscriptions for restaurant or cafe | 51 | 
-en/blog/subscription-security-guard-company/index.html | Security / guard company subscriptions in Morocco | Security / guard company subscriptions in Morocco | 64 | FAIL>45,UNCHANGED
+en/blog/subscription-no-auto-renewal/index.html | Subscription with no auto-renewal and no commitment | Subscription with no auto-renewal and no commitment | 66 | FAIL>45
+en/blog/subscription-plumber-electrician/index.html | Plumber / electrician subscriptions in Morocco | Plumber / electrician subscriptions in Morocco | 61 | FAIL>45
+en/blog/subscription-private-school-nursery/index.html | Private school / nursery subscriptions in Morocco | Private school / nursery subscriptions in Morocco | 64 | FAIL>45
+en/blog/subscription-restaurant-cafe/index.html | Subscriptions for a restaurant or cafe: menu and posts | Subscription restaurant or cafe | 46 | 
+en/blog/subscription-security-guard-company/index.html | Security / guard company subscriptions in Morocco | Security / guard company subscriptions in Morocco | 64 | FAIL>45
 en/blog/subscription-tobacco-newsagent/index.html | Subscriptions for a tobacco and news shop in Morocco | Subscription tobacco and news shop in Morocco | 60 | 
 en/blog/subscription-travel-agency-transport/index.html | Subscriptions for a travel agency or transport company | Subscription travel agency or transport company | 62 | FAIL>45
 fr/blog/abonnement-agence-immobiliere-maroc/index.html | Agence immobilière au Maroc : abonnements annonces | Agence immobilière au Maroc | 42 | 
