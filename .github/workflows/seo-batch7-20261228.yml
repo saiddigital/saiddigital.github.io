@@ -1,0 +1,58 @@
+name: seo-batch7-20261228
+on:
+  push:
+    paths: ['.github/workflows/seo-batch7-20261228.yml']
+permissions:
+  contents: write
+jobs:
+  batch:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Move batch5 blocks above footer
+        run: |
+          python3 - <<'PY'
+          import os,re,collections,hashlib
+          R=[]; edited=[]
+          def log(s=''):
+           R.append(str(s)); print(s)
+          files=[]
+          for dp,dn,fn in os.walk('.'):
+           dn[:]=[d for d in dn if d!='.git']
+           for f in fn:
+            if f.endswith('.html'): files.append(os.path.relpath(os.path.join(dp,f),'.'))
+          def read(f): return open(f,encoding='utf-8',errors='ignore').read()
+          price_re=re.compile(r'\d[\d\s.,]*\s*(?:MAD|DH|USD|EUR|GBP|\$|€|£)')
+          def prices():
+           c=collections.Counter()
+           for f in files:
+            for m in price_re.findall(read(f)): c[re.sub(r'\s+',' ',m.strip())]+=1
+           return c
+          p0=prices(); locs0=re.findall(r'<loc>([^<]+)</loc>',read('sitemap.xml'))
+          pat=re.compile(r'<!-- seo-batch5(?:-link)? -->(?:<section>.*?</section>|<p>.*?</p>)',re.S)
+          for f in files:
+           h=read(f)
+           if 'seo-batch5' not in h: continue
+           blocks=pat.findall(h)
+           foot=h.find('<footer')
+           log(f'{f} blocks={len(blocks)} footer_at={foot} block_at={[h.find(b) for b in blocks]}')
+           if foot==-1: continue
+           if all(h.find(b)<foot for b in blocks): continue
+           h2=pat.sub('',h)
+           foot2=h2.find('<footer')
+           h2=h2[:foot2]+''.join(blocks)+h2[foot2:]
+           if f=='fr/produits/claude-pro-maroc/index.html':
+            for a,b in [("L accès","L'accès"),("d autres","d'autres"),("N envoyez","N'envoyez"),("d identité","d'identité"),("l activation","l'activation"),("l accès","l'accès")]: h2=h2.replace(a,b)
+           open(f,'w',encoding='utf-8').write(h2); edited.append(f)
+          p1=prices(); locs1=re.findall(r'<loc>([^<]+)</loc>',read('sitemap.xml'))
+          log(f'edited={edited} sitemap={len(locs1)} same_locs={locs0==locs1} prices_same={p0==p1} price_hash={hashlib.sha256(repr(sorted(p1.items())).encode()).hexdigest()[:16]}')
+          assert len(locs1)==700 and locs0==locs1 and p0==p1
+          open('seo-batch7-20261228.txt','w',encoding='utf-8').write('\n'.join(R)+'\n')
+          PY
+      - name: Commit batch
+        run: |
+          git config user.name 'seo-batch'
+          git config user.email 'seo-batch@users.noreply.github.com'
+          git add -A
+          git commit -m 'SEO batch7 2026-12-28: move guidance above footer, FR apostrophes' || echo 'nothing to commit'
+          git push
