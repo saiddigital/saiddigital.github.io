@@ -1,0 +1,166 @@
+name: seo-batch-20261228c
+on:
+  push:
+    paths: ['.github/workflows/seo-batch-20261228c.yml']
+permissions:
+  contents: write
+jobs:
+  batch:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Apply SEO batch
+        run: |
+          python3 - <<'PY'
+          import os,re,html,collections
+          T=[('coursera','ar','/produits/coursera-maroc/'),('coursera','fr','/fr/produits/coursera-maroc/'),('coursera','en','/en/products/coursera/'),('edx','ar','/produits/edx-maroc/'),('edx','fr','/fr/produits/edx-maroc/'),('edx','en','/en/products/edx/'),('netflix','ar','/produits/netflix-maroc/'),('netflix','fr','/fr/produits/netflix-maroc/'),('netflix','en','/en/products/netflix/')]
+          P={(n,l):p for n,l,p in T}
+          notes=[];edited=set()
+          def files():
+           out=[]
+           for r,d,fs in os.walk('.'):
+            if '/.git' in r: continue
+            for f in fs:
+             if f.endswith('.html'): out.append(os.path.join(r,f)[2:])
+           return sorted(out)
+          def read(p): return open(p,encoding='utf-8',errors='ignore').read() if os.path.exists(p) else ''
+          def save(p,s):
+           if read(p)!=s:
+            open(p,'w',encoding='utf-8').write(s);edited.add(p)
+          def chrome(s):
+           s=re.sub(r'<head.*?</head>','',s,flags=re.S|re.I)
+           for tag in ['header','footer','nav','script','style']:
+            s=re.sub(r'<%s\b.*?</%s>'%(tag,tag),'',s,flags=re.S|re.I)
+           return s
+          def textof(s): return html.unescape(re.sub(r'\s+',' ',re.sub(r'<[^>]+>',' ',chrome(s)))).strip()
+          INDEX={'index.html','fr/index.html','en/index.html','produits/index.html','fr/produits/index.html','en/products/index.html','blog/index.html','fr/blog/index.html','en/blog/index.html'}
+          def inbound(path):
+           total=0;src=[]
+           for f in files():
+            if f==path.strip('/')+'/index.html' or f in INDEX: continue
+            n=len(re.findall(r'href="(?:https://saiddigital\.dpdns\.org)?'+re.escape(path)+'"',chrome(read(f))))
+            if n: total+=n;src.append('%s x%d'%(f,n))
+           return total,src
+          def prices():
+           c=collections.Counter()
+           for f in files():
+            for p in re.findall(r'\d+[\d.,]*\s*(?:MAD|USD|EUR|GBP|درهم|dh\b|\$|€|£)',textof(read(f))): c[p]+=1
+           return c
+          def words(path): return len(textof(read(path.strip('/')+'/index.html')).split())
+          def insert_end(s,block):
+           if '</main>' in s:
+            i=s.rfind('</main>');return s[:i]+block+s[i:]
+           if '<footer' in s:
+            i=s.find('<footer');return s[:i]+block+s[i:]
+           return s.replace('</body>',block+'</body>',1)
+          def nodigits(block,label):
+           vis=re.sub(r'<[^>]+>',' ',block)
+           assert not re.search(r'\d',vis),label+' has digits: '+vis
+          before_in={p:inbound(p)[0] for n,l,p in T}
+          before_words={l:words(P[('netflix',l)]) for l in ['ar','fr','en']}
+          price_before=prices()
+          sm_before=read('sitemap.xml')
+          assert sm_before.count('<loc>')==700,'sitemap before'
+          METAS={'produits/coursera-maroc/index.html':'اشتراك Coursera في المغرب (Coursera Maroc prix): كورسات جامعية وشهادات مهنية، والشهادة باسمك وعلى حسابك. خلاص بالدرهم بلا بطاقة دولية، والتأكيد في واتساب قبل الخلاص.','fr/produits/coursera-maroc/index.html':"Abonnement Coursera au Maroc (prix Coursera Maroc) : cours universitaires et certificats professionnels, à votre nom et sur votre compte, confirmé sur WhatsApp.",'produits/edx-maroc/index.html':'اشتراك edX في المغرب (edX Maroc prix): كورسات جامعية أونلاين، والشهادة الموثقة باسمك وعلى حسابك. خلاص بالدرهم بلا بطاقة دولية، والتأكيد في واتساب قبل الخلاص.'}
+          for fp,new in METAS.items():
+           s=read(fp);m=re.search(r'<meta[^>]+name="description"[^>]+content="([^"]*)"',s)
+           assert m,fp
+           old=m.group(1);s=s.replace(old,new);save(fp,s)
+           notes.append('META %s len %d -> %d'%(fp,len(html.unescape(old)),len(new)))
+          PAY={'ar':('/paiement/','طرق الخلاص'),'fr':('/fr/paiement/','Paiement'),'en':('/en/payment/','Payment')}
+          for name,lang,path in T:
+           if name=='netflix': continue
+           fp=path.strip('/')+'/index.html';s=read(fp);url,label=PAY[lang]
+           if not os.path.exists(url.strip('/')+'/index.html'):
+            notes.append('PAYLINK SKIP no file %s for %s'%(url,fp));continue
+           if 'href="'+url+'"' in s:
+            notes.append('PAYLINK already %s'%fp);continue
+           s2,n=re.subn(r'(<a href="[^"]*faq/"[^>]*>.*?</a>)',r'\1 · <a href="'+url+'">'+label+'</a>',s,count=1,flags=re.S)
+           assert n==1,'faq anchor '+fp
+           save(fp,s2);notes.append('PAYLINK added %s -> %s'%(fp,url))
+          CROSS={
+          'ar':'''<!--seo-cross--><section><h2>Coursera ولا edX: شنو الفرق؟</h2><p>Coursera Plus كيجمع بزاف ديال الكورسات والشهادات في مدة اشتراك وحدة، وهو مناسب إلا بغيتي تتعلم مواضيع مختلفة في نفس الوقت. أما edX فكيخدم كورس بكورس: تقدر تتبع المسار المجاني للاطلاع على المحتوى، والشهادة الموثقة كتكون لكل كورس بوحدو. في الحالتين، الشهادة خاصها تكون باسمك نتا وعلى حسابك نتا. وملاحظة مهمة: اشتراك edX Plus ما كيتباعش في المغرب، فما كنوعدوش بيه. قبل ما تختار، قارن مع <a href="{url}">{name}</a> على حساب الهدف ديالك.</p></section>''',
+          'fr':'''<!--seo-cross--><section><h2>Coursera ou edX : quelle différence ?</h2><p>Coursera Plus regroupe de nombreux cours et certificats pendant une même période d'abonnement, ce qui convient si vous voulez apprendre plusieurs sujets à la fois. edX fonctionne cours par cours : vous pouvez suivre le parcours d'audit gratuit pour découvrir le contenu, et le certificat vérifié concerne chaque cours séparément. Dans les deux cas, le certificat doit être à votre nom, sur votre propre compte. À noter : l'abonnement edX Plus n'est pas vendu au Maroc, nous ne le proposons donc pas. Avant de choisir, comparez avec <a href="{url}">{name}</a> selon votre objectif.</p></section>''',
+          'en':'''<!--seo-cross--><section><h2>Coursera or edX: what is the difference?</h2><p>Coursera Plus brings many courses and certificates together within a single subscription period, which suits you if you want to learn several subjects at once. edX works course by course: you can follow the free audit track to explore the content, and the verified certificate applies to each course separately. Either way, the certificate must be in your name, on your own account. Please note: the edX Plus subscription is not sold in Morocco, so we do not offer it. Before you choose, compare it with <a href="{url}">{name}</a> against your goal.</p></section>'''}
+          NAMES={('coursera','ar'):'اشتراك Coursera في المغرب',('edx','ar'):'اشتراك edX في المغرب',('coursera','fr'):"l'abonnement Coursera au Maroc",('edx','fr'):"l'abonnement edX au Maroc",('coursera','en'):'Coursera in Morocco',('edx','en'):'edX in Morocco'}
+          for name,lang,path in T:
+           if name=='netflix': continue
+           other='edx' if name=='coursera' else 'coursera'
+           block=CROSS[lang].format(url=P[(other,lang)],name=NAMES[(other,lang)])
+           nodigits(block,'cross '+name+lang)
+           fp=path.strip('/')+'/index.html';s=read(fp)
+           if '<!--seo-cross-->' not in s: save(fp,insert_end(s,block));notes.append('CROSS %s'%fp)
+          EDU={
+          'ar':'''<!--seo-edu--><section><h2>كورسات جامعية وشهادات مهنية</h2><p>إلا بغيتي تطور راسك بكورسات من جامعات ومؤسسات معروفة، شوف <a href="/produits/coursera-maroc/">اشتراك Coursera في المغرب</a> و<a href="/produits/edx-maroc/">اشتراك edX في المغرب</a>، وقارن بيناتهم على حساب الهدف ديالك والشهادة اللي بغيتي توصل ليها.</p></section>''',
+          'fr':'''<!--seo-edu--><section><h2>Cours universitaires et certificats professionnels</h2><p>Pour apprendre auprès d'universités et d'organismes reconnus, découvrez <a href="/fr/produits/coursera-maroc/">l'abonnement Coursera au Maroc</a> et <a href="/fr/produits/edx-maroc/">l'abonnement edX au Maroc</a>, puis comparez-les selon votre objectif et le certificat que vous visez.</p></section>''',
+          'en':'''<!--seo-edu--><section><h2>University courses and professional certificates</h2><p>To learn from recognised universities and organisations, see <a href="/en/products/coursera/">Coursera in Morocco</a> and <a href="/en/products/edx/">edX in Morocco</a>, and compare them against your goal and the certificate you want to earn.</p></section>'''}
+          for lang in EDU: nodigits(EDU[lang],'edu '+lang)
+          BASE=['blog/abonnements-etudiants-maroc/index.html','blog/abonnements-freelances-maroc/index.html','prix-abonnements-maroc/index.html','blog/chatgpt-etudes-maroc/index.html','blog/canva-education-maroc/index.html']
+          sources=[]
+          for fp in BASE:
+           if not os.path.exists(fp): notes.append('SOURCE MISSING '+fp);continue
+           sources.append((fp,'ar'))
+           s=read(fp)
+           for lang in ['fr','en']:
+            m=re.search(r'hreflang="'+lang+r'"[^>]+href="https://saiddigital\.dpdns\.org(/[^"]*)"',s) or re.search(r'href="https://saiddigital\.dpdns\.org(/[^"]*)"[^>]+hreflang="'+lang+'"',s)
+            if m:
+             p=m.group(1).strip('/')+'/index.html'
+             if os.path.exists(p): sources.append((p,lang))
+             else: notes.append('SOURCE ALT MISSING %s %s'%(lang,p))
+            else: notes.append('SOURCE NO HREFLANG %s %s'%(fp,lang))
+          seen=set()
+          for fp,lang in sources:
+           if fp in seen: continue
+           seen.add(fp);s=read(fp)
+           if '<!--seo-edu-->' in s: notes.append('EDU already '+fp);continue
+           save(fp,insert_end(s,EDU[lang]));notes.append('EDU %s %s'%(lang,fp))
+          NET={
+          'ar':('''<!--seo-netflix--><section><h2>شنو اللي يناسبك: بروفايل ولا حساب كامل؟</h2><p><strong>بروفايل محمي برمز سري داخل حساب مشترك:</strong> كيكون عندك بروفايل واحد ديالك بوحدك، كتفرج في الأجهزة ديالك كيف ما تفقنا قبل الخلاص، وبلا ما تدخل في إعدادات الحساب ولا في بروفايلات الناس الآخرين. هاد الاختيار مناسب إلا بغيتي غير تتفرج بوحدك وببساطة.</p><p><strong>حساب كامل خاص:</strong> نتا اللي كتحكم في البروفايلات والإعدادات وكلمة السر، وكتنظم بنفسك شكون كيتفرج معاك في الدار. هاد الاختيار مناسب إلا بغيتي تحكم كامل واستقلالية تامة.</p><p>قبل الخلاص، أكد معانا في واتساب شكون غادي يتفرج وفين غادي يتفرج، باش يكون الاستعمال متفق عليه وواضح من الأول. وما تشاركش كلمة السر ديال حساب Netflix ديالك مع حتى واحد.</p></section>''','''<details><summary>واش نقدر نتفرج في الهاتف والتلفاز بجوج؟</summary><p>أييه، تقدر تتفرج في الهاتف والتلفاز والأجهزة ديالك، على حساب النوع اللي خترتي والاتفاق اللي درنا قبل الخلاص. إلا بدلتي الجهاز ولا وقع ليك مشكل في الدخول، تواصل معانا في واتساب وغادي نعاونوك.</p></details><details><summary>شنو يوقع إلا وقف البروفايل في وسط المدة؟</summary><p>تواصل معانا في واتساب مباشرة، وغادي نصلحو المشكل ولا نعوضوك حسب الضمان والشروط اللي تفقنا عليها قبل الخلاص، باش ما تضيعش عليك المدة اللي خلصتي عليها.</p></details>'''),
+          'fr':('''<!--seo-netflix--><section><h2>Lequel vous convient : un profil ou un compte complet ?</h2><p><strong>Un profil protégé par code secret dans un compte partagé :</strong> vous avez un seul profil, le vôtre, vous regardez sur vos appareils comme convenu avant le paiement, sans toucher aux réglages du compte ni aux profils des autres. C'est le choix simple si vous regardez seul.</p><p><strong>Un compte complet privé :</strong> vous contrôlez les profils, les réglages et le mot de passe, et vous organisez vous-même qui regarde avec vous à la maison. C'est le choix de l'autonomie totale.</p><p>Avant de payer, confirmez avec nous sur WhatsApp qui regardera et où, pour que l'usage soit clair et convenu dès le départ. Et ne partagez jamais le mot de passe de votre propre compte Netflix.</p></section>''','''<details><summary>Puis-je regarder sur mon téléphone et ma télévision ?</summary><p>Oui, vous pouvez regarder sur votre téléphone, votre télévision et vos appareils, selon l'option choisie et ce qui a été convenu avant le paiement. Si vous changez d'appareil ou si la connexion bloque, écrivez-nous sur WhatsApp et nous vous aiderons.</p></details><details><summary>Que se passe-t-il si le profil s'arrête en cours de période ?</summary><p>Contactez-nous tout de suite sur WhatsApp : nous corrigerons le problème ou nous vous compenserons selon la garantie et les conditions convenues avant le paiement, pour que vous ne perdiez pas la période déjà payée.</p></details>'''),
+          'en':('''<!--seo-netflix--><section><h2>Which one fits you: a profile or a full account?</h2><p><strong>A PIN-protected profile in a shared account:</strong> you get one profile of your own, you watch on your devices as agreed before payment, and you do not touch the account settings or anyone else's profiles. This is the simple choice if you watch on your own.</p><p><strong>A full private account:</strong> you control the profiles, the settings and the password, and you organise who watches with you at home. This is the choice for complete independence.</p><p>Before you pay, confirm with us on WhatsApp who will be watching and where, so the arrangement is clear and agreed from the start. And never share the password of your own Netflix account with anyone.</p></section>''','''<details><summary>Can I watch on my phone and my TV?</summary><p>Yes, you can watch on your phone, your TV and your devices, depending on the option you chose and what was agreed before payment. If you change device or get locked out, message us on WhatsApp and we will help.</p></details><details><summary>What happens if the profile stops working mid-period?</summary><p>Message us on WhatsApp straight away: we will fix the problem or make it up to you under the guarantee and the terms agreed before payment, so you do not lose the period you paid for.</p></details>''')}
+          for lang in ['ar','fr','en']:
+           block,faqs=NET[lang];nodigits(block+faqs,'netflix '+lang)
+           fp=P[('netflix',lang)].strip('/')+'/index.html';s=read(fp)
+           assert '<!--seo-netflix-->' not in s,fp
+           m=re.search(r'<h2[^>]*>[^<]*(Questions|Common questions|أسئلة)[^<]*</h2>',s)
+           if m: s=s[:m.start()]+block+s[m.start():]
+           else: s=insert_end(s,block)
+           i=s.rfind('</details>')
+           assert i>0,fp
+           s=s[:i+len('</details>')]+faqs+s[i+len('</details>'):]
+           save(fp,s);notes.append('NETFLIX %s faq_anchor=%s'%(fp,bool(m)))
+          sm=read('sitemap.xml');updated=[];notin=[]
+          for fp in sorted(edited):
+           url='/'+fp[:-len('index.html')]
+           pat=re.escape('https://saiddigital.dpdns.org'+url)+r'</loc>\s*<lastmod>[^<]+</lastmod>'
+           sm2,n=re.subn(pat,'https://saiddigital.dpdns.org'+url+'</loc><lastmod>2026-12-28</lastmod>',sm)
+           if n: sm=sm2;updated.append(url)
+           else: notin.append(url)
+          save('sitemap.xml',sm)
+          assert sm.count('<loc>')==700,'sitemap after'
+          assert 'index.html' not in edited,'homepage edited'
+          price_after=prices()
+          assert price_before==price_after,'price tokens changed %s vs %s'%(price_before,price_after)
+          out=['SITEMAP before=700 after=%d lastmod_updated=%d not_in_sitemap=%s'%(sm.count('<loc>'),len(updated),notin)]
+          out.append('PRICE TOKENS unchanged=%s %s'%(price_before==price_after,dict(price_after.most_common())))
+          for name,lang,path in T:
+           a,src=inbound(path)
+           out.append('INBOUND %s %s before=%d after=%d sources=%s'%(name,lang,before_in[path],a,src))
+           if name in ('coursera','edx'): assert a>before_in[path],name+lang
+          for lang in ['ar','fr','en']:
+           a=words(P[('netflix',lang)])
+           out.append('NETFLIX WORDS %s before=%d after=%d'%(lang,before_words[lang],a))
+           assert a>before_words[lang]
+          out.append('EDITED count=%d files=%s'%(len([e for e in edited if e.endswith('.html')]),sorted(edited)))
+          out.append('LASTMOD urls=%s'%updated)
+          out+=notes
+          open('seo-batch-20261228c.txt','w',encoding='utf-8').write('\n'.join(out))
+          print('\n'.join(out))
+          PY
+      - name: Commit batch
+        run: |
+          git config user.name github-actions
+          git config user.email actions@github.com
+          git add -A
+          git commit -m 'SEO batch: Coursera edX inbound links, Netflix expansion' || echo nothing
+          git push
