@@ -1,0 +1,87 @@
+name: audit-meta2-20261228
+on:
+  push:
+    paths: ['.github/workflows/audit-meta2-20261228.yml']
+permissions:
+  contents: write
+jobs:
+  fix:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: audit
+        run: |
+          python3 - << 'PY'
+          import os,re,html
+          from html.parser import HTMLParser
+          class P(HTMLParser):
+           def __init__(self):
+            super().__init__();self.metas=[];self.title='';self.intitle=False
+           def handle_starttag(self,tag,attrs):
+            if tag=='meta': self.metas.append(dict(attrs))
+            if tag=='title': self.intitle=True
+           def handle_endtag(self,tag):
+            if tag=='title': self.intitle=False
+           def handle_data(self,d):
+            if self.intitle: self.title+=d
+          dang=set('the a an and or but of to in on for with by your our is are at from as into per via that this it its you we can will be has have le la les un une des du de et ou à au aux en dans sur par pour avec sans vos votre notre nos est sont qui que ce cette ces il elle se son sa ses leur leurs plus chez vers entre في من إلى على مع أو أن إن ما لا لم لن هو هي هذا هذه ذلك عند لدى بين غير كل أي'.split())
+          sm=open('sitemap.xml',encoding='utf-8').read()
+          locs=re.findall(r'<loc>([^<]+)</loc>',sm)
+          smap=set()
+          for u in locs:
+           path=re.sub(r'^https?://[^/]+','',u)
+           smap.add(path.strip('/')+'/index.html' if path.strip('/') else 'index.html')
+          files=[]
+          for root,dirs,fs in os.walk('.'):
+           if '.git' in root: continue
+           for f in fs:
+            if f.endswith('.html'): files.append(os.path.join(root,f)[2:])
+          files.sort()
+          def scan(subset,label,out):
+           descs={};missing=[];over=[];dangling=[];nopunct=[]
+           for p in subset:
+            t=open(p,encoding='utf-8',errors='ignore').read() if os.path.exists(p) else ''
+            parser=P();parser.feed(t)
+            d=None;og=None;tw=None
+            for m in parser.metas:
+             if m.get('name')=='description': d=(m.get('content') or '').strip()
+             if m.get('property')=='og:description': og=(m.get('content') or '').strip()
+             if m.get('name')=='twitter:description': tw=(m.get('content') or '').strip()
+            if not d: missing.append(p);continue
+            descs.setdefault(d,[]).append(p)
+            if len(d)>160: over.append((p,len(d),d))
+            words=re.findall(r"[^\s.,;:!?…»\")\]]+",d)
+            last=words[-1].lower().strip("'’") if words else ''
+            info=f"{p} | len={len(d)} | og={'Y' if og is not None else 'N'} og_same={og==d if og is not None else '-'} tw={'Y' if tw is not None else 'N'} tw_same={tw==d if tw is not None else '-'} | TITLE: {' '.join(parser.title.split())} | DESC: {d}"
+            if last in dang and d[-1] not in '.!?…': dangling.append(info)
+            elif d[-1] not in '.!?…»\")': nopunct.append(info)
+           dups=[(d,v) for d,v in descs.items() if len(v)>1]
+           out.append(f"{label}: scanned={len(subset)} with_desc={sum(len(v) for v in descs.values())} missing={len(missing)} over160={len(over)} dup_groups={len(dups)} dangling={len(dangling)} nopunct_other={len(nopunct)}")
+           out.append(label+' MISSING '+repr(missing))
+           out.append(label+' OVER '+repr(over))
+           out.append(label+' DUPS '+repr(dups))
+           out.append(label+' DANGLING:');out.extend(dangling)
+           out.append(label+' NOPUNCT_OTHER:');out.extend(nopunct)
+          out=[]
+          scan(sorted(smap),'SITEMAP',out)
+          scan(files,'ALLHTML',out)
+          out.append(f"sitemap_loc={len(locs)}")
+          hub=open('prix-abonnements-maroc/index.html',encoding='utf-8').read()
+          for kw in ['ChatGPT Plus','Canva Pro']:
+           for m in re.finditer(kw,hub):
+            seg=re.sub(r'\s+',' ',hub[max(0,m.start()-350):m.start()+350])
+            out.append(f"HUBCTX {kw} @{m.start()}: {seg}")
+            break
+          for p in ['blog/prix-chatgpt-plus-maroc/index.html','blog/prix-canva-pro-maroc/index.html']:
+           parser=P();parser.feed(open(p,encoding='utf-8').read())
+           out.append(p+' TITLE: '+' '.join(parser.title.split()))
+          open('audit-meta2-20261228.txt','w',encoding='utf-8').write('\n'.join(out))
+          print('\n'.join(out))
+          PY
+      - name: commit
+        run: |
+          git config user.name saiddigital
+          git config user.email saiddigital@users.noreply.github.com
+          git add -A
+          git commit -m 'Audit meta descriptions proper parse 2026-12-28' || exit 0
+          git push
