@@ -1,0 +1,116 @@
+name: seo-batch2-20261228c
+on:
+  push:
+    paths: ['.github/workflows/seo-batch2-20261228c.yml']
+permissions:
+  contents: write
+jobs:
+  fix:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Fix FR EN sources and payment links
+        run: |
+          python3 - <<'PY'
+          import os,re,html,collections
+          notes=[];edited=set()
+          def files():
+           out=[]
+           for r,d,fs in os.walk('.'):
+            if '/.git' in r: continue
+            for f in fs:
+             if f.endswith('.html'): out.append(os.path.join(r,f)[2:])
+           return sorted(out)
+          def read(p): return open(p,encoding='utf-8',errors='ignore').read() if os.path.exists(p) else ''
+          def save(p,s):
+           if read(p)!=s: open(p,'w',encoding='utf-8').write(s);edited.add(p)
+          def chrome(s):
+           s=re.sub(r'<head.*?</head>','',s,flags=re.S|re.I)
+           for tag in ['header','footer','nav','script','style']:
+            s=re.sub(r'<%s\b.*?</%s>'%(tag,tag),'',s,flags=re.S|re.I)
+           return s
+          def textof(s): return html.unescape(re.sub(r'\s+',' ',re.sub(r'<[^>]+>',' ',chrome(s)))).strip()
+          INDEX={'index.html','fr/index.html','en/index.html','produits/index.html','fr/produits/index.html','en/products/index.html','blog/index.html','fr/blog/index.html','en/blog/index.html'}
+          def inbound(path):
+           t=0;src=[]
+           for f in files():
+            if f==path.strip('/')+'/index.html' or f in INDEX: continue
+            n=len(re.findall(r'href="(?:https://saiddigital\.dpdns\.org)?'+re.escape(path)+'"',chrome(read(f))))
+            if n: t+=n;src.append('%s x%d'%(f,n))
+           return t,src
+          def prices():
+           c=collections.Counter()
+           for f in files():
+            for p in re.findall(r'\d+[\d.,]*\s*(?:MAD|USD|EUR|GBP|درهم|dh\b|\$|€|£)',textof(read(f))): c[p]+=1
+           return c
+          def insert_end(s,block):
+           if '</main>' in s:
+            i=s.rfind('</main>');return s[:i]+block+s[i:]
+           if '<footer' in s:
+            i=s.find('<footer');return s[:i]+block+s[i:]
+           return s.replace('</body>',block+'</body>',1)
+          pb=prices()
+          EDU={
+          'fr':'''<!--seo-edu--><section><h2>Cours universitaires et certificats professionnels</h2><p>Pour apprendre auprès d'universités et d'organismes reconnus, découvrez <a href="/fr/produits/coursera-maroc/">l'abonnement Coursera au Maroc</a> et <a href="/fr/produits/edx-maroc/">l'abonnement edX au Maroc</a>, puis comparez-les selon votre objectif et le certificat que vous visez.</p></section>''',
+          'en':'''<!--seo-edu--><section><h2>University courses and professional certificates</h2><p>To learn from recognised universities and organisations, see <a href="/en/products/coursera/">Coursera in Morocco</a> and <a href="/en/products/edx/">edX in Morocco</a>, and compare them against your goal and the certificate you want to earn.</p></section>'''}
+          GROUPS={
+          'fr':[['fr/blog/abonnements-etudiants-maroc/index.html'],['fr/blog/abonnements-freelances-maroc/index.html'],['fr/blog/abonnements-enseignants-maroc/index.html','fr/blog/chatgpt-etudes-maroc/index.html','fr/blog/canva-education-maroc/index.html']],
+          'en':[['en/blog/student-teacher-subscriptions-morocco/index.html','en/blog/subscriptions-for-students-morocco/index.html'],['en/blog/subscription-for-freelancer-morocco/index.html','en/blog/freelancer-subscriptions-morocco/index.html'],['en/blog/subscription-for-school-morocco/index.html','en/blog/chatgpt-for-studies-morocco/index.html','en/blog/canva-education-morocco/index.html']]}
+          for lang,groups in GROUPS.items():
+           for g in groups:
+            hit=[p for p in g if os.path.exists(p)]
+            if not hit: notes.append('SOURCE GROUP MISSING %s %s'%(lang,g));continue
+            fp=hit[0];s=read(fp)
+            if '<!--seo-edu-->' in s: notes.append('EDU already '+fp);continue
+            save(fp,insert_end(s,EDU[lang]));notes.append('EDU %s %s'%(lang,fp))
+          cand=[f for f in files() if ('paiement' in f or 'payment' in f) and '/blog/' not in f]
+          notes.append('PAYMENT CANDIDATES %s'%cand)
+          LABEL={'ar':'طرق الخلاص','fr':'Paiement','en':'Payment'}
+          PROD=[('coursera','ar','produits/coursera-maroc/index.html'),('edx','ar','produits/edx-maroc/index.html'),('coursera','fr','fr/produits/coursera-maroc/index.html'),('edx','fr','fr/produits/edx-maroc/index.html'),('coursera','en','en/products/coursera/index.html'),('edx','en','en/products/edx/index.html')]
+          for name,lang,fp in PROD:
+           pref={'ar':'','fr':'fr/','en':'en/'}[lang]
+           opts=[f for f in cand if f.startswith(pref) and (lang!='ar' or not f.startswith(('fr/','en/')))]
+           if not opts: notes.append('PAYLINK NO PAGE %s'%fp);continue
+           target=sorted(opts,key=len)[0];url='/'+target[:-len('index.html')]
+           s=read(fp)
+           if 'href="'+url+'"' in s: notes.append('PAYLINK already %s'%fp);continue
+           s2,n=re.subn(r'(<a href="[^"]*faq/"[^>]*>.*?</a>)',r'\1 · <a href="'+url+'">'+LABEL[lang]+'</a>',s,count=1,flags=re.S)
+           if n: save(fp,s2);notes.append('PAYLINK %s -> %s'%(fp,url))
+           else: notes.append('PAYLINK NO FAQ ANCHOR %s'%fp)
+          fp='produits/coursera-maroc/index.html';s=read(fp)
+          s=s.replace('والتأكيد في واتساب قبل الخلاص.','والتأكيد في واتساب.')
+          save(fp,s)
+          m=re.search(r'<meta[^>]+name="description"[^>]+content="([^"]*)"',read(fp))
+          notes.append('META coursera ar len=%d'%len(html.unescape(m.group(1))))
+          fp='en/products/netflix/index.html';s=read(fp)
+          sec=re.search(r'<!--seo-netflix--><section>.*?</section>',s,re.S)
+          h2s=[m for m in re.finditer(r'<h2[^>]*>.*?</h2>',s,re.S) if 'question' in re.sub(r'<[^>]+>','',m.group(0)).lower()]
+          notes.append('EN NETFLIX section=%s faq_h2=%s'%(bool(sec),[re.sub(r'<[^>]+>','',m.group(0)) for m in h2s]))
+          if sec and h2s and sec.start()>h2s[0].start():
+           block=sec.group(0);s=s.replace(block,'')
+           h2s=[m for m in re.finditer(r'<h2[^>]*>.*?</h2>',s,re.S) if 'question' in re.sub(r'<[^>]+>','',m.group(0)).lower()]
+           s=s[:h2s[0].start()]+block+s[h2s[0].start():]
+           save(fp,s);notes.append('EN NETFLIX block moved before FAQ')
+          sm=read('sitemap.xml');updated=[]
+          for fp in sorted(edited):
+           url='/'+fp[:-len('index.html')]
+           sm2,n=re.subn(re.escape('https://saiddigital.dpdns.org'+url)+r'</loc>\s*<lastmod>[^<]+</lastmod>','https://saiddigital.dpdns.org'+url+'</loc><lastmod>2026-12-28</lastmod>',sm)
+           if n: sm=sm2;updated.append(url)
+          save('sitemap.xml',sm)
+          assert sm.count('<loc>')==700
+          pa=prices();assert pb==pa,'prices changed'
+          out=['SITEMAP after=%d lastmod_updated=%s'%(sm.count('<loc>'),updated),'PRICE unchanged=%s'% (pb==pa)]
+          for path in ['/produits/coursera-maroc/','/fr/produits/coursera-maroc/','/en/products/coursera/','/produits/edx-maroc/','/fr/produits/edx-maroc/','/en/products/edx/','/produits/netflix-maroc/','/fr/produits/netflix-maroc/','/en/products/netflix/']:
+           t,src=inbound(path);out.append('INBOUND %s =%d %s'%(path,t,src))
+          out.append('EDITED %d %s'%(len(edited),sorted(edited)))
+          out+=notes
+          open('seo-batch2-20261228c.txt','w',encoding='utf-8').write('\n'.join(out))
+          print('\n'.join(out))
+          PY
+      - name: Commit fix
+        run: |
+          git config user.name github-actions
+          git config user.email actions@github.com
+          git add -A
+          git commit -m 'SEO batch fix: FR EN inbound links, payment trust links' || echo nothing
+          git push
