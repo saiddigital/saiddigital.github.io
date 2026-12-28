@@ -1,0 +1,183 @@
+name: fix-batch4-20261228
+on:
+  push:
+    paths: ['.github/workflows/fix-batch4-20261228.yml']
+permissions:
+  contents: write
+jobs:
+  fix:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Apply SEO batch4
+        run: |
+          python3 - <<'PY' > fix-batch4.txt 2>&1
+          import os,re,html,glob,json,collections,itertools
+          def read(f): return open(f,encoding='utf-8').read()
+          def write(f,s): open(f,'w',encoding='utf-8').write(s)
+          def meta_raw(s):
+           m=re.search(r'<meta[^>]+name="description"[^>]*content="([^"]*)"',s) or re.search(r'<meta[^>]+content="([^"]*)"[^>]*name="description"',s)
+           return m.group(1) if m else ''
+          def title_raw(s):
+           m=re.search(r'<title>(.*?)</title>',s,re.S|re.I)
+           return m.group(1).strip() if m else ''
+          def dec(x): return html.unescape(x).strip()
+          def blog_files(): return sorted(glob.glob('blog/*/index.html')+glob.glob('fr/blog/*/index.html')+glob.glob('en/blog/*/index.html'))
+          def body(s):
+           for tag in ('header','footer','nav'): s=re.sub(r'<%s.*?</%s>'%(tag,tag),'',s,flags=re.S|re.I)
+           return s
+          PROD=[('AR','produits','/garantie/'),('FR','fr/produits','/fr/garantie/'),('EN','en/products','/en/guarantee/')]
+          def census(label):
+           print('CENSUS',label)
+           miss={}
+           for lang,d,exp in PROD:
+            fs=sorted(glob.glob(d+'/*/index.html')); m=[f for f in fs if 'href="'+exp+'"' not in body(read(f))]
+            miss[lang]=m; print('GUARANTEE',lang,'n=',len(fs),'missing=',len(m),m)
+           bf=blog_files(); mc=collections.Counter(); mcd=collections.Counter(); tc=collections.Counter(); tcd=collections.Counter()
+           for f in bf:
+            s=read(f); ml=len(meta_raw(s)); mld=len(dec(meta_raw(s))); tl=len(title_raw(s)); tld=len(dec(title_raw(s)))
+            mc['<=160' if ml<=160 else '161-180' if ml<=180 else '181-200' if ml<=200 else '201-250' if ml<=250 else '>250']+=1
+            mcd['<=160' if mld<=160 else '161-180' if mld<=180 else '181-200' if mld<=200 else '201-250' if mld<=250 else '>250']+=1
+            tc['<=60' if tl<=60 else '61-70' if tl<=70 else '71-80' if tl<=80 else '>80']+=1
+            tcd['<=60' if tld<=60 else '61-70' if tld<=70 else '71-80' if tld<=80 else '>80']+=1
+           print('BLOG n=',len(bf),'meta_raw=',dict(mc),'meta_raw>160=',sum(v for k,v in mc.items() if k!='<=160'),'meta_decoded=',dict(mcd),'meta_decoded>160=',sum(v for k,v in mcd.items() if k!='<=160'))
+           print('BLOG title_raw=',dict(tc),'title_raw>60=',sum(v for k,v in tc.items() if k!='<=60'),'title_decoded=',dict(tcd),'title_decoded>60=',sum(v for k,v in tcd.items() if k!='<=60'))
+           sm=read('sitemap.xml'); print('SITEMAP locs=',sm.count('<loc>'),'stub_in=',('compte-prive-vs-compte-partage-maroc' in sm))
+           return miss,mc,tc
+          miss,mc,tc=census('BEFORE')
+          assert miss['AR']==[] and miss['EN']==[],miss
+          assert sorted(miss['FR'])==['fr/produits/canva-pro-maroc/index.html','fr/produits/chatgpt-plus-maroc/index.html'],miss['FR']
+          bf=blog_files()
+          meta_sel=[f for f in bf if 201<=len(meta_raw(read(f)))<=250 or f=='fr/blog/compte-prive-chatgpt-plus/index.html']
+          title_sel=[f for f in bf if 71<=len(title_raw(read(f)))<=80]
+          print('SELECTED meta=',len(meta_sel),'title=',len(title_sel))
+          assert len(meta_sel)==167,len(meta_sel)
+          assert len(title_sel)==68,len(title_sel)
+          PRICE=r'\b(?:120|30|15|9)(?:\s*(?:MAD|DH|USD/EUR/GBP|USD|EUR|GBP|درهم))?'
+          CLAIM=r'garanti|guarantee|ضمان|paiement|payment|دفع|WhatsApp|واتساب|rembours|refund'
+          def prices(t): return sorted(re.findall(PRICE,t))
+          def trim_meta(text):
+           toks=re.split(r'(\.\s+|;\s+|,\s+|:\s+|\s+—\s+)',text)
+           clauses=[c.strip() for c in toks[0::2]]; seps=toks[1::2]+['']
+           pairs=[(c,seps[i]) for i,c in enumerate(clauses) if c]
+           clauses=[p[0] for p in pairs]; seps=[p[1] for p in pairs]
+           prot=[bool(re.search(PRICE,c) or re.search(CLAIM,c,re.I)) for c in clauses]
+           def build(keep,cls=None):
+            cls=cls or clauses; out=''
+            for j,i in enumerate(keep):
+             out+=cls[i]
+             if j<len(keep)-1:
+              sep=seps[i].strip(); out+=((' '+sep+' ') if sep=='—' else (sep+' ' if sep else ', '))
+            out=re.sub(r'\s+',' ',out).strip()
+            if text.rstrip().endswith('.') and not out.endswith(('.','?','!')): out+='.'
+            return out
+           optional=[i for i in range(len(clauses)) if i!=0 and not prot[i]]
+           best=None
+           for r in range(len(optional)+1):
+            for drop in itertools.combinations(optional,r):
+             keep=[i for i in range(len(clauses)) if i not in drop]; out=build(keep); L=len(out)
+             if L>160: continue
+             score=(1 if L>=150 else 0,-abs(L-157),len(keep),-sum(drop))
+             if best is None or score>best[0]: best=(score,out,keep)
+           if best and 150<=len(best[1])<=160: return best[1]
+           if best and len(best[1])<150:
+            out=best[1]; keep=best[2]; dropped=[i for i in range(len(clauses)) if i not in keep]
+            words=[]
+            for i in dropped: words+=clauses[i].split()
+            base=out[:-1] if out.endswith('.') else out
+            for w in words:
+             cand=base+', '+w+'.' if ', ' not in base[-30:] and len(base)==len(out.rstrip('.')) else base+' '+w+'.'
+             if len(cand)>160: break
+             base=cand[:-1]
+             if len(cand)>=152: return cand
+            if 150<=len(base+'.')<=160: return base+'.'
+           cls=list(clauses); keep=list(range(len(clauses)))
+           while len(build(keep,cls))>160:
+            cand=[i for i in keep if not prot[i] and len(cls[i].split())>3]
+            if not cand: break
+            i=max(cand,key=lambda x:len(cls[x])); cls[i]=' '.join(cls[i].split()[:-1]).rstrip(' ,;:')
+           out=build(keep,cls)
+           return out
+          def trim_title(text):
+           t=re.sub(r'\s*\|\s*Said Digital$','',text).strip()
+           if len(t)<=60: return t
+           for sep in (': ',' — ',' ? ',', ',' - '):
+            if sep in t:
+             head=t.split(sep)[0].strip()+('?' if sep==' ?' else '')
+             if 35<=len(head)<=60 and prices(head)==prices(text): return head
+           for w in ('honest ','small ','truly ','really ','complete ','full ','simple ','easy ','exact '):
+            t2=re.sub(r'\b'+w,'',t,flags=re.I)
+            if len(t2)>=35: t=t2
+            if len(t)<=60: return t.strip()
+           words=t.split(); out=''
+           for w in words:
+            if len(out+' '+w)>60: break
+            out=(out+' '+w).strip()
+           out=re.sub(r'\s+(and|or|of|to|for|with|et|ou|de|à|au|aux|en|sur|pour|avec)$','',out,flags=re.I).rstrip(' ,;:—-')
+           if prices(out)!=prices(text):
+            m=re.search(PRICE,text); tail=text[max(0,m.start()-15):].strip() if m else ''
+            head=' '.join(words[:6])
+            out=(head+' — '+tail)[:60].rstrip(' ,;:—-')
+           return out
+          changed=set(); samples={}; sync=collections.Counter()
+          for f in miss['FR']:
+           s=read(f); n=s.count('href="/garantie/"'); assert n>=1,(f,n)
+           write(f,s.replace('href="/garantie/"','href="/fr/garantie/"')); changed.add(f); print('GUARANTEE_FIX',f,'replaced=',n)
+          for f in meta_sel:
+           s=read(f); old_raw=meta_raw(s); old=dec(old_raw); new=trim_meta(old)
+           assert 150<=len(new)<=160,(f,len(new),new)
+           assert prices(new)==prices(old),(f,prices(old),prices(new),old,new)
+           esc=html.escape(new,quote=False).replace('"','&quot;')
+           s,n1=re.subn(r'(<meta[^>]+(?:name|property)="(?:description|og:description|twitter:description)"[^>]*content=")[^"]*(")',lambda m:m.group(1)+esc+m.group(2),s)
+           s,n2=re.subn(r'(<meta[^>]+content=")[^"]*("[^>]*(?:name|property)="(?:description|og:description|twitter:description)")',lambda m:m.group(1)+esc+m.group(2),s)
+           def jrep(m):
+            val=json.loads('"'+m.group(2)+'"')
+            return m.group(1)+json.dumps(new,ensure_ascii=False)+m.group(3) if dec(val)==old else m.group(0)
+           s,n3=re.subn(r'("description"\s*:\s*)"((?:[^"\\]|\\.)*)"(\s*[,}])',lambda m:jrep(m),s)
+           sync['meta_tags']+=n1+n2; sync['jsonld_description']+=n3
+           write(f,s); changed.add(f)
+           key='root' if f.startswith('blog/') else 'fr' if f=='fr/blog/compte-prive-chatgpt-plus/index.html' else 'en' if f.startswith('en/') else ''
+           if key and key not in samples: samples[key]=(f,old,new)
+          for f in title_sel:
+           s=read(f); old=dec(title_raw(s)); new=trim_title(old)
+           assert len(new)<=60 and len(new)>=20,(f,new)
+           assert prices(new)==prices(old),(f,old,new)
+           esc=html.escape(new,quote=False).replace('"','&quot;')
+           s,n1=re.subn(r'<title>.*?</title>','<title>'+esc+'</title>',s,count=1,flags=re.S|re.I)
+           s,n2=re.subn(r'(<meta[^>]+(?:name|property)="(?:og:title|twitter:title)"[^>]*content=")[^"]*(")',lambda m:m.group(1)+esc+m.group(2),s)
+           s,n3=re.subn(r'(<meta[^>]+content=")[^"]*("[^>]*(?:name|property)="(?:og:title|twitter:title)")',lambda m:m.group(1)+esc+m.group(2),s)
+           def hrep(m):
+            val=json.loads('"'+m.group(2)+'"')
+            return m.group(1)+json.dumps(new,ensure_ascii=False)+m.group(3) if dec(val)==old else m.group(0)
+           s,n4=re.subn(r'("headline"\s*:\s*)"((?:[^"\\]|\\.)*)"(\s*[,}])',lambda m:hrep(m),s)
+           sync['title_tags']+=n1+n2+n3; sync['jsonld_headline']+=n4
+           if s!=read(f): write(f,s); changed.add(f)
+           print('TITLE_FIX',f,len(old),'->',len(new),new)
+          sm=read('sitemap.xml'); upd=0; absent=[]
+          for f in sorted(changed):
+           url='https://saiddigital.dpdns.org/'+f[:-len('index.html')]
+           pat=r'(<loc>'+re.escape(url)+r'</loc>\s*<lastmod>)[^<]+'
+           sm,n=re.subn(pat,r'\g<1>2026-12-28',sm)
+           if n: upd+=n
+           else: absent.append(url)
+          write('sitemap.xml',sm); changed.add('sitemap.xml')
+          print('SITEMAP lastmod_updated=',upd,'absent_edited=',absent)
+          if os.path.exists('census-batch4.txt'): os.remove('census-batch4.txt'); print('REMOVED census-batch4.txt')
+          print('SYNC',dict(sync))
+          for k,v in samples.items(): print('SAMPLE',k,v[0],'OLD',len(v[1]),v[1],'NEW',len(v[2]),v[2])
+          print('CHANGED_FILES',len(changed))
+          for f in sorted(changed): print('CHANGED',f)
+          miss2,mc2,tc2=census('AFTER')
+          assert all(not v for v in miss2.values()),miss2
+          assert mc2.get('201-250',0)==0 and mc2.get('>250',0)==0,mc2
+          assert tc2.get('71-80',0)==0 and tc2.get('>80',0)==0,tc2
+          assert read('sitemap.xml').count('<loc>')==700
+          assert 'compte-prive-vs-compte-partage-maroc' not in read('sitemap.xml')
+          print('ALL_ASSERTIONS_PASSED')
+          PY
+          cat fix-batch4.txt
+          git config user.name github-actions
+          git config user.email actions@github.com
+          git add -A
+          git commit -m 'SEO batch4: guarantee links, blog meta and title trims' || echo nochange
+          git push
