@@ -1,0 +1,42 @@
+name: census-20261228b
+on:
+  push:
+    paths: ['.github/workflows/census-20261228b.yml']
+permissions:
+  contents: read
+jobs:
+  census:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Census B
+        run: |
+          python3 <<'PY'
+          import re,html
+          from pathlib import Path
+          files=sorted([p for p in Path('.').rglob('*.html') if '.github' not in p.parts])
+          def po(p):
+              s=p.as_posix(); return '/' if s=='index.html' else '/'+s[:-10] if s.endswith('/index.html') else '/'+s
+          d={po(p):p.read_text(encoding='utf-8',errors='ignore') for p in files}
+          for path,t in sorted(d.items()):
+              m=re.search(r'<html[^>]*lang="([^"]*)"',t); lang=m.group(1) if m else 'NONE'
+              if lang not in ('ar-MA','fr','en') or (path.startswith('/fr/') and lang=='fr-MA'):
+                  ti=re.search(r'<title>(.*?)</title>',t,re.S)
+                  print('ODDLANG',path,lang,ti.group(1).strip()[:120] if ti else '')
+          for path in ['/produits/chatgpt-plus-maroc/','/fr/produits/chatgpt-plus-maroc/','/en/products/chatgpt-plus-morocco/']:
+              print('WA_ALL',path,re.findall(r'https://wa\.me/[^"\'\s<>]+',d.get(path,'')))
+          t=d['/fr/produits/chatgpt-plus-maroc/']
+          for kw in ['Voir aussi','Liens utiles','utile','Aussi','faq','FAQ','prix-abonnements']:
+              for m in re.finditer(kw,t): print('FRCTX',kw,repr(t[max(0,m.start()-350):m.start()+350]))
+          print('FR_TAIL_LINKS',re.findall(r'<a[^>]+href="(/[^"]*)"[^>]*>(.*?)</a>',t,re.S)[-25:])
+          for path in ['/prix-abonnements-maroc/','/fr/prix-abonnements-maroc/','/en/prices/']:
+              head=d[path].split('</head>')[0]
+              print('HEAD_ALT',path,re.findall(r'<link[^>]*alternate[^>]*>',head))
+          for path in ['/blog/compte-chatgpt-plus-prive/','/blog/chatgpt-plus-compte-prive-maroc/']:
+              t=d[path]; print('COMPTE',path,'len',len(t),'h1tags',re.findall(r'<h1.*?</h1>',t,re.S|re.I)[:2],'title',re.search(r'<title>(.*?)</title>',t,re.S).group(1))
+              print('COMPTE_HEAD',repr(t[:1500]))
+          sm=Path('sitemap.xml').read_text()
+          locs=re.findall(r'<loc>https://saiddigital\.dpdns\.org([^<]*)</loc>',sm)
+          print('SM_PATHS',len(locs),'blog_in_sm',len([x for x in locs if '/blog/' in x and not x.endswith('/blog/')]))
+          print('SM_NONHTML_SAMPLE',[x for x in locs if x not in d][:20])
+          PY
