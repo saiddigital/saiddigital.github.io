@@ -1,0 +1,37 @@
+sitemap_before=700 sitemap_after=700 fr_slug_exists=True fr_slug_noindex=True fr_slug_in_sitemap=False
+edited_files=23 ['produits/cursor-pro-maroc/index.html', 'produits/grok-maroc/index.html', 'produits/gemini-maroc/index.html', 'produits/chatgpt-pro-maroc/index.html', 'fr/produits/cursor-pro-maroc/index.html', 'fr/produits/grok-maroc/index.html', 'fr/produits/gemini-maroc/index.html', 'fr/produits/chatgpt-pro-maroc/index.html', 'en/products/cursor-pro/index.html', 'en/products/grok/index.html', 'en/products/gemini/index.html', 'en/products/chatgpt-pro/index.html', 'produits/osn-plus-maroc/index.html', 'produits/leonardo-ai-maroc/index.html', 'produits/adobe-creative-cloud-maroc/index.html', 'blog/compte-prive-vs-compte-partage-maroc/index.html', 'blog/eviter-arnaque-abonnement-maroc/index.html', 'blog/garantie-abonnements-maroc/index.html', 'fr/blog/eviter-arnaque-abonnement-maroc/index.html', 'fr/blog/acheter-sans-mot-de-passe-maroc/index.html', 'en/blog/chatgpt-plus-private-vs-shared-account/index.html', 'en/blog/buy-without-sharing-password/index.html', 'en/blog/payment-proof-screenshot-safety/index.html']
+donors={'ar': ['blog/compte-prive-vs-compte-partage-maroc/index.html', 'blog/eviter-arnaque-abonnement-maroc/index.html', 'blog/garantie-abonnements-maroc/index.html'], 'fr': ['fr/blog/eviter-arnaque-abonnement-maroc/index.html', 'fr/blog/acheter-sans-mot-de-passe-maroc/index.html'], 'en': ['en/blog/chatgpt-plus-private-vs-shared-account/index.html', 'en/blog/buy-without-sharing-password/index.html', 'en/blog/payment-proof-screenshot-safety/index.html']}
+BEFORE
+ar cursor-pro words=421 editorial_in=0 product_in=5 other_in=0
+ar grok words=398 editorial_in=0 product_in=5 other_in=0
+ar gemini words=400 editorial_in=0 product_in=6 other_in=0
+ar chatgpt-pro words=446 editorial_in=0 product_in=5 other_in=0
+ar osn-plus words=390 editorial_in=0 product_in=7 other_in=0
+ar leonardo-ai words=415 editorial_in=0 product_in=5 other_in=0
+ar adobe-creative-cloud words=416 editorial_in=0 product_in=5 other_in=0
+fr cursor-pro words=530 editorial_in=0 product_in=3 other_in=0
+fr grok words=491 editorial_in=0 product_in=3 other_in=0
+fr gemini words=488 editorial_in=0 product_in=4 other_in=0
+fr chatgpt-pro words=568 editorial_in=0 product_in=3 other_in=0
+en cursor-pro words=554 editorial_in=0 product_in=3 other_in=0
+en grok words=531 editorial_in=0 product_in=3 other_in=0
+en gemini words=404 editorial_in=0 product_in=4 other_in=0
+en chatgpt-pro words=580 editorial_in=0 product_in=3 other_in=0
+AFTER
+ar cursor-pro words=600 editorial_in=3 product_in=8 other_in=0
+ar grok words=594 editorial_in=3 product_in=8 other_in=0
+ar gemini words=596 editorial_in=3 product_in=9 other_in=0
+ar chatgpt-pro words=490 editorial_in=3 product_in=8 other_in=0
+ar osn-plus words=595 editorial_in=0 product_in=7 other_in=0
+ar leonardo-ai words=602 editorial_in=0 product_in=5 other_in=0
+ar adobe-creative-cloud words=604 editorial_in=0 product_in=5 other_in=0
+fr cursor-pro words=567 editorial_in=2 product_in=6 other_in=0
+fr grok words=529 editorial_in=2 product_in=6 other_in=0
+fr gemini words=526 editorial_in=2 product_in=7 other_in=0
+fr chatgpt-pro words=605 editorial_in=2 product_in=6 other_in=0
+en cursor-pro words=593 editorial_in=3 product_in=6 other_in=0
+en grok words=571 editorial_in=3 product_in=6 other_in=0
+en gemini words=444 editorial_in=3 product_in=7 other_in=0
+en chatgpt-pro words=619 editorial_in=3 product_in=6 other_in=0
+THINNEST_AR_AFTER [(414, 'produits/lovable-pro-maroc/index.html', 5), (431, 'produits/peacock-maroc/index.html', 0), (433, 'produits/midjourney-maroc/index.html', 0), (433, 'produits/spotify-premium-maroc/index.html', 2), (448, 'produits/apple-tv-plus-maroc/index.html', 0), (453, 'produits/claude-max-5x-maroc/index.html', 0), (457, 'produits/packs-abonnements-maroc/index.html', 0), (458, 'produits/google-ai-plus-maroc/index.html', 0), (462, 'produits/google-ai-pro-maroc/index.html', 0), (463, 'produits/notion-plus-maroc/index.html', 0), (479, 'produits/figma-maroc/index.html', 2), (481, 'produits/netflix-maroc/index.html', 2), (485, 'produits/grammarly-maroc/index.html', 2), (490, 'produits/chatgpt-pro-maroc/index.html', 3), (498, 'produits/coursera-maroc/index.html', 3), (498, 'produits/edx-maroc/index.html', 3), (500, 'produits/crunchyroll-premium-maroc/index.html', 2), (503, 'produits/prime-video-maroc/index.html', 1), (522, 'produits/duolingo-super-maroc/index.html', 3), (522, 'produits/youtube-premium-maroc/index.html', 1)]
+ZERO_EDITORIAL_AR_AFTER ['produits/peacock-maroc/index.html', 'produits/midjourney-maroc/index.html', 'produits/apple-tv-plus-maroc/index.html', 'produits/claude-max-5x-maroc/index.html', 'produits/packs-abonnements-maroc/index.html', 'produits/google-ai-plus-maroc/index.html', 'produits/google-ai-pro-maroc/index.html', 'produits/notion-plus-maroc/index.html', 'produits/osn-plus-maroc/index.html', 'produits/leonardo-ai-maroc/index.html', 'produits/adobe-creative-cloud-maroc/index.html']
