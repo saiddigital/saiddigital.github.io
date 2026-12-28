@@ -1,0 +1,43 @@
+name: seo-langlinks-20261228b
+on: {push: {paths: ['.github/workflows/seo-langlinks-20261228b.yml']}}
+permissions: {contents: write}
+jobs:
+  restore:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with: {fetch-depth: 0}
+      - name: Restore intentional language/content-language links
+        run: |
+          python3 - <<'PY'
+          import subprocess,re
+          files=['404.html','blog/compte-prive-vs-compte-partage-maroc/index.html','fr/produits/canva-pro-maroc/index.html','fr/produits/chatgpt-plus-maroc/index.html','fr/produits/index.html']
+          for p in files:
+           old=subprocess.check_output(['git','show','c648b7f^:'+p]).decode('utf-8')
+           open(p,'w',encoding='utf-8').write(old); print('restored',p)
+          old_sm=subprocess.check_output(['git','show','c648b7f^:sitemap.xml']).decode('utf-8')
+          sm=open('sitemap.xml',encoding='utf-8').read()
+          urls=['/blog/compte-prive-vs-compte-partage-maroc/','/fr/produits/canva-pro-maroc/','/fr/produits/chatgpt-plus-maroc/','/fr/produits/']
+          def blocks(s): return {re.sub(r'^https?://[^/]+','',re.search(r'<loc>([^<]+)</loc>',b).group(1)):b for b in re.findall(r'<url>.*?</url>',s,re.S)}
+          ob=blocks(old_sm)
+          def repl(m):
+           b=m.group(0); path=re.sub(r'^https?://[^/]+','',re.search(r'<loc>([^<]+)</loc>',b).group(1))
+           return ob[path] if path in urls else b
+          sm=re.sub(r'<url>.*?</url>',repl,sm,flags=re.S)
+          assert sm.count('<loc>')==700, sm.count('<loc>')
+          open('sitemap.xml','w',encoding='utf-8').write(sm)
+          for p in files[2:]:
+           s=open(p,encoding='utf-8').read(); assert 'نفس الصفحة بالدارجة' in s,p; print(p,'Darija-labelled link restored')
+          s=open(files[1],encoding='utf-8').read(); print('compte-prive FR product hrefs',len(re.findall(r'href=["\']/fr/produits/',s)))
+          s=open('404.html',encoding='utf-8').read(); assert '/fr/produits/' in s; print('404 FR catalogue link restored')
+          note='CORRECTION: restored 5 pages whose links are intentional (3x Darija-labelled language links on FR product pages; French-content article under /blog/; French sentence on 404). Final: 84 clear wrong-language links fixed on 33 pages; remaining 12 = 3 labelled + 3 Darija-labelled + 5 French-content article + 1 French sentence on 404. Sitemap 700, restored URLs lastmod reverted to pre-batch values.'
+          print(note)
+          open('seo-langlinks-20261228.txt','a',encoding='utf-8').write(chr(10)+note)
+          PY
+      - name: Commit
+        run: |
+          git config user.name github-actions
+          git config user.email actions@github.com
+          git add -A
+          git commit -m 'Restore intentional language links 2026-12-28'
+          git push
