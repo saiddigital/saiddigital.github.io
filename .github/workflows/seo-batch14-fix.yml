@@ -47,12 +47,11 @@ jobs:
            print('EXPAND',p,'present',head in texts[p],'words',words(texts[p]))
            if head not in texts[p]: insert(p,block)
            print('EXPAND AFTER',p,words(texts[p]))
-          # remove unnatural donor blocks added in first pass
-          REMOVE=[('blog/abonnement-agence-marketing-imprimerie-maroc/index.html','/produits/prime-video-maroc/'),('fr/blog/abonnement-agence-marketing-imprimerie-maroc/index.html','/fr/produits/prime-video-maroc/'),('blog/abonnement-menuiserie-maroc/index.html','/produits/prime-video-maroc/'),('fr/blog/abonnement-menuiserie-maroc/index.html','/fr/produits/prime-video-maroc/'),('blog/abonnement-traiteur-patisserie-maroc/index.html','/produits/disney-plus-maroc/'),('fr/blog/abonnement-traiteur-patisserie-maroc/index.html','/fr/produits/disney-plus-maroc/'),('en/blog/whatsapp-number-change-subscription-morocco/index.html','/en/products/prime-video/')]
-          for p,u in REMOVE:
-           pat=re.compile(r'<section><!--batchfourteen--><p>[^<]*<a href="'+re.escape(u)+r'">.*?</section>')
-           texts[p],n=pat.subn('',texts[p]); print('REMOVE',p,u,n)
-           if n: edited.add(p)
+          for p in list(texts):
+           if any(k in p for k in ['imprimerie','menuiserie','patisserie','whatsapp-number-change']):
+            texts[p],n=re.subn(r'<section><!--batchfourteen--><p>.*?</section>','',texts[p])
+            print('REMOVE',p,n)
+            if n: edited.add(p)
           REL={'ar':'قراءة مرتبطة: تعرّف على {a} قبل ما تختار الاشتراك اللي يناسبك.','fr':'Lecture associée : découvrez {a} avant de choisir l’abonnement qui vous convient.','en':'Related reading: see {a} before choosing the subscription that suits you.'}
           ADD=[('blog/netflix-profil-vs-compte-maroc/index.html','ar','/produits/disney-plus-maroc/','Disney+ في المغرب'),('fr/blog/netflix-profil-vs-compte-maroc/index.html','fr','/fr/produits/disney-plus-maroc/','Disney+ au Maroc'),('produits/disney-plus-maroc/index.html','ar','/produits/prime-video-maroc/','Prime Video في المغرب'),('fr/produits/disney-plus-maroc/index.html','fr','/fr/produits/prime-video-maroc/','Prime Video au Maroc'),('produits/tod-maroc/index.html','ar','/produits/prime-video-maroc/','Prime Video في المغرب'),('fr/produits/tod-maroc/index.html','fr','/fr/produits/prime-video-maroc/','Prime Video au Maroc'),('en/products/disney-plus/index.html','en','/en/products/prime-video/','Prime Video in Morocco')]
           for p,lang,u,anchor in ADD:
