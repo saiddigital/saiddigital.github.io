@@ -19,7 +19,7 @@ jobs:
               s=p.as_posix(); return '/' if s=='index.html' else '/'+s[:-10] if s.endswith('/index.html') else '/'+s
           orig={po(p):p.read_text(encoding='utf-8') for p in files}; paths={po(p):p for p in files}; d=dict(orig); edited=set()
           def langof(t):
-              m=re.search(r'<html[^>]*lang="([^"]*)"',t); return m.group(1) if m else None
+              m=re.search(r'<html[^>]*lang="([^"]*)"',t); return m.group(1) if m else 'NONE
           hubs={'/blog/abonnements-algerie/':'ar-DZ','/blog/abonnements-tunisie/':'ar-TN','/blog/abonnements-egypte/':'ar-EG','/blog/abonnements-golfe/':'ar','/fr/blog/abonnements-europe-francophone/':'fr','/blog/abonnements-maroc/':'ar-MA','/en/blog/subscriptions-international/':'en'}
           print('LANG_BEFORE',{k:langof(d[k]) for k in hubs})
           for k,v in list(hubs.items())[:5]:
