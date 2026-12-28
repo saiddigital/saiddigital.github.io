@@ -1,0 +1,95 @@
+name: seo-audit2-20261228d
+on:
+  push:
+    paths: ['.github/workflows/seo-audit2-20261228d.yml']
+permissions:
+  contents: write
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Audit metas links guarantee
+        run: |
+          python3 - <<'PY'
+          import os,re,html
+          def files():
+           out=[]
+           for r,d,fs in os.walk('.'):
+            if '/.git' in r: continue
+            for f in fs:
+             if f.endswith('.html'): out.append(os.path.join(r,f)[2:])
+           return sorted(out)
+          def read(p): return open(p,encoding='utf-8',errors='ignore').read() if os.path.exists(p) else ''
+          def chrome(s):
+           s=re.sub(r'<head.*?</head>','',s,flags=re.S|re.I)
+           for tag in ['header','footer','nav','script','style']:
+            s=re.sub(r'<%s\b.*?</%s>'%(tag,tag),'',s,flags=re.S|re.I)
+           return s
+          def meta(s):
+           m=re.search(r'<meta[^>]+name="description"[^>]+content="([^"]*)"',s) or re.search(r'<meta[^>]+content="([^"]*)"[^>]+name="description"',s)
+           return html.unescape(m.group(1)) if m else None
+          def og(s):
+           m=re.search(r'<meta[^>]+property="og:description"[^>]+content="([^"]*)"',s) or re.search(r'<meta[^>]+content="([^"]*)"[^>]+property="og:description"',s)
+           return html.unescape(m.group(1)) if m else None
+          out=[]
+          sm=read('sitemap.xml')
+          urls=re.findall(r'<loc>https://saiddigital\.dpdns\.org(/[^<]*)</loc>',sm)
+          out.append('SITEMAP urls=%d'%len(urls))
+          lov='fr/produits/lovable-pro-maroc/index.html'
+          out.append('LOVABLE exists=%s meta_len=%s meta=%s'%(os.path.exists(lov),len(meta(read(lov)) or ''),meta(read(lov))))
+          out.append('LOVABLE og_len=%s og=%s'%(len(og(read(lov)) or ''),og(read(lov))))
+          DANG={'de','à','et','ou','avec','sur','votre','le','la','les','des','du','au','aux','en','par','pour','qui','que','the','and','or','with','your','to','of','in','on','for','a','an','و','في','من','إلى','على','باش','ولا','ديال','مع','بلا'}
+          over=[];dang=[];missing=[]
+          for u in urls:
+           fp=(u.strip('/')+'/index.html') if u.strip('/') else 'index.html'
+           m=meta(read(fp))
+           if m is None: missing.append(u);continue
+           if len(m)>160: over.append((u,len(m),m))
+           last=m.strip().rstrip('.!?…').split()[-1].strip('.,:;') if m.strip() else ''
+           reasons=[]
+           if m.strip() and m.strip()[-1] not in '.!?…»"\')': reasons.append('no-terminal-punct')
+           if last.lower() in DANG: reasons.append('ends-'+last)
+           if re.search(r"\.'[A-Za-zÀ-ÿ]",m): reasons.append('splice')
+           if reasons: dang.append((u,len(m),reasons,m))
+          out.append('META missing=%d over160=%d dangling=%d'%(len(missing),len(over),len(dang)))
+          out.append('META MISSING %s'%missing)
+          for u,l,m in over: out.append('OVER %s len=%d %s'%(u,l,m))
+          for u,l,r,m in dang: out.append('DANG %s len=%d %s %s'%(u,l,r,m))
+          def lang_of(p):
+           if p.startswith('/fr/') or p=='/fr': return 'fr'
+           if p.startswith('/en/') or p=='/en': return 'en'
+           return 'ar'
+          def flang(f):
+           if f.startswith('fr/'): return 'fr'
+           if f.startswith('en/'): return 'en'
+           return 'ar'
+          LABEL=['français','francais','english','العربية','arabic','version française','in english','بالعربية','fr ','en ','ar ']
+          wrong=[];labelled=[]
+          for f in files():
+           body=chrome(read(f))
+           for href,anchor in re.findall(r'<a[^>]+href="([^"]+)"[^>]*>(.*?)</a>',body,re.S):
+            h=href.replace('https://saiddigital.dpdns.org','')
+            if not h.startswith('/'): continue
+            if lang_of(h)!=flang(f):
+             a=html.unescape(re.sub(r'<[^>]+>',' ',anchor));a=re.sub(r'\s+',' ',a).strip()
+             rec='%s (%s) -> %s anchor=%r'%(f,flang(f),h,a[:80])
+             if any(x in a.lower() for x in LABEL): labelled.append(rec)
+             else: wrong.append(rec)
+          out.append('WRONG-LANG body links=%d labelled=%d'%(len(wrong),len(labelled)))
+          for w in wrong: out.append('WRONG '+w)
+          for w in labelled: out.append('LABELLED '+w)
+          for fp in ['en/products/netflix/index.html','en/products/coursera/index.html','en/products/edx/index.html','produits/netflix-maroc/index.html','fr/produits/netflix-maroc/index.html']:
+           body=chrome(read(fp));full=read(fp)
+           bh=re.findall(r'href="([^"]+)"',body);fh=re.findall(r'href="([^"]+)"',full)
+           out.append('GUARANTEE %s body_guarantee=%s full_guarantee=%s body_trust=%s'%(fp,[h for h in bh if 'guarantee' in h or 'garantie' in h],[h for h in fh if 'guarantee' in h or 'garantie' in h],[h for h in bh if re.search(r'guarantee|garantie|faq|payment|paiement',h)]))
+          open('seo-audit2-20261228d.txt','w',encoding='utf-8').write('\n'.join(out))
+          print('\n'.join(out))
+          PY
+      - name: Commit report
+        run: |
+          git config user.name github-actions
+          git config user.email actions@github.com
+          git add seo-audit2-20261228d.txt
+          git commit -m 'SEO audit 2 report 2026-12-28d' || echo nothing
+          git push
