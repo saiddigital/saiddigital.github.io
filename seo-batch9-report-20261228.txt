@@ -1,0 +1,58 @@
+sitemap_before=700 loc_hash=26b3f014b0901d8ce669c991996cdba8ba74afa728da6506e22157d650b5ae9e
+price_tokens_before=7174 price_hash=b76553fdc73d13f6d61196a8b43e9c3b8a59cf2e74217d1b70cc3b3f0d999d7d
+OSN_ar produits/osn-plus-maroc/index.html words=384 meta_len=153 meta='اشتراك OSN+ في المغرب (OSN+ Maroc prix): مسلسلات وأفلام عالمية وعربية، ومنها محتوى HBO، على التلفزة والهاتف. خلاص بالدرهم بلا بطاقة دولية، والنوع والثمن.' whatsapp=True guarantee=True faq=True h2=6 price_tokens=['120 درهم', '30 درهم']
+OSN_fr fr/produits/osn-plus-maroc/index.html words=464 meta_len=157 meta='Abonnement OSN+ au Maroc (prix OSN+ Maroc) : séries et films internationaux et arabes, dont du contenu HBO, sur TV et mobile. Paiement en dirhams sans carte.' whatsapp=True guarantee=True faq=True h2=6 price_tokens=['120 MAD', '30 MAD']
+OSN_en en/products/osn-plus/index.html words=669 meta_len=159 meta='OSN+ subscription: international and Arabic series and films, including HBO content, on TV and mobile. Price by country and account type confirmed on WhatsApp.' whatsapp=True guarantee=True faq=True h2=7 price_tokens=['120 MAD', '30 MAD', '15 USD', '9 USD', '15 USD', '120 MAD', '9 USD', '30 MAD']
+YT_ar produits/youtube-premium-maroc/index.html words=372 meta_len=156 meta='اشتراك YouTube Premium في المغرب بدون بطاقة دولية عند Said Digital: فيديوهات بلا إعلانات، تشغيل في الخلفية وYouTube Music، والثمن يتأكد في واتساب قبل الدفع.' whatsapp=True guarantee=True faq=True h2=5 price_tokens=[]
+YT_fr fr/produits/youtube-premium-maroc/index.html words=485 meta_len=154 meta='Abonnement YouTube Premium au Maroc (prix YouTube Premium Maroc) : des vidéos sans publicités, la lecture en arrière-plan, les téléchargements hors ligne.' whatsapp=True guarantee=True faq=True h2=6 price_tokens=['120 MAD', '30 MAD']
+YT_en en/products/youtube-premium/index.html words=394 meta_len=156 meta='YouTube Premium subscription for ad-free videos, background play, downloads for offline viewing, and YouTube Music included in the same subscription. Price.' whatsapp=True guarantee=True faq=True h2=4 price_tokens=[]
+anghami_files=[]
+osn_editorial_before ar links=1 pages=['produits/index.html']
+osn_editorial_before fr links=1 pages=['fr/produits/index.html']
+osn_editorial_before en links=1 pages=['en/products/index.html']
+inserted data-b9="osn-link" into produits/netflix-maroc/index.html
+inserted data-b9="osn-link" into produits/shahid-vip-maroc/index.html
+osn_links_added ar=2
+inserted data-b9="osn-link" into fr/produits/netflix-maroc/index.html
+inserted data-b9="osn-link" into fr/produits/shahid-vip-maroc/index.html
+osn_links_added fr=2
+inserted data-b9="osn-link" into en/products/netflix/index.html
+inserted data-b9="osn-link" into en/products/shahid-vip/index.html
+osn_links_added en=2
+CLAUDE_ar produits/claude-pro-maroc/index.html words=335 meta_len=156 meta='اشتراك Claude Pro في المغرب (Claude Pro Maroc prix) للكتابة والتحليل والبرمجة، خلاص بالدرهم بلا بطاقة دولية. الثمن ونوع الحساب كيتأكدو في واتساب قبل الخلاص.' whatsapp=True guarantee=True faq=True h2=5 price_tokens=['120 درهم', '120 درهم', '30 درهم']
+CLAUDE_fr fr/produits/claude-pro-maroc/index.html words=565 meta_len=142 meta='Claude Pro au Maroc chez Said Digital : abonnement sur votre compte, activation accompagnée et garantie expliquée avant paiement sur WhatsApp.' whatsapp=True guarantee=True faq=True h2=6 price_tokens=['120 DH', '120 MAD', '30 MAD']
+CLAUDE_en en/products/claude-pro/index.html words=550 meta_len=146 meta='Claude Pro in Morocco from Said Digital: activation on your own account, honest guidance and guarantee terms explained on WhatsApp before payment.' whatsapp=True guarantee=True faq=True h2=5 price_tokens=['15 USD', '120 MAD', '15 USD', '120 MAD', '9 USD', '30 MAD']
+inserted data-b9="claude-h2" into produits/claude-pro-maroc/index.html
+claude_ar_h2 before=5 after=6
+yt_words_before={'ar': 372, 'fr': 485, 'en': 394}
+yt_thinnest=ar produits/youtube-premium-maroc/index.html
+inserted data-b9="yt-guide" into produits/youtube-premium-maroc/index.html
+yt_words_after_thinnest=516
+meta_ok en/products/netflix/index.html len=156
+meta_ok en/products/shahid-vip/index.html len=157
+meta_ok fr/produits/netflix-maroc/index.html len=156
+meta_ok fr/produits/shahid-vip-maroc/index.html len=158
+meta_ok produits/claude-pro-maroc/index.html len=156
+meta_ok produits/netflix-maroc/index.html len=142
+meta_ok produits/shahid-vip-maroc/index.html len=157
+meta_ok produits/youtube-premium-maroc/index.html len=156
+osn_editorial_after ar links=3 pages=['produits/index.html', 'produits/netflix-maroc/index.html', 'produits/shahid-vip-maroc/index.html']
+osn_editorial_after fr links=3 pages=['fr/produits/index.html', 'fr/produits/netflix-maroc/index.html', 'fr/produits/shahid-vip-maroc/index.html']
+osn_editorial_after en links=3 pages=['en/products/index.html', 'en/products/netflix/index.html', 'en/products/shahid-vip/index.html']
+OSN_AFTER_ar produits/osn-plus-maroc/index.html words=384 meta_len=153 meta='اشتراك OSN+ في المغرب (OSN+ Maroc prix): مسلسلات وأفلام عالمية وعربية، ومنها محتوى HBO، على التلفزة والهاتف. خلاص بالدرهم بلا بطاقة دولية، والنوع والثمن.' whatsapp=True guarantee=True faq=True h2=6 price_tokens=['120 درهم', '30 درهم']
+OSN_AFTER_fr fr/produits/osn-plus-maroc/index.html words=464 meta_len=157 meta='Abonnement OSN+ au Maroc (prix OSN+ Maroc) : séries et films internationaux et arabes, dont du contenu HBO, sur TV et mobile. Paiement en dirhams sans carte.' whatsapp=True guarantee=True faq=True h2=6 price_tokens=['120 MAD', '30 MAD']
+OSN_AFTER_en en/products/osn-plus/index.html words=669 meta_len=159 meta='OSN+ subscription: international and Arabic series and films, including HBO content, on TV and mobile. Price by country and account type confirmed on WhatsApp.' whatsapp=True guarantee=True faq=True h2=7 price_tokens=['120 MAD', '30 MAD', '15 USD', '9 USD', '15 USD', '120 MAD', '9 USD', '30 MAD']
+YT_AFTER_ar produits/youtube-premium-maroc/index.html words=516 meta_len=156 meta='اشتراك YouTube Premium في المغرب بدون بطاقة دولية عند Said Digital: فيديوهات بلا إعلانات، تشغيل في الخلفية وYouTube Music، والثمن يتأكد في واتساب قبل الدفع.' whatsapp=True guarantee=True faq=True h2=6 price_tokens=[]
+YT_AFTER_fr fr/produits/youtube-premium-maroc/index.html words=485 meta_len=154 meta='Abonnement YouTube Premium au Maroc (prix YouTube Premium Maroc) : des vidéos sans publicités, la lecture en arrière-plan, les téléchargements hors ligne.' whatsapp=True guarantee=True faq=True h2=6 price_tokens=['120 MAD', '30 MAD']
+YT_AFTER_en en/products/youtube-premium/index.html words=394 meta_len=156 meta='YouTube Premium subscription for ad-free videos, background play, downloads for offline viewing, and YouTube Music included in the same subscription. Price.' whatsapp=True guarantee=True faq=True h2=4 price_tokens=[]
+lastmod_updated https://saiddigital.dpdns.org/en/products/netflix/
+lastmod_updated https://saiddigital.dpdns.org/en/products/shahid-vip/
+lastmod_updated https://saiddigital.dpdns.org/fr/produits/netflix-maroc/
+lastmod_updated https://saiddigital.dpdns.org/fr/produits/shahid-vip-maroc/
+lastmod_updated https://saiddigital.dpdns.org/produits/claude-pro-maroc/
+lastmod_updated https://saiddigital.dpdns.org/produits/netflix-maroc/
+lastmod_updated https://saiddigital.dpdns.org/produits/shahid-vip-maroc/
+lastmod_updated https://saiddigital.dpdns.org/produits/youtube-premium-maroc/
+sitemap_after=700 identical_set=True
+price_tokens_after=7174 unchanged=True price_hash_after=b76553fdc73d13f6d61196a8b43e9c3b8a59cf2e74217d1b70cc3b3f0d999d7d
+edited=en/products/netflix/index.html,en/products/shahid-vip/index.html,fr/produits/netflix-maroc/index.html,fr/produits/shahid-vip-maroc/index.html,produits/claude-pro-maroc/index.html,produits/netflix-maroc/index.html,produits/shahid-vip-maroc/index.html,produits/youtube-premium-maroc/index.html,sitemap.xml
