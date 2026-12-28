@@ -1,0 +1,82 @@
+name: seo-batch15-audit
+on:
+  workflow_dispatch:
+  push:
+    paths: ['.github/workflows/seo-batch15-audit.yml']
+permissions:
+  contents: write
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Audit TOD Shahid
+        run: |
+          python3 - <<'PY'
+          import os,re,html,hashlib,collections
+          files=[]
+          for r,d,fs in os.walk('.'):
+           if '/.git' in r or r.startswith('./.git'): continue
+           for f in fs:
+            if f.endswith('.html'): files.append(os.path.normpath(os.path.join(r,f)))
+          files=sorted(files)
+          def read(p):
+           try: return open(p,encoding='utf-8',errors='ignore').read()
+           except: return ''
+          def text(s):
+           s=re.sub(r'<script.*?</script>',' ',s,flags=re.S|re.I);s=re.sub(r'<style.*?</style>',' ',s,flags=re.S|re.I);s=re.sub(r'<[^>]+>',' ',s);return re.sub(r'\s+',' ',html.unescape(s)).strip()
+          def hrefs(s): return re.findall(r'href=["\']([^"\']+)["\']',s,re.I)
+          def lang(p):
+           return 'ar' if p.startswith('ar/') else 'fr' if p.startswith('fr/') else 'en' if p.startswith('en/') else 'root'
+          def cat(p):
+           q=p.lower()
+           if '/blog/' in q or q.startswith('blog/'): return 'blog'
+           if 'produits/' in q or 'products/' in q: return 'product'
+           if 'categorie' in q or 'category' in q or 'categories' in q or 'streaming' in q: return 'hub'
+           return 'other'
+          targets=[p for p in files if re.search(r'(tod|shahid)',p,re.I)]
+          out=[]
+          out.append('html_files %d'%len(files))
+          sm=read('sitemap.xml');out.append('sitemap_urls %d'%len(re.findall(r'<loc>',sm)))
+          out.append('sitemap_tod_shahid '+repr(re.findall(r'<loc>([^<]*(?:tod|shahid)[^<]*)</loc>',sm,re.I)))
+          for hp in ['index.html','ar/index.html','fr/index.html','en/index.html']:
+           if os.path.exists(hp): out.append('home %s %s'%(hp,hashlib.sha256(open(hp,'rb').read()).hexdigest()))
+          prices=collections.Counter()
+          for p in files: prices.update(re.findall(r'\d+(?:[.,]\d+)?\s*(?:MAD|DH|dirham)',read(p),re.I))
+          out.append('price_tokens_total %d distinct %d'%(sum(prices.values()),len(prices)))
+          out.append('TARGETS')
+          for p in targets:
+           s=read(p);t=text(s);hs=hrefs(s)
+           title=re.search(r'<title>(.*?)</title>',s,re.S|re.I)
+           meta=re.search(r'<meta[^>]+name=["\']description["\'][^>]+content=["\']([^"\']*)',s,re.I) or re.search(r'<meta[^>]+content=["\']([^"\']*)["\'][^>]+name=["\']description',s,re.I)
+           h1=re.findall(r'<h1[^>]*>(.*?)</h1>',s,re.S|re.I)
+           can=re.search(r'rel=["\']canonical["\'][^>]+href=["\']([^"\']+)',s,re.I)
+           trust=[h for h in hs if re.search(r'contact|garantie|guarantee|paiement|payment|faq|remboursement|refund',h,re.I)]
+           out.append('%s lang=%s cat=%s words=%d title_len=%d title=%r meta_len=%d meta=%r h1n=%d h1=%r canonical=%r trust=%r'%(p,lang(p),cat(p),len(t.split()),len(text(title.group(1))) if title else 0,text(title.group(1)) if title else '',len(meta.group(1)) if meta else 0,meta.group(1) if meta else '',len(h1),[text(x) for x in h1],can.group(1) if can else '',sorted(set(trust))))
+          out.append('INBOUND')
+          for p in targets:
+           slug='/'+p.replace('index.html','').strip('/')
+           donors=[]
+           for q in files:
+            if q==p: continue
+            hs=hrefs(read(q))
+            if any(slug in h or slug.strip('/')==h.strip('/') for h in hs): donors.append(q)
+           ed=[q for q in donors if cat(q) in ('blog','hub') and lang(q)==lang(p)]
+           out.append('%s slug=%s all_in=%d editorial_same_lang=%d donors=%r'%(p,slug,len(donors),len(ed),donors))
+          out.append('CANDIDATES streaming/sport/video/arabic-series hubs and articles')
+          for p in files:
+           if re.search(r'streaming|bein|osn|netflix|disney|prime-video|sport|football|serie|series|film|shahid|tod|arab',p,re.I):
+            s=read(p);out.append('%s lang=%s cat=%s words=%d'%(p,lang(p),cat(p),len(text(s).split())))
+          out.append('BLOG_HUB_INDEXES')
+          for p in files:
+           if re.search(r'(blog|categorie|category|categories|streaming)/index\.html$',p,re.I) or p.count('/')<=2 and re.search(r'blog|streaming',p,re.I): out.append(p)
+          open('seo-batch15-audit.txt','w',encoding='utf-8').write('\n'.join(out)+'\n')
+          print('\n'.join(out))
+          PY
+      - name: Commit report
+        run: |
+          git config user.name github-actions
+          git config user.email github-actions@github.com
+          git add seo-batch15-audit.txt
+          git diff --cached --quiet || git commit -m 'seo batch15 audit report TOD Shahid'
+          git push
