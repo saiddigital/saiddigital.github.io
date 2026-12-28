@@ -1,0 +1,109 @@
+name: fix-meta-hub-20261228
+on:
+  push:
+    paths: ['.github/workflows/fix-meta-hub-20261228.yml']
+permissions:
+  contents: write
+jobs:
+  fix:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: fix
+        run: |
+          python3 - << 'PY'
+          import os,re,html
+          from html.parser import HTMLParser
+          class P(HTMLParser):
+           def __init__(self):
+            super().__init__();self.metas=[]
+           def handle_starttag(self,tag,attrs):
+            if tag=='meta': self.metas.append(dict(attrs))
+          def desc_of(t):
+           p=P();p.feed(t);d=og=tw=None
+           for m in p.metas:
+            if m.get('name')=='description': d=(m.get('content') or '').strip()
+            if m.get('property')=='og:description': og=(m.get('content') or '').strip()
+            if m.get('name')=='twitter:description': tw=(m.get('content') or '').strip()
+           return d,og,tw
+          FIX={
+          'en/blog/subscription-fishmonger-morocco/index.html':"Fishmonger in Morocco: no supplier prices or customer credit shared, freshness and origin checked in shop. Morocco 30 MAD/year and 120 MAD/month, confirmed first.",
+          'en/index.html':"Cheap subscriptions: ChatGPT Plus private 15/month, Canva Pro 9/year in developed countries; 120 MAD/month and 30 MAD/year in Morocco with Said Digital.",
+          'en/products/duolingo-super/index.html':"Duolingo Super subscription for learning languages daily with no ads and no mistake limit, plus offline lessons and mistake review. Price depends on country.",
+          'en/products/google-ai-pro/index.html':"Google AI Pro subscription: advanced Gemini for research, long documents and coding, with Google One storage for Drive, Gmail and Photos. Price by country.",
+          'en/products/grammarly/index.html':"Grammarly subscription: English correction and style improvement for emails and essays, and your documents stay on your account. Price by country.",
+          'en/products/peacock/index.html':"Peacock subscription for films, series, sport and live events, only available in the US and its territories; a US account may be needed. Price by country.",
+          'en/products/prime-video/index.html':"Prime Video subscription for Amazon original films and series and worldwide content, often cheaper than other platforms. Price depends on country.",
+          'en/products/subscription-bundles/index.html':"Subscription bundles for several platforms in one offer, with clear details confirmed before payment on WhatsApp. Price by country.",
+          'fr/blog/abonnement-classe-ecole-universite-maroc/index.html':"Chaque étudiant son propre compte, nombre et prix total confirmés sur WhatsApp avant paiement. Maroc 120 MAD/mois et 30 MAD/an, sans compte partagé.",
+          'fr/blog/abonnement-epicerie-maroc/index.html':"Épicerie : sans carnet de crédit ni prix fournisseurs partagés, dates de péremption vérifiées sur place. Maroc 30 MAD/an et 120 MAD/mois, Canva Pro et ChatGPT.",
+          'fr/blog/abonnement-hors-ligne-maroc/index.html':"Réponse honnête : ChatGPT Plus et Canva Pro fonctionnent essentiellement avec internet. Au Maroc : ChatGPT privé 120 MAD/mois, Canva Pro 30 MAD/an.",
+          'fr/blog/abonnement-jardinage-maroc/index.html':"Jardinage ou pépinière : Canva Pro et ChatGPT Plus pour offres et réponses ? Un compte par personne au Maroc, sans partager les accès.",
+          'fr/blog/abonnement-location-robes-maroc/index.html':"Location de robes : Canva Pro et ChatGPT Plus pour offres et réponses ? Un compte par personne au Maroc, sans partager les accès.",
+          'fr/blog/abonnement-quincaillerie-maroc/index.html':"Quincaillerie ou magasin d'outillage : Canva Pro et ChatGPT Plus pour offres et réponses ? Un compte par personne au Maroc, 30 MAD/an et 120 MAD/mois confirmés.",
+          'fr/blog/abonnement-telephonie-maroc/index.html':"Téléphonie et accessoires au Maroc : Canva Pro et ChatGPT Plus pour offres et réponses ? Un compte par personne au Maroc, 30 MAD/an et 120 MAD/mois confirmés.",
+          'fr/blog/abonnement-un-mois-seulement-maroc/index.html':"Un mois, et puis-je mettre l'abonnement en pause ? Vous pouvez prendre ChatGPT mois 120 MAD, ensuite arrêter avant paiement. Canva Pro 30 MAD/an sans engagement.",
+          'fr/blog/activation-email-une-lettre-maroc/index.html':"Une seule lettre fausse peut tout bloquer. Avant l'activation, on revérifie WhatsApp. Canva Pro 30 MAD/an sur l'e-mail du client, ChatGPT Plus privé 120 MAD/mois confirmé.",
+          'fr/blog/annuler-commande-avant-activation-maroc/index.html':"Changer d'avis avant l'activation : contactez-nous sur WhatsApp, conditions confirmées avant paiement. ChatGPT Plus 120 MAD/mois, Canva Pro 30 MAD/an.",
+          'fr/blog/offrir-abonnement-maroc/index.html':"Pas de livraison à heure fixe : la date de début WhatsApp avant paiement. Canva Pro 30 MAD/an et ChatGPT Plus privé 120 MAD/mois confirmés.",
+          'fr/blog/paye-mais-pas-active-maroc/index.html':"Payé mais pas activé ? Vérifiez l'e-mail et vos messages WhatsApp, la garantie couvre l'activation. ChatGPT 120 MAD/mois, Canva Pro 30 MAD/an, sans partage.",
+          'fr/produits/openart-ai-maroc/index.html':"Abonnement OpenArt AI au Maroc (prix OpenArt AI Maroc) : plateforme d'images et de vidéos IA avec plusieurs modèles ensemble. Paiement en dirhams sans carte.",
+          'fr/produits/spotify-premium-maroc/index.html':"Spotify Premium au Maroc (prix Spotify Premium Maroc) : musique sans publicités, sauts illimités et meilleure qualité audio, prix confirmé avant paiement.",
+          'produits/youtube-premium-maroc/index.html':"اشتراك YouTube Premium في المغرب بدون بطاقة دولية عند Said Digital: فيديوهات بلا إعلانات، تشغيل في الخلفية وYouTube Music، والثمن يتأكد في واتساب قبل الدفع.",
+          }
+          out=[];bad=[]
+          for p,new in FIX.items():
+           out.append(f"LEN {len(new)} {p} :: {new}")
+           if not 140<=len(new)<=160: bad.append(p)
+          if bad:
+           out.append('BAD_LENGTH '+repr(bad))
+           open('fix-meta-hub-20261228.txt','w',encoding='utf-8').write('\n'.join(out));print('\n'.join(out));raise SystemExit(0)
+          edited=[]
+          for p,new in FIX.items():
+           t=open(p,encoding='utf-8').read();old,og,tw=desc_of(t)
+           esc=html.escape(old,quote=True);newesc=html.escape(new,quote=True)
+           cnt=t.count(esc)+ (t.count(old) if old!=esc else 0)
+           t2=t.replace(esc,newesc)
+           if old!=esc: t2=t2.replace(old,newesc)
+           assert t2!=t and cnt>=1,(p,cnt,old)
+           open(p,'w',encoding='utf-8').write(t2);edited.append(p)
+           out.append(f"FIXED /{p.replace('index.html','')} occurrences={cnt} og_was_same={og==old} tw_present={tw is not None} OLD_END ...{old[-45:]} -> NEW {new}")
+          hubp='prix-abonnements-maroc/index.html';hub=open(hubp,encoding='utf-8').read()
+          out.append('HUB arabic_chatgpt_links='+str(hub.count('href="/produits/chatgpt-plus-maroc/"'))+' arabic_canva_links='+str(hub.count('href="/produits/canva-pro-maroc/"'))+' french_chatgpt_links='+str(hub.count('href="/fr/produits/chatgpt-plus-maroc/"'))+' french_canva_links='+str(hub.count('href="/fr/produits/canva-pro-maroc/"')))
+          out.append('HUB price_article_links_before chatgpt='+str(hub.count('/blog/prix-chatgpt-plus-maroc/'))+' canva='+str(hub.count('/blog/prix-canva-pro-maroc/')))
+          anchor='<p>شوف حتى <a href="/blog/comparatif-abonnements-maroc/">المقارنة الكاملة بين الاشتراكات في المغرب</a>.</p>'
+          assert anchor in hub
+          assert '/blog/prix-chatgpt-plus-maroc/' not in hub and '/blog/prix-canva-pro-maroc/' not in hub
+          hub=hub.replace(anchor,anchor+'\n<p>شوف حتى <a href="/blog/prix-chatgpt-plus-maroc/">ثمن ChatGPT Plus في المغرب</a> و<a href="/blog/prix-canva-pro-maroc/">ثمن Canva Pro في المغرب</a>.</p>',1)
+          open(hubp,'w',encoding='utf-8').write(hub);edited.append(hubp)
+          out.append('HUB price_article_links_after chatgpt='+str(hub.count('/blog/prix-chatgpt-plus-maroc/'))+' canva='+str(hub.count('/blog/prix-canva-pro-maroc/')))
+          sm=open('sitemap.xml',encoding='utf-8').read()
+          for p in edited:
+           url='https://saiddigital.dpdns.org/'+p.replace('index.html','')
+           pat=re.compile(r'(<loc>'+re.escape(url)+r'</loc>\s*<lastmod>)[^<]+(</lastmod>)')
+           sm,n=pat.subn(r'\g<1>2026-12-28\g<2>',sm)
+           out.append(f"SITEMAP_LASTMOD {url} updated={n}")
+          open('sitemap.xml','w',encoding='utf-8').write(sm)
+          dang=set('the a an and or but of to in on for with by your our is are at from as into per via that this it its you we can will be has have le la les un une des du de et ou à au aux en dans sur par pour avec sans vos votre notre nos est sont qui que ce cette ces il elle se son sa ses leur leurs chez vers entre في من إلى على مع أو أن إن ما لا لم لن هو هي هذا هذه ذلك عند لدى بين غير كل أي'.split())
+          locs=re.findall(r'<loc>([^<]+)</loc>',sm);descs={};missing=over=dangling=nopunct=0
+          for u in locs:
+           path=re.sub(r'^https?://[^/]+','',u);p=path.strip('/')+'/index.html' if path.strip('/') else 'index.html'
+           d,og,tw=desc_of(open(p,encoding='utf-8').read())
+           if not d: missing+=1;continue
+           descs.setdefault(d,[]).append(p)
+           if len(d)>160: over+=1
+           words=re.findall(r"[^\s.,;:!?…»\")\]]+",d);last=words[-1].lower().strip("'’") if words else ''
+           if last in dang: dangling+=1;out.append('STILL_DANGLING '+p+' '+d)
+           elif d[-1] not in '.!?…»\")': nopunct+=1;out.append('NOPUNCT '+p+' '+d)
+          dups=sum(1 for v in descs.values() if len(v)>1)
+          out.append(f"AFTER sitemap_urls={len(locs)} scanned={len(locs)} missing={missing} over160={over} dup_groups={dups} dangling={dangling} nopunct_other={nopunct} stub_in_sitemap={'compte-prive-partage-famille' in sm}")
+          open('fix-meta-hub-20261228.txt','w',encoding='utf-8').write('\n'.join(out))
+          print('\n'.join(out))
+          PY
+      - name: commit
+        run: |
+          git config user.name saiddigital
+          git config user.email saiddigital@users.noreply.github.com
+          git add -A
+          git commit -m 'Fix truncated meta descriptions and Arabic hub price links' || exit 0
+          git push
