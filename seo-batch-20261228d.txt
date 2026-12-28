@@ -1,0 +1,27 @@
+SITEMAP after=700 lastmod_updated=16 ['/blog/compte-prive-vs-compte-partage-maroc/', '/en/blog/cheap-canva-pro-morocco/', '/en/blog/cheap-capcut-pro-morocco/', '/en/blog/cheap-chatgpt-plus-morocco/', '/en/blog/cheap-claude-morocco/', '/en/blog/cheap-claude/', '/en/blog/cheap-gemini-morocco/', '/en/blog/cheap-gemini/', '/en/blog/cheap-netflix-morocco/', '/en/blog/cheap-spotify-premium-morocco/', '/en/blog/cheap-subscriptions-morocco/', '/en/blog/cheap-subscriptions/', '/en/blog/cheap-youtube-premium-morocco/', '/fr/produits/lovable-pro-maroc/', '/produits/prime-video-maroc/', '/produits/spotify-premium-maroc/']
+PRICE unchanged=True {'120 MAD': 934, '30 MAD': 932, '120 درهم': 629, '30 درهم': 617, '15 USD': 579, '9 USD': 457, '15 EUR': 11, '15 GBP': 10, '9 EUR': 10, '9 GBP': 8, '20 USD': 6}
+META after over160=0 [] dangling=1 [('/produits/surfshark-vpn-maroc/', 155, 'اشتراك Surfshark VPN في المغرب (Surfshark VPN Maroc prix): حماية الاتصال في الواي فاي العمومي والسفر والخدمة عن بعد، وتغيير بلاد الاتصال. خلاص بالدرهم بلا.')]
+PRODUCT WRONG-LANG body after unlabelled=1 labelled=6
+REMAINING 404.html (ar) -> /fr/produits/ anchor='tous les abonnements'
+LABELLED fr/produits/canva-pro-maroc/index.html (fr) -> /produits/canva-pro-maroc/ anchor='نفس الصفحة بالدارجة'
+LABELLED fr/produits/chatgpt-plus-maroc/index.html (fr) -> /produits/chatgpt-plus-maroc/ anchor='نفس الصفحة بالدارجة'
+LABELLED fr/produits/index.html (fr) -> /produits/ anchor='نفس الصفحة بالدارجة'
+LABELLED prix-abonnements-maroc/index.html (ar) -> /fr/produits/chatgpt-plus-maroc/ anchor='ChatGPT Plus au Maroc en français'
+LABELLED prix-abonnements-maroc/index.html (ar) -> /fr/produits/canva-pro-maroc/ anchor='Canva Pro au Maroc en français'
+LABELLED produits/index.html (ar) -> /fr/produits/ anchor='نفس الصفحة بالفرنسية'
+EN GUARANTEE body en/products/netflix/index.html guarantee=True faq=True
+EN GUARANTEE body en/products/coursera/index.html guarantee=True faq=True
+EN GUARANTEE body en/products/edx/index.html guarantee=True faq=True
+EDITED 16 ['blog/compte-prive-vs-compte-partage-maroc/index.html', 'en/blog/cheap-canva-pro-morocco/index.html', 'en/blog/cheap-capcut-pro-morocco/index.html', 'en/blog/cheap-chatgpt-plus-morocco/index.html', 'en/blog/cheap-claude-morocco/index.html', 'en/blog/cheap-claude/index.html', 'en/blog/cheap-gemini-morocco/index.html', 'en/blog/cheap-gemini/index.html', 'en/blog/cheap-netflix-morocco/index.html', 'en/blog/cheap-spotify-premium-morocco/index.html', 'en/blog/cheap-subscriptions-morocco/index.html', 'en/blog/cheap-subscriptions/index.html', 'en/blog/cheap-youtube-premium-morocco/index.html', 'fr/produits/lovable-pro-maroc/index.html', 'produits/prime-video-maroc/index.html', 'produits/spotify-premium-maroc/index.html']
+LOVABLE meta 197 -> 157
+LOVABLE before=Abonnement Lovable Pro au Maroc : plateforme qui crée des sites et applications web avec l’IA. Prix confirmé selon le pays et le type de compte avant paiement.'IA à partir d'une simple description.
+LOVABLE after=Abonnement Lovable Pro au Maroc : créez des sites et applications web avec l’IA à partir d’une simple description, prix confirmé avant paiement sur WhatsApp.
+LOVABLE og_matches=True
+META FIX produits/spotify-premium-maroc/index.html 160 -> 156 changed=True after=اشتراك Spotify Premium في المغرب (Spotify Premium Maroc prix): موسيقى بلا إعلانات، تخطي بلا حدود، جودة صوت أعلى، والتحميل للاستماع بلا إنترنت. خلاص بالدرهم.
+META FIX produits/prime-video-maroc/index.html 155 -> 151 changed=True after=اشتراك Prime Video في المغرب (Prime Video Maroc prix): أفلام ومسلسلات Amazon الأصلية والمحتوى العالمي بثمن غالباً أرخص من المنصات الأخرى. خلاص بالدرهم.
+META FIX produits/surfshark-maroc/index.html 0 -> 0 changed=False after=None
+EN CHEAP files=18 changed=12 occurrences=12 remaining_produits_index=0
+EN CHEAP changed_files=['en/blog/cheap-canva-pro-morocco/index.html', 'en/blog/cheap-capcut-pro-morocco/index.html', 'en/blog/cheap-chatgpt-plus-morocco/index.html', 'en/blog/cheap-claude-morocco/index.html', 'en/blog/cheap-claude/index.html', 'en/blog/cheap-gemini-morocco/index.html', 'en/blog/cheap-gemini/index.html', 'en/blog/cheap-netflix-morocco/index.html', 'en/blog/cheap-spotify-premium-morocco/index.html', 'en/blog/cheap-subscriptions-morocco/index.html', 'en/blog/cheap-subscriptions/index.html', 'en/blog/cheap-youtube-premium-morocco/index.html']
+COMPTE retarget href="/fr/produits/canva-pro-maroc/" count=2
+COMPTE retarget href="/fr/produits/chatgpt-plus-maroc/" count=2
+COMPTE retarget href="/fr/produits/" count=2
