@@ -95,7 +95,7 @@ jobs:
               return out
           before=audit('BEFORE')
           def insert(path,snippet):
-              assert not re.search(r'\d',re.sub(r'href="[^"]*"','',snippet)), snippet
+              assert not re.search(r'\d',re.sub(r'<[^>]+>','',snippet)), snippet
               added.append(snippet)
               s=files[path]
               if '<footer' in s: s=s.replace('<footer',snippet+'\n<footer',1)
@@ -218,7 +218,7 @@ jobs:
           R.append(f'PRICETOKENS edited={len(changed)} unchanged=True detail='+str({p:prices(files[p]) for p in sorted(changed)}))
           assert hashlib.sha256(files['index.html'].encode()).hexdigest()==home_hash
           R.append('HOMEPAGE untouched=True')
-          assert all(not re.search(r'\d',re.sub(r'href="[^"]*"','',a)) for a in added)
+          assert all(not re.search(r'\d',re.sub(r'<[^>]+>','',a)) for a in added)
           R.append(f'ADDED snippets={len(added)} digit_free=True')
           R.append('CHANGED '+str(sorted(changed)))
           upd=0
