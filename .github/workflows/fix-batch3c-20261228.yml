@@ -1,0 +1,44 @@
+name: fix-batch3c-20261228
+on: {workflow_dispatch: {}}
+permissions: {contents: write}
+jobs:
+  fix:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          python3 - <<'PY'
+          import re,glob
+          q=chr(34)
+          def read(f): return open(f,encoding='utf-8').read()
+          def body(s):
+           s=re.sub(r'<header.*?</header>','',s,flags=re.S|re.I); return re.sub(r'<footer.*?</footer>','',s,flags=re.S|re.I)
+          edited=[]
+          for k,pat,faq,label,marker in [('AR','produits/*/index.html','/faq/','الأسئلة الشائعة','شوف حتى'),('FR','fr/produits/*/index.html','/fr/faq/','FAQ','Voir aussi'),('EN','en/products/*/index.html','/en/faq/','FAQ','See also')]:
+           fs=sorted(glob.glob(pat)); miss=[f for f in fs if 'href='+q+faq+q not in body(read(f))]
+           print('BEFORE',k,len(fs),'missing',len(miss),miss)
+           for f in miss:
+            s=read(f); print('TAIL',f,repr(s[-600:]))
+            ins='<p>'+marker+': <a href='+q+faq+q+'>'+label+'</a></p>'
+            if '</main>' in s: s=s.replace('</main>',ins+'</main>',1)
+            elif '<footer' in s: s=s.replace('<footer',ins+'<footer',1)
+            else: s=s+ins
+            open(f,'w',encoding='utf-8').write(s); edited.append(f); print('ADDED',f)
+          sm=read('sitemap.xml')
+          for f in edited:
+           url='https://saiddigital.dpdns.org/'+f[:-len('index.html')]
+           sm,n=re.subn(r'(<url>\s*<loc>'+re.escape(url)+r'</loc>\s*<lastmod>)[^<]*(</lastmod>)',r'\g<1>2026-12-28\g<2>',sm); print('SITEMAP',url,n)
+          open('sitemap.xml','w',encoding='utf-8').write(sm); print('SITEMAP_TOTAL',sm.count('<loc>'))
+          for k,pat,faq in [('AR','produits/*/index.html','/faq/'),('FR','fr/produits/*/index.html','/fr/faq/'),('EN','en/products/*/index.html','/en/faq/')]:
+           fs=sorted(glob.glob(pat)); print('AFTER',k,'missing',sum(1 for f in fs if 'href='+q+faq+q not in body(read(f))))
+          print('FILES_EDITED',len(edited)+1)
+          PY
+      - run: |
+          git config user.name saiddigital
+          git config user.email saiddigital@users.noreply.github.com
+          git add -A
+          echo FILES_CHANGED $(git diff --cached --name-only | wc -l)
+          if git diff --cached --quiet; then echo NO_CHANGES; exit 0; fi
+          git commit -m "SEO batch3 follow-up: FAQ link on remaining product pages"
+          git push
+          git rev-parse HEAD
