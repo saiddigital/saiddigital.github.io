@@ -1,0 +1,118 @@
+name: fix-20261228b
+on:
+  push:
+    paths: ['.github/workflows/fix-20261228b.yml']
+permissions:
+  contents: write
+jobs:
+  fix:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Apply SEO batch 2026-12-28 corrected
+        run: |
+          python3 <<'PY'
+          import re,collections,urllib.parse,html
+          from pathlib import Path
+          files=sorted([p for p in Path('.').rglob('*.html') if '.github' not in p.parts])
+          def po(p):
+              s=p.as_posix(); return '/' if s=='index.html' else '/'+s[:-10] if s.endswith('/index.html') else '/'+s
+          orig={po(p):p.read_text(encoding='utf-8') for p in files}; paths={po(p):p for p in files}; d=dict(orig); edited=set()
+          def langof(t):
+              m=re.search(r'<html[^>]*lang="([^"]*)"',t); return m.group(1) if m else None
+          hubs={'/blog/abonnements-algerie/':'ar-DZ','/blog/abonnements-tunisie/':'ar-TN','/blog/abonnements-egypte/':'ar-EG','/blog/abonnements-golfe/':'ar','/fr/blog/abonnements-europe-francophone/':'fr','/blog/abonnements-maroc/':'ar-MA','/en/blog/subscriptions-international/':'en'}
+          print('LANG_BEFORE',{k:langof(d[k]) for k in hubs})
+          for k,v in list(hubs.items())[:5]:
+              d[k],n=re.subn(r'(<html[^>]*lang=")[^"]*(")',r'\g<1>'+v+r'\g<2>',d[k],count=1); assert n==1,k; edited.add(k)
+          print('LANG_AFTER',{k:langof(d[k]) for k in hubs})
+          print('LANG_DIST_AFTER',sorted(collections.Counter((('fr' if p.startswith('/fr/') else 'en' if p.startswith('/en/') else 'root'),langof(t)) for p,t in d.items()).items()))
+          blog=[k for k in d if '/blog/' in k and not k.endswith('/blog/')]
+          def walinks(t): return re.findall(r'https://wa\.me/[^"\'\s<>]+',t)
+          def watext(u): return urllib.parse.parse_qs(urllib.parse.urlparse(html.unescape(u)).query).get('text',[''])[0]
+          def blogcats(data):
+              c=collections.Counter(); ls=collections.Counter()
+              for path in blog:
+                  links=walinks(data[path]); texts=[watext(u) for u in links]; pre=[x for x in texts if x]; named=[x for x in pre if f'(from {path})' in x]
+                  ls.update(links=len(links),prefill=len(pre),named=len(named),generic=len(pre)-len(named),noprefill=len(texts)-len(pre))
+                  c['no_wa' if not links else 'already_named' if named and len(named)==len(pre) and pre else 'named_some' if named else 'generic_prefill' if pre else 'wa_no_prefill']+=1
+              return c,ls
+          print('BLOG_TOTAL',len(blog),'BEFORE',blogcats(d))
+          greet={'fr':'Bonjour Said Digital','en':'Hello Said Digital','ar':'سلام Said Digital'}; wa_articles=0; wa_links=0
+          for path in sorted(blog):
+              links=walinks(d[path]); texts=[watext(u) for u in links]; pre=[x for x in texts if x]
+              if not links or (pre and all(f'(from {path})' in x for x in pre)): continue
+              suffix=f'%20(from%20{path})'
+              def repl(m,path=path,pre=pre,suffix=suffix):
+                  global wa_links
+                  u=m.group(0); txt=watext(u)
+                  if txt and f'(from {path})' not in txt:
+                      wa_links+=1; return re.sub(r'([?&]text=)([^&]*)',lambda x:x.group(1)+x.group(2)+suffix,u,count=1)
+                  if not pre:
+                      lg='fr' if path.startswith('/fr/') else 'en' if path.startswith('/en/') else 'ar'
+                      msg=urllib.parse.quote(greet[lg]+f' (from {path})',safe='()/'); wa_links+=1
+                      return u+('&text=' if '?' in u else '?text=')+msg
+                  return u
+              new=re.sub(r'https://wa\.me/[^"\'\s<>]+',repl,d[path])
+              if new!=d[path]: d[path]=new; edited.add(path); wa_articles+=1
+          print('WA_ARTICLES_EDITED',wa_articles,'WA_LINKS_EDITED',wa_links,'AFTER',blogcats(d))
+          def titles(data):
+              tt=collections.defaultdict(list)
+              for path,t in data.items():
+                  m=re.search(r'<title>(.*?)</title>',t,re.S|re.I)
+                  if m: tt[re.sub(r'\s+',' ',html.unescape(m.group(1))).strip()].append(path)
+              return {k:sorted(v) for k,v in tt.items() if len(v)>1}
+          print('DUP_BEFORE',titles(d)); assert len(titles(d))==3
+          tmap={'/fr/blog/abonnement-entreprise-petite-equipe-maroc/':'Abonnements pour petite équipe au Maroc ? | Said Digital','/fr/blog/abonnements-entreprise-equipe-maroc/':'Abonnements pour entreprise au Maroc ? | Said Digital','/en/blog/company-team-subscriptions/':'Subscriptions for a company team? | Said Digital','/en/blog/subscription-for-company-small-team/':'Subscriptions for a small team? | Said Digital','/fr/blog/compte-prive-vs-compte-partage-maroc/':'Compte privé vs compte partagé au Maroc ? | Said Digital'}
+          for path,nt in tmap.items():
+              old=re.search(r'<title>(.*?)</title>',d[path],re.S).group(1); oh=re.findall(r'<h1[^>]*>(.*?)</h1>',d[path],re.S|re.I)
+              print('TITLE_CHANGE',path,'OLD',old,'NEW',nt,'H1_UNCHANGED',oh)
+              d[path]=re.sub(r'<title>.*?</title>','<title>'+nt+'</title>',d[path],count=1,flags=re.S); edited.add(path)
+          print('DUP_AFTER',titles(d)); assert not titles(d)
+          frp='/fr/produits/chatgpt-plus-maroc/'; before120=d[frp].count('120'); assert '/fr/faq/' not in d[frp]
+          m=re.search(r'<p>(?:(?!</p>).)*?/fr/produits/canva-pro-maroc/(?:(?!</p>).)*?</p>',d[frp],re.S)
+          print('FR_USEFUL_ROW_BEFORE',m.group(0) if m else None); assert m
+          d[frp]=d[frp][:m.end()-4]+' · <a href="/fr/faq/">FAQ</a>'+d[frp][m.end()-4:]; edited.add(frp)
+          print('FR_PRODUCT faq_count',d[frp].count('href="/fr/faq/"'),'120_before_after',before120,d[frp].count('120'))
+          base='https://saiddigital.dpdns.org'
+          exp=[('ar-MA',base+'/prix-abonnements-maroc/'),('fr',base+'/fr/prix-abonnements-maroc/'),('en',base+'/en/prices/'),('x-default',base+'/prix-abonnements-maroc/')]
+          def headset(t): return re.findall(r'hreflang="([^"]*)" href="([^"]*)"',t.split('</head>')[0])
+          prix=['/prix-abonnements-maroc/','/fr/prix-abonnements-maroc/','/en/prices/']
+          print('HREFLANG_HEAD_BEFORE',{p:headset(d[p]) for p in prix})
+          newlinks='\n'.join(f'<link rel="alternate" hreflang="{a}" href="{b}">' for a,b in exp)
+          d['/en/prices/'],n=re.subn(r'<link rel="alternate" hreflang="en"[^>]*>\s*<link rel="alternate" hreflang="x-default"[^>]*>',newlinks,d['/en/prices/'],count=1); assert n==1; edited.add('/en/prices/')
+          print('HREFLANG_HEAD_AFTER',{p:headset(d[p]) for p in prix}); assert all(headset(d[p])==exp for p in prix)
+          smp=Path('sitemap.xml'); sm=smp.read_text(encoding='utf-8'); print('SITEMAP_LOCS_BEFORE',sm.count('<loc>'))
+          edited.update(prix)
+          def smset(block): return re.findall(r'hreflang="([^"]*)" href="([^"]*)"',block)
+          for p in prix:
+              for b in re.findall(r'<url>.*?</url>',sm,re.S):
+                  if f'<loc>{base}{p}</loc>' in b: print('SM_HREFLANG_BEFORE',p,smset(b))
+          smx='\n'.join(f'    <xhtml:link rel="alternate" hreflang="{a}" href="{b}"/>' for a,b in exp)
+          def blockrepl(m):
+              b=m.group(0); loc=re.search(r'<loc>'+base+r'([^<]*)</loc>',b)
+              if not loc: return b
+              p=loc.group(1)
+              if p in prix[:2]:
+                  b,n=re.subn(r'    <xhtml:link rel="alternate" hreflang="en"[^>]*/>',smx,b,count=1); assert n==1,p
+              if p in edited:
+                  b=re.sub(r'<lastmod>[^<]*</lastmod>','<lastmod>2026-12-28</lastmod>',b,count=1) if '<lastmod>' in b else b.replace('</loc>','</loc>\n    <lastmod>2026-12-28</lastmod>',1)
+              return b
+          sm=re.sub(r'<url>.*?</url>',blockrepl,sm,flags=re.S)
+          locs=re.findall(r'<loc>'+base+r'([^<]*)</loc>',sm)
+          print('SITEMAP_LOCS_AFTER',sm.count('<loc>'),'EDITED_PATHS',len(edited),'EDITED_IN_SM',len([p for p in edited if p in locs]),'EDITED_NOT_IN_SM',sorted([p for p in edited if p not in locs]))
+          print('LASTMOD_20261228',sm.count('<lastmod>2026-12-28</lastmod>'))
+          for p in prix:
+              for b in re.findall(r'<url>.*?</url>',sm,re.S):
+                  if f'<loc>{base}{p}</loc>' in b: print('SM_HREFLANG_AFTER',p,smset(b),re.findall(r'<lastmod>([^<]+)</lastmod>',b))
+          assert sm.count('<loc>')==700 and blogcats(d)[0]['generic_prefill']==0 and blogcats(d)[0]['wa_no_prefill']==0
+          changed=[p for p in d if d[p]!=orig[p]]; print('HTML_CHANGED',len(changed))
+          for p in changed: paths[p].write_text(d[p],encoding='utf-8')
+          smp.write_text(sm,encoding='utf-8')
+          PY
+          git config user.name "saiddigital-bot"
+          git config user.email "bot@saiddigital.dpdns.org"
+          git add -A
+          echo "FILES_CHANGED_IN_COMMIT:"; git diff --cached --name-only | wc -l; git diff --cached --stat | tail -5
+          git commit -m "SEO batch 2026-12-28: lang, WhatsApp source tags, duplicate titles, FAQ link, hreflang, sitemap lastmod"
+          git push
+          git log -1 --format="COMMIT %H"
