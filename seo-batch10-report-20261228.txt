@@ -1,0 +1,84 @@
+BEFORE sitemap=700 prices=(3138, '4277606bb319f934')
+TARGETS {'crunchyroll': {'en': 'en/products/crunchyroll-premium/index.html', 'fr': 'fr/produits/crunchyroll-premium-maroc/index.html', 'ar': 'produits/crunchyroll-premium-maroc/index.html'}, 'grammarly': {'en': 'en/products/grammarly/index.html', 'fr': 'fr/produits/grammarly-maroc/index.html', 'ar': 'produits/grammarly-maroc/index.html'}, 'figma': {'en': 'en/products/figma/index.html', 'fr': 'fr/produits/figma-maroc/index.html', 'ar': 'produits/figma-maroc/index.html'}}
+AUDIT crunchyroll ar produits/crunchyroll-premium-maroc/index.html words=344
+AUDIT crunchyroll en en/products/crunchyroll-premium/index.html words=456
+AUDIT crunchyroll fr fr/produits/crunchyroll-premium-maroc/index.html words=406
+AUDIT grammarly ar produits/grammarly-maroc/index.html words=354
+AUDIT grammarly en en/products/grammarly/index.html words=499
+AUDIT grammarly fr fr/produits/grammarly-maroc/index.html words=471
+AUDIT figma ar produits/figma-maroc/index.html words=357
+AUDIT figma en en/products/figma/index.html words=506
+AUDIT figma fr fr/produits/figma-maroc/index.html words=475
+META fr/produits/crunchyroll-premium-maroc/index.html 79 -> 145
+META fr/produits/figma-maroc/index.html 55 -> 143
+META fr/produits/grammarly-maroc/index.html 67 -> 141
+INBOUND_BEFORE crunchyroll ar 1 ['produits/index.html']
+DONOR crunchyroll ar blog/ichtirak-netflix-maroc/index.html
+DONOR crunchyroll ar blog/netflix-gratuit-maroc/index.html
+INBOUND_BEFORE crunchyroll en 1 ['en/products/index.html']
+DONOR crunchyroll en en/blog/cheap-netflix-morocco/index.html
+DONOR crunchyroll en en/blog/cheap-netflix/index.html
+INBOUND_BEFORE crunchyroll fr 1 ['fr/produits/index.html']
+DONOR crunchyroll fr fr/blog/netflix-profil-pin-vs-compte-prive-maroc/index.html
+DONOR crunchyroll fr fr/blog/prix-netflix-maroc/index.html
+INBOUND_BEFORE grammarly ar 1 ['produits/index.html']
+DONOR grammarly ar blog/abonnement-etudiant-enseignant-maroc/index.html
+DONOR grammarly ar blog/abonnements-etudiants-maroc/index.html
+INBOUND_BEFORE grammarly en 1 ['en/products/index.html']
+DONOR grammarly en en/blog/student-teacher-subscription/index.html
+DONOR grammarly en en/blog/subscription-for-freelancer-solo-worker/index.html
+INBOUND_BEFORE grammarly fr 1 ['fr/produits/index.html']
+DONOR grammarly fr fr/blog/abonnement-etudiant-enseignant-maroc/index.html
+DONOR grammarly fr fr/blog/abonnements-etudiants-maroc/index.html
+INBOUND_BEFORE figma ar 1 ['produits/index.html']
+DONOR figma ar blog/canva-pro-design-maroc/index.html
+DONOR figma ar blog/perdre-conversations-designs-abonnement-maroc/index.html
+INBOUND_BEFORE figma en 1 ['en/products/index.html']
+DONOR figma en en/blog/losing-conversations-designs-subscription/index.html
+DONOR figma en en/blog/subscription-architect-design-office/index.html
+INBOUND_BEFORE figma fr 1 ['fr/produits/index.html']
+DONOR figma fr fr/blog/perdre-conversations-designs-abonnement-maroc/index.html
+DONOR figma fr fr/blog/canva-gratuit-ou-pro-maroc/index.html
+EXPAND crunchyroll thinnest=ar produits/crunchyroll-premium-maroc/index.html words 354 -> 457
+EXPAND grammarly thinnest=ar produits/grammarly-maroc/index.html words 364 -> 442
+EXPAND figma thinnest=ar produits/figma-maroc/index.html words 367 -> 436
+CLAUDE_PRO_AR h2 6 -> 8 words 343 -> 476
+LASTMOD blog/abonnement-etudiant-enseignant-maroc/index.html updated=1
+LASTMOD blog/abonnements-etudiants-maroc/index.html updated=1
+LASTMOD blog/canva-pro-design-maroc/index.html updated=1
+LASTMOD blog/ichtirak-netflix-maroc/index.html updated=1
+LASTMOD blog/netflix-gratuit-maroc/index.html updated=1
+LASTMOD blog/perdre-conversations-designs-abonnement-maroc/index.html updated=1
+LASTMOD en/blog/cheap-netflix-morocco/index.html updated=1
+LASTMOD en/blog/cheap-netflix/index.html updated=1
+LASTMOD en/blog/losing-conversations-designs-subscription/index.html updated=1
+LASTMOD en/blog/student-teacher-subscription/index.html updated=1
+LASTMOD en/blog/subscription-architect-design-office/index.html updated=1
+LASTMOD en/blog/subscription-for-freelancer-solo-worker/index.html updated=1
+LASTMOD en/products/crunchyroll-premium/index.html updated=1
+LASTMOD en/products/figma/index.html updated=1
+LASTMOD en/products/grammarly/index.html updated=1
+LASTMOD fr/blog/abonnement-etudiant-enseignant-maroc/index.html updated=1
+LASTMOD fr/blog/abonnements-etudiants-maroc/index.html updated=1
+LASTMOD fr/blog/canva-gratuit-ou-pro-maroc/index.html updated=1
+LASTMOD fr/blog/netflix-profil-pin-vs-compte-prive-maroc/index.html updated=1
+LASTMOD fr/blog/perdre-conversations-designs-abonnement-maroc/index.html updated=1
+LASTMOD fr/blog/prix-netflix-maroc/index.html updated=1
+LASTMOD fr/produits/crunchyroll-premium-maroc/index.html updated=1
+LASTMOD fr/produits/figma-maroc/index.html updated=1
+LASTMOD fr/produits/grammarly-maroc/index.html updated=1
+LASTMOD produits/claude-pro-maroc/index.html updated=1
+LASTMOD produits/crunchyroll-premium-maroc/index.html updated=1
+LASTMOD produits/figma-maroc/index.html updated=1
+LASTMOD produits/grammarly-maroc/index.html updated=1
+AFTER sitemap=700 url_set_identical=True prices=(3138, '4277606bb319f934') price_unchanged=True
+INBOUND_AFTER crunchyroll ar 3 ['blog/ichtirak-netflix-maroc/index.html', 'blog/netflix-gratuit-maroc/index.html', 'produits/index.html']
+INBOUND_AFTER crunchyroll en 3 ['en/blog/cheap-netflix-morocco/index.html', 'en/blog/cheap-netflix/index.html', 'en/products/index.html']
+INBOUND_AFTER crunchyroll fr 3 ['fr/blog/netflix-profil-pin-vs-compte-prive-maroc/index.html', 'fr/blog/prix-netflix-maroc/index.html', 'fr/produits/index.html']
+INBOUND_AFTER grammarly ar 3 ['blog/abonnement-etudiant-enseignant-maroc/index.html', 'blog/abonnements-etudiants-maroc/index.html', 'produits/index.html']
+INBOUND_AFTER grammarly en 3 ['en/blog/student-teacher-subscription/index.html', 'en/blog/subscription-for-freelancer-solo-worker/index.html', 'en/products/index.html']
+INBOUND_AFTER grammarly fr 3 ['fr/blog/abonnement-etudiant-enseignant-maroc/index.html', 'fr/blog/abonnements-etudiants-maroc/index.html', 'fr/produits/index.html']
+INBOUND_AFTER figma ar 3 ['blog/canva-pro-design-maroc/index.html', 'blog/perdre-conversations-designs-abonnement-maroc/index.html', 'produits/index.html']
+INBOUND_AFTER figma en 3 ['en/blog/losing-conversations-designs-subscription/index.html', 'en/blog/subscription-architect-design-office/index.html', 'en/products/index.html']
+INBOUND_AFTER figma fr 3 ['fr/blog/canva-gratuit-ou-pro-maroc/index.html', 'fr/blog/perdre-conversations-designs-abonnement-maroc/index.html', 'fr/produits/index.html']
+EDITED {'fr/produits/crunchyroll-premium-maroc/index.html': ['meta', 'contact-crunchyroll'], 'fr/produits/figma-maroc/index.html': ['meta', 'contact-figma'], 'fr/produits/grammarly-maroc/index.html': ['meta', 'contact-grammarly'], 'produits/crunchyroll-premium-maroc/index.html': ['contact-crunchyroll', 'expand-crunchyroll'], 'en/products/crunchyroll-premium/index.html': ['contact-crunchyroll'], 'produits/grammarly-maroc/index.html': ['contact-grammarly', 'expand-grammarly'], 'en/products/grammarly/index.html': ['contact-grammarly'], 'produits/figma-maroc/index.html': ['contact-figma', 'expand-figma'], 'en/products/figma/index.html': ['contact-figma'], 'blog/ichtirak-netflix-maroc/index.html': ['inbound-crunchyroll'], 'blog/netflix-gratuit-maroc/index.html': ['inbound-crunchyroll'], 'en/blog/cheap-netflix-morocco/index.html': ['inbound-crunchyroll'], 'en/blog/cheap-netflix/index.html': ['inbound-crunchyroll'], 'fr/blog/netflix-profil-pin-vs-compte-prive-maroc/index.html': ['inbound-crunchyroll'], 'fr/blog/prix-netflix-maroc/index.html': ['inbound-crunchyroll'], 'blog/abonnement-etudiant-enseignant-maroc/index.html': ['inbound-grammarly'], 'blog/abonnements-etudiants-maroc/index.html': ['inbound-grammarly'], 'en/blog/student-teacher-subscription/index.html': ['inbound-grammarly'], 'en/blog/subscription-for-freelancer-solo-worker/index.html': ['inbound-grammarly'], 'fr/blog/abonnement-etudiant-enseignant-maroc/index.html': ['inbound-grammarly'], 'fr/blog/abonnements-etudiants-maroc/index.html': ['inbound-grammarly'], 'blog/canva-pro-design-maroc/index.html': ['inbound-figma'], 'blog/perdre-conversations-designs-abonnement-maroc/index.html': ['inbound-figma'], 'en/blog/losing-conversations-designs-subscription/index.html': ['inbound-figma'], 'en/blog/subscription-architect-design-office/index.html': ['inbound-figma'], 'fr/blog/perdre-conversations-designs-abonnement-maroc/index.html': ['inbound-figma'], 'fr/blog/canva-gratuit-ou-pro-maroc/index.html': ['inbound-figma'], 'produits/claude-pro-maroc/index.html': ['claude-sections']}
