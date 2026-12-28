@@ -40,3 +40,14 @@ Non-reciprocal before:
 /blog/prix-chatgpt-plus-maroc/ fr -> /fr/blog/prix-chatgpt-plus-maroc/
 /blog/prix-canva-pro-maroc/ fr -> /fr/blog/prix-canva-pro-maroc/
 Non-reciprocal after:
+
+Final completion 2026-12-28d:
+bundles cluster completed to ar/fr/en on all three pages and sitemap entries; no x-default existed in any fixed cluster, so none was invented.
+hreflang_nonreciprocal_before_d=0 after_d=0
+claude_vs_chatgpt_candidates=['/blog/claude-vs-chatgpt-maroc/']
+perplexity_edited_d=['/blog/claude-vs-chatgpt-maroc/']
+perplexity_already_d=[]
+edited_files_d=['blog/claude-vs-chatgpt-maroc/index.html', 'fr/produits/packs-abonnements-maroc/index.html', 'produits/packs-abonnements-maroc/index.html']
+perplexity_ar_after_d pages=9 links=9 (before_d (8, 8))
+perplexity_fr_after_d pages=6 links=6 (before_d (6, 6))
+perplexity_en_after_d pages=5 links=5 (before_d (5, 5))
