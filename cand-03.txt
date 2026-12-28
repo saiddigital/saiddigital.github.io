@@ -11,16 +11,16 @@ en/blog/moroccan-card-declined-online-subscription/index.html | Moroccan card de
 en/blog/netflix-profile-pin-vs-private-account/index.html | Netflix PIN profile vs private account — the difference | Netflix PIN profile vs private account | 53 | 
 en/blog/one-month-only-pause-subscription/index.html | One month only, and can I pause the subscription? | One month only? | 30 | 
 en/blog/paid-but-subscription-not-activated/index.html | Paid but subscription not activated? What to do | Paid but subscription not activated? | 51 | 
-en/blog/pay-from-someone-elses-account/index.html | Can someone else pay from their account for me? | Can someone else pay from their account me? | 58 | SAMEASCUR
+en/blog/pay-from-someone-elses-account/index.html | Can someone else pay from their account for me? | Can someone else pay from their account? | 55 | 
 en/blog/pay-in-installments/index.html | Can I pay for the subscription in installments? | Can I pay for subscription in installments? | 58 | 
-en/blog/payment-proof-screenshot-safety/index.html | Payment-proof screenshot: what to show, what to hide? | Payment-proof screenshot | 39 | QLOST
+en/blog/payment-proof-screenshot-safety/index.html | Payment-proof screenshot: what to show, what to hide? | Payment-proof screenshot: what to show/hide? | 59 | 
 en/blog/spotify-shared-vs-own-account/index.html | Spotify Premium shared vs own account — the difference | Spotify Premium shared vs own account | 52 | 
-en/blog/student-teacher-subscription/index.html | Student/teacher subscription: is there a discount? | Student/teacher subscription | 43 | QLOST
-en/blog/subscription-air-conditioning-company/index.html | Subscriptions for air conditioning company in Morocco | Subscription air conditioning company in Morocco | 63 | FAIL>45
+en/blog/student-teacher-subscription/index.html | Student/teacher subscription: is there a discount? | Student/teacher subscription discount? | 53 | 
+en/blog/subscription-air-conditioning-company/index.html | Subscriptions for air conditioning company in Morocco | Air-conditioning subscription in Morocco | 55 | 
 en/blog/subscription-architect-design-office/index.html | Subscriptions for an architect or design office | Subscriptions for architect or design office | 59 | 
 en/blog/subscription-bookshop-stationery/index.html | Subscriptions for a bookshop or stationery shop | Subscriptions for bookshop or stationery shop | 60 | 
-en/blog/subscription-building-painting-company/index.html | Subscriptions for building painting company in Morocco | Subscription building painting company in Morocco | 64 | FAIL>45
+en/blog/subscription-building-painting-company/index.html | Subscriptions for building painting company in Morocco | Building painting subscription in Morocco | 56 | 
 en/blog/subscription-copy-shop/index.html | Subscriptions for copy and print shop in Morocco | Subscription copy and print shop in Morocco | 58 | 
-en/blog/subscription-dress-rental/index.html | Subscriptions for dress and caftan rental in Morocco | Subscription dress and caftan rental in Morocco | 62 | FAIL>45
-en/blog/subscription-driving-school-training-centre/index.html | Subscriptions for a driving school or training centre | Subscription driving school or training centre | 61 | FAIL>45
-en/blog/subscription-droguerie-shop/index.html | Subscriptions for a droguerie (cleaning and paint shop) | Subscription droguerie (cleaning and paint shop) | 63 | FAIL>45
+en/blog/subscription-dress-rental/index.html | Subscriptions for dress and caftan rental in Morocco | Dress/caftan rental subscriptions in Morocco | 59 | 
+en/blog/subscription-driving-school-training-centre/index.html | Subscriptions for a driving school or training centre | Driving school subscription in Morocco | 53 | 
+en/blog/subscription-droguerie-shop/index.html | Subscriptions for a droguerie (cleaning and paint shop) | Droguerie shop subscription in Morocco | 53 | 
