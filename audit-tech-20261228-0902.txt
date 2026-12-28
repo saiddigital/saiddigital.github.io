@@ -1,0 +1,89 @@
+Said Digital technical audit 2026-12-28 (audit-tech-20261228-0902)
+sitemap_urls=700 missing_files=0
+a_duplicate_title_groups=0 pages_involved=0 empty_titles=0
+b_missing_h1=0 multiple_h1=0 empty_h1_pages=0
+c_canonical_missing=0 canonical_mismatch=0
+d_sitemap_alternates_declared_pages=600 hreflang_missing_in_page=0 nonreciprocal_pairs=4 nonreciprocal_pages=4
+e_missing_og_image=0 og_default=https://saiddigital.dpdns.org/og-said-digital.jpg
+f_images_without_alt=0 pages=0
+g_broken_internal_link_occurrences=1 unique_targets=1 pages=1
+fixes={'perplexity_link_added': 14}
+edited_files_count=14
+perplexity_ar target=/produits/perplexity-pro-maroc/ inbound_pages_before=1 links_before=1 inbound_pages_after=6 links_after=6
+perplexity_fr target=/fr/produits/perplexity-pro-maroc/ inbound_pages_before=1 links_before=1 inbound_pages_after=6 links_after=6
+perplexity_en target=/en/products/perplexity-pro/ inbound_pages_before=1 links_before=1 inbound_pages_after=5 links_after=5
+perplexity_candidates=['/abonnements-ia-maroc/', '/blog/abonnements-etudiants-maroc/', '/blog/abonnements-freelances-maroc/', '/en/blog/student-teacher-subscription/', '/en/blog/subscription-for-freelancer-solo-worker/', '/en/prices/', '/en/products/chatgpt-plus/', '/fr/abonnements-ia-maroc/', '/fr/blog/abonnements-etudiants-maroc/', '/fr/blog/abonnements-freelances-maroc/', '/fr/prix-abonnements-maroc/', '/fr/produits/chatgpt-plus-maroc/', '/prix-abonnements-maroc/', '/produits/chatgpt-plus-maroc/']
+perplexity_edited=['/abonnements-ia-maroc/', '/blog/abonnements-etudiants-maroc/', '/blog/abonnements-freelances-maroc/', '/en/blog/student-teacher-subscription/', '/en/blog/subscription-for-freelancer-solo-worker/', '/en/prices/', '/en/products/chatgpt-plus/', '/fr/abonnements-ia-maroc/', '/fr/blog/abonnements-etudiants-maroc/', '/fr/blog/abonnements-freelances-maroc/', '/fr/prix-abonnements-maroc/', '/fr/produits/chatgpt-plus-maroc/', '/prix-abonnements-maroc/', '/produits/chatgpt-plus-maroc/']
+perplexity_already_linked=[]
+perplexity_insertion_failed=[]
+noindex_files=[('404.html', '/404.html', False), ('fr/blog/compte-prive-ou-compte-partage-maroc/index.html', '/fr/blog/compte-prive-ou-compte-partage-maroc/', False), ('fr/blog/compte-prive-vs-compte-partage-maroc/index.html', '/fr/blog/compte-prive-vs-compte-partage-maroc/', False)]
+sitemap_lastmod_updated_urls=14
+
+Candidate discovery notes:
+explicit candidate not in sitemap: /en/ai-subscriptions-morocco/
+ai-hub ar picked /abonnements-ia-maroc/ from 1 matches
+ai-hub fr picked /fr/abonnements-ia-maroc/ from 1 matches
+ai-hub en no match
+students ar picked /blog/abonnements-etudiants-maroc/ from 2 matches
+students fr picked /fr/blog/abonnements-etudiants-maroc/ from 2 matches
+students en picked /en/blog/student-teacher-subscription/ from 1 matches
+freelancers ar picked /blog/abonnements-freelances-maroc/ from 2 matches
+freelancers fr picked /fr/blog/abonnements-freelances-maroc/ from 2 matches
+freelancers en picked /en/blog/subscription-for-freelancer-solo-worker/ from 1 matches
+chatgpt-product ar picked /produits/chatgpt-plus-maroc/ from 1 matches
+chatgpt-product fr picked /fr/produits/chatgpt-plus-maroc/ from 1 matches
+chatgpt-product en picked /en/products/chatgpt-plus/ from 1 matches
+
+Worst duplicate titles (title x count):
+
+Missing H1 examples:
+
+Multiple H1 examples:
+
+Canonical missing examples:
+
+Canonical mismatch examples:
+
+Hreflang missing in page examples:
+
+Non-reciprocal hreflang examples:
+/produits/packs-abonnements-maroc/ en -> https://saiddigital.dpdns.org/en/products/subscription-bundles/
+/fr/produits/packs-abonnements-maroc/ en -> https://saiddigital.dpdns.org/en/products/subscription-bundles/
+/blog/prix-chatgpt-plus-maroc/ fr -> https://saiddigital.dpdns.org/fr/blog/prix-chatgpt-plus-maroc/
+/blog/prix-canva-pro-maroc/ fr -> https://saiddigital.dpdns.org/fr/blog/prix-canva-pro-maroc/
+
+Missing og:image examples:
+
+Images without alt examples:
+
+Broken internal link targets (count x target):
+1 x /' + waLink(orderMessage(p, orderOpt)) + '
+
+Broken link fix examples:
+
+Edited files:
+abonnements-ia-maroc/index.html
+blog/abonnements-etudiants-maroc/index.html
+blog/abonnements-freelances-maroc/index.html
+en/blog/student-teacher-subscription/index.html
+en/blog/subscription-for-freelancer-solo-worker/index.html
+en/prices/index.html
+en/products/chatgpt-plus/index.html
+fr/abonnements-ia-maroc/index.html
+fr/blog/abonnements-etudiants-maroc/index.html
+fr/blog/abonnements-freelances-maroc/index.html
+fr/prix-abonnements-maroc/index.html
+fr/produits/chatgpt-plus-maroc/index.html
+prix-abonnements-maroc/index.html
+produits/chatgpt-plus-maroc/index.html
+
+Perplexity inbound sources before:
+ar: ['/produits/']
+fr: ['/fr/produits/']
+en: ['/en/products/']
+Perplexity inbound sources after:
+ar: ['/produits/', '/produits/chatgpt-plus-maroc/', '/prix-abonnements-maroc/', '/blog/abonnements-etudiants-maroc/', '/blog/abonnements-freelances-maroc/', '/abonnements-ia-maroc/']
+fr: ['/fr/produits/', '/fr/produits/chatgpt-plus-maroc/', '/fr/prix-abonnements-maroc/', '/fr/blog/abonnements-etudiants-maroc/', '/fr/blog/abonnements-freelances-maroc/', '/fr/abonnements-ia-maroc/']
+en: ['/en/products/', '/en/products/chatgpt-plus/', '/en/prices/', '/en/blog/student-teacher-subscription/', '/en/blog/subscription-for-freelancer-solo-worker/']
+
+Deliberately not fixed: duplicate titles/H1s reported only (intentional variants, not rewritten en masse); hreflang reported only; meta descriptions untouched; homepage untouched; no prices changed.
