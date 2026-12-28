@@ -1,0 +1,24 @@
+name: fix-batch3b-20261228
+on: {workflow_dispatch: {}}
+permissions: {contents: write}
+jobs:
+  fix:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          python3 - <<'PY'
+          f='.github/workflows/fix-batch3-20261228.yml'
+          s=open(f,encoding='utf-8').read()
+          reps=[('head=wtrim(headsrc,160-len(tail)-1 if tail else 160)','head=wtrim(headsrc,159-len(tail) if tail else 159)'),('head=wtrim(headsrc,160-len(tail)-len(phrase)-2)','head=wtrim(headsrc,159-len(tail)-len(phrase)-2)'),('Morocco: 120 MAD/month, 30 MAD/year.',"Morocco: 120 MAD/month, 30 MAD/year. Read now."),('before payment on WhatsApp.',"before payment on WhatsApp today.")]
+          for a,b in reps:
+           assert s.count(a)>=1,a
+           s=s.replace(a,b,1); print('PATCHED',a[:60])
+          open(f,'w',encoding='utf-8').write(s)
+          PY
+      - run: |
+          git config user.name saiddigital
+          git config user.email saiddigital@users.noreply.github.com
+          git add -A
+          git commit -m "Fix batch3 meta trim length"
+          git push
