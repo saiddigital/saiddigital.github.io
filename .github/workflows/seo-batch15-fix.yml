@@ -1,0 +1,83 @@
+name: seo-batch15-fix
+on:
+  workflow_dispatch:
+  push:
+    paths: ['.github/workflows/seo-batch15-fix.yml']
+permissions:
+  contents: write
+jobs:
+  fix:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Replace unnatural donor
+        run: |
+          python3 - <<'PY'
+          import os,re,html,hashlib,collections
+          files=[]
+          for r,d,fs in os.walk('.'):
+           if r.startswith('./.git'): continue
+           for f in fs:
+            if f.endswith('.html'): files.append(os.path.normpath(os.path.join(r,f)))
+          C={p:open(p,encoding='utf-8',errors='ignore').read() for p in sorted(files)}
+          def text(s):
+           s=re.sub(r'<script.*?</script>',' ',s,flags=re.S|re.I);s=re.sub(r'<style.*?</style>',' ',s,flags=re.S|re.I);s=re.sub(r'<[^>]+>',' ',s);return re.sub(r'\s+',' ',html.unescape(s)).strip()
+          def hrefs(s): return re.findall(r'href=["\']([^"\']+)["\']',s,re.I)
+          def lang(p): return 'fr' if p.startswith('fr/') else 'en' if p.startswith('en/') else 'ar'
+          def prices():
+           c=collections.Counter()
+           for s in C.values(): c.update(re.findall(r'\d+(?:[.,]\d+)?\s*(?:MAD|DH|dirham)',s,re.I))
+           return c
+          price_before=prices()
+          homes=[p for p in ['index.html','fr/index.html','en/index.html'] if os.path.exists(p)]
+          home_before={p:hashlib.sha256(open(p,'rb').read()).hexdigest() for p in homes}
+          sm_before=open('sitemap.xml',encoding='utf-8').read();urls_before=re.findall(r'<loc>([^<]+)</loc>',sm_before);assert len(urls_before)==700
+          bad=['blog/abonnement-agence-marketing-imprimerie-maroc/index.html','fr/blog/abonnement-agence-marketing-imprimerie-maroc/index.html']
+          edited=set();removed=[]
+          for p in bad:
+           if p in C and 'seo-batch-tod-shahid-editorial' in C[p]:
+            C[p]=re.sub(r'<!-- seo-batch-tod-shahid-editorial --><p>.*?</p>','',C[p],flags=re.S);edited.add(p);removed.append(p)
+          targets={'ar':('/produits/tod-maroc/','/produits/shahid-vip-maroc/'),'fr':('/fr/produits/tod-maroc/','/fr/produits/shahid-vip-maroc/')}
+          kw={'ar':['نتفليكس','بث','مسلسل','فيلم','رياضة','تلفاز','مشاهدة','netflix','streaming'],'fr':['netflix','streaming','film','série','sport','télévision','vidéo','match']}
+          para={'ar':'<p>إذا كنت تقارن بين منصات المشاهدة في المغرب، فقد يهمك أيضا الاطلاع على <a href="/produits/tod-maroc/">اشتراك TOD في المغرب</a> لمحبي الرياضة المباشرة وعلى <a href="/produits/shahid-vip-maroc/">اشتراك Shahid VIP في المغرب</a> للمسلسلات والأفلام العربية، ثم اختيار الصيغة التي تناسب جهازك وطريقة مشاهدتك.</p>','fr':'<p>Si vous comparez les plateformes de streaming au Maroc, regardez aussi <a href="/fr/produits/tod-maroc/">abonnement TOD au Maroc</a> pour le sport en direct et <a href="/fr/produits/shahid-vip-maroc/">abonnement Shahid VIP au Maroc</a> pour les séries et films arabes, puis choisissez la formule adaptée à votre écran et à vos habitudes.</p>'}
+          chosen={}
+          for lg in ['ar','fr']:
+           scored=[]
+           for p,s in C.items():
+            if lang(p)!=lg or '/blog/' not in '/'+p: continue
+            if p in bad or 'seo-batch-tod-shahid-editorial' in s: continue
+            if re.search(r'agence|marketing|imprimerie|chatgpt|canva|microsoft|office|windows|vpn|antivirus|adobe',p): continue
+            t=text(s).lower();score=sum(t.count(k) for k in kw[lg])
+            if re.search(r'netflix|streaming|disney|osn|prime|bein|video|film|serie|sport|iptv|youtube|spotify',p): score+=50
+            scored.append((score,p))
+           scored.sort(reverse=True)
+           assert scored and scored[0][0]>0,(lg,scored[:5])
+           p=scored[0][1];chosen[lg]=(p,scored[0][0],scored[:5])
+           block='<!-- seo-batch-tod-shahid-editorial -->'+para[lg]
+           assert not re.search(r'\d',text(block))
+           for anchor in ['</main>','<footer','</body>']:
+            if anchor in C[p]: C[p]=C[p].replace(anchor,block+anchor,1);edited.add(p);break
+          for p in edited: open(p,'w',encoding='utf-8').write(C[p])
+          sm=sm_before
+          for p in sorted(edited):
+           url='https://saiddigital.dpdns.org/'+p.replace('index.html','')
+           sm=re.sub(r'(<loc>'+re.escape(url)+r'</loc>\s*<lastmod>)[^<]+',r'\g<1>2026-12-28',sm)
+          assert re.findall(r'<loc>([^<]+)</loc>',sm)==urls_before
+          if sm!=sm_before: open('sitemap.xml','w',encoding='utf-8').write(sm)
+          assert prices()==price_before
+          assert {p:hashlib.sha256(open(p,'rb').read()).hexdigest() for p in homes}==home_before
+          lines=['removed_unnatural '+repr(removed),'chosen '+repr(chosen),'edited '+repr(sorted(edited)),'sitemap_urls %d identical True'%len(urls_before)]
+          for lg,(tod,sh) in targets.items():
+           for slug in [tod,sh]:
+            donors=sorted([p for p,s in C.items() if lang(p)==lg and '/blog/' in '/'+p and any(slug in h for h in hrefs(s))])
+            lines.append('%s editorial_after %d %r'%(slug,len(donors),donors));assert len(donors)>=3
+          open('seo-batch15-fix-report.txt','w',encoding='utf-8').write('\n'.join(lines)+'\n')
+          print('\n'.join(lines))
+          PY
+      - name: Commit changes
+        run: |
+          git config user.name github-actions
+          git config user.email github-actions@github.com
+          git add -A
+          git diff --cached --quiet || git commit -m 'SEO batch15 replace unnatural editorial donor'
+          git push
