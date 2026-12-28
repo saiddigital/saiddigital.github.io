@@ -20,7 +20,7 @@ jobs:
            'en/blog/losing-conversations-designs-subscription/index.html': ("Will I lose my conversations and designs if | Said Digital", "Will I lose my chats and designs if it ends? | Said Digital"),
            'en/blog/subscription-landscaping-gardening-company/index.html': ("Subscriptions for landscaping and gardening company in", "Subscriptions for landscaping companies | Said Digital"),
            'en/blog/subscription-activated-wrong-email/index.html': ("Activated on the wrong email? What happens and what to do", "Activated on the wrong email? What to do | Said Digital"),
-           'fr/blog/abonnement-architecture-decoration-maroc/index.html': ("Abonnements pour studio d'architecture et | Said Digital", "Abonnements pour studio d'architecture au Maroc | Said Digital"),
+           'fr/blog/abonnement-architecture-decoration-maroc/index.html': ("Abonnements pour studio d'architecture et | Said Digital", "Abonnements studio d'architecture au Maroc | Said Digital"),
            'fr/blog/abonnement-entreprise-desinsectisation-maroc/index.html': ("Abonnements pour entreprise de | Said Digital", "Abonnements désinsectisation au Maroc | Said Digital"),
            'fr/blog/abonnement-magasin-electronique-informatique-maroc/index.html': ("Abonnements pour magasin d'électronique et | Said Digital", "Abonnements magasin d'électronique au Maroc | Said Digital"),
           }
@@ -49,7 +49,6 @@ jobs:
               assert re.findall(r'\d+(?:[.,]\d+)?',s2)==nums_before,('numbers changed',path)
               open(path,'w',encoding='utf-8').write(s2)
               report.append(f'{path} | og_synced={og_n} twitter_synced={tw_n} numbers_unchanged=True | old({len(old)})={old!r} -> new({len(new)})={new!r}')
-          # sitemap lastmod only on edited URLs
           sm=open('sitemap.xml',encoding='utf-8').read()
           edited={'https://saiddigital.dpdns.org/'+p.removesuffix('index.html') for p in FIXES}
           def lm_map(x):
@@ -75,7 +74,6 @@ jobs:
           changed=[u for u in before if before[u]!=after[u]]
           assert set(changed)<=edited,changed
           open('sitemap.xml','w',encoding='utf-8').write(sm2)
-          # rescan all titles
           files=sorted(glob.glob('**/*.html',recursive=True)); checked=dang=miss=over=0; noindex=[]
           for f in files:
               s=open(f,encoding='utf-8',errors='ignore').read()
@@ -93,7 +91,7 @@ jobs:
           stub='fr/blog/compte-prive-ou-compte-partage-maroc/index.html'
           assert os.path.exists(stub) and stub in noindex
           assert not any('compte-prive-ou-compte-partage-maroc' in u for u in after)
-          report.append(f'before: titles_checked=703 dangling=5 missing_suffix_raw=140 over60=0')
+          report.append('before: titles_checked=703 dangling=5 missing_suffix_raw=140 over60=0')
           report.append(f'after: html_files={len(files)} titles_checked={checked} dangling={dang} missing_suffix_raw={miss} over60={over}')
           report.append(f'sitemap_urls={len(after)} lastmod_changed={sorted(changed)}')
           report.append(f'noindex_files={noindex} stub_in_sitemap=False')
