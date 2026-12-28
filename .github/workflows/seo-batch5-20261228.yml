@@ -1,0 +1,155 @@
+name: seo-batch5-20261228
+on:
+  push:
+    paths: ['.github/workflows/seo-batch5-20261228.yml']
+permissions:
+  contents: write
+jobs:
+  batch:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: SEO batch5 edits with assertions
+        run: |
+          python3 - <<'PY'
+          import os,re,html,hashlib,collections
+          R=[]; edited=set()
+          def log(s=''):
+           R.append(str(s)); print(s)
+          files=[]
+          for dp,dn,fn in os.walk('.'):
+           dn[:]=[d for d in dn if d!='.git']
+           for f in fn:
+            if f.endswith('.html'): files.append(os.path.relpath(os.path.join(dp,f),'.'))
+          files.sort()
+          def read(f): return open(f,encoding='utf-8',errors='ignore').read()
+          def clean(h):
+           h=re.sub(r'(?is)<(script|style|header|footer|nav)[^>]*>.*?</\1>',' ',h)
+           return html.unescape(re.sub(r'\s+',' ',re.sub(r'(?s)<[^>]+>',' ',h))).strip()
+          def ed(h): return re.sub(r'(?is)<(script|style|header|footer|nav)[^>]*>.*?</\1>',' ',h)
+          def hrefs(h): return re.findall(r'href=["\']([^"\']+)',h)
+          def lang(f):
+           p=f.split('/')[0]; return p if p in ('fr','en') else 'ar'
+          price_re=re.compile(r'\d[\d\s.,]*\s*(?:MAD|DH|USD|EUR|GBP|\$|€|£)')
+          def prices():
+           c=collections.Counter()
+           for f in files:
+            for m in price_re.findall(read(f)): c[re.sub(r'\s+',' ',m.strip())]+=1
+           return c
+          def inbound(target):
+           stem='/'+target[:-10] if target.endswith('index.html') else '/'+target
+           n=0; src=[]
+           for g in files:
+            if g==target or lang(g)!=lang(target): continue
+            if any(stem in x for x in hrefs(ed(read(g)))): n+=1; src.append(g)
+           return n,src
+          def words(f): return len(clean(read(f)).split())
+          products=['produits/capcut-pro-maroc/index.html','fr/produits/capcut-pro-maroc/index.html','en/products/capcut-pro/index.html','produits/claude-pro-maroc/index.html','fr/produits/claude-pro-maroc/index.html','en/products/claude-pro/index.html','produits/claude-max-5x-maroc/index.html','fr/produits/claude-max-5x-maroc/index.html','en/products/claude-max-5x/index.html','produits/osn-plus-maroc/index.html','fr/produits/osn-plus-maroc/index.html','en/products/osn-plus/index.html']
+          sm0=read('sitemap.xml'); locs0=re.findall(r'<loc>([^<]+)</loc>',sm0)
+          p0=prices()
+          log(f'BEFORE sitemap_loc={len(locs0)} price_total={sum(p0.values())} price_hash={hashlib.sha256(repr(sorted(p0.items())).encode()).hexdigest()[:16]}')
+          before={}
+          for f in products:
+           n,src=inbound(f); before[f]=(words(f),n); log(f'BEFORE {f} words={words(f)} inbound_ed={n} from={src}')
+          def save(f,h):
+           open(f,'w',encoding='utf-8').write(h); edited.add(f)
+          def insert_main(f,block):
+           h=read(f)
+           if 'seo-batch5' in h: log(f'SKIP already {f}'); return False
+           assert not re.search(r'[0-9٠-٩]',re.sub(r'(?s)<[^>]+>',' ',block)), f'digit in added text {f}'
+           if '</main>' in h: h=h.replace('</main>',block+'</main>',1)
+           else: h=h.replace('</body>',block+'</body>',1)
+           save(f,h); return True
+          metas={
+          'fr/produits/claude-pro-maroc/index.html':'Claude Pro au Maroc chez Said Digital : abonnement sur votre compte, activation accompagnée et garantie expliquée avant paiement sur WhatsApp.',
+          'fr/produits/claude-max-5x-maroc/index.html':'Claude Max au Maroc chez Said Digital : limites plus élevées, activation sur votre compte et garantie expliquée avant paiement sur WhatsApp.',
+          'en/products/capcut-pro/index.html':'CapCut Pro in Morocco from Said Digital: premium editing features, clear account options and guarantee terms explained on WhatsApp before payment.',
+          'en/products/claude-pro/index.html':'Claude Pro in Morocco from Said Digital: activation on your own account, honest guidance and guarantee terms explained on WhatsApp before payment.',
+          'en/products/claude-max-5x/index.html':'Claude Max in Morocco from Said Digital: higher usage limits, activation on your own account and guarantee terms explained before payment.'}
+          for f,new in metas.items():
+           h=read(f)
+           m=re.search(r'<meta[^>]+name=["\']description["\'][^>]*content=["\']([^"\']*)',h,re.I)
+           old=m.group(1) if m else ''
+           cnt=h.count(old) if old else 0
+           if old and old!=new: save(f,h.replace(old,new))
+           log(f'META {f} old_len={len(old)} new_len={len(new)} occurrences_replaced={cnt} old={old!r}')
+          guide={
+          'en/products/capcut-pro/index.html':'<!-- seo-batch5 --><section><h2>Before you choose CapCut Pro</h2><p>The free version of CapCut is enough for occasional clips, simple cuts and basic captions. Paid access mainly matters when you publish often, want the wider premium effects and templates, or need a smoother workflow for client work. If you only edit now and then, staying free is the sensible choice and costs you nothing.</p><p>Always ask whether access is on your own account or through a shared account. Your own account keeps your projects, drafts and settings under your control. A shared account can be changed by someone else, may lose access without warning, and is a poor place for private or client material. Never share your password, and never send a photo of your identity document to buy an editing subscription.</p><p>Before paying, confirm on WhatsApp the exact variant, the duration, the account type, how activation happens and what the guarantee covers if access stops working. Said Digital is an independent store, not an official partner or reseller of CapCut, so those written answers are what protect you.</p></section>',
+          'en/products/claude-pro/index.html':'<!-- seo-batch5 --><section><h2>Before you choose Claude Pro</h2><p>The free version of Claude suits occasional questions and short writing tasks. Paid access matters more when you write, study or code every day and keep hitting free limits in the middle of real work. If you only open it now and then, staying free is honest advice rather than a missed bargain.</p><p>Prefer activation on your own account so your chats, projects and settings stay private and under your control. A shared account means other people may see your work, change settings or end your access, and it is unsuitable for study, client or business material. Never send your password, and never send a photo of your identity document to buy a subscription.</p><p>Before paying, confirm on WhatsApp the exact variant, the duration, the account type, how activation happens and what the guarantee covers if access stops. Said Digital is an independent store, not an official partner or reseller of Claude, so keep those written answers.</p></section>',
+          'fr/produits/claude-pro-maroc/index.html':'<!-- seo-batch5 --><section><h2>Avant de choisir Claude Pro</h2><p>La version gratuite de Claude suffit pour des questions occasionnelles et de courts textes. L accès payant devient utile lorsque vous écrivez, étudiez ou programmez chaque jour et que les limites gratuites interrompent un travail réel. Si vous l ouvrez seulement de temps en temps, rester sur la version gratuite est le choix le plus raisonnable.</p><p>Préférez une activation sur votre propre compte afin de garder vos conversations, vos projets et vos réglages sous votre contrôle. Un compte partagé expose votre travail à d autres personnes, peut être modifié sans prévenir et convient mal aux études, aux clients ou à une activité professionnelle. N envoyez jamais votre mot de passe ni une photo de votre pièce d identité pour acheter un abonnement.</p><p>Avant de payer, confirmez sur WhatsApp la variante exacte, la durée, le type de compte, le déroulement de l activation et ce que couvre la garantie si l accès cesse de fonctionner. Said Digital est une boutique indépendante, sans partenariat officiel ni statut de revendeur de Claude, donc gardez ces réponses écrites.</p></section>',
+          'en/products/osn-plus/index.html':'<!-- seo-batch5 --><section><h2>Before you choose OSN Plus</h2><p>Free streaming and catch-up services may be enough if you watch rarely. Paid access suits households that actually watch the catalogue often and want it on their usual screens without hunting for episodes elsewhere. If nobody at home will open it regularly, staying free or waiting is the better decision.</p><p>Ask whether you receive access on your own account or a shared profile. Your own account keeps profiles, watch history and parental settings under your control. A shared profile can be renamed, locked or removed by someone else, and other viewers may change your settings. Never send your password, and never send a photo of your identity document to buy streaming access.</p><p>Before paying, confirm on WhatsApp the exact variant, the duration, the account type, the devices supported, any region limits and what the guarantee covers if access stops. Said Digital is an independent store, not an official partner or reseller of OSN, so keep those written answers.</p></section>'}
+          for f,block in guide.items(): log(f'GUIDE {f} added={insert_main(f,block)}')
+          links=[
+          ('produits/capcut-pro-maroc/index.html',1,[('blog/outils-createur-contenu-maroc/index.html','لمن يحرر الفيديو بانتظام، راجع صفحة <a href="/produits/capcut-pro-maroc/">CapCut Pro في المغرب</a> قبل اختيار أي اشتراك.'),('blog/abonnements-freelances-maroc/index.html','للمستقلين الذين يقدمون الفيديو لعملائهم، راجع صفحة <a href="/produits/capcut-pro-maroc/">CapCut Pro في المغرب</a> وقارنها بالنسخة المجانية.')]),
+          ('fr/produits/capcut-pro-maroc/index.html',1,[('fr/blog/abonnements-freelances-maroc/index.html','Pour les freelances qui livrent de la vidéo à leurs clients, voyez la page <a href="/fr/produits/capcut-pro-maroc/">CapCut Pro au Maroc</a> avant de choisir.'),('fr/blog/abonnements-etudiants-maroc/index.html','Les étudiants qui montent souvent peuvent consulter la page <a href="/fr/produits/capcut-pro-maroc/">CapCut Pro au Maroc</a> et la comparer à la version gratuite.')]),
+          ('en/products/capcut-pro/index.html',1,[('en/blog/subscription-for-freelancer-solo-worker/index.html','Freelancers who deliver video to clients can check the <a href="/en/products/capcut-pro/">CapCut Pro page for Morocco</a> before choosing a plan.'),('en/blog/student-teacher-subscription/index.html','Students who edit often can compare the free version with the <a href="/en/products/capcut-pro/">CapCut Pro page for Morocco</a>.')]),
+          ('produits/claude-pro-maroc/index.html',2,[('blog/meilleurs-outils-ia-maroc/index.html','لمن يكتب أو يدرس يوميا، راجع صفحة <a href="/produits/claude-pro-maroc/">Claude Pro في المغرب</a> وقارنها بالنسخة المجانية.'),('blog/abonnements-etudiants-maroc/index.html','للطلبة الذين يصلون إلى حدود النسخة المجانية، راجع صفحة <a href="/produits/claude-pro-maroc/">Claude Pro في المغرب</a> قبل الدفع.'),('blog/abonnements-freelances-maroc/index.html','للمستقلين الذين يعتمدون على الكتابة والبحث، راجع صفحة <a href="/produits/claude-pro-maroc/">Claude Pro في المغرب</a> وتأكد من نوع الحساب.')]),
+          ('fr/produits/claude-pro-maroc/index.html',2,[('fr/blog/abonnement-etudiant-enseignant-maroc/index.html','Les étudiants et enseignants qui écrivent chaque jour peuvent consulter la page <a href="/fr/produits/claude-pro-maroc/">Claude Pro au Maroc</a> avant de payer.'),('fr/blog/abonnements-etudiants-maroc/index.html','Si les limites gratuites bloquent vos révisions, comparez-les avec la page <a href="/fr/produits/claude-pro-maroc/">Claude Pro au Maroc</a>.'),('fr/blog/abonnements-freelances-maroc/index.html','Les freelances qui rédigent et recherchent au quotidien peuvent voir la page <a href="/fr/produits/claude-pro-maroc/">Claude Pro au Maroc</a> et vérifier le type de compte.')]),
+          ('en/products/claude-pro/index.html',2,[('en/blog/student-teacher-subscription/index.html','Students and teachers who write every day can check the <a href="/en/products/claude-pro/">Claude Pro page for Morocco</a> before paying.'),('en/blog/subscription-for-freelancer-solo-worker/index.html','Freelancers who research and draft daily can compare free limits with the <a href="/en/products/claude-pro/">Claude Pro page for Morocco</a>.'),('en/blog/claude-for-work/index.html','For everyday work use, see the <a href="/en/products/claude-pro/">Claude Pro page for Morocco</a> and confirm the account type first.')])]
+          for target,want,cands in links:
+           added=0
+           stem='/'+target[:-10]
+           for hub,sentence in cands:
+            if added>=want: break
+            if not os.path.exists(hub): log(f'LINK hub missing {hub}'); continue
+            if stem in ' '.join(hrefs(ed(read(hub)))): log(f'LINK already editorial {hub} -> {target}'); continue
+            block='<!-- seo-batch5-link --><p>'+sentence+'</p>'
+            h=read(hub)
+            if '</main>' in h: h=h.replace('</main>',block+'</main>',1)
+            else: h=h.replace('</body>',block+'</body>',1)
+            save(hub,h); added+=1; log(f'LINK added {hub} -> {target}')
+           log(f'LINK total_added {target}={added}')
+          cheap=[f for f in files if f.startswith('en/') and 'cheap-' in f]
+          def trust_counts():
+           c=collections.Counter()
+           for f in cheap:
+            for x in hrefs(read(f)):
+             if re.match(r'^/(garantie|faq|blog)(/|$)',x): c[x]+=1
+           return c
+          t0=trust_counts(); log(f'EN_CHEAP files={len(cheap)} ar_trust_before={sum(t0.values())} {dict(t0)}')
+          retarget=0; left=collections.Counter()
+          for f in cheap:
+           h=read(f); orig=h
+           if os.path.exists('en/guarantee/index.html'): h=h.replace('href="/garantie/"','href="/en/guarantee/"').replace("href='/garantie/'","href='/en/guarantee/'")
+           if os.path.exists('en/faq/index.html'): h=h.replace('href="/faq/"','href="/en/faq/"').replace("href='/faq/'","href='/en/faq/'")
+           def blogrep(m):
+            slug=m.group(2)
+            if os.path.exists(f'en/blog/{slug}/index.html'): return m.group(1)+'/en/blog/'+slug+'/'+m.group(3)
+            return m.group(0)
+           h=re.sub(r'(href=["\'])/blog/([^/"\']+)/(["\'])',blogrep,h)
+           if h!=orig: save(f,h)
+          t1=trust_counts()
+          for x,c in t1.items(): left[x]=c
+          log(f'EN_CHEAP ar_trust_after={sum(t1.values())} retargeted={sum(t0.values())-sum(t1.values())} left={dict(left)}')
+          log(f'en_guarantee_exists={os.path.exists("en/guarantee/index.html")} en_faq_exists={os.path.exists("en/faq/index.html")} en_blog_exists={os.path.exists("en/blog/index.html")}')
+          sm=read('sitemap.xml')
+          def sm_update(m):
+           block=m.group(0); loc=re.search(r'<loc>([^<]+)</loc>',block).group(1)
+           path=re.sub(r'^https?://[^/]+','',loc)
+           for f in edited:
+            stem='/'+f[:-10] if f.endswith('index.html') else '/'+f
+            if path==stem:
+             if '<lastmod>' in block: return re.sub(r'<lastmod>[^<]*</lastmod>','<lastmod>2026-12-28</lastmod>',block)
+             return block.replace('</loc>','</loc><lastmod>2026-12-28</lastmod>')
+           return block
+          sm2=re.sub(r'(?s)<url>.*?</url>',sm_update,sm)
+          if sm2!=sm: open('sitemap.xml','w',encoding='utf-8').write(sm2); edited.add('sitemap.xml')
+          locs1=re.findall(r'<loc>([^<]+)</loc>',read('sitemap.xml'))
+          p1=prices()
+          log(f'AFTER sitemap_loc={len(locs1)} loc_set_same={set(locs0)==set(locs1)} price_total={sum(p1.values())} price_hash={hashlib.sha256(repr(sorted(p1.items())).encode()).hexdigest()[:16]} prices_same={p0==p1}')
+          for f in products:
+           n,src=inbound(f); log(f'AFTER {f} words={before[f][0]}->{words(f)} inbound_ed={before[f][1]}->{n}')
+          log('EDITED '+repr(sorted(edited)))
+          assert len(locs1)==700 and set(locs0)==set(locs1)
+          assert p0==p1
+          assert not any(f in edited for f in ('index.html','en/index.html','fr/index.html'))
+          assert not any('prix' in f or 'prices' in f for f in edited)
+          open('seo-batch5-20261228.txt','w',encoding='utf-8').write('\n'.join(R)+'\n')
+          PY
+      - name: Commit batch
+        run: |
+          git config user.name 'seo-batch'
+          git config user.email 'seo-batch@users.noreply.github.com'
+          git add -A
+          git commit -m 'SEO batch5 2026-12-28: CapCut/Claude/OSN guidance, meta, editorial links, EN trust links' || echo 'nothing to commit'
+          git push
