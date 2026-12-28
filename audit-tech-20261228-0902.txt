@@ -87,3 +87,5 @@ fr: ['/fr/produits/', '/fr/produits/chatgpt-plus-maroc/', '/fr/prix-abonnements-
 en: ['/en/products/', '/en/products/chatgpt-plus/', '/en/prices/', '/en/blog/student-teacher-subscription/', '/en/blog/subscription-for-freelancer-solo-worker/']
 
 Deliberately not fixed: duplicate titles/H1s reported only (intentional variants, not rewritten en masse); hreflang reported only; meta descriptions untouched; homepage untouched; no prices changed.
+
+Clarification: the single g broken-link hit is a JavaScript-constructed href in an inline script, not a real broken internal link; real broken internal links = 0, so none were retargeted or unwrapped. No EN AI-subscriptions hub exists in the sitemap (the AR hub declares only the FR alternate), so no EN hub link was added.
