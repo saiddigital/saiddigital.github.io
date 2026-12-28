@@ -1,0 +1,184 @@
+import re,html,glob,collections,os,subprocess,json
+APPLY=os.path.exists('batch5-apply.txt')
+FILLER=set('très vraiment simplement facilement rapidement notamment également aussi bien tout toute tous toutes complet complète détaillé détaillée ultime meilleur meilleure meilleurs enfin alors donc ainsi plutôt assez very really simply easily quickly also complete detailed ultimate comprehensive full best finally actually just جدا بسهولة بسرعة أيضا كامل شامل مفصل أفضل تماما حقا فعلا'.split())
+STOP=set('le la les de des du au aux en et ou à pour par avec sur dans un une est sont ce cet cette ces qui que dont où the a an and or for with in on of to is are this that your you في من إلى على و أو مع عند لدى هذا هذه ما لا لم لن هو هي أن إن'.split())
+KEY=set('chatgpt canva plus pro maroc morocco المغرب prix price ثمن سعر prive privé private partagé shared مشترك خاص abonnement abonnements subscription subscriptions اشتراك dirham dirhams mad درهم mois month شهر année an year سنة paiement payment دفع carte card بطاقة banque bank بنك cih attijariwafabank bmce paypal midjourney netflix spotify youtube capcut grammarly notion claude gemini sans without no not never بلا بدون غير propre own personnel personal شخصي officiel official رسمي garanti guarantee ضمان remboursement refund'.split())
+CONJ=set('et ou mais car donc alors avec pour par dans sur en au aux de des du le la les un une and or but with for in on of to the a an و أو مع في من إلى على'.split())
+def clean(s,orig=''):
+....s=re.sub(r'\s+',' ',s).strip()
+....s=re.sub(r'\s+([.,;:!?،])',r'\1',s)
+....s=re.sub(r'([,;:])\s*([.,;:])',r'\2',s)
+....s=s.replace('..','.').replace(' .','.')
+....while s and s[-1] in ',;:—-–':
+........s=s[:-1].rstrip()
+....parts=s.split()
+....while parts and parts[-1].strip('.,;:').lower() in CONJ:
+........parts.pop()
+....s=' '.join(parts)
+....if s and s[-1] not in '.!?؟' and orig.strip().endswith(('.','!','؟')):
+........s=s+'.'
+....return s
+def imp(w):
+....x=w.strip('.,;:!?()[]«»"').lower()
+....if any(c.isdigit() for c in w) or x in ('mad','usd','eur','gbp','درهم','said','digital') or any(c in w for c in '€$£'):
+........return 1000
+....if x in KEY: return 60
+....if x in FILLER: return 1
+....if x in STOP: return 8
+....if w[:1].isupper() and len(w)>2: return 35
+....return 12
+def prices(s):
+....return collections.Counter(re.findall(r'\d[\d.,]*\s*(?:MAD|USD|EUR|GBP|درهم|€|\$|£)',s))
+def nums(s):
+....return collections.Counter(re.findall(r'\d[\d.,]*',s))
+def valid(old,new,lo,hi):
+....if not (lo<=len(new)<=hi): return False
+....if prices(old)!=prices(new) or nums(old)!=nums(new): return False
+....for k in ('chatgpt','canva'):
+........if k in old.lower() and k not in new.lower(): return False
+....if new.count('(')!=new.count(')'): return False
+....return True
+def trim(text,lo,hi,mode):
+....bases=[text]
+....if mode=='title':
+........for a,b in [(' et ',' & '),(' and ',' & '),(' : ',': ')]:
+............if a in text: bases.append(text.replace(a,b))
+....cands=[]
+....for base in bases:
+........words=base.split();n=len(words)
+........for i in range(n):
+............for j in range(i+1,n+1):
+................removed=words[i:j]
+................if any(imp(w)>=1000 for w in removed): continue
+................new=clean(' '.join(words[:i]+words[j:]),text)
+................if not valid(text,new,lo,hi): continue
+................score=sum(imp(w) for w in removed)+(hi-len(new))*0.7
+................if i==0: score+=90
+................if j<n:
+....................score+=30+6*sum(1 for w in removed if w.strip('.,;:').lower() in STOP)
+................if i>0 and words[i-1][-1:] in ',;:.': score-=22
+................if j==n and i>0 and words[i-1][-1:] in ',;:.': score-=15
+................if j<n and removed[-1][-1:] in ',;:': score-=10
+................cands.append((score,new,'seg:'+' '.join(removed)))
+........cur=base;removed=[]
+........maximp=1 if mode=='meta' else 8
+........while len(clean(cur,text))>hi and len(removed)<6:
+............ws=cur.split();best=None
+............for i,w in enumerate(ws):
+................if imp(w)>maximp: continue
+................trial=clean(' '.join(ws[:i]+ws[i+1:]),text)
+................if len(trial)<lo: continue
+................sc=imp(w)+(0 if len(trial)<=hi else 5)
+................if best is None or sc<best[0]: best=(sc,i,trial,w)
+............if best is None: break
+............removed.append(best[3]);cur=best[2]
+............if len(cur)<=hi: break
+........if removed and valid(text,clean(cur,text),lo,hi):
+............cands.append((sum(imp(w) for w in removed)+(hi-len(clean(cur,text)))*0.7-12,clean(cur,text),'filler:'+' '.join(removed)))
+....if not cands: return None
+....cands.sort(key=lambda x:x[0])
+....return cands[0]
+def get(pat,s):
+....m=re.search(pat,s,re.I|re.S)
+....return m.group(1) if m else None
+def esc(s):
+....return s.replace('&','&amp;').replace('<','&lt;').replace('>','&gt;').replace('"','&quot;')
+def buck(vals):
+....c=collections.Counter()
+....for d in vals:
+........k='<=60' if d<=60 else '61-70' if d<=70 else '71-150' if d<=150 else '151-160' if d<=160 else '161-180' if d<=180 else '181-200' if d<=200 else '>200'
+........c[k]+=1
+....return dict(sorted(c.items()))
+files=sorted(glob.glob('**/*.html',recursive=True))
+blog=[p for p in files if '/blog/' in '/'+p and not p.endswith('blog/index.html')]
+plans={};fails=[];counts=collections.Counter();samples=[];sampseen=set()
+before={'meta_raw':[],'meta_dec':[],'title_raw':[],'title_dec':[]}
+for p in blog:
+....s=open(p,encoding='utf-8',errors='ignore').read()
+....lang=p.split('/')[0] if p.split('/')[0] in ('fr','en') else 'ar'
+....plan={'s':s,'meta':None,'title':None}
+....d=get(r'<meta[^>]+name="description"[^>]+content="([^"]*)"',s) or get(r'<meta[^>]+content="([^"]*)"[^>]+name="description"',s)
+....t=get(r'<title[^>]*>(.*?)</title>',s)
+....if d is not None:
+........dec=html.unescape(d).strip();before['meta_raw'].append(len(d.strip()));before['meta_dec'].append(len(dec))
+........if 161<=len(d.strip())<=200 and len(dec)<=160:
+............plan['meta']=(d,dec,'entity-only');counts['meta_entity']+=1
+........elif 161<=len(dec)<=200:
+............r=trim(dec,150,160,'meta')
+............if r is None: fails.append('META '+p+' :: '+dec)
+............else:
+................plan['meta']=(d,r[1],r[2]);counts['meta_trim']+=1
+................if (lang,'meta') not in sampseen and prices(dec):
+....................samples.append('META %s %s raw%s dec%s->%s [%s] BEFORE %s AFTER %s'%(lang,p,len(d.strip()),len(dec),len(r[1]),r[2],dec,r[1]));sampseen.add((lang,'meta'))
+....if t is not None:
+........dec=html.unescape(t).strip();before['title_raw'].append(len(t.strip()));before['title_dec'].append(len(dec))
+........if 61<=len(t.strip())<=70 and len(dec)<=60:
+............plan['title']=(t,dec,'entity-only');counts['title_entity']+=1
+........elif 61<=len(dec)<=70:
+............suffix=' | Said Digital'
+............main=dec[:-len(suffix)] if dec.endswith(suffix) else dec
+............r=trim(main,35,60-len(suffix),'title') if dec.endswith(suffix) else trim(dec,45,60,'title')
+............if r is None:
+................r=trim(dec,40,60,'title');counts['title_brandlost']+=1;new=r[1] if r else None
+............else:
+................new=r[1]+suffix if dec.endswith(suffix) else r[1]
+............if r is None: fails.append('TITLE '+p+' :: '+dec)
+............else:
+................plan['title']=(t,new,r[2]);counts['title_trim']+=1
+................if (lang,'title') not in sampseen:
+....................samples.append('TITLE %s %s raw%s dec%s->%s [%s] BEFORE %s AFTER %s'%(lang,p,len(t.strip()),len(dec),len(new),r[2],dec,new));sampseen.add((lang,'title'))
+....if plan['meta'] or plan['title']: plans[p]=plan
+out=[]
+out.append('mode=%s blog=%s planned_files=%s counts=%s fails=%s'%(APPLY,len(blog),len(plans),dict(counts),len(fails)))
+for k,v in before.items(): out.append('before_'+k+' '+str(buck(v)))
+out.extend(samples);out.extend(fails)
+sync=collections.Counter()
+if APPLY and not fails:
+....for p,plan in plans.items():
+........s=plan['s']
+........if plan['meta']:
+............old,new,why=plan['meta'];dec=html.unescape(old).strip()
+............s=s.replace('content="'+old+'"','content="'+esc(new)+'"',1);sync['meta']+=1
+............for pat,label in [(r'(<meta[^>]+property="og:description"[^>]+content=")([^"]*)(")','og'),(r'(<meta[^>]+name="twitter:description"[^>]+content=")([^"]*)(")','twitter')]:
+................m=re.search(pat,s,re.I)
+................if m and html.unescape(m.group(2)).strip()==dec:
+....................s=s[:m.start()]+m.group(1)+esc(new)+m.group(3)+s[m.end():];sync[label]+=1
+............def jrep(m):
+................try: val=json.loads('"'+m.group(2)+'"')
+................except Exception: return m.group(0)
+................if val.strip()==dec:
+....................sync['jsonld']+=1;return m.group(1)+json.dumps(new,ensure_ascii=False)[1:-1]+m.group(3)
+................return m.group(0)
+............s=re.sub(r'("description"\s*:\s*")((?:[^"\\]|\\.)*)(")',jrep,s)
+........if plan['title']:
+............old,new,why=plan['title']
+............s=re.sub(r'(<title[^>]*>)'+re.escape(old)+r'(</title>)',lambda m:m.group(1)+esc(new)+m.group(2),s,count=1);sync['title']+=1
+........open(p,'w',encoding='utf-8').write(s)
+....sm=open('sitemap.xml',encoding='utf-8').read()
+....locs=re.findall(r'<loc>(.*?)</loc>',sm)
+....updated=0;missing=[]
+....for p in plans:
+........url='https://saiddigital.dpdns.org/'+p[:-len('index.html')]
+........pat=r'(<loc>'+re.escape(url)+r'</loc>\s*<lastmod>)([^<]*)(</lastmod>)'
+........if re.search(pat,sm):
+............sm=re.sub(pat,r'\g<1>2026-12-28\g<3>',sm,count=1);updated+=1
+........else: missing.append(url)
+....open('sitemap.xml','w',encoding='utf-8').write(sm)
+....out.append('sync='+str(dict(sync)))
+....out.append('sitemap_locs=%s updated=%s missing=%s fr_stub_in_sitemap=%s'%(len(locs),updated,missing,'https://saiddigital.dpdns.org/fr/blog/compte-prive-vs-compte-partage-maroc/' in locs))
+....after={'meta_raw':[],'meta_dec':[],'title_raw':[],'title_dec':[]}
+....for p in blog:
+........s=open(p,encoding='utf-8',errors='ignore').read()
+........d=get(r'<meta[^>]+name="description"[^>]+content="([^"]*)"',s) or get(r'<meta[^>]+content="([^"]*)"[^>]+name="description"',s)
+........t=get(r'<title[^>]*>(.*?)</title>',s)
+........if d is not None: after['meta_raw'].append(len(d.strip()));after['meta_dec'].append(len(html.unescape(d).strip()))
+........if t is not None: after['title_raw'].append(len(t.strip()));after['title_dec'].append(len(html.unescape(t).strip()))
+....for k,v in after.items(): out.append('after_'+k+' '+str(buck(v)))
+open('fix-batch5.txt' if APPLY else 'dry-batch5.txt','w',encoding='utf-8').write(chr(10).join(out)+chr(10))
+for f in ['batch5-census.txt','.github/workflows/batch5.yml','batch5-apply.txt']:
+....if os.path.exists(f): os.remove(f)
+subprocess.run(['git','config','user.name','github-actions'],check=True)
+subprocess.run(['git','config','user.email','github-actions@github.com'],check=True)
+subprocess.run(['git','add','-A'],check=True)
+subprocess.run(['git','commit','-m','Trim blog meta descriptions and titles batch5' if APPLY and not fails else 'Dry run batch5 trims v2'],check=True)
+subprocess.run(['git','push'],check=True)
