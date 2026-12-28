@@ -1,0 +1,121 @@
+HTML files: 704
+Sitemap URLs: 700
+Noindex files: 3
+ NOINDEX 404.html
+ NOINDEX fr/blog/compte-prive-ou-compte-partage-maroc/index.html
+ NOINDEX fr/blog/compte-prive-vs-compte-partage-maroc/index.html
+INBOUND AR /produits/lovable-pro-maroc/: distinct=2 total_body_links=3
+  en/products/lovable-pro/index.html x2 
+  produits/index.html x1 
+INBOUND FR /fr/produits/lovable-pro-maroc/: distinct=3 total_body_links=3
+  en/products/lovable-pro/index.html x1 
+  fr/produits/index.html x1 
+  produits/lovable-pro-maroc/index.html x1 
+INBOUND EN /en/products/lovable-pro/: distinct=3 total_body_links=3
+  en/products/index.html x1 
+  fr/produits/lovable-pro-maroc/index.html x1 
+  produits/lovable-pro-maroc/index.html x1 
+CANDIDATES:
+ abonnements-ia-maroc/index.html lovable_body=[]
+ blog/abonnement-etudiant-enseignant-maroc/index.html lovable_body=[]
+ blog/abonnement-freelance-travailleur-independant-maroc/index.html lovable_body=[]
+ blog/abonnements-etudiants-maroc/index.html lovable_body=[]
+ blog/abonnements-freelances-maroc/index.html lovable_body=[]
+ blog/alternatives-canva-pro/index.html lovable_body=[]
+ blog/alternatives-chatgpt-gratuit/index.html lovable_body=[]
+ blog/chatgpt-claude-pack-maroc/index.html lovable_body=[]
+ blog/chatgpt-etudes-maroc/index.html lovable_body=[]
+ blog/chatgpt-gratuit-ou-plus-maroc/index.html lovable_body=[]
+ blog/chatgpt-kiwqef-f-nass-maroc/index.html lovable_body=[]
+ blog/chatgpt-plus-compte-prive-vs-partage-maroc/index.html lovable_body=[]
+ blog/chatgpt-plus-gratuit-maroc/index.html lovable_body=[]
+ blog/claude-gratuit-maroc/index.html lovable_body=[]
+ blog/claude-travail-maroc/index.html lovable_body=[]
+ blog/claude-vs-chatgpt-maroc/index.html lovable_body=[]
+ blog/comparatif-prix-abonnements-maroc/index.html lovable_body=[]
+ blog/compte-chatgpt-plus-prive-maroc/index.html lovable_body=[]
+ blog/ichtirak-chatgpt-maroc/index.html lovable_body=[]
+ blog/ichtirak-chatgpt-plus/index.html lovable_body=[]
+ blog/limites-chatgpt-gratuit-maroc/index.html lovable_body=[]
+ blog/meilleurs-outils-ia-maroc/index.html lovable_body=[]
+ blog/prix-canva-pro-maroc/index.html lovable_body=[]
+ blog/prix-chatgpt-plus-maroc/index.html lovable_body=[]
+ blog/prix-renouvellement-change-maroc/index.html lovable_body=[]
+ blog/renouvellement-abonnement-chatgpt-canva-maroc/index.html lovable_body=[]
+ en/blog/chatgpt-canva-subscription-renewal/index.html lovable_body=[]
+ en/blog/chatgpt-plus-private-vs-shared-account/index.html lovable_body=[]
+ en/blog/cheap-chatgpt-plus-morocco/index.html lovable_body=[]
+ en/blog/cheap-chatgpt-plus/index.html lovable_body=[]
+ en/blog/cheap-claude-morocco/index.html lovable_body=[]
+ en/blog/cheap-claude/index.html lovable_body=[]
+ en/blog/price-change-at-renewal/index.html lovable_body=[]
+ en/blog/student-teacher-subscription/index.html lovable_body=[]
+ en/blog/subscription-for-freelancer-solo-worker/index.html lovable_body=[]
+ en/blog/subscription-prices-developed-countries/index.html lovable_body=[]
+ en/prices/index.html lovable_body=[]
+ en/products/chatgpt-plus/index.html lovable_body=[]
+ en/products/chatgpt-pro/index.html lovable_body=[]
+ en/products/claude-max-5x/index.html lovable_body=[]
+ en/products/claude-pro/index.html lovable_body=[]
+ en/products/lovable-pro/index.html lovable_body=['https://saiddigital.dpdns.org/en/products/lovable-pro/', 'https://saiddigital.dpdns.org/produits/lovable-pro-maroc/', 'https://saiddigital.dpdns.org/fr/produits/lovable-pro-maroc/', 'https://saiddigital.dpdns.org/en/products/lovable-pro/', 'https://saiddigital.dpdns.org/produits/lovable-pro-maroc/', 'https://wa.me/212726634456?text=Hello%2C%20I%20want%20Lovable%20Pro.%20My%20country%20is%3A%20___.%20What%20is%20the%20price%2C%20duration%20and%20account%20type%3F%20(from%20/en/products/lovable-pro/)']
+ en/products/perplexity-pro/index.html lovable_body=[]
+ fr/abonnements-ia-maroc/index.html lovable_body=[]
+ fr/blog/abonnement-etudiant-enseignant-maroc/index.html lovable_body=[]
+ fr/blog/abonnement-freelance-travailleur-independant-maroc/index.html lovable_body=[]
+ fr/blog/abonnements-etudiants-maroc/index.html lovable_body=[]
+ fr/blog/abonnements-freelances-maroc/index.html lovable_body=[]
+ fr/blog/acheter-chatgpt-plus-maroc/index.html lovable_body=[]
+ fr/blog/acheter-chatgpt-plus/index.html lovable_body=[]
+ fr/blog/chatgpt-gratuit-ou-plus-maroc/index.html lovable_body=[]
+ fr/blog/chatgpt-plus-compte-prive-vs-partage-maroc/index.html lovable_body=[]
+ fr/blog/chatgpt-plus-pas-cher-maroc/index.html lovable_body=[]
+ fr/blog/compte-prive-chatgpt-plus/index.html lovable_body=[]
+ fr/blog/prix-abonnements-pays-developpes/index.html lovable_body=[]
+ fr/blog/prix-canva-pro-maroc/index.html lovable_body=[]
+ fr/blog/prix-chatgpt-plus-maroc/index.html lovable_body=[]
+ fr/blog/prix-netflix-maroc/index.html lovable_body=[]
+ fr/blog/prix-renouvellement-change-maroc/index.html lovable_body=[]
+ fr/blog/renouvellement-abonnement-chatgpt-canva-maroc/index.html lovable_body=[]
+ fr/prix-abonnements-maroc/index.html lovable_body=[]
+ fr/produits/chatgpt-plus-maroc/index.html lovable_body=[]
+ fr/produits/chatgpt-pro-maroc/index.html lovable_body=[]
+ fr/produits/claude-max-5x-maroc/index.html lovable_body=[]
+ fr/produits/claude-pro-maroc/index.html lovable_body=[]
+ fr/produits/lovable-pro-maroc/index.html lovable_body=['https://saiddigital.dpdns.org/fr/produits/lovable-pro-maroc/', 'https://saiddigital.dpdns.org/produits/lovable-pro-maroc/', 'https://saiddigital.dpdns.org/fr/produits/lovable-pro-maroc/', 'https://saiddigital.dpdns.org/en/products/lovable-pro/', 'https://saiddigital.dpdns.org/produits/lovable-pro-maroc/', 'https://wa.me/212726634456?text=Bonjour%2C%20je%20veux%20Lovable%20Pro.%20Je%20suis%20au%20Maroc%2C%20quel%20est%20le%20prix%2C%20la%20dur%C3%A9e%20et%20le%20type%20de%20compte%20%3F%20(from%20/fr/produits/lovable-pro-maroc/)']
+ fr/produits/perplexity-pro-maroc/index.html lovable_body=[]
+ prix-abonnements-maroc/index.html lovable_body=[]
+ produits/chatgpt-plus-maroc/index.html lovable_body=[]
+ produits/chatgpt-pro-maroc/index.html lovable_body=[]
+ produits/claude-max-5x-maroc/index.html lovable_body=[]
+ produits/claude-pro-maroc/index.html lovable_body=[]
+ produits/lovable-pro-maroc/index.html lovable_body=['https://saiddigital.dpdns.org/produits/lovable-pro-maroc/', 'https://saiddigital.dpdns.org/produits/lovable-pro-maroc/', 'https://saiddigital.dpdns.org/fr/produits/lovable-pro-maroc/', 'https://saiddigital.dpdns.org/en/products/lovable-pro/', 'https://saiddigital.dpdns.org/produits/lovable-pro-maroc/', 'https://wa.me/212726634456?text=%D8%B3%D9%84%D8%A7%D9%85%D8%8C%20%D8%A8%D8%BA%D9%8A%D8%AA%20Lovable%20Pro.%20%D8%A3%D9%86%D8%A7%20%D9%81%D9%8A%20%D8%A7%D9%84%D9%85%D8%BA%D8%B1%D8%A8%D8%8C%20%D8%B4%D9%86%D9%88%20%D8%A7%D9%84%D8%AB%D9%85%D9%86%20%D9%88%D8%A7%D9%84%D9%85%D8%AF%D8%A9%20%D9%88%D9%86%D9%88%D8%B9%20%D8%A7%D9%84%D8%AD%D8%B3%D8%A7%D8%A8%D8%9F%20(from%20/produits/lovable-pro-maroc/)']
+ produits/perplexity-pro-maroc/index.html lovable_body=[]
+HOME HREFS index.html: /a-propos/, /abonnements-ia-maroc/, /blog/, /blog/abonnements-boutiques-vente-en-ligne-maroc/, /blog/abonnements-createur-contenu-maroc/, /blog/abonnements-freelances-maroc/, /comment-payer/, /contact/, /faq/, /favicon.ico, /favicon.png, /fr/comment-payer/, /garantie/, /prix-abonnements-maroc/, /produits/, /produits/canva-pro-maroc/, /produits/capcut-pro-maroc/, /produits/chatgpt-plus-maroc/
+HOME HREFS fr/index.html: /, /en/, /favicon.ico, /favicon.png, /fr/, /fr/blog/, /fr/blog/abonnement-pas-cher-maroc/, /fr/blog/abonnement-pas-cher/, /fr/blog/abonnements-europe-francophone/, /fr/blog/canva-pro-pas-cher-maroc/, /fr/blog/chatgpt-plus-pas-cher-maroc/, /fr/blog/compte-prive-chatgpt-plus/, /fr/blog/prix-abonnements-pays-developpes/, /fr/comment-payer/, /fr/garantie/, /fr/prix-abonnements-maroc/, /fr/produits/, /fr/produits/canva-pro-maroc/, /fr/produits/capcut-pro-maroc/, /fr/produits/chatgpt-plus-maroc/
+HOME HREFS en/index.html: /, /en/, /en/about/, /en/blog/, /en/blog/cheap-canva-pro/, /en/blog/cheap-capcut-pro/, /en/blog/cheap-chatgpt-plus/, /en/blog/cheap-claude/, /en/blog/cheap-gemini/, /en/blog/cheap-netflix/, /en/blog/cheap-spotify-premium/, /en/blog/cheap-subscriptions-morocco/, /en/blog/cheap-youtube-premium/, /en/blog/subscription-prices-developed-countries/, /en/blog/subscriptions-international/, /en/guarantee/, /en/how-to-pay/, /en/prices/, /en/products/, /en/products/canva-pro/, /en/products/chatgpt-plus/, /favicon.ico, /favicon.png, /fr/
+PAGE AR lovable produits/lovable-pro-maroc/index.html exists=True words=373 words_all=408
+ title len=54 Lovable Pro في المغرب — بلا بطاقة دولية | Said Digital
+ meta len=154 اشتراك Lovable Pro في المغرب (Lovable Pro Maroc prix): منصة كتصاوب مواقع وتطبيقات ويب بالذكاء الاصطناعي من وصف بسيط. خلاص بالدرهم بلا بطاقة دولية، والنوع.
+ wa.me=True hrefs=/, /blog/, /comment-payer/, /faq/, /favicon.ico, /favicon.png, /garantie/, /prix-abonnements-maroc/, /produits/, /produits/canva-pro-maroc/, /produits/chatgpt-plus-maroc/, https://saiddigital.dpdns.org/en/products/lovable-pro/, https://saiddigital.dpdns.org/fr/produits/lovable-pro-maroc/, https://saiddigital.dpdns.org/produits/lovable-pro-maroc/, https://wa.me/212726634456, https://wa.me/212726634456?text=%D8%B3%D9%84%D8%A7%D9%85%D8%8C%20%D8%A8%D8%BA%D9%8A%D8%AA%20Lovable%20Pro.%20%D8%A3%D9%86%D8%A7%20%D9%81%D9%8A%20%D8%A7%D9%84%D9%85%D8%BA%D8%B1%D8%A8%D8%8C%20%D8%B4%D9%86%D9%88%20%D8%A7%D9%84%D8%AB%D9%85%D9%86%20%D9%88%D8%A7%D9%84%D9%85%D8%AF%D8%A9%20%D9%88%D9%86%D9%88%D8%B9%20%D8%A7%D9%84%D8%AD%D8%B3%D8%A7%D8%A8%D8%9F%20(from%20/produits/lovable-pro-maroc/)
+ price_tokens=['PT Plus: حساب خاص بيك، ماشي مشترك، 120 درهم فالشهر Canva P', 'ro: على إيميلك، 30 درهم للعام كامل (ثم']
+PAGE FR lovable fr/produits/lovable-pro-maroc/index.html exists=True words=474 words_all=522
+ title len=48 Lovable Pro au Maroc — sans carte internationale
+ meta len=115 Abonnement Lovable Pro au Maroc (prix Lovable Pro Maroc) : plateforme qui crée des sites et applications web avec l
+ wa.me=True hrefs=/favicon.ico, /favicon.png, /fr/, /fr/blog/, /fr/comment-payer/, /fr/faq/, /fr/garantie/, /fr/prix-abonnements-maroc/, /fr/produits/, /fr/produits/canva-pro-maroc/, /fr/produits/chatgpt-plus-maroc/, https://saiddigital.dpdns.org/en/products/lovable-pro/, https://saiddigital.dpdns.org/fr/produits/lovable-pro-maroc/, https://saiddigital.dpdns.org/produits/lovable-pro-maroc/, https://wa.me/212726634456, https://wa.me/212726634456?text=Bonjour%2C%20je%20veux%20Lovable%20Pro.%20Je%20suis%20au%20Maroc%2C%20quel%20est%20le%20prix%2C%20la%20dur%C3%A9e%20et%20le%20type%20de%20compte%20%3F%20(from%20/fr/produits/lovable-pro-maroc/)
+ price_tokens=["rivé prêt à l'emploi, pas partagé, 120 MAD/mois Canva Pro", ' : sur votre e-mail, 30 MAD/an (Le prix de']
+PAGE EN lovable en/products/lovable-pro/index.html exists=True words=506 words_all=549
+ title len=49 Cheap Lovable Pro subscription — price by country
+ meta len=150 Lovable Pro subscription: a platform that builds websites and web apps with AI from a simple description. Price by country and account type confirmed.
+ wa.me=True hrefs=/en/, /en/blog/, /en/faq/, /en/guarantee/, /en/how-to-pay/, /en/prices/, /en/products/, /en/products/canva-pro/, /en/products/chatgpt-plus/, /favicon.ico, /favicon.png, https://saiddigital.dpdns.org/en/products/lovable-pro/, https://saiddigital.dpdns.org/fr/produits/lovable-pro-maroc/, https://saiddigital.dpdns.org/produits/lovable-pro-maroc/, https://wa.me/212726634456, https://wa.me/212726634456?text=Hello%2C%20I%20want%20Lovable%20Pro.%20My%20country%20is%3A%20___.%20What%20is%20the%20price%2C%20duration%20and%20account%20type%3F%20(from%20/en/products/lovable-pro/)
+ price_tokens=['occo: ChatGPT Plus private account 120 MAD/month and Canv', 'a Pro 30 MAD/year on your e', 'eveloped countries ChatGPT Plus is 15 USD/EUR/GBP per mo', 'nth and Canva Pro 9 USD/EUR/GBP per ye', 'lus: private account, not shared — 15 USD/EUR/GBP per mo', 'nth in developed countries (120 MAD/month in Moroc', 'co) Canva Pro: on your email — 9 USD/EUR/GBP per ye', 'ar in developed countries (30 MAD/year in Morocc']
+PAGE AR perplexity produits/perplexity-pro-maroc/index.html exists=True words=354 words_all=387
+ title len=57 Perplexity Pro في المغرب — بلا بطاقة دولية | Said Digital
+ meta len=155 اشتراك Perplexity Pro في المغرب (Perplexity Pro Maroc prix): بحث بالذكاء الاصطناعي كيجاوب بالمصادر، مفيد للدراسة والبحث السريع وتتبع الأخبار والأثمنة اللي.
+ wa.me=True hrefs=/, /abonnements-ia-maroc/, /blog/, /blog/claude-vs-chatgpt-maroc/, /comment-payer/, /faq/, /favicon.ico, /favicon.png, /garantie/, /prix-abonnements-maroc/, /produits/, /produits/canva-pro-maroc/, /produits/chatgpt-plus-maroc/, /produits/gemini-maroc/, https://saiddigital.dpdns.org/en/products/perplexity-pro/, https://saiddigital.dpdns.org/fr/produits/perplexity-pro-maroc/, https://saiddigital.dpdns.org/produits/perplexity-pro-maroc/, https://wa.me/212726634456, https://wa.me/212726634456?text=%D8%B3%D9%84%D8%A7%D9%85%D8%8C%20%D8%A8%D8%BA%D9%8A%D8%AA%20Perplexity%20Pro.%20%D8%A3%D9%86%D8%A7%20%D9%81%D9%8A%20%D8%A7%D9%84%D9%85%D8%BA%D8%B1%D8%A8%D8%8C%20%D8%B4%D9%86%D9%88%20%D8%A7%D9%84%D8%AB%D9%85%D9%86%20%D9%88%D8%A7%D9%84%D9%85%D8%AF%D8%A9%20%D9%88%D9%86%D9%88%D8%B9%20%D8%A7%D9%84%D8%AD%D8%B3%D8%A7%D8%A8%D8%9F%20(from%20/produits/perplexity-pro-maroc/)
+ price_tokens=['PT Plus: حساب خاص بيك، ماشي مشترك، 120 درهم فالشهر Canva P', 'ro: على إيميلك، 30 درهم للعام كامل (ثم', 'غرب · ChatGPT Plus حساب خاص جاهز بـ120 درهم/شهر · Gemini ف']
+CHATGPT AR candidate produits/chatgpt-plus-maroc/index.html words_body=745
+CHATGPT AR candidate produits/chatgpt-pro-maroc/index.html words_body=405
+PERPLEXITY AR TEXT START
+Perplexity Pro في المغرب — بلا بطاقة دولية | Said Digital Perplexity Pro في المغرب — بلا بطاقة دولية بغيتي Perplexity Pro على قبل بحث بالذكاء الاصطناعي كيجاوب بالمصادر، مفيد للدراسة والبحث السريع وتتبع الأخبار والأثمنة اللي كتتبدل، وما عندكش بطاقة دولية؟ عند Said Digital كتطلب في واتساب وكتخلص بالدرهم. الثمن، المدة ونوع الحساب كيتأكدو ليك في واتساب قبل ما تخلص، بلا التزام. اطلب Perplexity Pro في واتساب شنو غادي يتأكد ليك قبل الخلاص؟ نوع الحساب مكتوب بوضوح قبل الخلاص، ماشي بعدو. الثمن والمدة بالدرهم، بلا تجديد تلقائي وبلا بطاقة افتراضية. الضمان طوال المدة المدفوعة : إصلاح ولا تعويض مع الأيام الضائعة، ولا رد الأيام المتبقية إلا ما كانش ممكن. التفاصيل في صفحة الضمان . علاش نوع الحساب مهم؟ النوع كيتكتب ليك قبل الخلاص: واش على حسابك الخاص باش يبقى تاريخ البحث والمكتبة ديالك، ولا حساب جاهز كيبدا من الصفر. تأكد حتى من شنو داخل في الخطة بالضبط: حدود البحث المتقدم والنماذج المتاحة كيتبدلو على حساب الخطة، فما تعتمدش على وعود عامة. المجاني ولا المدفوع؟ المجاني كافي للأسئلة الخفيفة كل نهار. Pro كيستاهل إلا كنت كتبحث بزاف للدراسة ولا الخدمة وبغيتي بحث أعمق بالمصادر وحدود أعلى. قارنو مع ChatGPT Plus: Perplexity للبحث بالمصادر، وChatGPT للخدمة العامة والكتابة. كيفاش تخلص في المغرب؟ تحويل بنكي (CIH، Attijariwafa، Banque Populaire، Barid Bank، BMCE) ولا Cash Plus ولا Wafacash. الطريقة بالضبط كتوصلك في واتساب مع الطلب. شوف كيفاش تخلص بلا بطاقة دولية . بغيتي ثمن مؤكد دابا؟ ChatGPT Plus: حساب خاص بيك، ماشي مشترك، 120 درهم فالشهر Canva Pro: على إيميلك، 30 درهم للعام كامل (ثمن هاد المنتوج كيتأكد فواتساب قبل ما تخلص.) أسئلة كتتعاود واش الثمن معلن هنا؟ لا، حيت الثمن كيتبدل على حساب المدة ونوع الحساب والتوفر. كيتأكد ليك في واتساب قبل الخلاص، وإلا ما عجبكش ما كاين حتى التزام. واش خاصني بطاقة دولية؟ لا. الخلاص بالدرهم: تحويل بنكي، Cash Plus ولا Wafacash. واش هادا بيع رسمي من Perplexity؟ لا. Said Digital متجر مستقل، ماشي موزع رسمي. اللي كتشريه هو الاشتراك بنوعو الموصوف قبل الخلاص مع الضمان. شوف حتى: اشتراكات الذكاء الاصطناعي في المغرب · ChatGPT Plus حساب خاص جاهز بـ120 درهم/شهر · Gemini في المغرب · Claude ولا ChatGPT؟ · كل الاشتراكات · الأسئلة الشائعة
+PERPLEXITY AR TEXT END
+PERPLEXITY AR HEADINGS: ['شنو غادي يتأكد ليك قبل الخلاص؟', 'علاش نوع الحساب مهم؟', 'المجاني ولا المدفوع؟', 'كيفاش تخلص في المغرب؟', 'بغيتي ثمن مؤكد دابا؟', 'أسئلة كتتعاود']
