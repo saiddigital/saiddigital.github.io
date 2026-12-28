@@ -1,0 +1,111 @@
+name: seo-batch16
+on:
+  workflow_dispatch:
+  push:
+    paths: ['.github/workflows/seo-batch16.yml']
+jobs:
+  batch:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+      - name: Add missing contact trust links to product pages
+        run: |
+          python3 - <<'PY'
+          import pathlib,re,collections,hashlib
+          trust={
+          'ar':[('/contact/','تواصل معانا'),('/garantie/','الضمان والاستبدال'),('/comment-payer/','كيفاش تخلص بلا بطاقة دولية')],
+          'fr':[('/fr/contact/','Contact'),('/fr/garantie/','Garantie et remplacement'),('/fr/comment-payer/','Comment payer sans carte bancaire')],
+          'en':[('/en/contact/','Contact us'),('/en/guarantee/','Guarantee and replacement'),('/en/how-to-pay/','How to pay without an international card')]}
+          intro={'ar':'قبل ما تطلب: ','fr':'Avant de commander : ','en':'Before you order: '}
+          pat=[r'/contact/?(?:["#?]|$)',r'/(?:garantie|guarantee)/?(?:["#?]|$)',r'/(?:comment-payer|how-to-pay)/?(?:["#?]|$)']
+          pages=sorted(list(pathlib.Path('produits').glob('*/index.html'))+list(pathlib.Path('fr/produits').glob('*/index.html'))+list(pathlib.Path('en/products').glob('*/index.html')))
+          def lang(p):
+              s=p.as_posix()
+              return 'fr' if s.startswith('fr/') else 'en' if s.startswith('en/') else 'ar'
+          def fam(p):
+              return re.sub(r'-(maroc|morocco)$','',p.parent.name)
+          def prices(s):
+              return re.findall(r'\d+(?:[.,]\d+)?\s*(?:درهم|MAD|DH|dirhams?)',s)
+          before={p.as_posix():p.read_text(encoding='utf-8') for p in pages}
+          homes={h:hashlib.sha256(pathlib.Path(h).read_bytes()).hexdigest() for h in ['index.html','fr/index.html','en/index.html'] if pathlib.Path(h).exists()}
+          sm_path=pathlib.Path('sitemap.xml'); sm_before=sm_path.read_text(encoding='utf-8')
+          urls_before=re.findall(r'<loc>([^<]+)</loc>',sm_before)
+          def missing(s):
+              return [i for i in range(3) if not re.search(pat[i],s)]
+          miss_before={p.as_posix():missing(before[p.as_posix()]) for p in pages}
+          contact_before=[p for p in pages if 0 in miss_before[p.as_posix()]]
+          grouped=collections.Counter((fam(p),lang(p)) for p in contact_before)
+          by_lang=collections.Counter(lang(p) for p in contact_before)
+          edited=[]
+          for p in pages:
+              s=before[p.as_posix()]; miss=list(miss_before[p.as_posix()])
+              if 'apple' in p.parent.name and 'tv' in p.parent.name:
+                  miss=[i for i in miss if i==0]
+              if not miss:
+                  continue
+              assert 'seo-batch16-trust' not in s, p
+              lg=lang(p)
+              links=' \u00b7 '.join('<a href="%s">%s</a>'%(trust[lg][i][0],trust[lg][i][1]) for i in miss)
+              block='<!-- seo-batch16-trust --><p>'+intro[lg]+links+'.</p>\n'
+              if '</main>' in s:
+                  s=s.replace('</main>',block+'</main>',1)
+              elif '</body>' in s:
+                  s=s.replace('</body>',block+'</body>',1)
+              else:
+                  s=s+block
+              p.write_text(s,encoding='utf-8')
+              edited.append((p,lg,fam(p),miss))
+          after={p.as_posix():p.read_text(encoding='utf-8') for p in pages}
+          miss_after={p.as_posix():missing(after[p.as_posix()]) for p in pages}
+          contact_after=[p for p in pages if 0 in miss_after[p.as_posix()]]
+          for p in pages:
+              assert prices(before[p.as_posix()])==prices(after[p.as_posix()]), ('price changed',p)
+          for h,v in homes.items():
+              assert hashlib.sha256(pathlib.Path(h).read_bytes()).hexdigest()==v, h
+          sm=sm_before; sm_updated=0; sm_missing=[]
+          for p,lg,f,miss in edited:
+              url='https://saiddigital.dpdns.org/'+p.parent.as_posix()+'/'
+              sm2,n=re.subn(r'(<loc>'+re.escape(url)+r'</loc>\s*<lastmod>)[^<]+',r'\g<1>2026-12-28',sm)
+              if n: sm=sm2; sm_updated+=n
+              else: sm_missing.append(url)
+          urls_after=re.findall(r'<loc>([^<]+)</loc>',sm)
+          assert urls_after==urls_before, 'sitemap URL set changed'
+          assert len(urls_after)==700, len(urls_after)
+          assert len(contact_after)==0, contact_after
+          if sm!=sm_before:
+              sm_path.write_text(sm,encoding='utf-8')
+          lines=[]
+          lines.append('product_pages_total=%d'%len(pages))
+          lines.append('by_lang_total='+str(dict(collections.Counter(lang(p) for p in pages))))
+          lines.append('missing_contact_before=%d'%len(contact_before))
+          lines.append('missing_contact_before_by_lang='+str(dict(by_lang)))
+          lines.append('missing_guarantee_before=%d'%sum(1 for p in pages if 1 in miss_before[p.as_posix()]))
+          lines.append('missing_payment_before=%d'%sum(1 for p in pages if 2 in miss_before[p.as_posix()]))
+          lines.append('missing_contact_before_grouped_family_lang:')
+          for k in sorted(grouped): lines.append('  %s %s %d'%(k[0],k[1],grouped[k]))
+          lines.append('edited_pages=%d'%len(edited))
+          lines.append('edited_by_lang='+str(dict(collections.Counter(lg for _,lg,_,_ in edited))))
+          lines.append('families_edited='+','.join(sorted(set(f for _,_,f,_ in edited))))
+          lines.append('links_added_contact=%d guarantee=%d payment=%d'%(sum(1 for *_,m in edited if 0 in m),sum(1 for *_,m in edited if 1 in m),sum(1 for *_,m in edited if 2 in m)))
+          lines.append('missing_contact_after=%d'%len(contact_after))
+          lines.append('missing_guarantee_after=%d'%sum(1 for p in pages if 1 in miss_after[p.as_posix()]))
+          lines.append('missing_payment_after=%d'%sum(1 for p in pages if 2 in miss_after[p.as_posix()]))
+          lines.append('remaining_guarantee_or_payment_pages='+','.join(p.as_posix() for p in pages if 1 in miss_after[p.as_posix()] or 2 in miss_after[p.as_posix()]))
+          lines.append('sitemap_urls=%d lastmod_updated=%d sitemap_missing_edited=%s'%(len(urls_after),sm_updated,','.join(sm_missing)))
+          lines.append('price_tokens_unchanged=all_product_pages homepages_unchanged=%s'%','.join(sorted(homes)))
+          lines.append('edited_list:')
+          for p,lg,f,miss in edited: lines.append('  %s lang=%s family=%s added=%s'%(p.as_posix(),lg,f,','.join(['contact','guarantee','payment'][i] for i in miss)))
+          report='\n'.join(lines)+'\n'
+          pathlib.Path('seo-batch16-report.txt').write_text(report,encoding='utf-8')
+          print(report)
+          PY
+      - name: Commit batch
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          git status --short
+          git diff --cached --stat
+          if git diff --cached --quiet; then echo "no changes"; else git commit -m "SEO batch16: add missing contact trust links to product pages" && git push; fi
