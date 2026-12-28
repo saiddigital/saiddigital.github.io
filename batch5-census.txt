@@ -1,0 +1,66 @@
+import re,html,glob,collections,os,subprocess
+out=[]
+files=sorted(glob.glob('**/*.html',recursive=True))
+blog=[p for p in files if '/blog/' in '/'+p and not p.endswith('blog/index.html')]
+out.append('html=%s blog=%s'%(len(files),len(blog)))
+out.append('prefixes='+str(collections.Counter(p.split('/blog/')[0] for p in blog)))
+def get(pat,s):
+....m=re.search(pat,s,re.I|re.S)
+....return m.group(1) if m else None
+metas=[];titles=[];diff=0
+for p in blog:
+....s=open(p,encoding='utf-8',errors='ignore').read()
+....t=get(r'<title[^>]*>(.*?)</title>',s)
+....d=get(r'<meta[^>]+name="description"[^>]+content="([^"]*)"',s) or get(r'<meta[^>]+content="([^"]*)"[^>]+name="description"',s)
+....if d is not None:
+........dec=html.unescape(d).strip()
+........if len(d.strip())!=len(dec): diff+=1
+........metas.append((p,len(d.strip()),len(dec),dec,s))
+....if t is not None:
+........titles.append((p,len(t.strip()),len(html.unescape(t).strip()),html.unescape(t).strip(),s))
+def buckets(rows):
+....c=collections.Counter()
+....for r in rows:
+........d=r[2]
+........k='<=60' if d<=60 else '61-70' if d<=70 else '71-150' if d<=150 else '151-160' if d<=160 else '161-180' if d<=180 else '181-200' if d<=200 else '>200'
+........c[k]+=1
+....return dict(c)
+out.append('meta_total=%s buckets=%s rawdiff=%s'%(len(metas),buckets(metas),diff))
+out.append('title_total=%s buckets=%s'%(len(titles),buckets(titles)))
+om=[r for r in metas if 161<=r[2]<=200]
+ot=[r for r in titles if 61<=r[2]<=70]
+out.append('over_meta=%s a=%s b=%s by=%s'%(len(om),sum(1 for r in om if r[2]<=180),sum(1 for r in om if r[2]>180),collections.Counter(r[0].split('/')[0] for r in om)))
+out.append('over_title=%s by=%s'%(len(ot),collections.Counter(r[0].split('/')[0] for r in ot)))
+out.append('title_suffix='+str(collections.Counter(re.split(r'\s*[|\-:]\s*',r[3])[-1] for r in ot).most_common(15)))
+out.append('meta_prices='+str(collections.Counter(x for r in om for x in re.findall(r'\d[\d.,]*\s*(?:MAD|USD|EUR|GBP|€|\$|£)',r[3])).most_common(30)))
+out.append('title_prices='+str(collections.Counter(x for r in ot for x in re.findall(r'\d[\d.,]*\s*(?:MAD|USD|EUR|GBP|€|\$|£)',r[3])).most_common(30)))
+for label,pat in [('og',r'property="og:description"[^>]+content="([^"]*)"'),('tw',r'name="twitter:description"[^>]+content="([^"]*)"'),('jsonld',r'"description"\s*:\s*"((?:[^"\\]|\\.)*)"')]:
+....same=diff2=miss=0
+....for r in om:
+........v=get(pat,r[4])
+........if v is None: miss+=1
+........elif html.unescape(v).strip()==r[3]: same+=1
+........else: diff2+=1
+....out.append('mirror_%s same=%s diff=%s miss=%s'%(label,same,diff2,miss))
+sm=open('sitemap.xml',encoding='utf-8').read()
+out.append('sitemap_locs=%s stub=%s'%(sm.count('<loc>'),'compte-prive-vs-compte-partage-maroc' in sm))
+out.append('META_SAMPLES')
+seen=collections.Counter()
+for r in om:
+....k=r[0].split('/')[0]
+....if seen[k]<4:
+........out.append('%s raw=%s dec=%s :: %s'%(r[0],r[1],r[2],r[3]));seen[k]+=1
+out.append('TITLE_SAMPLES')
+seen=collections.Counter()
+for r in ot:
+....k=r[0].split('/')[0]
+....if seen[k]<6:
+........out.append('%s raw=%s dec=%s :: %s'%(r[0],r[1],r[2],r[3]));seen[k]+=1
+open('census-batch5.txt','w',encoding='utf-8').write(chr(10).join(out)+chr(10))
+for f in ['batch5-census.txt','.github/workflows/batch5.yml']:
+....if os.path.exists(f): os.remove(f)
+subprocess.run(['git','config','user.name','github-actions'],check=True)
+subprocess.run(['git','config','user.email','github-actions@github.com'],check=True)
+subprocess.run(['git','add','-A'],check=True)
+subprocess.run(['git','commit','-m','Census batch5 blog metadata'],check=True)
+subprocess.run(['git','push'],check=True)
