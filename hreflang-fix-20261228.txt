@@ -1,0 +1,42 @@
+Said Digital hreflang fix + Perplexity article links 2026-12-28
+sitemap_urls=700
+hreflang_nonreciprocal_sitemap_before=4 after=0
+hreflang_nonreciprocal_head_before=0
+sitemap_alternates_changed_entries=['/en/products/subscription-bundles/', '/fr/blog/prix-canva-pro-maroc/', '/fr/blog/prix-chatgpt-plus-maroc/']
+edited_files_count=9
+edited_files=['blog/alternatives-chatgpt-gratuit/index.html', 'blog/meilleurs-outils-ia-maroc/index.html', 'blog/prix-canva-pro-maroc/index.html', 'blog/prix-chatgpt-plus-maroc/index.html', 'en/products/subscription-bundles/index.html', 'fr/blog/prix-canva-pro-maroc/index.html', 'fr/blog/prix-chatgpt-plus-maroc/index.html', 'fr/produits/packs-abonnements-maroc/index.html', 'produits/packs-abonnements-maroc/index.html']
+perplexity_ar inbound_pages_before=6 links_before=6 inbound_pages_after=8 links_after=8
+perplexity_fr inbound_pages_before=6 links_before=6 inbound_pages_after=6 links_after=6
+perplexity_en inbound_pages_before=5 links_before=5 inbound_pages_after=5 links_after=5
+perplexity_candidates=['/blog/alternatives-chatgpt-gratuit/', '/blog/meilleurs-outils-ia-maroc/']
+perplexity_edited=['/blog/alternatives-chatgpt-gratuit/', '/blog/meilleurs-outils-ia-maroc/']
+perplexity_already_linked=[]
+perplexity_failed=[]
+
+Cluster notes:
+pair /produits/packs-abonnements-maroc/ [باقات الاشتراكات في المغرب — بلا بطاقة دولية | Said Digital] -> /en/products/subscription-bundles/ [Cheap subscription bundles — price by country | Said Digital] direction=add-return-link (same product/topic, other language)
+pair /fr/produits/packs-abonnements-maroc/ [Packs d'abonnements au Maroc — sans carte internationale] -> /en/products/subscription-bundles/ [Cheap subscription bundles — price by country | Said Digital] direction=add-return-link (same product/topic, other language)
+pair /blog/prix-chatgpt-plus-maroc/ [ثمن ChatGPT Plus في المغرب — 120 درهم/شهر | Said Digital] -> /fr/blog/prix-chatgpt-plus-maroc/ [Prix ChatGPT Plus au Maroc | Said Digital] direction=add-return-link (same product/topic, other language)
+pair /blog/prix-canva-pro-maroc/ [ثمن Canva Pro في المغرب — 30 درهم/عام | Said Digital] -> /fr/blog/prix-canva-pro-maroc/ [Prix Canva Pro au Maroc | Said Digital] direction=add-return-link (same product/topic, other language)
+cluster ['/blog/prix-canva-pro-maroc/', '/fr/blog/prix-canva-pro-maroc/'] x-default values={}
+cluster ['/blog/prix-chatgpt-plus-maroc/', '/fr/blog/prix-chatgpt-plus-maroc/'] x-default values={}
+cluster ['/en/products/subscription-bundles/', '/fr/produits/packs-abonnements-maroc/', '/produits/packs-abonnements-maroc/'] x-default values={}
+head hreflang synced /blog/prix-canva-pro-maroc/ -> [('ar-MA', 'https://saiddigital.dpdns.org/blog/prix-canva-pro-maroc/'), ('fr', 'https://saiddigital.dpdns.org/fr/blog/prix-canva-pro-maroc/')]
+head hreflang synced /fr/blog/prix-canva-pro-maroc/ -> [('ar-MA', 'https://saiddigital.dpdns.org/blog/prix-canva-pro-maroc/')]
+head hreflang synced /fr/blog/prix-chatgpt-plus-maroc/ -> [('ar-MA', 'https://saiddigital.dpdns.org/blog/prix-chatgpt-plus-maroc/')]
+head hreflang synced /blog/prix-chatgpt-plus-maroc/ -> [('ar-MA', 'https://saiddigital.dpdns.org/blog/prix-chatgpt-plus-maroc/'), ('fr', 'https://saiddigital.dpdns.org/fr/blog/prix-chatgpt-plus-maroc/')]
+head hreflang synced /en/products/subscription-bundles/ -> [('ar', 'https://saiddigital.dpdns.org/produits/packs-abonnements-maroc/'), ('fr', 'https://saiddigital.dpdns.org/fr/produits/packs-abonnements-maroc/'), ('en', 'https://saiddigital.dpdns.org/en/products/subscription-bundles/')]
+head hreflang synced /produits/packs-abonnements-maroc/ -> [('en', 'https://saiddigital.dpdns.org/en/products/subscription-bundles/')]
+head hreflang synced /fr/produits/packs-abonnements-maroc/ -> [('en', 'https://saiddigital.dpdns.org/en/products/subscription-bundles/')]
+
+Equivalent notes:
+/blog/alternatives-chatgpt-gratuit/ equivalents=[]
+/blog/meilleurs-outils-ia-maroc/ equivalents=[]
+/blog/chatgpt-vs-claude-maroc/ NOT in sitemap
+
+Non-reciprocal before:
+/produits/packs-abonnements-maroc/ en -> /en/products/subscription-bundles/
+/fr/produits/packs-abonnements-maroc/ en -> /en/products/subscription-bundles/
+/blog/prix-chatgpt-plus-maroc/ fr -> /fr/blog/prix-chatgpt-plus-maroc/
+/blog/prix-canva-pro-maroc/ fr -> /fr/blog/prix-canva-pro-maroc/
+Non-reciprocal after:
