@@ -1,0 +1,90 @@
+name: seo-audit-20261228c
+on:
+  push:
+    paths: ['.github/workflows/seo-audit-20261228c.yml']
+permissions:
+  contents: write
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Audit nine product pages
+        run: |
+          python3 - <<'PY'
+          import os,re,html,collections
+          T=[('coursera','ar','/produits/coursera-maroc/'),('coursera','fr','/fr/produits/coursera-maroc/'),('coursera','en','/en/products/coursera/'),('edx','ar','/produits/edx-maroc/'),('edx','fr','/fr/produits/edx-maroc/'),('edx','en','/en/products/edx/'),('netflix','ar','/produits/netflix-maroc/'),('netflix','fr','/fr/produits/netflix-maroc/'),('netflix','en','/en/products/netflix/')]
+          files=[]
+          for r,d,fs in os.walk('.'):
+           if '/.git' in r: continue
+           for f in fs:
+            if f.endswith('.html'): files.append(os.path.join(r,f)[2:])
+          files.sort()
+          def read(p):
+           return open(p,encoding='utf-8',errors='ignore').read() if os.path.exists(p) else ''
+          def stripchrome(s):
+           s=re.sub(r'<head.*?</head>','',s,flags=re.S|re.I)
+           for tag in ['header','footer','nav','script','style']:
+            s=re.sub(r'<%s\b.*?</%s>'%(tag,tag),'',s,flags=re.S|re.I)
+           return s
+          def textof(s):
+           return html.unescape(re.sub(r'\s+',' ',re.sub(r'<[^>]+>',' ',stripchrome(s)))).strip()
+          INDEX={'index.html','fr/index.html','en/index.html','produits/index.html','fr/produits/index.html','en/products/index.html','blog/index.html','fr/blog/index.html','en/blog/index.html'}
+          out=[]
+          sm=read('sitemap.xml')
+          out.append('SITEMAP loc=%d'%sm.count('<loc>'))
+          out.append('HTML files=%d'%len(files))
+          bodies={f:stripchrome(read(f)) for f in files}
+          for name,lang,path in T:
+           fp=path.strip('/')+'/index.html'
+           s=read(fp)
+           title=re.search(r'<title>(.*?)</title>',s,re.S)
+           title=html.unescape(title.group(1).strip()) if title else 'MISSING'
+           m=re.search(r'<meta[^>]+name="description"[^>]+content="([^"]*)"',s) or re.search(r'<meta[^>]+content="([^"]*)"[^>]+name="description"',s)
+           meta=html.unescape(m.group(1)) if m else 'MISSING'
+           hrefs=re.findall(r'href="([^"]+)"',s)
+           trust=[h for h in hrefs if re.search(r'garantie|guarantee|paiement|payment|faq',h,re.I)]
+           wa=[h for h in hrefs if 'wa.me' in h or 'whatsapp' in h.lower()]
+           prices=re.findall(r'\d+[\d.,]*\s*(?:MAD|USD|EUR|GBP|درهم|dh\b|\$|€|£)',textof(s))
+           digits=collections.Counter(re.findall(r'\d+',textof(s)))
+           h2=[html.unescape(re.sub(r'<[^>]+>','',x)).strip() for x in re.findall(r'<h2[^>]*>(.*?)</h2>',s,re.S)]
+           src=[];excl=[]
+           for f in files:
+            if f==fp: continue
+            n=len(re.findall(r'href="(?:https://saiddigital\.dpdns\.org)?'+re.escape(path)+'"',bodies[f]))
+            if n:
+             (excl if f in INDEX else src).append('%s x%d'%(f,n))
+           out.append('\n== %s %s %s file=%s exists=%s'%(name,lang,path,fp,bool(s)))
+           out.append('title_len=%d title=%s'%(len(title),title))
+           out.append('meta_len=%d meta=%s'%(len(meta),meta))
+           out.append('trust=%s whatsapp=%d %s'%(trust,len(wa),wa[:2]))
+           out.append('price_tokens=%s digits=%s'%(prices,dict(digits)))
+           out.append('body_words=%d details=%d h2=%s'%(len(textof(s).split()),s.count('<details'),h2))
+           out.append('inbound_editorial=%d sources=%s'%(sum(int(x.rsplit('x',1)[1]) for x in src),src))
+           out.append('inbound_excluded_index=%s'%excl)
+           lm=re.search(re.escape(path)+r'</loc>\s*<lastmod>([^<]+)',sm)
+           out.append('sitemap_lastmod=%s'%(lm.group(1) if lm else 'NOTIN'))
+          out.append('\n== CANDIDATES')
+          kw=['etudiant','student','freelanc','prix','price','education','etude','study','cours','apprendre','learn','formation','universit']
+          for f in files:
+           if any(k in f.lower() for k in kw):
+            links=[]
+            for name,lang,path in T:
+             if name in ('coursera','edx') and ('href="'+path+'"' in bodies[f] or 'href="https://saiddigital.dpdns.org'+path+'"' in bodies[f]): links.append(name+'-'+lang)
+            t=re.search(r'<title>(.*?)</title>',read(f),re.S)
+            out.append('%s | links=%s | %s'%(f,links,html.unescape(t.group(1).strip())[:90] if t else ''))
+          out.append('\n== SITEWIDE PRICE TOKENS')
+          c=collections.Counter()
+          for f in files:
+           for p in re.findall(r'\d+[\d.,]*\s*(?:MAD|USD|EUR|GBP|درهم|dh\b|\$|€|£)',textof(read(f))): c[p]+=1
+          out.append(str(dict(c.most_common())))
+          open('seo-audit-20261228c.txt','w',encoding='utf-8').write('\n'.join(out))
+          print('\n'.join(out))
+          PY
+      - name: Commit report
+        run: |
+          git config user.name github-actions
+          git config user.email actions@github.com
+          git add seo-audit-20261228c.txt
+          git commit -m 'SEO audit report 2026-12-28c' || echo nothing
+          git push
