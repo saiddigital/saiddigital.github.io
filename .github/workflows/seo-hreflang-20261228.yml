@@ -1,0 +1,199 @@
+name: seo-hreflang-20261228
+on:
+  push:
+    paths: ['.github/workflows/seo-hreflang-20261228.yml']
+permissions:
+  contents: write
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Fix hreflang and add Perplexity article links
+        run: |
+          python3 <<'PY'
+          import re,os,html,urllib.parse
+          from collections import Counter,defaultdict
+          BASE='https://saiddigital.dpdns.org'
+          sm=open('sitemap.xml',encoding='utf-8').read()
+          blocks=re.findall(r'<url>.*?</url>',sm,re.S)
+          urls=[];alts={}
+          for b in blocks:
+           m=re.search(r'<loc>\s*([^<]+?)\s*</loc>',b)
+           if not m: continue
+           u=html.unescape(m.group(1).strip());urls.append(u)
+           pairs=[(a,html.unescape(c)) for a,c in re.findall(r'hreflang="([^"]+)"[^>]*href="([^"]+)"',b)]
+           pairs+=[(a,html.unescape(c)) for c,a in re.findall(r'href="([^"]+)"[^>]*hreflang="([^"]+)"',b)]
+           alts[u]=list(dict.fromkeys(pairs))
+          assert len(urls)==700,len(urls)
+          urlset=set(urls)
+          def pathof(u): return urllib.parse.unquote(urllib.parse.urlparse(u).path or '/')
+          def fileof(p):
+           p=p.strip('/')
+           c=['index.html'] if not p else [p+'/index.html',p,p+'.html']
+           for x in c:
+            if os.path.isfile(x): return x
+          pages={u:fileof(pathof(u)) for u in urls}
+          contents={u:open(pages[u],encoding='utf-8',errors='ignore').read() if pages[u] else '' for u in urls}
+          def title(u):
+           m=re.search(r'<title[^>]*>(.*?)</title>',contents[u],re.S|re.I)
+           return re.sub(r'\s+',' ',html.unescape(re.sub(r'<[^>]+>',' ',m.group(1)))).strip() if m else ''
+          def attr(tag,name):
+           m=re.search(name+r'\s*=\s*"([^"]*)"',tag,re.I) or re.search(name+r"\s*=\s*'([^']*)'",tag,re.I)
+           return html.unescape(m.group(1)) if m else None
+          def head_alts(u):
+           out=[]
+           for tag in re.findall(r'<link\b[^>]*>',contents[u],re.I):
+            if attr(tag,'hreflang'): out.append((attr(tag,'hreflang'),attr(tag,'href')))
+           return list(dict.fromkeys(out))
+          def nonrec(amap):
+           out=[]
+           for u in urls:
+            for lang,href in amap.get(u,[]):
+             if href in urlset and href!=u and u not in [x[1] for x in amap.get(href,[])]: out.append((u,lang,href))
+           return out
+          before=nonrec(alts)
+          head_before=nonrec({u:head_alts(u) for u in urls})
+          def self_lang(u):
+           for lang,href in alts.get(u,[]):
+            if href==u and lang!='x-default': return lang
+           p=pathof(u)
+           return 'fr' if p.startswith('/fr/') else ('en' if p.startswith('/en/') else 'ar')
+          notes=[];changed_alts=set()
+          for u,lang,v in before:
+           notes.append('pair '+pathof(u)+' ['+title(u)+'] -> '+pathof(v)+' ['+title(v)+'] direction=add-return-link (same product/topic, other language)')
+           entry=(self_lang(u),u)
+           if entry not in alts[v]: alts[v].append(entry);changed_alts.add(v)
+          involved=set()
+          for u,lang,v in before: involved.add(u);involved.add(v)
+          comps=[];seen=set()
+          for start in involved:
+           if start in seen: continue
+           comp=set();stack=[start]
+           while stack:
+            x=stack.pop()
+            if x in comp: continue
+            comp.add(x)
+            for lang,href in alts.get(x,[]):
+             if href in urlset: stack.append(href)
+            for y in urls:
+             if x in [h for l,h in alts.get(y,[])]: stack.append(y)
+           seen|=comp;comps.append(comp)
+          for comp in comps:
+           xd=Counter(h for x in comp for l,h in alts.get(x,[]) if l=='x-default')
+           notes.append('cluster '+str(sorted(pathof(x) for x in comp))+' x-default values='+str(dict(xd)))
+           if xd:
+            val=xd.most_common(1)[0][0]
+            for x in comp:
+             if ('x-default',val) not in alts[x]:
+              alts[x]=[(l,h) for l,h in alts[x] if l!='x-default']+[('x-default',val)];changed_alts.add(x)
+          after=nonrec(alts)
+          order={'ar':0,'ar-ma':0,'fr':1,'fr-ma':1,'en':2,'x-default':3}
+          edited={}
+          for comp in comps:
+           for u in comp:
+            want=sorted(alts[u],key=lambda x:order.get(x[0].lower(),9))
+            alts[u]=want
+            if set(head_alts(u))!=set(want):
+             c=re.sub(r'\s*<link\b[^>]*hreflang=[^>]*>','',contents[u],flags=re.I)
+             tags=''.join('<link rel="alternate" hreflang="'+l+'" href="'+h+'">\n' for l,h in want)
+             if '</head>' in c.lower():
+              idx=c.lower().find('</head>');c=c[:idx]+tags+c[idx:]
+              contents[u]=c;edited[u]=pages[u];notes.append('head hreflang synced '+pathof(u)+' -> '+str(want))
+          targets={'ar':'/produits/perplexity-pro-maroc/','fr':'/fr/produits/perplexity-pro-maroc/','en':'/en/products/perplexity-pro/'}
+          def langof(p): return 'fr' if p.startswith('/fr/') else ('en' if p.startswith('/en/') else 'ar')
+          def internal_path(u,h):
+           if not h or h.startswith(('#','mailto:','tel:','javascript:','data:')): return None
+           j=urllib.parse.urljoin(u,h);pr=urllib.parse.urlparse(j)
+           if pr.netloc and pr.netloc not in ('saiddigital.dpdns.org','www.saiddigital.dpdns.org'): return None
+           return urllib.parse.unquote(pr.path or '/')
+          def inbound():
+           out={}
+           for lang,tp in targets.items():
+            src=[];n=0
+            for u in urls:
+             if pathof(u)==tp: continue
+             c=sum(1 for tag in re.findall(r'<a\b[^>]*>',contents[u],re.I) if internal_path(u,attr(tag,'href') or '')==tp)
+             if c: src.append(pathof(u));n+=c
+            out[lang]=(len(src),n,src)
+           return out
+          in_before=inbound()
+          ar_articles=['/blog/alternatives-chatgpt-gratuit/','/blog/meilleurs-outils-ia-maroc/','/blog/chatgpt-vs-claude-maroc/']
+          cand=[];equiv_notes=[]
+          for p in ar_articles:
+           u=BASE+p
+           if u not in urlset: equiv_notes.append(p+' NOT in sitemap');continue
+           cand.append(p);eq=[]
+           for lang,href in alts.get(u,[]):
+            if href in urlset and href!=u and lang!='x-default': eq.append(pathof(href))
+           for pre in ('/fr','/en'):
+            q=pre+p
+            if BASE+q in urlset and q not in eq: eq.append(q)
+           equiv_notes.append(p+' equivalents='+str(sorted(set(eq))))
+           cand+=sorted(set(eq))
+          cand=sorted(set(cand))
+          perp_edited=[];perp_already=[];perp_failed=[]
+          for p in cand:
+           u=BASE+p;lang=langof(p);tp=targets[lang];c=contents[u]
+           if tp in [internal_path(u,attr(t,'href') or '') for t in re.findall(r'<a\b[^>]*>',c,re.I)]:
+            perp_already.append(p);continue
+           if lang=='ar': para='<p>ومن الخيارات اللي كتجاوب بالمصادر، شوف <a href="'+tp+'">Perplexity Pro في المغرب</a>؛ الثمن والمدة ونوع الحساب كيتأكدو فواتساب قبل الخلاص.</p>'
+           elif lang=='fr': para='<p>Parmi les options qui répondent avec des sources, voir <a href="'+tp+'">Perplexity Pro au Maroc</a> ; le prix, la durée et le type de compte sont confirmés sur WhatsApp avant le paiement.</p>'
+           else: para='<p>Among the options that answer with sources, see <a href="'+tp+'">Perplexity Pro</a>; the price, duration and account type are confirmed on WhatsApp before payment.</p>'
+           done=False
+           for marker in ['</main>','<footer','</body>']:
+            idx=c.lower().rfind(marker) if marker=='</main>' else c.lower().find(marker)
+            if idx>=0: c=c[:idx]+para+'\n'+c[idx:];done=True;break
+           if done: contents[u]=c;edited[u]=pages[u];perp_edited.append(p)
+           else: perp_failed.append(p)
+          in_after=inbound()
+          for u,f in edited.items():
+           if f: open(f,'w',encoding='utf-8').write(contents[u])
+          edited_paths=set(pathof(u) for u in edited)
+          def rep_block(m):
+           b=m.group(0);lm=re.search(r'<loc>\s*([^<]+?)\s*</loc>',b)
+           if not lm: return b
+           u=html.unescape(lm.group(1).strip())
+           if u in changed_alts:
+            b=re.sub(r'\s*<xhtml:link\b[^>]*/>','',b)
+            b=re.sub(r'\s*<xhtml:link\b[^>]*>.*?</xhtml:link>','',b,flags=re.S)
+            tags=''.join('\n    <xhtml:link rel="alternate" hreflang="'+l+'" href="'+h+'"/>' for l,h in sorted(alts[u],key=lambda x:order.get(x[0].lower(),9)))
+            b=b.replace(lm.group(0),lm.group(0)+tags,1)
+           if pathof(u) in edited_paths or u in changed_alts:
+            if re.search(r'<lastmod>[^<]*</lastmod>',b): b=re.sub(r'<lastmod>[^<]*</lastmod>','<lastmod>2026-12-28</lastmod>',b,count=1)
+            else: b=b.replace(lm.group(0),lm.group(0)+'\n    <lastmod>2026-12-28</lastmod>',1)
+           return b
+          sm2=re.sub(r'<url>.*?</url>',rep_block,sm,flags=re.S)
+          assert len(re.findall(r'<loc>',sm2))==700
+          for stub in ['compte-prive-ou-compte-partage','compte-prive-vs-compte-partage','audit-tech-20261228','hreflang-fix-20261228']:
+           assert stub not in sm2,stub
+          open('sitemap.xml','w',encoding='utf-8').write(sm2)
+          L=[];A=L.append
+          A('Said Digital hreflang fix + Perplexity article links 2026-12-28')
+          A('sitemap_urls='+str(len(urls)))
+          A('hreflang_nonreciprocal_sitemap_before='+str(len(before))+' after='+str(len(after)))
+          A('hreflang_nonreciprocal_head_before='+str(len(head_before)))
+          A('sitemap_alternates_changed_entries='+str(sorted(pathof(u) for u in changed_alts)))
+          A('edited_files_count='+str(len(edited)))
+          A('edited_files='+str(sorted(edited.values())))
+          for lang in ('ar','fr','en'):
+           A('perplexity_'+lang+' inbound_pages_before='+str(in_before[lang][0])+' links_before='+str(in_before[lang][1])+' inbound_pages_after='+str(in_after[lang][0])+' links_after='+str(in_after[lang][1]))
+          A('perplexity_candidates='+str(cand))
+          A('perplexity_edited='+str(perp_edited))
+          A('perplexity_already_linked='+str(perp_already))
+          A('perplexity_failed='+str(perp_failed))
+          A('');A('Cluster notes:');L+=notes
+          A('');A('Equivalent notes:');L+=equiv_notes
+          A('');A('Non-reciprocal before:');L+=[pathof(u)+' '+l+' -> '+pathof(v) for u,l,v in before]
+          A('Non-reciprocal after:');L+=[pathof(u)+' '+l+' -> '+pathof(v) for u,l,v in after]
+          open('hreflang-fix-20261228.txt','w',encoding='utf-8').write('\n'.join(L)+'\n')
+          print('\n'.join(L[:20]))
+          PY
+      - name: Commit and push
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          git diff --cached --stat | tail -5
+          git commit -m "Fix hreflang reciprocity and add Perplexity article links 2026-12-28" || echo "nothing to commit"
+          git push
