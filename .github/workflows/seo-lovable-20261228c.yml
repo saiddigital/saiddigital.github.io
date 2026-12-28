@@ -1,0 +1,26 @@
+name: seo-lovable-20261228c
+on: {push: {paths: ['.github/workflows/seo-lovable-20261228c.yml']}}
+permissions: {contents: write}
+jobs:
+  edit:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Edit (same script as seo-lovable-20261228b, looser FAQ heading match)
+        run: |
+          python3 - <<'PY'
+          src=open('.github/workflows/seo-lovable-20261228b.yml',encoding='utf-8').read()
+          code=src.split("<<'PY'\n",1)[1].split('\n          PY',1)[0]
+          code='\n'.join(l[10:] if l.startswith('          ') else l for l in code.splitlines())
+          old="m=re.search(r'<h2[^>]*>\\s*أسئلة شائعة\\s*</h2>',s)"
+          new="m=re.search(r'<h2[^>]*>[^<]*أسئلة شائعة',s)"
+          assert old in code, 'pattern line not found'
+          exec(compile(code.replace(old,new),'seo-lovable-20261228b-script','exec'))
+          PY
+      - name: Commit
+        run: |
+          git config user.name github-actions
+          git config user.email actions@github.com
+          git add -A
+          git commit -m 'SEO: Lovable inbound links + Perplexity comparison 2026-12-28'
+          git push
