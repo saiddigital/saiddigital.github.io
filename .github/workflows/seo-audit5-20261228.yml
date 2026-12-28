@@ -1,0 +1,101 @@
+name: seo-audit5-20261228
+on:
+  push:
+    paths: ['.github/workflows/seo-audit5-20261228.yml']
+permissions:
+  contents: write
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Audit only, no site edits
+        run: |
+          python3 - <<'PY'
+          import os,re,html,hashlib,collections
+          R=[]
+          def log(s=''):
+           R.append(str(s)); print(s)
+          files=[]
+          for dp,dn,fn in os.walk('.'):
+           dn[:]=[d for d in dn if d not in ('.git',)]
+           for f in fn:
+            if f.endswith('.html'): files.append(os.path.relpath(os.path.join(dp,f),'.'))
+          files.sort()
+          txt={f:open(f,encoding='utf-8',errors='ignore').read() for f in files}
+          log(f'html_files={len(files)}')
+          sm=open('sitemap.xml',encoding='utf-8').read() if os.path.exists('sitemap.xml') else ''
+          log(f'sitemap_loc={sm.count(chr(60)+"loc>")} sitemap_lastmod_20261228={sm.count("2026-12-28")}')
+          def clean(h):
+           h=re.sub(r'(?is)<(script|style|header|footer|nav)[^>]*>.*?</\1>',' ',h)
+           h=re.sub(r'(?s)<!--.*?-->',' ',h)
+           return html.unescape(re.sub(r'\s+',' ',re.sub(r'(?s)<[^>]+>',' ',h))).strip()
+          def editorial(h):
+           return re.sub(r'(?is)<(script|style|header|footer|nav)[^>]*>.*?</\1>',' ',h)
+          def hrefs(h):
+           return re.findall(r'href=["\']([^"\']+)',h)
+          def lang(f):
+           p=f.split('/')[0]
+           return p if p in ('ar','fr','en') else 'root'
+          price_re=re.compile(r'\d[\d\s.,]*\s*(?:MAD|DH|USD|EUR|GBP|\$|€|£)')
+          allprices=collections.Counter()
+          for f in files:
+           for m in price_re.findall(txt[f]): allprices[re.sub(r'\s+',' ',m.strip())]+=1
+          log(f'price_tokens_total={sum(allprices.values())} distinct={len(allprices)} hash={hashlib.sha256(repr(sorted(allprices.items())).encode()).hexdigest()[:16]}')
+          log('price_counter='+repr(sorted(allprices.items())))
+          targets=[f for f in files if any(k in f.lower() for k in ('capcut','claude','osn'))]
+          log('TARGET_PATHS_BEGIN')
+          for f in targets: log(f)
+          log('TARGET_PATHS_END')
+          for f in targets:
+           h=txt[f]; body=clean(h); words=len(body.split())
+           m=re.search(r'<meta[^>]+name=["\']description["\'][^>]*content=["\']([^"\']*)',h,re.I) or re.search(r'<meta[^>]+content=["\']([^"\']*)[^>]*name=["\']description',h,re.I)
+           desc=m.group(1) if m else ''
+           hs=hrefs(h)
+           wa=[x for x in hs if '212726634456' in x or 'wa.me' in x or 'whatsapp' in x.lower()]
+           guar=[x for x in hs if any(k in x.lower() for k in ('garant','guarantee','warranty')) or 'ضمان' in x]
+           faq=('faq' in h.lower() or 'الأسئلة' in h or 'questions fréquentes' in h.lower())
+           h2=re.findall(r'(?is)<h2[^>]*>(.*?)</h2>',h)
+           h2=[clean(x) for x in h2]
+           log(f'\n== {f} lang={lang(f)} words={words} bytes={len(h)}')
+           log(f'meta_len={len(desc)} meta={desc!r}')
+           log(f'whatsapp={len(wa)} guarantee_links={sorted(set(guar))} faq={faq}')
+           log(f'prices={price_re.findall(h)} h2={h2}')
+           log(f'has_main_close={"</main>" in h} disclaimer_words={any(k in body.lower() for k in ("independent","indépendant","مستقل"))}')
+           log('body_tail='+body[-600:])
+           stem='/'+f[:-len('index.html')] if f.endswith('index.html') else '/'+f
+           inbound=[]; inbound_ed=[]
+           for g in files:
+            if g==f or lang(g)!=lang(f): continue
+            if any(stem in x or stem.rstrip('/') in x for x in hrefs(txt[g])): inbound.append(g)
+            if any(stem in x or stem.rstrip('/') in x for x in hrefs(editorial(txt[g]))): inbound_ed.append(g)
+           log(f'inbound_same_lang_all={len(inbound)} editorial={len(inbound_ed)} editorial_from={inbound_ed}')
+          cheap=[f for f in files if f.startswith('en/') and 'cheap-' in f]
+          log(f'\nEN_CHEAP files={len(cheap)}')
+          bad=collections.Counter(); badfrom=collections.defaultdict(list)
+          for f in cheap:
+           for x in hrefs(txt[f]):
+            xl=x.lower()
+            if ('/ar/' in xl or xl.startswith('ar/') or '../ar/' in xl) and any(k in xl for k in ('garant','guarantee','faq','blog','ضمان')):
+             bad[x]+=1; badfrom[x].append(f)
+          log(f'en_cheap_to_ar_trust_total={sum(bad.values())} distinct={len(bad)}')
+          for x,c in bad.most_common(): log(f'  {c} {x} from={badfrom[x][:8]}')
+          log('EN trust candidates:')
+          for f in files:
+           if f.startswith('en/') and any(k in f.lower() for k in ('garant','guarantee','faq','blog','warranty')): log('  '+f)
+          log('AR trust candidates:')
+          for f in files:
+           if (f.startswith('ar/') or lang(f)=='root') and any(k in f.lower() for k in ('garant','guarantee','faq','blog','warranty')): log('  '+f)
+          log('HUB candidates:')
+          kw=('creator','video','montage','student','etudiant','freelance','price','prix','intelligence','ai-','-ai','outil','tool','guide')
+          for f in files:
+           if any(k in f.lower() for k in kw): log('  '+f)
+          open('seo-audit5-20261228.txt','w',encoding='utf-8').write('\n'.join(R)+'\n')
+          PY
+      - name: Commit report
+        run: |
+          git config user.name 'seo-batch'
+          git config user.email 'seo-batch@users.noreply.github.com'
+          git add seo-audit5-20261228.txt
+          git commit -m 'SEO audit5 report 2026-12-28 (no site edits)' || echo 'nothing to commit'
+          git push
