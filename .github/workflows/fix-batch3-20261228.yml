@@ -1,0 +1,175 @@
+name: fix-batch3-20261228
+on: {workflow_dispatch: {}}
+permissions: {contents: write}
+jobs:
+  fix:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          python3 - <<'PY'
+          import re,glob,html,os,json
+          q=chr(34)
+          def read(f): return open(f,encoding='utf-8').read()
+          def write(f,s): open(f,'w',encoding='utf-8').write(s)
+          def title(s):
+           m=re.search(r'<title>(.*?)</title>',s,re.S|re.I); return html.unescape(m.group(1).strip()) if m else ''
+          def meta(s):
+           m=re.search(r'name='+q+'description'+q+r'[^>]*content='+q+'([^'+q+r']*)'+q,s,re.I)
+           if not m: m=re.search(r'content='+q+'([^'+q+r']*)'+q+r'[^>]*name='+q+'description'+q,s,re.I)
+           return html.unescape(m.group(1)) if m else ''
+          def body(s):
+           s=re.sub(r'<header.*?</header>','',s,flags=re.S|re.I); return re.sub(r'<footer.*?</footer>','',s,flags=re.S|re.I)
+          def isart(f): return bool(re.match(r'(blog|fr/blog|en/blog)/[^/]+/index\.html$',f))
+          def census(tag):
+           files=sorted(glob.glob('**/index.html',recursive=True))
+           for k,pat,faq in [('AR','produits/*/index.html','/faq/'),('FR','fr/produits/*/index.html','/fr/faq/'),('EN','en/products/*/index.html','/en/faq/')]:
+            fs=sorted(glob.glob(pat)); miss=sum(1 for f in fs if 'href='+q+faq+q not in body(read(f)))
+            print(tag,'FAQ',k,'total',len(fs),'missing',miss)
+           nb=[f for f in files if not isart(f)]; bl=[f for f in files if isart(f)]
+           print(tag,'NB_META_GT160',sum(1 for f in nb if len(meta(read(f)))>160),'NB_TITLE_GT60',sum(1 for f in nb if len(title(read(f)))>60))
+           print(tag,'BLOG_META_GT250',sum(1 for f in bl if len(meta(read(f)))>250),'BLOG_META_GT160',sum(1 for f in bl if len(meta(read(f)))>160),'BLOG_TITLE_GT80',sum(1 for f in bl if len(title(read(f)))>80),'BLOG_TITLE_GT60',sum(1 for f in bl if len(title(read(f)))>60),'BLOG_ARTICLES',len(bl))
+           sm=read('sitemap.xml'); print(tag,'SITEMAP',sm.count('<loc>'),'STUB_IN', '/fr/blog/compte-prive-vs-compte-partage-maroc/' in sm)
+          census('BEFORE')
+          edited=set()
+          def save(f,old,new):
+           if new!=old: write(f,new); edited.add(f)
+          for pat,faq,label,marker in [('produits/*/index.html','/faq/','الأسئلة الشائعة','شوف حتى'),('en/products/*/index.html','/en/faq/','FAQ','See also')]:
+           for f in sorted(glob.glob(pat)):
+            s=read(f)
+            if 'href='+q+faq+q in body(s): continue
+            link=' · <a href='+q+faq+q+'>'+label+'</a>'
+            ms=[m for m in re.finditer(r'<p[^>]*>.*?</p>',s,re.S|re.I) if marker in m.group(0)]
+            if ms:
+             m=ms[-1]; p=m.group(0); np=p[:-4]+link+'</p>'; s=s[:m.start()]+np+s[m.end():]
+            else:
+             print('FAQ_FALLBACK',f); s=s.replace('</main>','<p>'+marker+':'+link[2:]+'</p></main>',1)
+            save(f,read(f),s); print('FAQ_ADDED',f)
+          def esc_attr(x): return html.escape(x,quote=True)
+          def set_head(f,newt=None,newm=None):
+           s=read(f); old=s
+           hm=re.search(r'<head.*?</head>',s,re.S|re.I)
+           if not hm: return
+           h=hm.group(0); oh=h
+           if newt:
+            h=re.sub(r'<title>.*?</title>','<title>'+html.escape(newt)+'</title>',h,count=1,flags=re.S|re.I)
+            h=re.sub(r'(property='+q+'og:title'+q+r'[^>]*content='+q+')[^'+q+r']*('+q+r')',lambda m:m.group(1)+esc_attr(newt)+m.group(2),h)
+            h=re.sub(r'(content='+q+')[^'+q+r']*('+q+r'[^>]*property='+q+'og:title'+q+r')',lambda m:m.group(1)+esc_attr(newt)+m.group(2),h)
+            h=re.sub(r'(name='+q+'twitter:title'+q+r'[^>]*content='+q+')[^'+q+r']*('+q+r')',lambda m:m.group(1)+esc_attr(newt)+m.group(2),h)
+           if newm:
+            oldm=meta(s)
+            h=re.sub(r'(name='+q+'description'+q+r'[^>]*content='+q+')[^'+q+r']*('+q+r')',lambda m:m.group(1)+esc_attr(newm)+m.group(2),h)
+            h=re.sub(r'(property='+q+'og:description'+q+r'[^>]*content='+q+')[^'+q+r']*('+q+r')',lambda m:m.group(1)+esc_attr(newm)+m.group(2),h)
+            h=re.sub(r'(name='+q+'twitter:description'+q+r'[^>]*content='+q+')[^'+q+r']*('+q+r')',lambda m:m.group(1)+esc_attr(newm)+m.group(2),h)
+            def ld(m):
+             blk=m.group(0)
+             def rep(mm):
+              try: v=json.loads(q+mm.group(2)+q)
+              except Exception: v=mm.group(2)
+              return mm.group(1)+json.dumps(newm,ensure_ascii=False) if (v==oldm or len(v)>160) else mm.group(0)
+             return re.sub(r'('+q+'description'+q+r'\s*:\s*)'+q+'((?:[^'+q+r'\\]|\\.)*)'+q,rep,blk)
+            h=re.sub(r'<script type='+q+'application/ld\+json'+q+r'>.*?</script>',ld,h,flags=re.S|re.I)
+           if h!=oh: s=s[:hm.start()]+h+s[hm.end():]; save(f,old,s)
+          def fit_meta(x,f):
+           suffixes=[' Order on WhatsApp.',' Commande sur WhatsApp.',' الطلب عبر واتساب.',' | Said Digital',' WhatsApp.']
+           for suf in suffixes:
+            if len(x)>=150: break
+            if len(x+suf)<=160: x=x+suf
+           print('NEWMETA',len(x),f,repr(x)); assert 150<=len(x)<=160,(f,len(x),x)
+           return x
+          metas={
+          'en/index.html':'Cheap digital subscriptions: ChatGPT Plus private 15/month and Canva Pro 9/year in developed countries; 120 MAD/month and 30 MAD/year in Morocco.',
+          'fr/index.html':'Abonnements pas chers au Maroc : ChatGPT Plus compte privé 120 DH/mois, Canva Pro 30 DH/an sur votre e-mail, type de compte et garantie avant paiement.',
+          'en/blog/index.html':'English guides to cheap ChatGPT Plus, Canva Pro, Netflix and Spotify. Developed countries: 15/month and 9/year. Morocco: 120 MAD/month, 30 MAD/year.',
+          'en/about/index.html':'Said Digital is an independent Moroccan shop for digital subscriptions: account type, guarantee and final price stated before payment on WhatsApp.',
+          'en/contact/index.html':'Contact Said Digital on WhatsApp to order: account type, guarantee and final price are confirmed before you pay. ChatGPT Plus 120 MAD/month in Morocco.'}
+          for f,x in metas.items(): set_head(f,newm=fit_meta(x,f))
+          titles={
+          'index.html':'ChatGPT Plus بـ120 درهم في المغرب | Said Digital',
+          'en/index.html':'Cheap subscriptions — ChatGPT Plus 15/month | Said Digital',
+          'fr/index.html':'Abonnements pas chers au Maroc — 120 DH | Said Digital',
+          'en/blog/index.html':'Cheap digital subscriptions blog | Said Digital',
+          'en/about/index.html':'About Said Digital — subscriptions in Morocco',
+          'fr/prix-abonnements-maroc/index.html':'Prix des abonnements au Maroc | Said Digital',
+          'fr/produits/index.html':'Tous les abonnements au Maroc | Said Digital',
+          'comment-payer/index.html':'طريقة الخلاص في المغرب | Said Digital',
+          'fr/comment-payer/index.html':'Comment payer au Maroc | Said Digital',
+          'fr/garantie/index.html':'Garantie des abonnements au Maroc | Said Digital',
+          'en/contact/index.html':'Contact Said Digital — order on WhatsApp',
+          'faq/index.html':'الأسئلة الشائعة | Said Digital',
+          'fr/faq/index.html':'FAQ abonnements au Maroc | Said Digital'}
+          for f,x in titles.items():
+           print('NEWTITLE',len(x),f,repr(x)); assert len(x)<=60; set_head(f,newt=x)
+          def wtrim(x,budget):
+           out=''
+           for w in x.split():
+            if len(out)+len(w)+(1 if out else 0)>budget: break
+            out=(out+' '+w) if out else w
+           return out.rstrip(' ,;:—-')
+          def price_tokens(x): return re.findall(r'\b(?:120|30|15|9)\b',x)
+          def trim_meta(x,f):
+           sents=[s.strip() for s in re.split(r'(?<=[.!؟])\s+',x) if s.strip()]
+           tail=''
+           if sents and len(sents[-1])<=75 and (price_tokens(sents[-1]) or any(k in sents[-1].lower() for k in ['guarantee','garantie','ضمان'])): tail=sents[-1]
+           headsrc=' '.join(sents[:-1]) if tail else x
+           head=wtrim(headsrc,160-len(tail)-1 if tail else 160)
+           if head and head[-1] not in '.!؟': head=head+'.'
+           out=(head+' '+tail).strip() if tail else head
+           for tok in price_tokens(x):
+            if tok not in price_tokens(out):
+             m=re.search(r'[^.;]*\b'+tok+r'\b[^.;]*',x); phrase=(m.group(0).strip() if m else tok)
+             phrase=wtrim(phrase,42)
+             if phrase and phrase[-1] not in '.': phrase=phrase+'.'
+             head=wtrim(headsrc,160-len(tail)-len(phrase)-2)
+             if head and head[-1] not in '.!؟': head=head+'.'
+             out=(head+' '+phrase+' '+tail).strip()
+           out=fit_meta(out,f) if len(out)<150 else out
+           assert 150<=len(out)<=160,(f,len(out),out)
+           return out
+          def trim_title(x,f):
+           core=x.split(' | Said Digital')[0].strip(); brand=' | Said Digital'
+           if len(core+brand)<=60: out=core+brand
+           else:
+            extra=''
+            for tok in price_tokens(core):
+             m=re.search(r'\b'+tok+r'(?:\s*(?:MAD|DH|درهم|USD|EUR|GBP))?(?:/(?:month|year|mois|an|شهر|عام))?',core)
+             if m: extra=m.group(0); break
+            budget=60-len(brand)-(len(extra)+1 if extra else 0)
+            base=wtrim(core,budget)
+            if extra and extra.split()[0] in price_tokens(base): extra=''
+            out=base+((' '+extra) if extra else '')+brand
+           print('BLOGTITLE',len(out),f,repr(out)); assert len(out)<=60
+           return out
+          samples=[]
+          for f in sorted(glob.glob('**/index.html',recursive=True)):
+           if not isart(f): continue
+           s=read(f); m=meta(s); t=title(s)
+           newm=trim_meta(m,f) if len(m)>250 else None
+           newt=trim_title(t,f) if len(t)>80 else None
+           if newm or newt:
+            set_head(f,newt=newt,newm=newm)
+            if len(samples)<3: samples.append((f,newt,newm))
+          for f,t,m in samples: print('SAMPLE',f,'TITLE',repr(t),'META',repr(m))
+          sm=read('sitemap.xml'); osm=sm; updated=0
+          for f in sorted(edited):
+           url='https://saiddigital.dpdns.org/'+('' if f=='index.html' else f[:-len('index.html')])
+           pat=re.compile(r'(<url>\s*<loc>'+re.escape(url)+r'</loc>\s*<lastmod>)[^<]*(</lastmod>)')
+           sm,n=pat.subn(r'\g<1>2026-12-28\g<2>',sm)
+           if n: updated+=n
+           else: print('SITEMAP_NOT_FOUND',url)
+          if sm!=osm: write('sitemap.xml',sm); edited.add('sitemap.xml')
+          print('SITEMAP_UPDATED',updated)
+          census('AFTER')
+          print('FILES_EDITED',len(edited))
+          for f in sorted(edited): print('EDITED',f)
+          PY
+      - run: |
+          git config user.name saiddigital
+          git config user.email saiddigital@users.noreply.github.com
+          git add -A
+          echo FILES_CHANGED $(git diff --cached --name-only | wc -l)
+          git diff --cached --stat | tail -5
+          if git diff --cached --quiet; then echo NO_CHANGES; exit 0; fi
+          git commit -m "SEO batch3 2026-12-28: FAQ links AR/EN product pages, trim non-blog and blog titles/metas, sitemap lastmod"
+          git push
+          git rev-parse HEAD
