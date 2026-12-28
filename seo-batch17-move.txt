@@ -1,0 +1,15 @@
+MOVED produits/nordvpn-maroc/index.html
+MOVED produits/surfshark-vpn-maroc/index.html
+MOVED produits/bitdefender-maroc/index.html
+MOVED produits/malwarebytes-maroc/index.html
+MOVED fr/produits/nordvpn-maroc/index.html
+MOVED fr/produits/surfshark-vpn-maroc/index.html
+MOVED fr/produits/bitdefender-maroc/index.html
+MOVED fr/produits/malwarebytes-maroc/index.html
+MOVED en/products/nordvpn/index.html
+MOVED en/products/surfshark-vpn/index.html
+MOVED en/products/bitdefender/index.html
+MOVED en/products/malwarebytes/index.html
+SITEMAP 700 26b3f014b0901d8ce669c991996cdba8ba74afa728da6506e22157d650b5ae9e
+FR_DONOR_IN_SITEMAP False
+FR_DONOR_VS_IN_SITEMAP False
