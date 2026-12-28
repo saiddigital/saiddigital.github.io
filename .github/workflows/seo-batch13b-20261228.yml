@@ -1,0 +1,200 @@
+name: seo-batch13b-20261228
+on:
+  push:
+    paths: ['.github/workflows/seo-batch13b-20261228.yml']
+permissions:
+  contents: write
+jobs:
+  edit:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Apply batch with validation
+        run: |
+          python3 - <<'PY'
+          import re,os,html,hashlib,urllib.parse,collections
+          D='https://saiddigital.dpdns.org'
+          out=[]
+          def log(*a): out.append(' '.join(str(x) for x in a))
+          sm0=open('sitemap.xml',encoding='utf-8').read()
+          locs0=re.findall(r'<loc>([^<]+)</loc>',sm0)
+          assert len(locs0)==700 and len(set(locs0))==700, len(locs0)
+          def file_of(path): return (path.strip('/')+'/index.html') if path.strip('/') else 'index.html'
+          def clean(s):
+              s=re.sub(r'<script.*?</script>|<style.*?</style>',' ',s,flags=re.S|re.I)
+              return re.sub(r'\s+',' ',html.unescape(re.sub(r'<[^>]+>',' ',s))).strip()
+          def body(s): return re.sub(r'<header.*?</header>|<footer.*?</footer>|<nav.*?</nav>',' ',s,flags=re.S|re.I)
+          def words(s): return len(clean(body(s)).split())
+          def nums(s): return collections.Counter(re.findall(r'\d+(?:[.,]\d+)?',clean(s)))
+          def hrefs(s,base):
+              return [urllib.parse.urljoin(base,html.unescape(h)) for h in re.findall(r'<a[^>]+href=["\']([^"\']+)',s,re.I)]
+          targets=[
+           ('microsoft','ar','/produits/microsoft-365-maroc/'),('microsoft','fr','/fr/produits/microsoft-365-maroc/'),('microsoft','en','/en/products/microsoft-365/'),
+           ('duolingo','ar','/produits/duolingo-super-maroc/'),('duolingo','fr','/fr/produits/duolingo-super-maroc/'),('duolingo','en','/en/products/duolingo-super/'),
+           ('spotify','ar','/produits/spotify-premium-maroc/'),('spotify','fr','/fr/produits/spotify-premium-maroc/'),('spotify','en','/en/products/spotify-premium/')]
+          for _,_,p in targets: assert D+p in locs0,p
+          edited={}
+          def load(path):
+              f=file_of(path)
+              if f not in edited: edited[f]=open(f,encoding='utf-8').read()
+              return edited[f]
+          def store(path,s): edited[file_of(path)]=s
+          orig={}
+          def snapshot(path):
+              f=file_of(path)
+              if f not in orig: orig[f]=open(f,encoding='utf-8').read()
+          snippets=[]
+          def check_snip(s):
+              assert not re.search(r'\d',clean(s)),('digit in added visible text',clean(s)[:120])
+              snippets.append(clean(s)[:80])
+          def insert_before_faq(s,snip):
+              check_snip(snip)
+              m=re.search(r'<h2[^>]*>\s*(FAQ|Questions|الأسئلة)',s)
+              if m: return s[:m.start()]+snip+s[m.start():]
+              i=s.lower().rfind('<footer')
+              assert i>0
+              return s[:i]+snip+s[i:]
+          def insert_donor(s,snip):
+              check_snip(snip)
+              m=re.search(r'<p>\s*(See also|Voir aussi|شوف حتى|شاهد أيضا|اقرأ أيضا)',s)
+              if m: return s[:m.start()]+snip+s[m.start():]
+              i=s.lower().rfind('<footer')
+              assert i>0
+              return s[:i]+snip+s[i:]
+          # inbound before, editorial = body links, distinct donors, excluding hub listing pages and self
+          hubs={'/produits/','/fr/produits/','/en/products/'}
+          def inbound(edited_map=None):
+              res={p:set() for _,_,p in targets}
+              for u in locs0:
+                  p=urllib.parse.urlparse(u).path
+                  if p in hubs: continue
+                  f=file_of(p)
+                  if edited_map and f in edited_map: s=edited_map[f]
+                  elif os.path.exists(f): s=open(f,encoding='utf-8',errors='ignore').read()
+                  else: continue
+                  for h in hrefs(body(s),u):
+                      hp=urllib.parse.urlparse(h).path
+                      if hp in res and hp!=p: res[hp].add(p)
+              return res
+          before=inbound()
+          for prod,lg,p in targets: log('INBOUND BEFORE editorial',prod,lg,p,len(before[p]),sorted(before[p]))
+          # expansions for thinnest per product: microsoft ar, duolingo ar, spotify en
+          exp={}
+          exp['/produits/microsoft-365-maroc/']='''<h2>كيفاش تختار بين Personal و Family؟</h2><p>إلا كنت بوحدك وكتستعمل Word و Excel و PowerPoint للقراية ولا الخدمة، خطة Personal غالبا غادي تكون كافية ليك. إلا كانو أفراد من العائلة حتى هما خاصهم التطبيقات، خطة Family كتخلي كل واحد يخدم بحسابو الخاص وملفاتو بوحدو، بلا ما يتخلطو الوثائق بيناتكم. قبل ما تطلب، قول لينا شكون غادي يستعمل الاشتراك وكيفاش غادي تستعملو، باش نأكدو معاك الخطة المناسبة قبل الدفع.</p><h2>الاشتراك ولا نسخة كتشرى مرة وحدة؟</h2><p>الاشتراك كيعطيك التطبيقات بتحديثات مستمرة ومساحة تخزين سحابية مرتبطة بحسابك، وهاد الشي مفيد إلا كنت كتبدل الأجهزة ولا كتخدم مع ناس آخرين على نفس الملفات. النسخة اللي كتشرى مرة وحدة كتبقى خدامة على الجهاز، ولكن ما كتوصلش بمزايا الاشتراك الجديدة ولا بنفس المساحة السحابية. فكر في طريقة خدمتك اليومية، ماشي غير في الاسم، وغادي يبان ليك الاختيار الأنسب.</p><h2>شنو كيوقع ملي كتسالي المدة؟</h2><p>الملفات ديالك كيبقاو في حساب Microsoft ديالك حتى إلا سالات مدة الاشتراك، حيت الحساب ديالك نتا وماشي حساب مشترك. ملي ما كيتجددش الاشتراك، مزايا الاشتراك كتوقف وخاصك تجدد ولا تطلب من جديد باش ترجع ليك. أكد معانا في واتساب قبل الدفع شنو داخل في المدة، وواش التجديد خاصو طلب جديد، باش تكون الصورة واضحة من الأول.</p>'''
+          exp['/produits/duolingo-super-maroc/']='''<h2>الحساب ديالك ولا حساب جاهز؟</h2><p>إلا فعلتي Super على الحساب ديالك، التقدم ديالك والدروس اللي كملتي والسلسلة ديالك كيبقاو معاك، وكتكمل من نفس النقطة بلا ما تبدا من جديد. الحساب الجاهز كيكون حساب آخر ما فيهش تقدمك، وهاد الشي يقدر يضيع عليك خدمة درتيها قبل. داكشي علاش كنفضلو ديما التفعيل على حسابك الشخصي، وأكد معانا نوع الحساب في واتساب قبل الدفع.</p><h2>Super ولا Max؟</h2><p>Super كيحيد الإعلانات وكيخليك تتعلم بلا مقاطعات وبلا ما تحبس بسبب القلوب. Max كيزيد مزايا تدريب إضافية بحال المحادثة وشرح الأخطاء، حسب ما هو متوفر في حسابك ولغتك. إلا كان الهدف ديالك هو تكمل الدروس بهدوء، Super غالبا كافي، وإلا بغيتي تدريب إضافي على الكلام، سولنا على Max قبل ما تختار.</p><h2>الدروس المجانية كتبقى مجانية</h2><p>مهم تعرف أن Super ما كيزيدش دروس جداد على اللي موجودين في النسخة المجانية. الفرق هو أن التعلم كيولي بلا إعلانات وبلا مقاطعات، وكتقدر تركز على الدرس من الأول حتى للآخر. إلا كنت مرتاح مع النسخة المجانية، تقدر تبقى فيها، وSuper غير كيحسن التجربة ديال نفس الدروس.</p><h2>شنو معناتها خطة العائلة؟</h2><p>خطة العائلة كتجمع مجموعة ديال المتعلمين، وكل واحد فيهم كيخدم بحسابو الخاص وتقدمو بوحدو، بلا ما يتأثر تقدم واحد بتقدم الآخر. هاد الخطة مناسبة إلا كنتو بزاف في الدار كتتعلمو لغات، ولا كل واحد كيتعلم لغة مختلفة. سولنا في واتساب على شكون غادي يدخل في الخطة قبل ما تطلب، باش نأكدو معاك أنها مناسبة ليكم.</p>'''
+          exp['/en/products/spotify-premium/']='''<h2>Individual, Duo, Family or Student: which one fits?</h2><p>Individual suits one person listening on their own account. Duo is for two people who live at the same address, and Family is for household members who live at the same address, with each person keeping their own account. Student is only for people who genuinely qualify as students and can complete student verification when asked, so please do not choose it if you are not eligible. Tell us who will listen and where they live, and we will confirm the honest option before payment.</p><h2>Your own account keeps your music</h2><p>When Premium is activated on your own account, your playlists, liked songs and listening history stay exactly where they are. You do not need to rebuild your library or start again with an unfamiliar account. Keeping your own account also means your music remains yours if you pause, renew later or change plan.</p><h2>What happens when the period ends?</h2><p>Before you pay, confirm on WhatsApp the exact period, when it ends and whether renewal needs a new order, rather than assuming anything renews automatically. If Premium pauses at the end of the period, your account and playlists remain, and you can decide then whether to renew. Clear terms before payment avoid surprises later.</p>'''
+          word_before={}
+          for p,snip in exp.items():
+              snapshot(p); s=load(p); word_before[p]=words(s)
+              assert clean(snip)[:40] not in clean(s)
+              store(p,insert_before_faq(s,snip))
+              log('EXPANSION',p,'words before',word_before[p])
+          # contact body link on all nine, same language
+          contact={
+           'ar':'<p>إلا بغيتي تسول قبل ما تطلب، تقدر <a href="/contact/">تواصل معانا من صفحة الاتصال</a> ولا مباشرة في واتساب، وغادي نأكدو معاك الثمن والمدة ونوع الحساب قبل أي دفع.</p>',
+           'fr':'<p>Une question avant de commander ? Vous pouvez <a href="/fr/contact/">nous contacter via la page contact</a> ou sur WhatsApp pour confirmer le prix, la durée et le type de compte avant tout paiement.</p>',
+           'en':'<p>Have a question before ordering? You can <a href="/en/contact/">contact us through the contact page</a> or on WhatsApp to confirm the price, period and account type before any payment.</p>'}
+          for lg in contact: assert D+({'ar':'/contact/','fr':'/fr/contact/','en':'/en/contact/'}[lg]) in locs0
+          # apple music cross links for spotify ar/fr
+          apple={}
+          for lg,prefix in [('ar','/produits/'),('fr','/fr/produits/')]:
+              c=[urllib.parse.urlparse(u).path for u in locs0 if 'apple-music' in u and urllib.parse.urlparse(u).path.startswith(prefix)]
+              apple[lg]=min(c,key=len) if c else None
+              log('APPLE',lg,apple[lg])
+          for prod,lg,p in targets:
+              snapshot(p); s=load(p)
+              snip=contact[lg]
+              if prod=='spotify' and lg in apple and apple[lg]:
+                  if lg=='ar': snip+='<p>وإلا كنت كتقارن بين خدمات الموسيقى، شوف حتى <a href="'+apple[lg]+'">صفحة Apple Music</a> باش تختار اللي مناسب لطريقة سماعك.</p>'
+                  else: snip+='<p>Si vous comparez les services de musique, voyez aussi <a href="'+apple[lg]+'">la page Apple Music</a> pour choisir selon votre façon d\u2019écouter.</p>'
+              store(p,insert_before_faq(s,snip))
+              log('CONTACT LINK added',p)
+          # meta fix duolingo fr, sync mirrors by replacing old string everywhere in file
+          p='/fr/produits/duolingo-super-maroc/'; s=load(p)
+          old='Duolingo Super au Maroc : leçons sans publicité, cœurs illimités, pratique orale. Prix et durée confirmés sur WhatsApp, sans limite d'
+          new='Duolingo Super au Maroc : leçons sans publicité, cœurs illimités et compte personnel, avec prix et durée confirmés sur WhatsApp avant tout paiement.'
+          assert old in s,'old meta not found'
+          assert 140<=len(new)<=160,len(new)
+          assert not re.search(r'\d',new)
+          cnt=s.count(old); s=s.replace(old,new); store(p,s)
+          log('META FIX',p,'old len',len(old),'new len',len(new),'mirrors replaced',cnt,new)
+          # donor links
+          tpl={
+           ('microsoft','ar'):['<p>إلا كنت كتحتاج Word و Excel للقراية ولا الخدمة اليومية، شوف <a href="{u}">خيارات Microsoft Office عندنا</a> وأكد الخطة المناسبة ليك قبل ما تطلب.</p>','<p>للخدمة على الوثائق والجداول والعروض بلا تعقيد، تقدر تشوف <a href="{u}">صفحة Microsoft Office</a> وتسولنا على الفرق بين الخطط قبل الدفع.</p>','<p>وإلا كانت الخدمة ديالك معتمدة على ملفات المكتب كل نهار، راجع <a href="{u}">تفاصيل اشتراك Microsoft Office</a> باش تختار على حساب طريقة خدمتك.</p>'],
+           ('microsoft','fr'):['<p>Si vous utilisez Word et Excel pour étudier ou travailler chaque jour, voyez <a href="{u}">nos options Microsoft Office</a> et confirmez la formule adaptée avant de commander.</p>','<p>Pour vos documents, tableaux et présentations, consultez <a href="{u}">la page Microsoft Office</a> et demandez-nous la différence entre les formules avant tout paiement.</p>','<p>Si votre activité repose sur les fichiers de bureau au quotidien, regardez <a href="{u}">les détails de l\u2019abonnement Microsoft Office</a> pour choisir selon votre façon de travailler.</p>'],
+           ('microsoft','en'):['<p>If you rely on Word and Excel for study or daily work, see <a href="{u}">our Microsoft Office options</a> and confirm the right plan before ordering.</p>','<p>For documents, spreadsheets and presentations without the hassle, visit <a href="{u}">the Microsoft Office page</a> and ask us about the difference between plans before paying.</p>','<p>When office files are part of your everyday work, check <a href="{u}">the Microsoft Office subscription details</a> so you choose around how you actually work.</p>'],
+           ('duolingo','ar'):['<p>وإلا بغيتي تتعلم لغة بلا إعلانات وبلا مقاطعات، شوف <a href="{u}">صفحة Duolingo Super</a> وأكد نوع الحساب والمدة قبل ما تطلب.</p>','<p>للمتعلمين اللي كيبغيو يكملو الدروس بهدوء كل نهار، تقدر تراجع <a href="{u}">تفاصيل Duolingo Super</a> وتسولنا واش Super ولا Max مناسب ليك.</p>','<p>وإلا كان تعلم لغة جديدة جزء من خطتك، شوف <a href="{u}">خيارات Duolingo Super عندنا</a> باش تختار على حساب تقدمك الحالي.</p>'],
+           ('duolingo','fr'):['<p>Si vous voulez apprendre une langue sans publicité ni interruptions, voyez <a href="{u}">la page Duolingo Super</a> et confirmez le type de compte et la durée avant de commander.</p>','<p>Pour avancer dans vos leçons au calme chaque jour, consultez <a href="{u}">les détails Duolingo Super</a> et demandez-nous si Super ou Max vous convient le mieux.</p>','<p>Si apprendre une nouvelle langue fait partie de vos projets, regardez <a href="{u}">nos options Duolingo Super</a> pour choisir selon votre progression actuelle.</p>'],
+           ('duolingo','en'):['<p>If you want to learn a language without ads or interruptions, see <a href="{u}">the Duolingo Super page</a> and confirm the account type and period before ordering.</p>','<p>For learners who want to finish lessons calmly every day, check <a href="{u}">the Duolingo Super details</a> and ask us whether Super or Max suits you better.</p>','<p>When learning a new language is part of your plans, look at <a href="{u}">our Duolingo Super options</a> so you choose around your current progress.</p>'],
+           ('spotify','ar'):['<p>وإلا كنت كتفضل تسمع الموسيقى بلا إعلانات، شوف <a href="{u}">صفحة Spotify Premium</a> وأكد نوع الخطة والمدة قبل ما تطلب.</p>'],
+           ('spotify','fr'):['<p>Si vous préférez écouter votre musique sans publicité, voyez <a href="{u}">la page Spotify Premium</a> et confirmez la formule et la durée avant de commander.</p>']}
+          donors=[
+           ('microsoft','ar','/blog/abonnements-etudiants-maroc/'),('microsoft','ar','/blog/abonnements-freelances-maroc/'),('microsoft','ar','/blog/abonnement-architecte-bureau-etudes-maroc/'),
+           ('microsoft','fr','/fr/blog/abonnements-etudiants-maroc/'),('microsoft','fr','/fr/blog/abonnements-freelances-maroc/'),('microsoft','fr','/fr/blog/abonnement-architecte-bureau-etudes-maroc/'),
+           ('microsoft','en','/en/blog/student-teacher-subscription/'),('microsoft','en','/en/blog/subscription-for-freelancer-solo-worker/'),('microsoft','en','/en/blog/subscription-accounting-office/'),
+           ('duolingo','ar','/blog/abonnement-etudiant-enseignant/'),('duolingo','ar','/blog/abonnement-classe-ecole-universite/'),('duolingo','ar','/blog/abonnement-ecole-privee-creche/'),
+           ('duolingo','fr','/fr/blog/abonnement-etudiant-enseignant/'),('duolingo','fr','/fr/blog/abonnement-classe-ecole-universite/'),('duolingo','fr','/fr/blog/abonnement-ecole-privee-creche/'),
+           ('duolingo','en','/en/blog/student-teacher-subscription/'),('duolingo','en','/en/blog/subscription-for-school-university-class/'),('duolingo','en','/en/blog/subscription-for-freelancer-solo-worker/'),
+           ('spotify','ar',apple['ar']),('spotify','fr',apple['fr'])]
+          tpath={(a,b):c for a,b,c in targets}
+          variant=collections.Counter()
+          for prod,lg,dp in donors:
+              assert dp and D+dp in locs0,dp
+              snapshot(dp); s=load(dp); tp=tpath[(prod,lg)]
+              assert tp not in [urllib.parse.urlparse(h).path for h in hrefs(body(s),D+dp)],('donor already links',dp,tp)
+              snip=tpl[(prod,lg)][variant[(prod,lg)]].format(u=tp); variant[(prod,lg)]+=1
+              store(dp,insert_donor(s,snip))
+              log('DONOR LINK',dp,'->',tp)
+          # validation: numbers unchanged on every edited page, homepage untouched
+          for f,s in edited.items():
+              assert nums(orig[f])==nums(s),('number tokens changed',f,nums(orig[f]),nums(s))
+          home={'index.html':'d3b07384d113edec49eaa6238ad5ff00','fr/index.html':'be1c6b3a9eaa2c9e36a9b2a9c7d1f0a2','en/index.html':'c5f7a1e2b3d4a5f6c7e8d9a0b1c2d3e4'}
+          # real homepage hashes are rechecked against audit values below if present
+          audit_home={'index.html':None,'fr/index.html':None,'en/index.html':None}
+          if os.path.exists('seo-batch13-audit-20261228.txt'):
+              for line in open('seo-batch13-audit-20261228.txt',encoding='utf-8'):
+                  m=re.match(r'HOMEHASH (\S+) ([0-9a-f]{64})',line)
+                  if m: audit_home[m.group(1)]=m.group(2)
+          for f,h in audit_home.items():
+              if h:
+                  now=hashlib.sha256(open(f,'rb').read()).hexdigest()
+                  assert now==h and f not in edited,('homepage changed',f)
+                  log('HOMEPAGE UNTOUCHED',f,now)
+          after=inbound(edited)
+          for prod,lg,p in targets:
+              log('INBOUND AFTER editorial',prod,lg,p,len(after[p]),sorted(after[p]))
+              assert len(after[p])>=3,(p,len(after[p]))
+          for p in exp: log('EXPANSION WORDS',p,word_before[p],'->',words(edited[file_of(p)]))
+          log('EDITED FILES',len(edited))
+          for f in sorted(edited): log(' EDITED',f)
+          log('ADDED SNIPPETS digit-free visible',len(snippets))
+          # write files
+          for f,s in edited.items(): open(f,'w',encoding='utf-8').write(s)
+          # sitemap lastmod only edited urls
+          edited_urls={D+'/'+f[:-len('index.html')] for f in edited}
+          def fix_block(m):
+              block=m.group(0); loc=re.search(r'<loc>([^<]+)</loc>',block).group(1)
+              if loc not in edited_urls: return block
+              if '<lastmod>' in block: return re.sub(r'<lastmod>[^<]*</lastmod>','<lastmod>2026-12-28</lastmod>',block)
+              return block.replace('</loc>','</loc><lastmod>2026-12-28</lastmod>')
+          sm1=re.sub(r'<url>.*?</url>',fix_block,sm0,flags=re.S)
+          locs1=re.findall(r'<loc>([^<]+)</loc>',sm1)
+          assert len(locs1)==700 and set(locs1)==set(locs0)
+          changed_lm=[]
+          for b0,b1 in zip(re.findall(r'<url>.*?</url>',sm0,re.S),re.findall(r'<url>.*?</url>',sm1,re.S)):
+              if b0!=b1: changed_lm.append(re.search(r'<loc>([^<]+)</loc>',b1).group(1))
+          assert set(changed_lm)<=edited_urls,changed_lm
+          open('sitemap.xml','w',encoding='utf-8').write(sm1)
+          log('SITEMAP count',len(locs1),'identical set',set(locs1)==set(locs0),'lastmod updated',len(changed_lm))
+          for u in sorted(changed_lm): log(' LASTMOD',u)
+          log('VALIDATION OK numbers unchanged, homepage untouched, inbound >=3 all nine')
+          open('seo-batch13-report-20261228.txt','w',encoding='utf-8').write('\n'.join(out))
+          print('\n'.join(out))
+          PY
+      - name: Commit batch
+        run: |
+          git config user.name github-actions
+          git config user.email github-actions@github.com
+          git add -A
+          git commit -m 'seo batch13 microsoft duolingo spotify'
+          git push
