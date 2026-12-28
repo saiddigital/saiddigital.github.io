@@ -1,0 +1,72 @@
+name: audit-meta-20261228b
+on:
+  push:
+    paths: ['.github/workflows/audit-meta-20261228b.yml']
+permissions:
+  contents: write
+jobs:
+  fix:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: audit
+        run: |
+          python3 - << 'PY'
+          import os,re,html,collections
+          dang=set('the a an and or but of to in on for with by your our is are at from as into per via that this it its you we can will be has have le la les un une des du de et ou à au aux en dans sur par pour avec sans vos votre notre nos est sont qui que ce cette ces il elle se son sa ses leur leurs plus chez vers entre في من إلى على مع أو أن إن ما لا لم لن هو هي هذا هذه ذلك عند لدى بين غير كل أي'.split())
+          out=[];descs={};missing=[];over=[];dangling=[];nopunct=[];noindex=[]
+          files=[]
+          for root,dirs,fs in os.walk('.'):
+           if '.git' in root: continue
+           for f in fs:
+            if f.endswith('.html'): files.append(os.path.join(root,f)[2:])
+          files.sort()
+          for p in files:
+           t=open(p,encoding='utf-8',errors='ignore').read()
+           if 'noindex' in t: noindex.append(p)
+           m=re.search(r'<meta[^>]+name=["\']description["\'][^>]*content=["\']([^"\']*)["\']',t,re.I) or re.search(r'<meta[^>]+content=["\']([^"\']*)["\'][^>]*name=["\']description["\']',t,re.I)
+           if not m: missing.append(p);continue
+           d=html.unescape(m.group(1)).strip();descs.setdefault(d,[]).append(p)
+           if len(d)>160: over.append((p,len(d),d))
+           words=re.findall(r"[^\s.,;:!?…»\")\]]+",d)
+           last=words[-1].lower().strip("'’") if words else ''
+           title=re.search(r'<title>(.*?)</title>',t,re.S|re.I)
+           title=html.unescape(re.sub(r'\s+',' ',title.group(1))).strip() if title else ''
+           og=re.search(r'<meta[^>]+property=["\']og:description["\'][^>]*content=["\']([^"\']*)["\']',t,re.I)
+           tw=re.search(r'<meta[^>]+name=["\']twitter:description["\'][^>]*content=["\']([^"\']*)["\']',t,re.I)
+           info=f"{p} | len={len(d)} | og={'Y' if og else 'N'} og_same={html.unescape(og.group(1)).strip()==d if og else '-'} tw={'Y' if tw else 'N'} tw_same={html.unescape(tw.group(1)).strip()==d if tw else '-'} | TITLE: {title} | DESC: {d}"
+           if last in dang: dangling.append(info)
+           elif d and d[-1] not in '.!?…»\")': nopunct.append(info)
+          dups=[(d,v) for d,v in descs.items() if len(v)>1]
+          out.append(f"scanned_html={len(files)} with_desc={sum(len(v) for v in descs.values())} missing={len(missing)} over160={len(over)} dup_groups={len(dups)} dangling={len(dangling)} nopunct_other={len(nopunct)}")
+          out.append('MISSING: '+repr(missing))
+          out.append('OVER: '+repr(over))
+          out.append('DUPS: '+repr(dups))
+          out.append('NOINDEX: '+repr(noindex))
+          out.append('\nDANGLING:')
+          out+=dangling
+          out.append('\nNOPUNCT_OTHER:')
+          out+=nopunct
+          sm=open('sitemap.xml',encoding='utf-8').read() if os.path.exists('sitemap.xml') else ''
+          out.append(f"\nsitemap_loc={sm.count('<loc>')} stub_in_sitemap={'noindex' in sm}")
+          out.append('sitemap_sample='+repr(re.findall(r'<loc>([^<]+)</loc>',sm)[:3]))
+          hub='prix-abonnements-maroc/index.html'
+          out.append('\nARABIC_HUB exists='+str(os.path.exists(hub)))
+          if os.path.exists(hub):
+           h=open(hub,encoding='utf-8').read()
+           for href,anchor in re.findall(r'<a[^>]+href=["\']([^"\']+)["\'][^>]*>(.*?)</a>',h,re.S|re.I):
+            if any(k in href for k in ['chatgpt','canva','prix-']):
+             out.append(f"HUBLINK {href} :: {html.unescape(re.sub('<[^>]+>','',anchor)).strip()[:120]}")
+           out.append('hub_len='+str(len(h)))
+          for p in ['produits/chatgpt-plus-maroc/index.html','produits/canva-pro-maroc/index.html','blog/prix-chatgpt-plus-maroc/index.html','blog/prix-canva-pro-maroc/index.html','fr/produits/chatgpt-plus-maroc/index.html','fr/produits/canva-pro-maroc/index.html']:
+           out.append(p+' exists='+str(os.path.exists(p))+' in_sitemap='+str(p.replace('index.html','') in sm))
+          open('audit-meta-20261228b.txt','w',encoding='utf-8').write('\n'.join(out))
+          print('\n'.join(out))
+          PY
+      - name: commit
+        run: |
+          git config user.name saiddigital
+          git config user.email saiddigital@users.noreply.github.com
+          git add -A
+          git commit -m 'Audit meta descriptions 2026-12-28b' || exit 0
+          git push
