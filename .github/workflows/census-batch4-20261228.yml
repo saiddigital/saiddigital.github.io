@@ -1,0 +1,78 @@
+name: census-batch4-20261228
+on:
+  push:
+    paths: ['.github/workflows/census-batch4-20261228.yml']
+permissions:
+  contents: write
+jobs:
+  census:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Census
+        run: |
+          python3 - <<'PY' > census-batch4.txt 2>&1
+          import os,re,html,collections,glob
+          files=sorted(glob.glob('**/index.html',recursive=True))
+          print('index_files',len(files))
+          c=collections.Counter()
+          for f in files:
+           p=f.split('/')
+           if len(p)>=3: c[(p[0],p[1])]+=1
+          for k,v in sorted(c.items()): print('DIR',k,v)
+          def read(f): return open(f,encoding='utf-8',errors='ignore').read()
+          def meta(s):
+           m=re.search(r'<meta[^>]+name=["\']description["\'][^>]*content="([^"]*)"',s) or re.search(r'<meta[^>]+content="([^"]*)"[^>]*name=["\']description["\']',s)
+           return html.unescape(m.group(1)).strip() if m else ''
+          def title(s):
+           m=re.search(r'<title>(.*?)</title>',s,re.S|re.I)
+           return html.unescape(re.sub(r'\s+',' ',m.group(1))).strip() if m else ''
+          def body(s):
+           s=re.sub(r'<header.*?</header>','',s,flags=re.S|re.I)
+           s=re.sub(r'<footer.*?</footer>','',s,flags=re.S|re.I)
+           s=re.sub(r'<nav.*?</nav>','',s,flags=re.S|re.I)
+           return s
+          # products: depth lang/seg/slug
+          prod=collections.defaultdict(list)
+          for f in files:
+           p=f.split('/')
+           if len(p)==4 and p[0] in ('fr','en','ar'): prod[(p[0],p[1])].append(f)
+          for k in sorted(prod):
+           hrefs=collections.Counter(); missing_exact=[]; missing_any=[]
+           exp={'fr':'/fr/garantie/','en':'/en/guarantee/'}.get(k[0],'')
+           for f in prod[k]:
+            b=body(read(f))
+            hs=re.findall(r'href="([^"]+)"',b)
+            gl=[h for h in hs if re.search(r'garantie|guarantee|%d8%b6%d9%85%d8%a7%d9%86',h,re.I) or '\u0636\u0645\u0627\u0646' in h]
+            for h in gl: hrefs[h]+=1
+            if exp and exp not in hs: missing_exact.append(f)
+            if not gl: missing_any.append(f)
+           print('PRODUCT',k,'n=',len(prod[k]),'guarantee_hrefs=',dict(hrefs),'missing_exact=',len(missing_exact),missing_exact[:50],'missing_any=',len(missing_any),missing_any[:50])
+          # samples FR guarantee context
+          for f in ['fr/produits/canva-pro-maroc/index.html','fr/produits/chatgpt-plus-maroc/index.html']+sorted(glob.glob('fr/produits/*/index.html'))[:3]:
+           if os.path.exists(f):
+            s=read(f)
+            for m in re.finditer(r'garantie',s): print('CTX',f,re.sub(r'\s+',' ',s[max(0,m.start()-180):m.start()+180]))
+          # blog
+          for scope,pred in [('lang_blog',lambda p:len(p)==4 and p[0] in ('fr','en','ar') and p[1]=='blog'),('root_blog',lambda p:len(p)==3 and p[0]=='blog'),('all_blog',lambda p:'blog' in p[:-2])]:
+           bf=[f for f in files if pred(f.split('/'))]
+           mc=collections.Counter(); tc=collections.Counter(); bylang=collections.Counter()
+           for f in bf:
+            s=read(f); ml=len(meta(s)); tl=len(title(s)); bylang[f.split('/')[0]]+=1
+            mc['<=160' if ml<=160 else '161-180' if ml<=180 else '181-200' if ml<=200 else '201-250' if ml<=250 else '>250']+=1
+            tc['<=60' if tl<=60 else '61-70' if tl<=70 else '71-80' if tl<=80 else '>80']+=1
+           print('BLOG',scope,'n=',len(bf),'bylang=',dict(bylang),'meta=',dict(mc),'meta>160=',sum(v for k,v in mc.items() if k!='<=160'),'title=',dict(tc),'title>60=',sum(v for k,v in tc.items() if k!='<=60'))
+          bf=[f for f in files if len(f.split('/'))==4 and f.split('/')[0] in ('fr','en','ar') and f.split('/')[1]=='blog']
+          for f in bf:
+           s=read(f); m=meta(s); t=title(s)
+           if len(m)>200: print('META200',len(m),f,m)
+           if 71<=len(t)<=80: print('TITLE71',len(t),f,t)
+          sm=read('sitemap.xml') if os.path.exists('sitemap.xml') else ''
+          print('SITEMAP locs',sm.count('<loc>'),'stub_in', 'compte-prive-vs-compte-partage-maroc' in sm)
+          PY
+          cat census-batch4.txt
+          git config user.name github-actions
+          git config user.email actions@github.com
+          git add census-batch4.txt
+          git commit -m 'Census batch4 report' || echo nochange
+          git push
