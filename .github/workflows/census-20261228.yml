@@ -1,0 +1,65 @@
+name: census-20261228
+on:
+  push:
+    paths: ['.github/workflows/census-20261228.yml']
+permissions:
+  contents: read
+jobs:
+  census:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Census before
+        run: |
+          python3 <<'PY'
+          import re,collections,urllib.parse,html
+          from pathlib import Path
+          files=sorted([p for p in Path('.').rglob('*.html') if '.github' not in p.parts])
+          def pathof(p):
+              s=p.as_posix()
+              return '/' if s=='index.html' else '/'+s[:-10] if s.endswith('/index.html') else '/'+s
+          data={pathof(p):(p,p.read_text(encoding='utf-8',errors='ignore')) for p in files}
+          print('HTML_FILES',len(files))
+          hubs=['/blog/abonnements-algerie/','/blog/abonnements-tunisie/','/blog/abonnements-egypte/','/blog/abonnements-golfe/','/fr/blog/abonnements-europe-francophone/','/blog/abonnements-maroc/','/en/blog/subscriptions-international/']
+          for h in hubs:
+              m=re.search(r'<html[^>]*lang="([^"]*)"',data.get(h,('', ''))[1])
+              print('HUB',h,m.group(1) if m else None)
+          dist=collections.Counter()
+          for path,(p,t) in data.items():
+              m=re.search(r'<html[^>]*lang="([^"]*)"',t)
+              dist[('fr' if path.startswith('/fr/') else 'en' if path.startswith('/en/') else 'root',m.group(1) if m else 'NONE')]+=1
+          print('LANG_DIST',sorted(dist.items()))
+          blog={k:v for k,v in data.items() if '/blog/' in k and not k.endswith('/blog/')}
+          print('BLOG_ARTICLES',len(blog),collections.Counter('fr' if k.startswith('/fr/') else 'en' if k.startswith('/en/') else 'ar' for k in blog))
+          cats=collections.Counter(); ex={}; ls=collections.Counter()
+          for path,(p,t) in sorted(blog.items()):
+              links=[html.unescape(x) for x in re.findall(r'https://wa\.me/[^"\'\s<>]+',t)]
+              texts=[urllib.parse.parse_qs(urllib.parse.urlparse(u).query).get('text',[''])[0] for u in links]
+              named=[x for x in texts if f'(from {path})' in x]; pre=[x for x in texts if x]
+              ls.update(links=len(links),prefill=len(pre),named=len(named),generic=len([x for x in pre if f'(from {path})' not in x]),noprefill=len(texts)-len(pre))
+              c='no_wa' if not links else 'already_named' if named and len(named)==len(pre) and pre else 'named_some' if named else 'generic_prefill' if pre else 'wa_no_prefill'
+              cats[c]+=1; ex.setdefault(c,[]).append((path,links[:2],texts[:2]))
+          print('BLOG_CATS',dict(cats))
+          print('BLOG_LINKSTATS',dict(ls))
+          for c,v in ex.items(): print('EXAMPLE',c,v[:3])
+          print('PRODUCT_WA',[(k,re.findall(r'https://wa\.me/[^"\'\s<>]+',v[1])[:1]) for k,v in sorted(data.items()) if '/produits/' in k or '/products/' in k][:3])
+          titles=collections.defaultdict(list)
+          for path,(p,t) in data.items():
+              m=re.search(r'<title>(.*?)</title>',t,re.S|re.I)
+              if m: titles[re.sub(r'\s+',' ',html.unescape(m.group(1))).strip()].append(path)
+          dups={k:v for k,v in titles.items() if len(v)>1}
+          print('DUP_TITLE_GROUPS',len(dups))
+          for k,v in dups.items():
+              print('DUP',repr(k),v)
+              for path in v: print(' H1',path,[re.sub(r'<[^>]+>','',x).strip() for x in re.findall(r'<h1[^>]*>(.*?)</h1>',data[path][1],re.S|re.I)])
+          t=data.get('/fr/produits/chatgpt-plus-maroc/',('', ''))[1]
+          print('FR_PRODUCT',bool(t),'120count',t.count('120'),'faq',re.findall(r'href="([^"]*faq[^"]*)"',t))
+          print('FR_HREFS',sorted(set(re.findall(r'href="(/[^"]*)"',t))))
+          for path in ['/prix-abonnements-maroc/','/fr/prix-abonnements-maroc/','/en/prices/']:
+              print('PRIX_HEAD',path,re.findall(r'hreflang="([^"]*)"[^>]*href="([^"]*)"',data.get(path,('', ''))[1]))
+          sm=Path('sitemap.xml').read_text(encoding='utf-8',errors='ignore')
+          print('SITEMAP_LOCS',sm.count('<loc>'),collections.Counter(re.findall(r'<lastmod>([^<]+)</lastmod>',sm)))
+          for u in ['prix-abonnements-maroc/','fr/prix-abonnements-maroc/','en/prices/']:
+              for b in re.findall(r'<url>.*?</url>',sm,re.S):
+                  if f'<loc>https://saiddigital.dpdns.org/{u}</loc>' in b: print('SM_BLOCK',u,b)
+          PY
