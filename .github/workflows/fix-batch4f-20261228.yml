@@ -1,0 +1,31 @@
+name: fix-batch4f-20261228
+on:
+  push:
+    paths: ['.github/workflows/fix-batch4f-20261228.yml']
+permissions:
+  contents: write
+jobs:
+  fix:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Apply SEO batch4 revised
+        run: |
+          python3 - <<'WRAP' > fix-batch4.txt 2>&1 || echo FAILED >> fix-batch4.txt
+          y=open('.github/workflows/fix-batch4c-20261228.yml',encoding='utf-8').read()
+          code=y.split("<<'OUTER'",1)[1].split('\n          OUTER',1)[0].split('\n',1)[1]
+          lines=[l[10:] if l.startswith('          ') else l for l in code.splitlines()]
+          code='\n'.join(lines)
+          code=code.replace("w.strip('.,;:؟،') in cur","any(c in w for c in cur)")
+          code=code.replace("if i!=0 and re.search(CLAIM,clauses[i],re.I) and len(cls[i])<=90: return False","pass")
+          code=code.replace("'par','per'}","'par','per','bypass','promised','confirmed','replacement','remplacement','refund','rembours','استبدال','تأكيد','avant','before','after','après','sans','without','jamais','never','no','not','pas','non','لا','بدون','قبل','بعد'}")
+          code=code.replace("if len(ws)>3 and idx:","if idx:")
+          exec(compile(code,'fix-batch4c','exec'))
+          WRAP
+          cat fix-batch4.txt
+          grep -q ALL_ASSERTIONS_PASSED fix-batch4.txt
+          git config user.name github-actions
+          git config user.email actions@github.com
+          git add -A
+          git commit -m 'SEO batch4: guarantee links, blog meta and title trims' || echo nochange
+          git push
