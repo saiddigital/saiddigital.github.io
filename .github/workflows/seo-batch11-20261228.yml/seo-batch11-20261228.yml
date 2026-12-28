@@ -1,0 +1,251 @@
+name: seo-batch11-20261228
+on:
+  push:
+    paths: ['.github/workflows/seo-batch11-20261228.yml']
+permissions:
+  contents: write
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Audit and edit
+        run: |
+          python3 - <<'PY'
+          import textwrap
+          exec(textwrap.dedent(r'''
+          import re, html, hashlib, itertools
+          from pathlib import Path
+          R=[]
+          added=[]
+          changed=set()
+          files={}
+          for p in Path('.').rglob('*.html'):
+              if '.github' in p.parts: continue
+              files[str(p)]=p.read_text(encoding='utf-8',errors='ignore')
+          orig=dict(files)
+          home_hash=hashlib.sha256(orig['index.html'].encode()).hexdigest()
+          sm=Path('sitemap.xml').read_text(encoding='utf-8')
+          locs=re.findall(r'<loc>([^<]+)</loc>',sm)
+          assert len(locs)==700, len(locs)
+          locset=set(locs)
+          def url_of(path):
+              d=str(Path(path).parent)
+              return '/' if d=='.' else '/'+d+'/'
+          def lang_of(path):
+              return 'fr' if path.startswith('fr/') else 'en' if path.startswith('en/') else 'ar'
+          def body(s):
+              s=re.sub(r'<header\b.*?</header>',' ',s,flags=re.S|re.I)
+              s=re.sub(r'<footer\b.*?</footer>',' ',s,flags=re.S|re.I)
+              s=re.sub(r'<nav\b.*?</nav>',' ',s,flags=re.S|re.I)
+              return s
+          def visible(s):
+              s=re.sub(r'<head\b.*?</head>',' ',s,flags=re.S|re.I)
+              s=re.sub(r'<(script|style)\b.*?</\1>',' ',s,flags=re.S|re.I)
+              s=re.sub(r'<[^>]+>',' ',s)
+              return re.sub(r'\s+',' ',html.unescape(s)).strip()
+          def words(s): return len(visible(s).split())
+          def meta_of(s):
+              m=re.search(r'<meta[^>]+name=["\']description["\'][^>]+content=["\'](.*?)["\']',s,re.S|re.I) or re.search(r'<meta[^>]+content=["\'](.*?)["\'][^>]+name=["\']description["\']',s,re.S|re.I)
+              return html.unescape(m.group(1)).strip() if m else ''
+          def title_of(s):
+              m=re.search(r'<title>(.*?)</title>',s,re.S|re.I)
+              return html.unescape(m.group(1)).strip() if m else ''
+          price_re=re.compile(r'\d+(?:[.,]\d+)?\s*(?:MAD|USD|EUR|GBP|درهم)|(?:MAD|USD|EUR|GBP)\s*\d+(?:[.,]\d+)?')
+          def prices(s): return sorted(price_re.findall(visible(s)))
+          targets={
+           'apple-music':{'ar':'produits/apple-music-maroc/index.html','fr':'fr/produits/apple-music-maroc/index.html','en':'en/products/apple-music/index.html'},
+           'openart':{'ar':'produits/openart-ai-maroc/index.html','fr':'fr/produits/openart-ai-maroc/index.html','en':'en/products/openart-ai/index.html'},
+           'claude':{'ar':'produits/claude-pro-maroc/index.html','fr':'fr/produits/claude-pro-maroc/index.html','en':'en/products/claude-pro/index.html'}}
+          trust={
+           'ar':{'guarantee':'/garantie/','payment':'/comment-payer/','faq':'/faq/','contact':'/contact/'},
+           'fr':{'guarantee':'/fr/garantie/','payment':'/fr/comment-payer/','faq':'/fr/faq/','contact':'/fr/contact/'},
+           'en':{'guarantee':'/en/guarantee/','payment':'/en/how-to-pay/','faq':'/en/faq/','contact':'/en/contact/'}}
+          labels={
+           'ar':{'guarantee':'صفحة الضمان','payment':'طريقة الدفع','faq':'الأسئلة الشائعة','contact':'صفحة التواصل'},
+           'fr':{'guarantee':'la page garantie','payment':'les moyens de paiement','faq':'les questions fréquentes','contact':'la page contact'},
+           'en':{'guarantee':'the guarantee page','payment':'how to pay','faq':'the FAQ','contact':'the contact page'}}
+          for lg,d in trust.items():
+              for k,u in d.items():
+                  R.append(f'TRUSTURL {lg} {k} {u} exists={Path(u.strip(chr(47))+"/index.html").exists()} insitemap={"https://saiddigital.dpdns.org"+u in locset}')
+          def inbound(path,src):
+              u=url_of(path); lg=lang_of(path); donors=[]; total=0
+              for p,s in src.items():
+                  if p==path or p=='index.html' or lang_of(p)!=lg: continue
+                  n=len(re.findall(r'href=["\'](?:https://saiddigital\.dpdns\.org)?'+re.escape(u)+r'["\']',body(s)))
+                  if n: donors.append((p,n)); total+=n
+              return total,sorted(donors)
+          def audit(tag):
+              out={}
+              for prod,langs in targets.items():
+                  for lg,path in langs.items():
+                      if path not in files:
+                          R.append(f'AUDIT {tag} {prod} {lg} MISSING {path}'); continue
+                      s=files[path]; b=body(s); m=meta_of(s); t=title_of(s)
+                      dangling=(not m) or m.endswith(('...','…',',',':',';','-','–')) or (m and m[-1] not in '.!?؟')
+                      tr={k:(u in b) for k,u in trust[lg].items()}
+                      ib,don=inbound(path,files) if prod!='claude' else (0,[])
+                      own=[]
+                      if prod in ('apple-music','openart'):
+                          name='Apple Music' if prod=='apple-music' else 'OpenArt'
+                          for sent in re.split(r'[.!؟\n]',visible(s)):
+                              if name.lower() in sent.lower() and price_re.search(sent) and 'chatgpt' not in sent.lower() and 'canva' not in sent.lower(): own.append(sent.strip()[:160])
+                      out[(prod,lg)]={'words':words(s),'meta':m,'title':t,'inbound':ib,'donors':don,'trust':tr}
+                      R.append(f'AUDIT {tag} {prod} {lg} path={path} url={url_of(path)} titlelen={len(t)} title={t!r} metalen={len(m)} dangling={dangling} meta={m!r} whatsapp={"wa.me" in s or "whatsapp" in s.lower()} trustbody={tr} words={words(s)} inbound={ib} donors={don} ownprice_sentences={len(own)} {own}')
+              return out
+          before=audit('BEFORE')
+          def insert(path,snippet):
+              assert not re.search(r'\d',re.sub(r'href="[^"]*"','',snippet)), snippet
+              added.append(snippet)
+              s=files[path]
+              if '<footer' in s: s=s.replace('<footer',snippet+'\n<footer',1)
+              elif '</body>' in s: s=s.replace('</body>',snippet+'\n</body>',1)
+              else: s+=snippet
+              files[path]=s; changed.add(path)
+          metabase={
+           ('apple-music','ar'):'اشتراك Apple Music في المغرب عند Said Digital: موسيقى بلا إعلانات مع تحميل للاستماع دون اتصال، ونوع الحساب والمدة مؤكدان في واتساب قبل الدفع',
+           ('apple-music','fr'):'Abonnement Apple Music au Maroc chez Said Digital : musique sans publicité, écoute hors ligne et type de compte confirmé sur WhatsApp avant le paiement',
+           ('apple-music','en'):'Apple Music subscription from Said Digital: ad-free music, offline listening and lyrics, with account type and duration confirmed on WhatsApp before payment',
+           ('openart','ar'):'اشتراك OpenArt AI في المغرب عند Said Digital: صور وفيديو بالذكاء الاصطناعي ونماذج متعددة في مكان واحد، مع تأكيد الخطة والمدة في واتساب قبل الدفع',
+           ('openart','fr'):'Abonnement OpenArt AI au Maroc chez Said Digital : image et vidéo par intelligence artificielle, modèles variés et plan confirmé sur WhatsApp avant paiement',
+           ('openart','en'):'OpenArt AI subscription from Said Digital: AI image and video creation with several models in one place, plan and duration confirmed on WhatsApp before you pay'}
+          suffix={'ar':[' مع دعم واضح قبل الشراء',' ونصيحة صادقة قبل الاختيار',' دون التزام قبل التأكيد'],'fr':[" avec un conseil clair avant l'achat",' sans engagement avant confirmation',' avec un support réactif'],'en':[' with clear advice before you buy',' with no obligation before confirmation',' and friendly support']}
+          def fit_meta(prod,lg):
+              base=metabase[(prod,lg)]; cands=[base+'.']
+              for n in (1,2):
+                  for combo in itertools.permutations(suffix[lg],n): cands.append(base+''.join(combo)+'.')
+              ok=[c for c in cands if 140<=len(c)<=160]
+              assert ok,(prod,lg,[len(c) for c in cands])
+              return min(ok,key=lambda c:abs(len(c)-150))
+          for prod in ('apple-music','openart'):
+              for lg,path in targets[prod].items():
+                  if path not in files: continue
+                  m=before[(prod,lg)]['meta']
+                  dangling=(not m) or m.endswith(('...','…',',',':',';','-','–')) or (m and m[-1] not in '.!?؟')
+                  if len(m)<120 or dangling:
+                      new=fit_meta(prod,lg); assert not re.search(r'\d',new)
+                      cnt=[0]
+                      def repl(mm):
+                          tag=mm.group(0)
+                          if not re.search(r'(name|property)=["\'](description|og:description|twitter:description)["\']',tag): return tag
+                          cm=re.search(r'content=(["\'])(.*?)\1',tag,re.S)
+                          if not cm or html.unescape(cm.group(2)).strip()!=m: return tag
+                          cnt[0]+=1
+                          return tag[:cm.start(2)]+html.escape(new,quote=True)+tag[cm.end(2):]
+                      files[path]=re.sub(r'<meta\b[^>]*>',repl,files[path])
+                      changed.add(path); added.append(new)
+                      R.append(f'METAFIX {prod} {lg} before={len(m)} after={len(new)} tags_synced={cnt[0]} new={new!r}')
+                  else:
+                      R.append(f'METAOK {prod} {lg} len={len(m)} dangling={dangling}')
+                  missing=[k for k,v in before[(prod,lg)]['trust'].items() if not v and Path(trust[lg][k].strip('/')+'/index.html').exists()]
+                  if missing:
+                      links='، '.join(f'<a href="{trust[lg][k]}">{labels[lg][k]}</a>' for k in missing) if lg=='ar' else ', '.join(f'<a href="{trust[lg][k]}">{labels[lg][k]}</a>' for k in missing)
+                      intro={'ar':'قبل ما تقرر، تقدر تراجع ','fr':'Avant de décider, consultez ','en':'Before you decide, see '}[lg]
+                      insert(path,f'<p data-guide="trust-links">{intro}{links}.</p>')
+                      R.append(f'TRUSTFIX {prod} {lg} added={missing}')
+          expand={
+           'apple-music':{
+            'ar':'<section data-guide="apple-music-buyer"><h2>قبل ما تختار Apple Music: الحساب والمشاركة ونهاية المدة</h2><p>إلا تفعّل الاشتراك على حساب Apple ديالك، المكتبة وقوائم التشغيل والأغاني اللي كتحفظ كيبقاو مرتبطين بحسابك وكتكمل من نفس البلاصة. أما الحساب الجاهز فكيبدا بمكتبة خاوية، وأي قوائم كتبنيها فيه ما كتنتقلش تلقائيا لحسابك الشخصي من بعد. داكشي علاش خاصك تسول على نوع الحساب قبل ما تخلص، وما تشاركش كلمة السر ديال حسابك مع حتى واحد.</p><p>الاشتراك الفردي مناسب إلا كنتي غير بوحدك، أما المشاركة العائلية فكل شخص كيستعمل حسابو الخاص ومكتبتو بوحدو، وهادشي مختلف على تقاسم نفس تسجيل الدخول مع ناس آخرين. ملي كتسالي المدة وما كتجددش، كيتوقف الوصول لمزايا الاشتراك بحال الاستماع بلا إعلانات والتحميلات المرتبطة به، بينما حسابك ومكتبتك الشخصية كيبقاو عندك. أكد نوع الحساب والمدة وطريقة التفعيل في واتساب قبل الدفع باش تختار الصيغة اللي مناسبة لاستعمالك.</p></section>',
+            'fr':'<section data-guide="apple-music-buyer"><h2>Avant de choisir Apple Music : compte, partage et fin de période</h2><p>Si l abonnement est activé sur votre propre compte Apple, votre bibliothèque, vos playlists et vos titres enregistrés restent liés à ce compte. Un compte prêt à l emploi démarre avec une bibliothèque vide, et les playlists créées dessus ne rejoignent pas automatiquement votre compte personnel ensuite. Demandez donc le type de compte avant de payer, et ne partagez jamais le mot de passe de votre compte.</p><p>Un abonnement individuel convient à une seule personne, tandis que le partage familial laisse à chacun son propre compte et sa propre bibliothèque, ce qui diffère du partage du même identifiant. Quand la période se termine sans renouvellement, les avantages de l abonnement cessent, mais votre compte et votre bibliothèque personnelle restent à vous. Confirmez le type de compte, la durée et le mode d activation sur WhatsApp avant de payer.</p></section>',
+            'en':'<section data-guide="apple-music-buyer"><h2>Before you choose Apple Music: account, sharing and the end of the period</h2><p>If the subscription is activated on your own Apple account, your library, playlists and saved songs stay tied to that account. A ready-made account starts with an empty library, and playlists built there do not move to your personal account automatically afterwards. Ask which account type you are getting before you pay, and never share your own account password.</p><p>An individual subscription suits one listener, while family sharing gives each person their own account and library, which is different from sharing the same login. When the period ends without renewal, subscription benefits such as ad-free listening and related downloads stop, while your account and personal library remain yours. Confirm the account type, duration and activation method on WhatsApp before paying.</p></section>'},
+           'openart':{
+            'ar':'<section data-guide="openart-buyer"><h2>قبل ما تختار OpenArt: الرصيد والحقوق وحسابك</h2><p>في OpenArt الرصيد كيتنقص مع كل عملية توليد، وداكشي علاش اختيار الخطة خاصو يتبع طريقة استعمالك: التجريب الخفيف ماشي بحال الإنتاج اليومي للصور والفيديو أو خدمة الزبناء. إلا كنتي كتولد بزاف أو كتجرب نماذج كثيرة، سول على حدود الخطة قبل ما تخلص باش ما يوقفش الشغل في وسط مشروع.</p><p>حقوق الاستعمال التجاري ما كتكونش داخلة في كل خطة بنفس الشكل، فقبل ما تستعمل النتائج في إعلان أو منتج أو خدمة مدفوعة، تأكد من شروط الخطة اللي غادي تاخد. إلا خدمتي بحسابك الخاص، المشاريع والشخصيات والملفات اللي كتبني كيبقاو مرتبطين بحسابك وكتكمل عليهم من بعد. أكد الخطة والمدة ونوع الحساب في واتساب قبل الدفع، ووضح واش الاستعمال شخصي ولا تجاري باش تاخد النصيحة المناسبة.</p></section>',
+            'fr':'<section data-guide="openart-buyer"><h2>Avant de choisir OpenArt : crédits, droits et votre compte</h2><p>Sur OpenArt, les crédits sont consommés à chaque génération, donc le bon plan dépend de votre usage réel : des essais occasionnels ne demandent pas la même chose qu une production quotidienne d images et de vidéos. Si vous générez beaucoup ou testez plusieurs modèles, demandez les limites du plan avant de payer pour éviter une interruption au milieu d un projet.</p><p>Les droits d utilisation commerciale ne sont pas inclus de la même façon dans chaque plan : avant d utiliser un résultat dans une publicité, un produit ou un service payant, vérifiez les conditions du plan choisi. Avec votre propre compte, vos projets, personnages et fichiers restent liés à votre compte et vous pouvez continuer dessus. Confirmez le plan, la durée et le type de compte sur WhatsApp avant de payer, en précisant si l usage est personnel ou commercial.</p></section>',
+            'en':'<section data-guide="openart-buyer"><h2>Before you choose OpenArt: credits, rights and your account</h2><p>On OpenArt, credits are consumed with each generation, so the right plan depends on how you actually work: light experimenting is very different from daily image and video production. If you generate a lot or test several models, ask about the plan limits before you pay so work does not stop in the middle of a project.</p><p>Commercial-use rights are not included in the same way in every plan, so before using outputs in an advert, a product or a paid service, check the terms of the plan you are taking. With your own account, your projects, characters and files stay tied to your account and you can keep building on them. Confirm the plan, duration and account type on WhatsApp before paying, and say whether the use is personal or commercial.</p></section>'}}
+          for prod in ('apple-music','openart'):
+              avail=[(before[(prod,lg)]['words'],lg) for lg in targets[prod] if (prod,lg) in before]
+              w,lg=min(avail); path=targets[prod][lg]
+              if 'data-guide="'+prod+'-buyer"' in files[path]:
+                  R.append(f'EXPAND {prod} thinnest={lg} words_before={w} skipped=already-present')
+              else:
+                  insert(path,expand[prod][lg])
+                  R.append(f'EXPAND {prod} thinnest={lg} words_before={w} words_after={words(files[path])} path={path}')
+          claude={
+           'ar':[('account','<section data-guide="claude-account-type"><h2>لماذا يهم نوع الحساب في Claude Pro</h2><p>إلا تفعّل الاشتراك على حسابك الخاص، المحادثات والمشاريع والملفات اللي كتخدم عليها كيبقاو عندك وكتكمل من نفس البلاصة ملي تجدد. أما الحساب الجاهز فكيبدا خاوي، بلا محادثاتك ولا مشاريعك القديمة، وأي خدمة بنيتيها فيه ما كتنتقلش تلقائيا لحسابك من بعد. وفي جميع الحالات ما تشاركش كلمة السر ديال حسابك الشخصي مع حتى واحد، وسول على نوع الحساب وطريقة التفعيل قبل ما تخلص.</p></section>'),('free','<section data-guide="claude-free-paid"><h2>النسخة المجانية أو المدفوعة: شنو يناسبك</h2><p>النسخة المجانية كافية إلا كنتي كتجرب أو كتستعمل Claude غير مرة مرة في أسئلة قصيرة وكتابة خفيفة. الاشتراك المدفوع كيولي مفيد ملي كتخدم به كل نهار، أو كتحتاج حدود استعمال أوسع ومحادثات أطول وخدمة مستقرة في أوقات الضغط. إلا ما كنتيش متأكد، بدا بالمجاني، وإلا وليتي كتوصل للحدود وكتعطل خدمتك، ديك الساعة فكر في المدفوع.</p></section>')],
+           'fr':[('account','<section data-guide="claude-account-type"><h2>Pourquoi le type de compte compte pour Claude Pro</h2><p>Si l abonnement est activé sur votre propre compte, vos conversations, projets et fichiers restent chez vous et vous reprenez au même endroit lors d un renouvellement. Un compte prêt à l emploi démarre vide, sans vos anciennes conversations ni vos projets, et le travail construit dessus ne rejoint pas automatiquement votre compte ensuite. Dans tous les cas, ne partagez jamais le mot de passe de votre compte personnel, et demandez le type de compte et le mode d activation avant de payer.</p></section>'),('free','<section data-guide="claude-free-paid"><h2>Gratuit ou payant : ce qui vous convient</h2><p>La version gratuite suffit pour découvrir Claude ou pour un usage occasionnel, avec des questions courtes et de la rédaction légère. L abonnement payant devient utile quand vous travaillez avec Claude chaque jour, ou quand il vous faut des limites plus larges, des conversations plus longues et un accès plus stable aux heures chargées. En cas de doute, commencez par le gratuit, puis passez au payant si les limites commencent à gêner votre travail.</p></section>')],
+           'en':[('account','<section data-guide="claude-account-type"><h2>Why the account type matters for Claude Pro</h2><p>If the subscription is activated on your own account, your chats, projects and files stay with you and you pick up in the same place when you renew. A ready-made account starts empty, without your earlier chats or projects, and work built there does not move to your own account automatically afterwards. Either way, never share your personal account password, and ask about the account type and activation method before you pay.</p></section>'),('free','<section data-guide="claude-free-paid"><h2>Free or paid: which one suits you</h2><p>The free version is enough for trying Claude out or using it now and then for short questions and light writing. The paid subscription helps when you work with Claude every day, or when you need wider usage limits, longer conversations and steadier access at busy times. If you are unsure, start free, then consider paying once the limits start getting in the way of your work.</p></section>')]}
+          head_pat={'account':re.compile(r'pourquoi le type de compte|why the account type matters|why account type matters|لماذا يهم نوع الحساب|علاش نوع الحساب|أهمية نوع الحساب',re.I),'free':re.compile(r'gratuit ou payant|free or paid|free vs paid|free versus paid|المجانية أو المدفوعة|المجاني أو المدفوع|المجاني ولا المدفوع',re.I)}
+          for lg,path in targets['claude'].items():
+              if path not in files:
+                  R.append(f'CLAUDE {lg} MISSING'); continue
+              heads=' '.join(visible(h) for h in re.findall(r'<h[23]\b.*?</h[23]>',files[path],flags=re.S|re.I))
+              for key,snippet in claude[lg]:
+                  marker=re.search(r'data-guide="([^"]+)"',snippet).group(1)
+                  if head_pat[key].search(heads) or marker in files[path]:
+                      R.append(f'CLAUDE {lg} {key} already-present')
+                  else:
+                      insert(path,snippet); R.append(f'CLAUDE {lg} {key} added words_now={words(files[path])}')
+          topical={'apple-music':['spotify','deezer','tidal','musique','music','موسيقى','streaming','youtube music'],'openart':['midjourney','leonardo','image','vidéo','video','design','créateur','creator','ذكاء','صور','تصميم','canva','figma','runway','kling','pika','illustration','photo']}
+          extra={'apple-music':['abonnement','subscription','اشتراك','prix','price','أسعار','étudiant','etudiant','student','طالب','freelance','hub'],'openart':['abonnement','subscription','اشتراك','prix','price','أسعار','étudiant','etudiant','student','طالب','freelance','outils','tools','أدوات','intelligence artificielle']}
+          anchor={('apple-music','ar'):'اشتراك Apple Music في المغرب',('apple-music','fr'):'l abonnement Apple Music au Maroc',('apple-music','en'):'the Apple Music subscription',('openart','ar'):'اشتراك OpenArt AI في المغرب',('openart','fr'):'l abonnement OpenArt AI au Maroc',('openart','en'):'the OpenArt AI subscription'}
+          def donor_sentence(prod,lg,u):
+              a=f'<a href="{u}">{anchor[(prod,lg)]}</a>'
+              if prod=='apple-music':
+                  return {'ar':f'<p data-guide="related-apple-music">إلا كنتي كتقارن خيارات الموسيقى والاستماع، شوف حتى {a} عند Said Digital وقارن نوع الحساب قبل ما تقرر.</p>','fr':f'<p data-guide="related-apple-music">Si vous comparez les options de musique en streaming, voyez aussi {a} chez Said Digital et comparez le type de compte avant de décider.</p>','en':f'<p data-guide="related-apple-music">If you are comparing music streaming options, see also {a} from Said Digital and compare the account type before you decide.</p>'}[lg]
+              return {'ar':f'<p data-guide="related-openart">إلا كنتي كتخدم على الصور أو الفيديو بالذكاء الاصطناعي، شوف حتى {a} عند Said Digital وقارن الخطة مع طريقة استعمالك.</p>','fr':f'<p data-guide="related-openart">Si vous travaillez sur l image ou la vidéo par intelligence artificielle, voyez aussi {a} chez Said Digital et comparez le plan avec votre usage.</p>','en':f'<p data-guide="related-openart">If you work on AI image or video creation, see also {a} from Said Digital and compare the plan with how you actually work.</p>'}[lg]
+          used_donors=set()
+          for prod in ('apple-music','openart'):
+              for lg,path in targets[prod].items():
+                  if path not in files: continue
+                  cur,don=inbound(path,files); u=url_of(path)
+                  R.append(f'INBOUND {prod} {lg} before={cur} donors={don}')
+                  if cur>=3: continue
+                  cands=[]
+                  for p,s in files.items():
+                      if p in ('index.html',path) or lang_of(p)!=lg: continue
+                      if 'https://saiddigital.dpdns.org'+url_of(p) not in locset: continue
+                      if re.search(r'noindex',s,re.I): continue
+                      if any(x in p for x in ('contact','garantie','guarantee','comment-payer','how-to-pay','/faq/')): continue
+                      if re.search(r'href=["\']'+re.escape(u)+r'["\']',body(s)): continue
+                      txt=visible(s).lower(); pl=p.lower()
+                      top=sum((6 if k in pl else 0)+min(txt.count(k),4) for k in topical[prod])
+                      if top<4: continue
+                      score=top+sum((3 if k in pl else 0)+min(txt.count(k),2) for k in extra[prod])
+                      if '/blog/' in '/'+p or p.startswith('blog/'): score+=4
+                      if 'produits/' in p or 'products/' in p: score+=3
+                      if p in used_donors: score-=8
+                      cands.append((-score,p))
+                  cands.sort()
+                  R.append(f'DONORCANDS {prod} {lg} top={[(p,-sc) for sc,p in cands[:8]]}')
+                  for negscore,p in cands:
+                      if cur>=3: break
+                      insert(p,donor_sentence(prod,lg,u)); used_donors.add(p); cur+=1
+                      R.append(f'DONORADD {prod} {lg} donor={p} score={-negscore} inbound_now={cur}')
+                  if cur<3: R.append(f'INBOUND-SHORT {prod} {lg} reached={cur} natural_candidates={len(cands)}')
+          after=audit('AFTER')
+          for path in sorted(changed):
+              assert prices(orig[path])==prices(files[path]),(path,prices(orig[path]),prices(files[path]))
+          R.append(f'PRICETOKENS edited={len(changed)} unchanged=True detail='+str({p:prices(files[p]) for p in sorted(changed)}))
+          assert hashlib.sha256(files['index.html'].encode()).hexdigest()==home_hash
+          R.append('HOMEPAGE untouched=True')
+          assert all(not re.search(r'\d',re.sub(r'href="[^"]*"','',a)) for a in added)
+          R.append(f'ADDED snippets={len(added)} digit_free=True')
+          R.append('CHANGED '+str(sorted(changed)))
+          upd=0
+          for path in sorted(changed):
+              u='https://saiddigital.dpdns.org'+url_of(path)
+              if u not in locset:
+                  R.append(f'SITEMAP edited-not-in-sitemap {path} {u}'); continue
+              pat=re.compile(r'(<loc>'+re.escape(u)+r'</loc>\s*<lastmod>)[^<]+(</lastmod>)')
+              sm,n=pat.subn(r'\g<1>2026-12-28\g<2>',sm)
+              if n==0:
+                  pat2=re.compile(r'(<loc>'+re.escape(u)+r'</loc>)')
+                  sm,n=pat2.subn(r'\g<1><lastmod>2026-12-28</lastmod>',sm)
+              upd+=n; R.append(f'SITEMAP lastmod {u} updated={n}')
+          locs2=re.findall(r'<loc>([^<]+)</loc>',sm)
+          assert len(locs2)==700 and set(locs2)==locset
+          R.append(f'SITEMAP count_before={len(locs)} count_after={len(locs2)} identical_set={set(locs2)==locset} lastmod_updated={upd}')
+          for path in changed: Path(path).write_text(files[path],encoding='utf-8')
+          Path('sitemap.xml').write_text(sm,encoding='utf-8')
+          Path('seo-batch11-report-20261228.txt').write_text('\n'.join(R)+'\n',encoding='utf-8')
+          print('\n'.join(R))
+          '''))
+          PY
+      - name: Commit
+        run: |
+          git config user.name saiddigital
+          git config user.email saiddigital@users.noreply.github.com
+          git add -A
+          git diff --cached --stat
+          git commit -m "SEO batch 11 Apple Music OpenArt Claude guidance 2026-12-28" || echo nothing
+          git push
