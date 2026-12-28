@@ -1,0 +1,297 @@
+name: seo-tech-20261228-0902
+on:
+  push:
+    paths: ['.github/workflows/seo-tech-20261228-0902.yml']
+permissions:
+  contents: write
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Audit and fix
+        run: |
+          python3 <<'PY'
+          import re,os,html,urllib.parse,difflib
+          from collections import Counter,defaultdict
+          BASE='https://saiddigital.dpdns.org'
+          sm=open('sitemap.xml',encoding='utf-8',errors='ignore').read()
+          blocks=re.findall(r'<url>(.*?)</url>',sm,re.S)
+          urls=[];alts={}
+          for b in blocks:
+           m=re.search(r'<loc>\s*([^<]+?)\s*</loc>',b)
+           if not m: continue
+           u=html.unescape(m.group(1).strip());urls.append(u)
+           alts[u]=[(a,html.unescape(c)) for a,c in re.findall(r'hreflang="([^"]+)"[^>]*href="([^"]+)"',b)]+[(a,html.unescape(c)) for c,a in re.findall(r'href="([^"]+)"[^>]*hreflang="([^"]+)"',b)]
+          assert len(urls)==700,('sitemap count',len(urls))
+          def pathof(u):
+           p=urllib.parse.urlparse(u).path or '/'
+           return urllib.parse.unquote(p)
+          def fileof(p):
+           p=urllib.parse.unquote(p.split('#')[0].split('?')[0])
+           c=[]
+           if p in ('','/'): c=['index.html']
+           elif p.endswith('/'): c=[p.strip('/')+'/index.html',p.strip('/')]
+           else: c=[p.strip('/'),p.strip('/')+'/index.html',p.strip('/')+'.html']
+           for x in c:
+            if os.path.isfile(x): return x
+           return None
+          def exists(p): return fileof(p) is not None
+          pages={};contents={}
+          for u in urls:
+           f=fileof(pathof(u));pages[u]=f
+           contents[u]=open(f,encoding='utf-8',errors='ignore').read() if f else ''
+          missing_files=[u for u in urls if not pages[u]]
+          def txt(s): return re.sub(r'\s+',' ',html.unescape(re.sub(r'<[^>]+>',' ',s or ''))).strip()
+          def attr(tag,name):
+           m=re.search(name+r'\s*=\s*"([^"]*)"',tag,re.I) or re.search(name+r"\s*=\s*'([^']*)'",tag,re.I)
+           return html.unescape(m.group(1)) if m else None
+          titles={};h1s={};canon={};og={};pagehl={};imgs={};links={}
+          for u in urls:
+           c=contents[u]
+           m=re.search(r'<title[^>]*>(.*?)</title>',c,re.S|re.I);titles[u]=txt(m.group(1)) if m else ''
+           h1s[u]=re.findall(r'<h1\b[^>]*>(.*?)</h1>',c,re.S|re.I)
+           canon[u]=None;og[u]=None;pagehl[u]=[]
+           for tag in re.findall(r'<link\b[^>]*>',c,re.I):
+            rel=(attr(tag,'rel') or '').lower()
+            if 'canonical' in rel: canon[u]=attr(tag,'href')
+            if 'alternate' in rel and attr(tag,'hreflang'): pagehl[u].append((attr(tag,'hreflang'),attr(tag,'href')))
+           for tag in re.findall(r'<meta\b[^>]*>',c,re.I):
+            if (attr(tag,'property') or attr(tag,'name') or '').lower()=='og:image': og[u]=attr(tag,'content')
+           imgs[u]=re.findall(r'<img\b[^>]*>',c,re.I)
+           links[u]=[]
+           for tag in re.findall(r'<a\b[^>]*>',c,re.I):
+            h=attr(tag,'href')
+            if h is not None: links[u].append(h)
+          tc=Counter(t.casefold() for t in titles.values() if t)
+          dup={t:n for t,n in tc.items() if n>1}
+          dup_pages=sum(dup.values())
+          empty_title=[u for u in urls if not titles[u]]
+          no_h1=[u for u in urls if len(h1s[u])==0];multi_h1=[u for u in urls if len(h1s[u])>1]
+          empty_h1=[u for u in urls if h1s[u] and any(not txt(x) for x in h1s[u])]
+          canon_missing=[u for u in urls if not canon[u]]
+          canon_mismatch=[u for u in urls if canon[u] and canon[u].strip()!=u]
+          hl_declared=[u for u in urls if alts.get(u)]
+          hl_missing=[u for u in hl_declared if not pagehl[u]]
+          urlset=set(urls);nonrec=[];nonrec_pages=set()
+          for u in hl_declared:
+           for lang,href in alts[u]:
+            if href in urlset and href!=u and u not in [x[1] for x in alts.get(href,[])]:
+             nonrec.append((u,lang,href));nonrec_pages.add(u)
+          og_missing=[u for u in urls if not og[u]]
+          og_common=Counter(v for v in og.values() if v).most_common(1)
+          og_default=og_common[0][0] if og_common else None
+          def img_noalt(tag):
+           a=attr(tag,'alt');return a is None or not a.strip()
+          noalt=[(u,t) for u in urls for t in imgs[u] if img_noalt(t)]
+          noalt_pages=sorted(set(u for u,t in noalt))
+          def internal_path(u,h):
+           h=h.strip()
+           if not h or h.startswith(('#','mailto:','tel:','javascript:','data:','sms:')): return None
+           j=urllib.parse.urljoin(u,h);pr=urllib.parse.urlparse(j)
+           if pr.netloc and pr.netloc not in ('saiddigital.dpdns.org','www.saiddigital.dpdns.org'): return None
+           if pr.scheme not in ('http','https',''): return None
+           return urllib.parse.unquote(pr.path or '/')
+          broken=[]
+          for u in urls:
+           for h in links[u]:
+            p=internal_path(u,h)
+            if p is not None and not exists(p): broken.append((u,h,p))
+          broken_targets=Counter(p for u,h,p in broken);broken_pages=sorted(set(u for u,h,p in broken))
+          targets={'ar':'/produits/perplexity-pro-maroc/','fr':'/fr/produits/perplexity-pro-maroc/','en':'/en/products/perplexity-pro/'}
+          def inbound(contents_map):
+           out={}
+           for lang,tp in targets.items():
+            src=[];n=0
+            for u in urls:
+             if pathof(u)==tp: continue
+             c=0
+             for tag in re.findall(r'<a\b[^>]*>',contents_map[u],re.I):
+              h=attr(tag,'href')
+              if h and internal_path(u,h)==tp: c+=1
+             if c: src.append(pathof(u));n+=c
+            out[lang]=(len(src),n,src)
+           return out
+          in_before=inbound(contents)
+          edited={};fixcounts=Counter();fix_examples=[]
+          sitemap_paths=[pathof(u) for u in urls]
+          by_slug=defaultdict(list)
+          for p in sitemap_paths: by_slug[p.rstrip('/').rsplit('/',1)[-1]].append(p)
+          def correct_target(p):
+           variants=[]
+           if not p.endswith('/'): variants.append(p+'/')
+           if p.endswith('/') and len(p)>1: variants.append(p.rstrip('/'))
+           variants += [p.replace('/blog/','/',1),('/blog'+p if not p.startswith('/blog/') else p)]
+           for v in variants:
+            if exists(v): return v
+           slug=p.rstrip('/').rsplit('/',1)[-1]
+           cands=by_slug.get(slug,[])
+           if len(cands)==1: return cands[0]
+           langp='/fr/' if p.startswith('/fr/') else ('/en/' if p.startswith('/en/') else '/')
+           pool=[x for x in sitemap_paths if (x.startswith(langp) if langp!='/' else not x.startswith(('/fr/','/en/')))]
+           close=difflib.get_close_matches(p,pool,n=2,cutoff=0.88)
+           if len(close)==1: return close[0]
+           return None
+          def alt_text(u,tag):
+           src=attr(tag,'src') or ''
+           name=urllib.parse.unquote(src.split('?')[0].rstrip('/').rsplit('/',1)[-1])
+           name=re.sub(r'\.[a-z0-9]+$','',name,flags=re.I)
+           words=[w for w in re.split(r'[-_\s]+',name) if w and not re.fullmatch(r'[0-9a-f]{8,}|\d+',w,re.I)]
+           generic={'image','img','photo','picture','icon','logo','banner','untitled','file','media','thumbnail','thumb','default','placeholder'}
+           words=[w for w in words if w.lower() not in generic]
+           if len(words)>=2: return ' '.join(words).capitalize()
+           core=titles[u].split('|')[0].strip()
+           return core if core else 'Said Digital'
+          for u in urls:
+           if pathof(u)=='/': continue
+           c=contents[u];orig=c
+           if not titles[u] and h1s[u] and txt(h1s[u][0]):
+            t=html.escape(txt(h1s[u][0]))
+            if re.search(r'<title[^>]*>.*?</title>',c,re.S|re.I): c=re.sub(r'<title[^>]*>.*?</title>','<title>'+t+'</title>',c,count=1,flags=re.S|re.I)
+            else: c=re.sub(r'(<head[^>]*>)',r'\1<title>'+t+'</title>',c,count=1,flags=re.I)
+            fixcounts['empty_title_filled']+=1
+           if not canon[u] or canon[u].strip()!=u:
+            if re.search(r'<link\b[^>]*rel=["\'][^"\']*canonical[^>]*>',c,re.I):
+             def rep_canon(m):
+              tag=m.group(0)
+              if re.search(r'href\s*=',tag,re.I): return re.sub(r'href\s*=\s*"[^"]*"','href="'+u+'"',re.sub(r"href\s*=\s*'[^']*'",'href="'+u+'"',tag,count=1),count=1)
+              return tag[:-1]+' href="'+u+'">'
+             c=re.sub(r'<link\b[^>]*rel=["\'][^"\']*canonical[^>]*>',rep_canon,c,count=1,flags=re.I)
+            else:
+             c=re.sub(r'(</head>)','<link rel="canonical" href="'+u+'">\\n\\1',c,count=1,flags=re.I) if '</head>' in c.lower() else c
+            if c!=orig: fixcounts['canonical_fixed']+=1
+           if not og[u] and og_default:
+            c2=re.sub(r'(</head>)','<meta property="og:image" content="'+html.escape(og_default,quote=True)+'">\\n\\1',c,count=1,flags=re.I)
+            if c2!=c: fixcounts['og_image_added']+=1;c=c2
+           def rep_img(m):
+            tag=m.group(0)
+            if not img_noalt(tag): return tag
+            a=html.escape(alt_text(u,tag),quote=True);fixcounts['alt_added']+=1
+            if re.search(r'alt\s*=',tag,re.I): return re.sub(r'alt\s*=\s*"[^"]*"','alt="'+a+'"',re.sub(r"alt\s*=\s*'[^']*'",'alt="'+a+'"',tag,count=1),count=1)
+            return tag[:-2]+' alt="'+a+'"/>' if tag.endswith('/>') else tag[:-1]+' alt="'+a+'">'
+           c=re.sub(r'<img\b[^>]*>',rep_img,c,flags=re.I)
+           def rep_link(m):
+            whole,tag,inner=m.group(0),m.group(1),m.group(2)
+            h=attr(tag,'href')
+            if h is None: return whole
+            p=internal_path(u,h)
+            if p is None or exists(p): return whole
+            fix=correct_target(p)
+            if fix:
+             fixcounts['broken_link_retargeted']+=1;fix_examples.append(pathof(u)+' : '+p+' -> '+fix)
+             return re.sub(r'href\s*=\s*"[^"]*"','href="'+fix+'"',re.sub(r"href\s*=\s*'[^']*'",'href="'+fix+'"',tag,count=1),count=1)+inner+'</a>'
+            fixcounts['broken_link_unwrapped']+=1;fix_examples.append(pathof(u)+' : '+p+' -> unwrapped')
+            return inner
+           c=re.sub(r'(<a\b[^>]*>)(.*?)</a>',rep_link,c,flags=re.S|re.I)
+           if c!=orig:
+            contents[u]=c;edited[u]=pages[u]
+          def langof(p): return 'fr' if p.startswith('/fr/') else ('en' if p.startswith('/en/') else 'ar')
+          cand=[];cand_notes=[]
+          explicit=['/abonnements-ia-maroc/','/fr/abonnements-ia-maroc/','/en/ai-subscriptions-morocco/','/prix-abonnements-maroc/','/fr/prix-abonnements-maroc/','/en/prices/','/produits/chatgpt-plus-maroc/','/fr/produits/chatgpt-plus-maroc/','/en/products/chatgpt-plus/']
+          for p in explicit:
+           if p in sitemap_paths: cand.append(p)
+           else: cand_notes.append('explicit candidate not in sitemap: '+p)
+          for label,keys in [('ai-hub',['abonnements-ia','ai-subscriptions']),('students',['etudiant','student']),('freelancers',['freelance','freelancer']),('chatgpt-product',['chatgpt-plus'])]:
+           for lang in ('ar','fr','en'):
+            pool=[p for p in sitemap_paths if langof(p)==lang and 'perplexity' not in p and any(k in p for k in keys)]
+            if label=='chatgpt-product': pool=[p for p in pool if '/produits/' in p or '/products/' in p] or pool
+            if pool:
+             pick=sorted(pool,key=lambda x:(len(x),x))[0]
+             cand.append(pick);cand_notes.append(label+' '+lang+' picked '+pick+' from '+str(len(pool))+' matches')
+            else: cand_notes.append(label+' '+lang+' no match')
+          cand=sorted(set(c for c in cand if c not in targets.values() and c!='/'))
+          perp_edited=[];perp_already=[];perp_missing=[]
+          for p in cand:
+           u=BASE+p;lang=langof(p);tp=targets[lang];c=contents[u]
+           if tp in [internal_path(u,h) for h in [attr(t,'href') for t in re.findall(r'<a\b[^>]*>',c,re.I)] if h]:
+            perp_already.append(p);continue
+           chat='chatgpt' in p
+           if lang=='ar':
+            para=('<p>ChatGPT مزيان للخدمة العامة، وPerplexity مزيان للبحث بالمصادر: شوف <a href="'+tp+'">Perplexity Pro في المغرب</a>؛ الثمن والمدة ونوع الحساب كيتأكدو فواتساب قبل الخلاص.</p>') if chat else ('<p>إلا بغيتي بحث بالمصادر، شوف <a href="'+tp+'">Perplexity Pro في المغرب</a>؛ الثمن والمدة ونوع الحساب كيتأكدو فواتساب قبل الخلاص.</p>')
+           elif lang=='fr':
+            para=('<p>ChatGPT convient au travail général, Perplexity à la recherche avec sources : voir <a href="'+tp+'">Perplexity Pro au Maroc</a> ; le prix, la durée et le type de compte sont confirmés sur WhatsApp avant le paiement.</p>') if chat else ('<p>Pour la recherche avec sources, voir aussi <a href="'+tp+'">Perplexity Pro au Maroc</a> ; le prix, la durée et le type de compte sont confirmés sur WhatsApp avant le paiement.</p>')
+           else:
+            para=('<p>ChatGPT suits general work, while Perplexity suits sourced search: see <a href="'+tp+'">Perplexity Pro</a>; the price, duration and account type are confirmed on WhatsApp before payment.</p>') if chat else ('<p>For sourced search, see also <a href="'+tp+'">Perplexity Pro</a>; the price, duration and account type are confirmed on WhatsApp before payment.</p>')
+           done=False
+           for marker in ['</main>','<footer','</body>']:
+            idx=c.lower().rfind(marker) if marker=='</main>' else c.lower().find(marker)
+            if idx>=0:
+             c=c[:idx]+para+'\n'+c[idx:];done=True;break
+           if done:
+            contents[u]=c;edited[u]=pages[u];perp_edited.append(p);fixcounts['perplexity_link_added']+=1
+           else: perp_missing.append(p)
+          in_after=inbound(contents)
+          for u,f in edited.items():
+           if f: open(f,'w',encoding='utf-8').write(contents[u])
+          edited_paths=set(pathof(u) for u in edited)
+          def rep_block(m):
+           b=m.group(0);lm=re.search(r'<loc>\s*([^<]+?)\s*</loc>',b)
+           if not lm or pathof(html.unescape(lm.group(1).strip())) not in edited_paths: return b
+           if re.search(r'<lastmod>[^<]*</lastmod>',b): return re.sub(r'<lastmod>[^<]*</lastmod>','<lastmod>2026-12-28</lastmod>',b,count=1)
+           return b.replace(lm.group(0),lm.group(0)+'<lastmod>2026-12-28</lastmod>',1)
+          sm2=re.sub(r'<url>.*?</url>',rep_block,sm,flags=re.S)
+          assert len(re.findall(r'<loc>',sm2))==700
+          open('sitemap.xml','w',encoding='utf-8').write(sm2)
+          noindex=[]
+          for root,dirs,files in os.walk('.'):
+           if '.git' in root or '.github' in root: continue
+           for fn in files:
+            if fn.endswith('.html'):
+             fp=os.path.join(root,fn)[2:]
+             try: tx=open(fp,encoding='utf-8',errors='ignore').read()
+             except: continue
+             if re.search(r'noindex',tx,re.I):
+              p='/'+fp.replace('index.html','') if fp.endswith('index.html') else '/'+fp
+              noindex.append((fp,p,p in sitemap_paths))
+          L=[];A=L.append
+          A('Said Digital technical audit 2026-12-28 (audit-tech-20261228-0902)')
+          A('sitemap_urls='+str(len(urls))+' missing_files='+str(len(missing_files)))
+          A('a_duplicate_title_groups='+str(len(dup))+' pages_involved='+str(dup_pages)+' empty_titles='+str(len(empty_title)))
+          A('b_missing_h1='+str(len(no_h1))+' multiple_h1='+str(len(multi_h1))+' empty_h1_pages='+str(len(empty_h1)))
+          A('c_canonical_missing='+str(len(canon_missing))+' canonical_mismatch='+str(len(canon_mismatch)))
+          A('d_sitemap_alternates_declared_pages='+str(len(hl_declared))+' hreflang_missing_in_page='+str(len(hl_missing))+' nonreciprocal_pairs='+str(len(nonrec))+' nonreciprocal_pages='+str(len(nonrec_pages)))
+          A('e_missing_og_image='+str(len(og_missing))+' og_default='+(og_default or 'none'))
+          A('f_images_without_alt='+str(len(noalt))+' pages='+str(len(noalt_pages)))
+          A('g_broken_internal_link_occurrences='+str(len(broken))+' unique_targets='+str(len(broken_targets))+' pages='+str(len(broken_pages)))
+          A('fixes='+str(dict(fixcounts)))
+          A('edited_files_count='+str(len(edited)))
+          for lang in ('ar','fr','en'):
+           A('perplexity_'+lang+' target='+targets[lang]+' inbound_pages_before='+str(in_before[lang][0])+' links_before='+str(in_before[lang][1])+' inbound_pages_after='+str(in_after[lang][0])+' links_after='+str(in_after[lang][1]))
+          A('perplexity_candidates='+str(cand))
+          A('perplexity_edited='+str(perp_edited))
+          A('perplexity_already_linked='+str(perp_already))
+          A('perplexity_insertion_failed='+str(perp_missing))
+          A('noindex_files='+str(noindex))
+          A('sitemap_lastmod_updated_urls='+str(len(edited_paths)))
+          A('')
+          A('Candidate discovery notes:');L+=cand_notes
+          A('');A('Worst duplicate titles (title x count):')
+          for t,n in sorted(dup.items(),key=lambda x:-x[1])[:20]: A(str(n)+' x '+t)
+          A('');A('Missing H1 examples:');L+=[pathof(u) for u in no_h1[:20]]
+          A('');A('Multiple H1 examples:');L+=[pathof(u)+' h1='+str(len(h1s[u])) for u in multi_h1[:20]]
+          A('');A('Canonical missing examples:');L+=[pathof(u) for u in canon_missing[:20]]
+          A('');A('Canonical mismatch examples:');L+=[pathof(u)+' -> '+str(canon[u]) for u in canon_mismatch[:20]]
+          A('');A('Hreflang missing in page examples:');L+=[pathof(u) for u in hl_missing[:20]]
+          A('');A('Non-reciprocal hreflang examples:');L+=[pathof(u)+' '+lang+' -> '+href for u,lang,href in nonrec[:20]]
+          A('');A('Missing og:image examples:');L+=[pathof(u) for u in og_missing[:20]]
+          A('');A('Images without alt examples:');L+=[pathof(u)+' '+str(attr(t,'src')) for u,t in noalt[:20]]
+          A('');A('Broken internal link targets (count x target):')
+          for p,n in broken_targets.most_common(30): A(str(n)+' x '+p)
+          A('');A('Broken link fix examples:');L+=fix_examples[:40]
+          A('');A('Edited files:');L+=sorted(edited.values())
+          A('');A('Perplexity inbound sources before:')
+          for lang in ('ar','fr','en'): A(lang+': '+str(in_before[lang][2]))
+          A('Perplexity inbound sources after:')
+          for lang in ('ar','fr','en'): A(lang+': '+str(in_after[lang][2]))
+          A('');A('Deliberately not fixed: duplicate titles/H1s reported only (intentional variants, not rewritten en masse); hreflang reported only; meta descriptions untouched; homepage untouched; no prices changed.')
+          open('audit-tech-20261228-0902.txt','w',encoding='utf-8').write('\n'.join(L)+'\n')
+          print('\n'.join(L[:25]))
+          PY
+      - name: Commit and push
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          git diff --cached --stat | tail -5
+          git commit -m "SEO tech audit fixes and Perplexity links 2026-12-28" || echo "nothing to commit"
+          git push
