@@ -1,0 +1,132 @@
+name: seo-langlinks-20261228
+on: {push: {paths: ['.github/workflows/seo-langlinks-20261228.yml']}}
+permissions: {contents: write}
+jobs:
+  fix:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Scan and fix wrong-language product body links
+        run: |
+          python3 - <<'PY'
+          import os,re,html,glob,collections
+          out=[]
+          def log(x=''):
+           out.append(str(x)); print(x)
+          def read(p): return open(p,encoding='utf-8',errors='ignore').read()
+          def lang_of(p): return 'FR' if p.startswith('fr/') else 'EN' if p.startswith('en/') else 'AR'
+          def text(s):
+           s=re.sub(r'<(script|style)\b.*?</\1>',' ',s,flags=re.I|re.S)
+           return re.sub(r'\s+',' ',html.unescape(re.sub(r'<[^>]+>',' ',s))).strip()
+          def prices(s): return collections.Counter(re.findall(r'\d[\d.,]*\s*(?:MAD|درهم|USD|EUR|GBP|\$|€|£)|(?:MAD|USD|EUR|GBP|\$|€|£)\s*\d[\d.,]*',text(s)))
+          files=sorted(p for p in glob.glob('**/*.html',recursive=True) if not p.startswith('.github'))
+          def segments(s):
+           spans=[]
+           for tag in ('head','header','footer','nav'):
+            for m in re.finditer(r'<%s\b.*?</%s>'%(tag,tag),s,re.I|re.S): spans.append((m.start(),m.end()))
+           spans.sort(); merged=[]
+           for a,b in spans:
+            if merged and a<=merged[-1][1]: merged[-1]=(merged[-1][0],max(merged[-1][1],b))
+            else: merged.append((a,b))
+           segs=[]; pos=0
+           for a,b in merged:
+            if pos<a: segs.append((False,s[pos:a]))
+            segs.append((True,s[a:b])); pos=b
+           if pos<len(s): segs.append((False,s[pos:]))
+           return segs
+          def prod(href):
+           h=re.sub(r'^https?://saiddigital\.dpdns\.org','',href)
+           m=re.match(r'^/(fr/|en/)?(produits|products)/([^/?#]*)/?(?:[?#].*)?$',h)
+           if not m: return None
+           lang='FR' if m.group(1)=='fr/' else 'EN' if m.group(1)=='en/' else 'AR'
+           slug=m.group(3); key=re.sub(r'-(maroc|morocco)$','',slug)
+           return lang,key,h
+          inv={}
+          for p in files:
+           url='/'+os.path.dirname(p)+'/' if os.path.dirname(p) else '/'
+           r=prod(url)
+           if r: inv[(r[0],r[1])]=url
+          log('PRODUCT INVENTORY: '+repr(sorted(inv.items())))
+          labelled=['en français','en francais','version française','version francaise','in french','french version','en arabe','in arabic','arabic version','en anglais','in english','english version','بالفرنسية','بالعربية','بالإنجليزية','النسخة الفرنسية','النسخة العربية','النسخة الإنجليزية']
+          def scan():
+           entries=[]
+           for p in files:
+            s=read(p); src=lang_of(p)
+            for protected,seg in segments(s):
+             if protected: continue
+             for m in re.finditer(r'<a\b[^>]*href=(["\'])(.*?)\1[^>]*>(.*?)</a>',seg,re.I|re.S):
+              r=prod(m.group(2))
+              if r and r[0]!=src:
+               anchor=text(m.group(3))
+               entries.append((p,src,m.group(2),r[0],r[1],anchor))
+           return entries
+          def counts(label,entries):
+           log(label+' wrong-language product body links total='+str(len(entries)))
+           for d in [('FR','AR'),('FR','EN'),('EN','AR'),('EN','FR'),('AR','FR'),('AR','EN')]:
+            e=[x for x in entries if (x[1],x[3])==d]
+            log(f' {d[0]}->{d[1]}: links={len(e)} distinct_pages={len(set(x[0] for x in e))}')
+          for p in ['fr/blog/abonnements-freelances-maroc/index.html','fr/blog/abonnements-etudiants-maroc/index.html']:
+           s=read(p); body=' '.join(seg for prot,seg in segments(s) if not prot)
+           log(f'KNOWN PAGE {p} perplexity_body_hrefs='+repr(re.findall(r'href=["\']([^"\']*perplexity[^"\']*)',body)))
+          before=scan(); counts('BEFORE',before)
+          for e in before: log(f' BEFORE {e[0]} {e[1]}->{e[3]} href={e[2]} anchor={e[5]!r}')
+          names={'chatgpt-plus':'ChatGPT Plus','canva-pro':'Canva Pro','lovable-pro':'Lovable Pro','perplexity-pro':'Perplexity Pro','claude-pro':'Claude Pro','':'Produits'}
+          edits={}; orig={}; actions=[]
+          for p in files:
+           s=read(p); src=lang_of(p); changed=False; new_segs=[]
+           for protected,seg in segments(s):
+            if protected:
+             new_segs.append(seg); continue
+            def repl(m):
+             global changed
+             href=m.group(2); r=prod(href)
+             if not r or r[0]==src: return m.group(0)
+             anchor=text(m.group(3))
+             if any(x in anchor.lower() for x in labelled):
+              actions.append(f'LEAVE labelled {p} {src}->{r[0]} href={href} anchor={anchor!r}'); return m.group(0)
+             eq=inv.get((src,r[1]))
+             if not eq:
+              actions.append(f'LEAVE no-equivalent {p} {src}->{r[0]} href={href} key={r[1]} anchor={anchor!r}'); return m.group(0)
+             inner=m.group(3)
+             if src in ('FR','EN') and re.search(r'[\u0600-\u06FF]',anchor):
+              base=names.get(r[1],r[1].replace('-',' ').title())
+              inner=base+(' au Maroc' if src=='FR' and r[1] else '')
+              actions.append(f'ANCHOR-ADJUSTED {p} {anchor!r} -> {inner!r}')
+             actions.append(f'FIX {p} {src}->{r[0]} {href} -> {eq} anchor={anchor!r}')
+             changed=True
+             tag=m.group(0)[:m.group(0).index('>')+1]
+             tag=tag.replace(href,eq)
+             return tag+inner+'</a>'
+            new_segs.append(re.sub(r'<a\b[^>]*href=(["\'])(.*?)\1[^>]*>(.*?)</a>',repl,seg,flags=re.I|re.S))
+           if ''.join(new_segs)!=s:
+            orig[p]=s; edits[p]=''.join(new_segs)
+          for a in actions: log(a)
+          log('EDITED PAGES: '+repr(sorted(edits)))
+          for p,new_s in edits.items():
+           assert prices(orig[p])==prices(new_s),('price tokens changed',p)
+          log('PRICE TOKENS unchanged on edited pages')
+          for p,new_s in edits.items(): open(p,'w',encoding='utf-8').write(new_s)
+          after=scan(); counts('AFTER',after)
+          for e in after: log(f' AFTER {e[0]} {e[1]}->{e[3]} href={e[2]} anchor={e[5]!r}')
+          sm=read('sitemap.xml'); locs=re.findall(r'<loc>([^<]+)</loc>',sm); log(f'SITEMAP before={len(locs)}'); assert len(locs)==700
+          edited_urls=set('/'+os.path.dirname(p)+'/' for p in edits)
+          def fix_block(m):
+           b=m.group(0); loc=re.search(r'<loc>([^<]+)</loc>',b).group(1); path=re.sub(r'^https?://[^/]+','',loc)
+           if path in edited_urls:
+            b=re.sub(r'<lastmod>[^<]*</lastmod>','<lastmod>2026-12-28</lastmod>',b) if '<lastmod>' in b else b.replace('</loc>','</loc><lastmod>2026-12-28</lastmod>')
+           return b
+          sm2=re.sub(r'<url>.*?</url>',fix_block,sm,flags=re.S)
+          locs2=re.findall(r'<loc>([^<]+)</loc>',sm2); log(f'SITEMAP after={len(locs2)} edited_urls='+repr(sorted(edited_urls))); assert len(locs2)==700 and locs==locs2
+          noindex=[p for p in files if re.search(r'noindex',read(p)[:3000],re.I)]
+          in_sm=[p for p in noindex if ('/'+os.path.dirname(p)+'/') in [re.sub(r'^https?://[^/]+','',l) for l in locs2]]
+          log(f'NOINDEX files={len(noindex)} in_sitemap={in_sm}')
+          if edits: open('sitemap.xml','w',encoding='utf-8').write(sm2)
+          open('seo-langlinks-20261228.txt','w',encoding='utf-8').write('\n'.join(out))
+          PY
+      - name: Commit
+        run: |
+          git config user.name github-actions
+          git config user.email actions@github.com
+          git add -A
+          git commit -m 'Fix wrong-language product body links 2026-12-28' || exit 0
+          git push
