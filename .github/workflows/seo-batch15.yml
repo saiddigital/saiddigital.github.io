@@ -82,7 +82,7 @@ jobs:
           donors={}
           for lg in targets:
            cand=[p for p in preferred[lg] if p in C]
-           extra=sorted([p for p in C if lang(p)==lg and '/blog/' in '/'+p and re.search(r'streaming|netflix|disney|osn|prime-video|bein',p) and p not in cand])
+           extra=sorted([p for p in C if lang(p)==lg and '/blog/' in '/'+p and p not in cand and not re.search(r'chatgpt|canva|microsoft|office|windows|vpn|antivirus|adobe|grammarly',p)],key=lambda p:(0 if re.search(r'streaming|netflix|disney|osn|prime|bein',p) else 1 if re.search(r'video|film|serie|sport|iptv|television|youtube|spotify|musique|music',p) else 2 if re.search(r'abonnement|subscription',p) else 3,p))
            cand=cand+extra
            chosen=[]
            for p in cand:
