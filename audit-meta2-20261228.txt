@@ -1,0 +1,19 @@
+SITEMAP: scanned=700 with_desc=700 missing=0 over160=0 dup_groups=0 dangling=0 nopunct_other=1
+SITEMAP MISSING []
+SITEMAP OVER []
+SITEMAP DUPS []
+SITEMAP DANGLING:
+SITEMAP NOPUNCT_OTHER:
+en/index.html | len=160 | og=Y og_same=True tw=N tw_same=- | TITLE: Cheap subscriptions — ChatGPT Plus 15/month | Said Digital | DESC: Cheap digital subscriptions: ChatGPT Plus private 15/month and Canva Pro 9/year in developed countries; 120 MAD/month and 30 MAD/year in Morocco. | Said Digital
+ALLHTML: scanned=704 with_desc=701 missing=3 over160=1 dup_groups=0 dangling=0 nopunct_other=1
+ALLHTML MISSING ['fr/blog/compte-prive-ou-compte-partage-maroc/index.html', 'fr/blog/compte-prive-vs-compte-partage-maroc/index.html', 'google527535e283e3cf63.html']
+ALLHTML OVER [('404.html', 171, 'هاد الصفحة ما كايناش. شوف الاشتراكات المتوفرة عند Said Digital: ChatGPT Plus حساب خاص جاهز 120 درهم/شهر، Canva Pro على إيميلك 30 درهم/عام، والطلب عبر واتساب +212726634456.')]
+ALLHTML DUPS []
+ALLHTML DANGLING:
+ALLHTML NOPUNCT_OTHER:
+en/index.html | len=160 | og=Y og_same=True tw=N tw_same=- | TITLE: Cheap subscriptions — ChatGPT Plus 15/month | Said Digital | DESC: Cheap digital subscriptions: ChatGPT Plus private 15/month and Canva Pro 9/year in developed countries; 120 MAD/month and 30 MAD/year in Morocco. | Said Digital
+sitemap_loc=700
+HUBCTX ChatGPT Plus @342: <!doctype html> <html lang="ar-MA" dir="rtl"> <head> <meta charset="utf-8" /> <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" /> <meta name="color-scheme" content="light" /> <title>أثمنة الاشتراكات الرقمية في المغرب بالدرهم | Said Digital</title> <meta name="description" content="أثمنة مؤكدة بالدرهم: ChatGPT Plus حساب خاص 120 درهم/شهر، Canva Pro على إيميلك 30 درهم/عام. خلاص بلا بطاقة دولية، ضمان طوال المدة، طلب في واتساب +212726634456." /> <link rel="canonical" href="https://saiddigital.dpdns.org/prix-abonnements-maroc/" /> <link rel="alternate" hreflang="ar-MA" href="https://saiddigital.dpdns.org/prix-abonnements-maroc/" /> <link rel="alternat
+HUBCTX Canva Pro @378: ar-MA" dir="rtl"> <head> <meta charset="utf-8" /> <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" /> <meta name="color-scheme" content="light" /> <title>أثمنة الاشتراكات الرقمية في المغرب بالدرهم | Said Digital</title> <meta name="description" content="أثمنة مؤكدة بالدرهم: ChatGPT Plus حساب خاص 120 درهم/شهر، Canva Pro على إيميلك 30 درهم/عام. خلاص بلا بطاقة دولية، ضمان طوال المدة، طلب في واتساب +212726634456." /> <link rel="canonical" href="https://saiddigital.dpdns.org/prix-abonnements-maroc/" /> <link rel="alternate" hreflang="ar-MA" href="https://saiddigital.dpdns.org/prix-abonnements-maroc/" /> <link rel="alternate" hreflang="fr" href="https://saidd
+blog/prix-chatgpt-plus-maroc/index.html TITLE: ثمن ChatGPT Plus في المغرب — 120 درهم/شهر | Said Digital
+blog/prix-canva-pro-maroc/index.html TITLE: ثمن Canva Pro في المغرب — 30 درهم/عام | Said Digital
