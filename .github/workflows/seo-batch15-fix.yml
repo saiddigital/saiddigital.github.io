@@ -32,7 +32,7 @@ jobs:
           homes=[p for p in ['index.html','fr/index.html','en/index.html'] if os.path.exists(p)]
           home_before={p:hashlib.sha256(open(p,'rb').read()).hexdigest() for p in homes}
           sm_before=open('sitemap.xml',encoding='utf-8').read();urls_before=re.findall(r'<loc>([^<]+)</loc>',sm_before);assert len(urls_before)==700
-          bad=['blog/abonnement-agence-marketing-imprimerie-maroc/index.html','fr/blog/abonnement-agence-marketing-imprimerie-maroc/index.html']
+          bad=['fr/blog/abonnement-magasin-sport-maroc/index.html']
           edited=set();removed=[]
           for p in bad:
            if p in C and 'seo-batch-tod-shahid-editorial' in C[p]:
@@ -41,12 +41,12 @@ jobs:
           kw={'ar':['نتفليكس','بث','مسلسل','فيلم','رياضة','تلفاز','مشاهدة','netflix','streaming'],'fr':['netflix','streaming','film','série','sport','télévision','vidéo','match']}
           para={'ar':'<p>إذا كنت تقارن بين منصات المشاهدة في المغرب، فقد يهمك أيضا الاطلاع على <a href="/produits/tod-maroc/">اشتراك TOD في المغرب</a> لمحبي الرياضة المباشرة وعلى <a href="/produits/shahid-vip-maroc/">اشتراك Shahid VIP في المغرب</a> للمسلسلات والأفلام العربية، ثم اختيار الصيغة التي تناسب جهازك وطريقة مشاهدتك.</p>','fr':'<p>Si vous comparez les plateformes de streaming au Maroc, regardez aussi <a href="/fr/produits/tod-maroc/">abonnement TOD au Maroc</a> pour le sport en direct et <a href="/fr/produits/shahid-vip-maroc/">abonnement Shahid VIP au Maroc</a> pour les séries et films arabes, puis choisissez la formule adaptée à votre écran et à vos habitudes.</p>'}
           chosen={}
-          for lg in ['ar','fr']:
+          for lg in ['fr']:
            scored=[]
            for p,s in C.items():
             if lang(p)!=lg or '/blog/' not in '/'+p: continue
             if p in bad or 'seo-batch-tod-shahid-editorial' in s: continue
-            if re.search(r'agence|marketing|imprimerie|chatgpt|canva|microsoft|office|windows|vpn|antivirus|adobe',p): continue
+            if re.search(r'agence|marketing|imprimerie|magasin|salle|coach|demenagement|transporteur|chatgpt|canva|microsoft|office|windows|vpn|antivirus|adobe',p): continue
             t=text(s).lower();score=sum(t.count(k) for k in kw[lg])
             if re.search(r'netflix|streaming|disney|osn|prime|bein|video|film|serie|sport|iptv|youtube|spotify',p): score+=50
             scored.append((score,p))
