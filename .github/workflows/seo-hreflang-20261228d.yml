@@ -1,0 +1,103 @@
+name: seo-hreflang-20261228d
+on:
+  push:
+    paths: ['.github/workflows/seo-hreflang-20261228d.yml']
+permissions:
+  contents: write
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Complete bundles cluster and link Claude vs ChatGPT article
+        run: |
+          python3 <<'PY'
+          import re,os,html,urllib.parse
+          BASE='https://saiddigital.dpdns.org'
+          sm=open('sitemap.xml',encoding='utf-8').read()
+          urls=[];alts={}
+          for b in re.findall(r'<url>.*?</url>',sm,re.S):
+           m=re.search(r'<loc>\s*([^<]+?)\s*</loc>',b)
+           if not m: continue
+           u=html.unescape(m.group(1).strip());urls.append(u)
+           alts[u]=list(dict.fromkeys([(a,html.unescape(c)) for a,c in re.findall(r'hreflang="([^"]+)"[^>]*href="([^"]+)"',b)]))
+          assert len(urls)==700
+          urlset=set(urls)
+          def pathof(u): return urllib.parse.unquote(urllib.parse.urlparse(u).path or '/')
+          def fileof(p):
+           x=p.strip('/')+'/index.html'
+           return x if os.path.isfile(x) else None
+          pages={u:fileof(pathof(u)) for u in urls}
+          contents={u:open(pages[u],encoding='utf-8',errors='ignore').read() if pages[u] else '' for u in urls}
+          def nonrec():
+           return [(u,l,h) for u in urls for l,h in alts[u] if h in urlset and h!=u and u not in [x[1] for x in alts[h]]]
+          before=len(nonrec())
+          cluster=[('ar',BASE+'/produits/packs-abonnements-maroc/'),('fr',BASE+'/fr/produits/packs-abonnements-maroc/'),('en',BASE+'/en/products/subscription-bundles/')]
+          edited={};changed=set()
+          for lang,u in cluster:
+           if set(alts[u])!=set(cluster): alts[u]=cluster;changed.add(u)
+           c=re.sub(r'\s*<link\b[^>]*hreflang=[^>]*>','',contents[u],flags=re.I)
+           tags=''.join('<link rel="alternate" hreflang="'+l+'" href="'+h+'">\n' for l,h in cluster)
+           idx=c.lower().find('</head>');c=c[:idx]+tags+c[idx:]
+           if c!=contents[u]: contents[u]=c;edited[u]=pages[u]
+          targets={'ar':'/produits/perplexity-pro-maroc/','fr':'/fr/produits/perplexity-pro-maroc/','en':'/en/products/perplexity-pro/'}
+          def attr(tag,name):
+           m=re.search(name+r'\s*=\s*"([^"]*)"',tag,re.I)
+           return html.unescape(m.group(1)) if m else None
+          def ipath(u,h):
+           if not h or h.startswith(('#','mailto:','tel:','javascript:')): return None
+           j=urllib.parse.urljoin(u,h);pr=urllib.parse.urlparse(j)
+           return urllib.parse.unquote(pr.path or '/') if pr.netloc in ('','saiddigital.dpdns.org') else None
+          def inbound():
+           out={}
+           for lang,tp in targets.items():
+            src=[pathof(u) for u in urls if pathof(u)!=tp and any(ipath(u,attr(t,'href') or '')==tp for t in re.findall(r'<a\b[^>]*>',contents[u],re.I))]
+            n=sum(1 for u in urls if pathof(u)!=tp for t in re.findall(r'<a\b[^>]*>',contents[u],re.I) if ipath(u,attr(t,'href') or '')==tp)
+            out[lang]=(len(src),n)
+           return out
+          in_before=inbound()
+          art=BASE+'/blog/claude-vs-chatgpt-maroc/'
+          cand=[art]+[h for l,h in alts.get(art,[]) if h in urlset and h!=art and l!='x-default']
+          cand=sorted(set(cand));perp_edited=[];perp_already=[]
+          for u in cand:
+           p=pathof(u);lang='fr' if p.startswith('/fr/') else ('en' if p.startswith('/en/') else 'ar');tp=targets[lang];c=contents[u]
+           if tp in [ipath(u,attr(t,'href') or '') for t in re.findall(r'<a\b[^>]*>',c,re.I)]: perp_already.append(p);continue
+           if lang=='ar': para='<p>ومن الخيارات اللي كتجاوب بالمصادر، شوف <a href="'+tp+'">Perplexity Pro في المغرب</a>؛ الثمن والمدة ونوع الحساب كيتأكدو فواتساب قبل الخلاص.</p>'
+           elif lang=='fr': para='<p>Parmi les options qui répondent avec des sources, voir <a href="'+tp+'">Perplexity Pro au Maroc</a> ; le prix, la durée et le type de compte sont confirmés sur WhatsApp avant le paiement.</p>'
+           else: para='<p>Among the options that answer with sources, see <a href="'+tp+'">Perplexity Pro</a>; the price, duration and account type are confirmed on WhatsApp before payment.</p>'
+           for marker in ['</main>','<footer','</body>']:
+            idx=c.lower().rfind(marker) if marker=='</main>' else c.lower().find(marker)
+            if idx>=0: c=c[:idx]+para+'\n'+c[idx:];break
+           contents[u]=c;edited[u]=pages[u];perp_edited.append(p)
+          in_after=inbound()
+          for u,f in edited.items(): open(f,'w',encoding='utf-8').write(contents[u])
+          edited_paths=set(pathof(u) for u in edited)
+          def rep(m):
+           b=m.group(0);lm=re.search(r'<loc>\s*([^<]+?)\s*</loc>',b)
+           if not lm: return b
+           u=html.unescape(lm.group(1).strip())
+           if u in changed:
+            b=re.sub(r'\s*<xhtml:link\b[^>]*/>','',b)
+            tags=''.join('\n    <xhtml:link rel="alternate" hreflang="'+l+'" href="'+h+'"/>' for l,h in cluster)
+            b=b.replace(lm.group(0),lm.group(0)+tags,1)
+           if pathof(u) in edited_paths or u in changed:
+            b=re.sub(r'<lastmod>[^<]*</lastmod>','<lastmod>2026-12-28</lastmod>',b,count=1) if '<lastmod>' in b else b.replace(lm.group(0),lm.group(0)+'\n    <lastmod>2026-12-28</lastmod>',1)
+           return b
+          sm2=re.sub(r'<url>.*?</url>',rep,sm,flags=re.S)
+          assert len(re.findall(r'<loc>',sm2))==700
+          assert BASE+'/fr/blog/compte-prive-ou-compte-partage-maroc/' not in urls
+          assert BASE+'/fr/blog/compte-prive-vs-compte-partage-maroc/' not in urls
+          open('sitemap.xml','w',encoding='utf-8').write(sm2)
+          L=['','Final completion 2026-12-28d:','bundles cluster completed to ar/fr/en on all three pages and sitemap entries; no x-default existed in any fixed cluster, so none was invented.','hreflang_nonreciprocal_before_d='+str(before)+' after_d='+str(len(nonrec())),'claude_vs_chatgpt_candidates='+str([pathof(u) for u in cand]),'perplexity_edited_d='+str(perp_edited),'perplexity_already_d='+str(perp_already),'edited_files_d='+str(sorted(edited.values()))]
+          for lang in ('ar','fr','en'): L.append('perplexity_'+lang+'_after_d pages='+str(in_after[lang][0])+' links='+str(in_after[lang][1])+' (before_d '+str(in_before[lang])+')')
+          open('hreflang-fix-20261228.txt','a',encoding='utf-8').write('\n'.join(L)+'\n')
+          print('\n'.join(L))
+          PY
+      - name: Commit and push
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          git diff --cached --stat | tail -5
+          git commit -m "Complete bundles hreflang cluster and link Claude vs ChatGPT article" || echo "nothing to commit"
+          git push
