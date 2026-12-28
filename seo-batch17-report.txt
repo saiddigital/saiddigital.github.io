@@ -1,0 +1,37 @@
+SITEMAP_LASTMOD produits/nordvpn-maroc/index.html replaced=1
+SITEMAP_LASTMOD produits/surfshark-vpn-maroc/index.html replaced=1
+SITEMAP_LASTMOD produits/bitdefender-maroc/index.html replaced=1
+SITEMAP_LASTMOD produits/malwarebytes-maroc/index.html replaced=1
+SITEMAP_LASTMOD fr/produits/nordvpn-maroc/index.html replaced=1
+SITEMAP_LASTMOD fr/produits/surfshark-vpn-maroc/index.html replaced=1
+SITEMAP_LASTMOD fr/produits/bitdefender-maroc/index.html replaced=1
+SITEMAP_LASTMOD fr/produits/malwarebytes-maroc/index.html replaced=1
+SITEMAP_LASTMOD en/products/nordvpn/index.html replaced=1
+SITEMAP_LASTMOD en/products/surfshark-vpn/index.html replaced=1
+SITEMAP_LASTMOD en/products/bitdefender/index.html replaced=1
+SITEMAP_LASTMOD en/products/malwarebytes/index.html replaced=1
+SITEMAP_LASTMOD blog/eviter-arnaque-abonnement-maroc/index.html replaced=1
+SITEMAP_LASTMOD blog/compte-prive-vs-compte-partage-maroc/index.html replaced=1
+SITEMAP_LASTMOD blog/garantie-abonnements-maroc/index.html replaced=1
+SITEMAP_LASTMOD fr/blog/eviter-arnaque-abonnement-maroc/index.html replaced=1
+SITEMAP_LASTMOD fr/blog/compte-prive-ou-compte-partage-maroc/index.html replaced=0
+SITEMAP_LASTMOD fr/blog/acheter-sans-mot-de-passe-maroc/index.html replaced=1
+SITEMAP_LASTMOD en/blog/payment-proof-screenshot-safety/index.html replaced=1
+SITEMAP_LASTMOD en/blog/what-can-seller-see-in-my-account/index.html replaced=1
+SITEMAP_LASTMOD en/blog/buy-without-sharing-password/index.html replaced=1
+SITEMAP count=700 urlset_hash=26b3f014b0901d8ce669c991996cdba8ba74afa728da6506e22157d650b5ae9e
+HOME_UNCHANGED {'index.html': '9c6e8993096127aeeac474673b95e4efad72270a8dc9581839b3659fe89bc3f5', 'fr/index.html': 'da144cfcbc591144703373e2b8a13d8429cac83d7e1474c6a07a4a0e1eb0d8be', 'en/index.html': '408ff0c018b8d05c0147f0a8c3038c02f06d976df6507e9fb9949bba093d7489'}
+RESULT nordvpn ar produits/nordvpn-maroc/index.html words 402->616 editorial_in 0->3 ['blog/compte-prive-vs-compte-partage-maroc/index.html', 'blog/eviter-arnaque-abonnement-maroc/index.html', 'blog/garantie-abonnements-maroc/index.html'] product_in 0->3
+RESULT surfshark-vpn ar produits/surfshark-vpn-maroc/index.html words 388->587 editorial_in 0->3 ['blog/compte-prive-vs-compte-partage-maroc/index.html', 'blog/eviter-arnaque-abonnement-maroc/index.html', 'blog/garantie-abonnements-maroc/index.html'] product_in 0->3
+RESULT bitdefender ar produits/bitdefender-maroc/index.html words 419->616 editorial_in 0->3 ['blog/compte-prive-vs-compte-partage-maroc/index.html', 'blog/eviter-arnaque-abonnement-maroc/index.html', 'blog/garantie-abonnements-maroc/index.html'] product_in 0->3
+RESULT malwarebytes ar produits/malwarebytes-maroc/index.html words 412->606 editorial_in 0->3 ['blog/compte-prive-vs-compte-partage-maroc/index.html', 'blog/eviter-arnaque-abonnement-maroc/index.html', 'blog/garantie-abonnements-maroc/index.html'] product_in 0->3
+RESULT nordvpn fr fr/produits/nordvpn-maroc/index.html words 517->617 editorial_in 0->3 ['fr/blog/acheter-sans-mot-de-passe-maroc/index.html', 'fr/blog/compte-prive-ou-compte-partage-maroc/index.html', 'fr/blog/eviter-arnaque-abonnement-maroc/index.html'] product_in 0->3
+RESULT surfshark-vpn fr fr/produits/surfshark-vpn-maroc/index.html words 488->587 editorial_in 0->3 ['fr/blog/acheter-sans-mot-de-passe-maroc/index.html', 'fr/blog/compte-prive-ou-compte-partage-maroc/index.html', 'fr/blog/eviter-arnaque-abonnement-maroc/index.html'] product_in 0->3
+RESULT bitdefender fr fr/produits/bitdefender-maroc/index.html words 539->639 editorial_in 0->3 ['fr/blog/acheter-sans-mot-de-passe-maroc/index.html', 'fr/blog/compte-prive-ou-compte-partage-maroc/index.html', 'fr/blog/eviter-arnaque-abonnement-maroc/index.html'] product_in 0->3
+RESULT malwarebytes fr fr/produits/malwarebytes-maroc/index.html words 521->621 editorial_in 0->3 ['fr/blog/acheter-sans-mot-de-passe-maroc/index.html', 'fr/blog/compte-prive-ou-compte-partage-maroc/index.html', 'fr/blog/eviter-arnaque-abonnement-maroc/index.html'] product_in 0->3
+RESULT nordvpn en en/products/nordvpn/index.html words 539->626 editorial_in 0->3 ['en/blog/buy-without-sharing-password/index.html', 'en/blog/payment-proof-screenshot-safety/index.html', 'en/blog/what-can-seller-see-in-my-account/index.html'] product_in 0->3
+RESULT surfshark-vpn en en/products/surfshark-vpn/index.html words 456->542 editorial_in 0->3 ['en/blog/buy-without-sharing-password/index.html', 'en/blog/payment-proof-screenshot-safety/index.html', 'en/blog/what-can-seller-see-in-my-account/index.html'] product_in 0->3
+RESULT bitdefender en en/products/bitdefender/index.html words 548->635 editorial_in 0->3 ['en/blog/buy-without-sharing-password/index.html', 'en/blog/payment-proof-screenshot-safety/index.html', 'en/blog/what-can-seller-see-in-my-account/index.html'] product_in 0->3
+RESULT malwarebytes en en/products/malwarebytes/index.html words 540->627 editorial_in 0->3 ['en/blog/buy-without-sharing-password/index.html', 'en/blog/payment-proof-screenshot-safety/index.html', 'en/blog/what-can-seller-see-in-my-account/index.html'] product_in 0->3
+EDITED ['produits/nordvpn-maroc/index.html', 'produits/surfshark-vpn-maroc/index.html', 'produits/bitdefender-maroc/index.html', 'produits/malwarebytes-maroc/index.html', 'fr/produits/nordvpn-maroc/index.html', 'fr/produits/surfshark-vpn-maroc/index.html', 'fr/produits/bitdefender-maroc/index.html', 'fr/produits/malwarebytes-maroc/index.html', 'en/products/nordvpn/index.html', 'en/products/surfshark-vpn/index.html', 'en/products/bitdefender/index.html', 'en/products/malwarebytes/index.html', 'blog/eviter-arnaque-abonnement-maroc/index.html', 'blog/compte-prive-vs-compte-partage-maroc/index.html', 'blog/garantie-abonnements-maroc/index.html', 'fr/blog/eviter-arnaque-abonnement-maroc/index.html', 'fr/blog/compte-prive-ou-compte-partage-maroc/index.html', 'fr/blog/acheter-sans-mot-de-passe-maroc/index.html', 'en/blog/payment-proof-screenshot-safety/index.html', 'en/blog/what-can-seller-see-in-my-account/index.html', 'en/blog/buy-without-sharing-password/index.html']
+DIGIT_TOKENS_UNCHANGED all 12 product pages
