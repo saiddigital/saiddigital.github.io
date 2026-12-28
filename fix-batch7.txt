@@ -1,0 +1,10 @@
+en/blog/losing-conversations-designs-subscription/index.html | og_synced=1 twitter_synced=0 numbers_unchanged=True | old(58)='Will I lose my conversations and designs if | Said Digital' -> new(59)='Will I lose my chats and designs if it ends? | Said Digital'
+en/blog/subscription-landscaping-gardening-company/index.html | og_synced=1 twitter_synced=0 numbers_unchanged=True | old(54)='Subscriptions for landscaping and gardening company in' -> new(54)='Subscriptions for landscaping companies | Said Digital'
+en/blog/subscription-activated-wrong-email/index.html | og_synced=1 twitter_synced=0 numbers_unchanged=True | old(57)='Activated on the wrong email? What happens and what to do' -> new(55)='Activated on the wrong email? What to do | Said Digital'
+fr/blog/abonnement-architecture-decoration-maroc/index.html | og_synced=1 twitter_synced=0 numbers_unchanged=True | old(56)="Abonnements pour studio d'architecture et | Said Digital" -> new(57)="Abonnements studio d'architecture au Maroc | Said Digital"
+fr/blog/abonnement-desinsectisation-maroc/index.html | og_synced=1 twitter_synced=0 numbers_unchanged=True | old(45)='Abonnements pour entreprise de | Said Digital' -> new(52)='Abonnements désinsectisation au Maroc | Said Digital'
+fr/blog/abonnement-magasin-electronique-informatique-maroc/index.html | og_synced=1 twitter_synced=0 numbers_unchanged=True | old(57)="Abonnements pour magasin d'électronique et | Said Digital" -> new(58)="Abonnements magasin d'électronique au Maroc | Said Digital"
+before: titles_checked=703 dangling=5 missing_suffix_raw=140 over60=0
+after: html_files=704 titles_checked=703 dangling=0 missing_suffix_raw=138 over60=0
+sitemap_urls=700 lastmod_changed=[]
+noindex_files=['404.html', 'fr/blog/compte-prive-ou-compte-partage-maroc/index.html', 'fr/blog/compte-prive-vs-compte-partage-maroc/index.html'] stub_in_sitemap=False
