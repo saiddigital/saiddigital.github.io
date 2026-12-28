@@ -1,0 +1,100 @@
+name: seo-lovable-20261228
+on: {push: {paths: ['.github/workflows/seo-lovable-20261228.yml']}}
+permissions: {contents: write}
+jobs:
+  edit:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Edit
+        run: |
+          python3 - <<'PY'
+          import os,re,html,glob,collections
+          out=[]
+          def log(x=''):
+           out.append(str(x)); print(x)
+          def read(p): return open(p,encoding='utf-8',errors='ignore').read()
+          def body(s): return re.sub(r'<(head|header|footer|nav)\b.*?</\1>',' ',s,flags=re.I|re.S)
+          def text(s):
+           s=re.sub(r'<(script|style)\b.*?</\1>',' ',s,flags=re.I|re.S)
+           return re.sub(r'\s+',' ',html.unescape(re.sub(r'<[^>]+>',' ',s))).strip()
+          def hrefs(s): return re.findall(r'href=["\']([^"\']+)',s)
+          def prices(s): return collections.Counter(re.findall(r'\d[\d.,]*\s*(?:MAD|درهم|USD|EUR|GBP|\$|€|£)|(?:MAD|USD|EUR|GBP|\$|€|£)\s*\d[\d.,]*',text(s)))
+          def lang_of(p): return 'FR' if p.startswith('fr/') else 'EN' if p.startswith('en/') else 'AR'
+          files=sorted(p for p in glob.glob('**/*.html',recursive=True) if not p.startswith('.github'))
+          targets={'AR':'/produits/lovable-pro-maroc/','FR':'/fr/produits/lovable-pro-maroc/','EN':'/en/products/lovable-pro/'}
+          def inbound(label):
+           for lang,t in targets.items():
+            src=[]; tot=0
+            for p in files:
+             n=sum(1 for h in hrefs(body(read(p))) if h.rstrip('/') in (t.rstrip('/'),('https://saiddigital.dpdns.org'+t).rstrip('/')))
+             if n and p not in ('produits/lovable-pro-maroc/index.html','fr/produits/lovable-pro-maroc/index.html','en/products/lovable-pro/index.html'):
+              src.append((p,n)); tot+=n
+            same=[p for p,n in src if lang_of(p)==lang]
+            log(f'{label} INBOUND {lang} {t}: distinct={len(src)} same_lang={len(same)} total_body_links={tot}')
+            for p,n in src: log(f'  {p} x{n}')
+          inbound('BEFORE')
+          snippets={
+          'AR':'<p>وإلا كان الهدف ديالك تبني موقع ولا تطبيق ويب بالذكاء الاصطناعي بلا ما تبدا من الصفر في الكود، شوف <a href="/produits/lovable-pro-maroc/">Lovable Pro في المغرب</a> — الثمن كيتأكد حسب البلد ونوع الحساب قبل أي خلاص.</p>',
+          'FR':"<p>Si votre objectif est plutôt de créer un site ou une application web avec l'IA, voyez aussi <a href=\"/fr/produits/lovable-pro-maroc/\">Lovable Pro au Maroc</a> — le prix est confirmé selon le pays et le type de compte avant tout paiement.</p>",
+          'EN':'<p>If your goal is building a website or web app with AI, see also <a href="/en/products/lovable-pro/">Lovable Pro</a> — the price is confirmed by country and account type before any payment.</p>'}
+          plan=[('abonnements-ia-maroc/index.html','AR'),('chatgpt-plus-etudiants-maroc/index.html','AR'),('chatgpt-plus-freelances-maroc/index.html','AR'),('prix-abonnements-maroc/index.html','AR'),('produits/chatgpt-plus-maroc/index.html','AR'),('blog/alternatives-chatgpt-gratuit/index.html','AR'),('blog/meilleurs-outils-ia-maroc/index.html','AR'),('blog/claude-vs-chatgpt-maroc/index.html','AR'),('fr/abonnements-ia-maroc/index.html','FR'),('fr/chatgpt-plus-etudiants-maroc/index.html','FR'),('fr/chatgpt-plus-freelances-maroc/index.html','FR'),('fr/prix-abonnements-maroc/index.html','FR'),('fr/produits/chatgpt-plus-maroc/index.html','FR'),('fr/blog/alternatives-chatgpt-gratuit/index.html','FR'),('fr/blog/meilleurs-outils-ia-maroc/index.html','FR'),('fr/blog/claude-vs-chatgpt-maroc/index.html','FR'),('en/chatgpt-plus-students-morocco/index.html','EN'),('en/chatgpt-plus-freelancers-morocco/index.html','EN'),('en/prices/index.html','EN'),('en/products/chatgpt-plus/index.html','EN'),('en/blog/free-chatgpt-alternatives/index.html','EN'),('en/blog/best-ai-tools-morocco/index.html','EN'),('en/blog/claude-vs-chatgpt-morocco/index.html','EN')]
+          edits={}; orig={}
+          def insert_before_footer(s,frag):
+           m=re.search(r'<footer\b',s,re.I)
+           if m: return s[:m.start()]+frag+'\n'+s[m.start():]
+           return s.replace('</body>',frag+'</body>',1)
+          for p,lang in plan:
+           assert os.path.exists(p),p
+           s=read(p); orig[p]=s
+           if targets[lang] in hrefs(body(s)):
+            log(f'SKIP already linked {p}'); continue
+           edits[p]=insert_before_footer(s,snippets[lang]); log(f'EDIT link {p}')
+          p='fr/produits/lovable-pro-maroc/index.html'; s=read(p); orig[p]=s
+          old="Abonnement Lovable Pro au Maroc (prix Lovable Pro Maroc) : plateforme qui crée des sites et applications web avec l"
+          new="Abonnement Lovable Pro au Maroc : plateforme qui crée des sites et applications web avec l'IA. Prix confirmé selon le pays et le type de compte avant paiement."
+          assert old in s,'FR meta old not found'
+          edits[p]=s.replace(old,new); log(f'EDIT FR lovable meta occurrences={s.count(old)} new_len={len(new)}')
+          p='produits/perplexity-pro-maroc/index.html'; s=read(p); orig[p]=s
+          log(f'PERPLEXITY words_before_body={len(text(body(s)).split())}')
+          assert 'Perplexity Pro ولا ChatGPT Plus' not in s
+          comp='<h2>Perplexity Pro ولا ChatGPT Plus: شنو الفرق؟</h2><p>Perplexity مصمم أساساً للبحث: كتسول، وكيجاوبك بمعلومات من الويب مع المصادر باش تقدر تراجع بنفسك منين جات المعلومة. <a href="/produits/chatgpt-plus-maroc/">ChatGPT Plus</a> مساعد عام: أقوى في الكتابة، الشرح، العصف الذهني، البرمجة وتحويل النصوص. إلا كان أغلب استعمالك هو البحث والتحقق من الأخبار والمقارنة بين المصادر، Perplexity يقدر يكون هو الاختيار الأنسب؛ وإلا كنتي كتحتاج مساعد يومي للكتابة والخدمة، ChatGPT Plus غالباً غادي يخدمك أكثر.</p><p>وإلا كنتي كتدير غير بحثات قليلة في النهار وما كتحتاجش بحث معمق ولا ملفات، النسخة المجانية تقدر تكفيك — ما كاين حتى سبب تخلص على Pro قبل ما تجرب المجاني وتشوف الحدود ديالو بنفسك. Pro كيولي عندو معنى ملي كتولي كتبحث بزاف كل نهار ولا كتعتمد على المصادر في الخدمة ولا القراية.</p>'
+          faq='<details><summary>واش Perplexity كيبدل Google؟</summary><p>لا، ماشي بديل كامل: Perplexity كيلخص ليك الجواب مع المصادر، وGoogle كيعطيك لائحة روابط. للأسئلة اللي بغيتي فيها جواب سريع موثق بالمصادر Perplexity عملي، وللتصفح الواسع Google باقي مفيد.</p></details><details><summary>شنو نختار إلا كنت طالب؟</summary><p>إلا كان البحث وجمع المصادر هو الأهم في قرايتك، بدا بـ Perplexity؛ وإلا كنتي كتكتب وتلخص وتشرح الدروس بزاف، ChatGPT Plus أنسب. جرب النسخ المجانية أولاً قبل أي اشتراك.</p></details>'
+          m=re.search(r'<h2[^>]*>\s*أسئلة شائعة\s*</h2>',s)
+          assert m,'FAQ heading not found'
+          s2=s[:m.start()]+comp+'\n'+s[m.start():]
+          s2=insert_before_footer(s2,faq)
+          edits[p]=s2; log('EDIT perplexity comparison+2FAQ')
+          for p,new_s in edits.items():
+           assert prices(orig[p])==prices(new_s),('price tokens changed',p,prices(orig[p]),prices(new_s))
+          log('PRICE TOKENS unchanged on all edited pages')
+          for p,new_s in edits.items(): open(p,'w',encoding='utf-8').write(new_s)
+          edited_urls=set('/'+os.path.dirname(p)+'/' for p in edits)
+          log('EDITED URLS: '+', '.join(sorted(edited_urls)))
+          sm=read('sitemap.xml'); locs=re.findall(r'<loc>([^<]+)</loc>',sm); log(f'SITEMAP before={len(locs)}'); assert len(locs)==700
+          def fix_block(m):
+           b=m.group(0); loc=re.search(r'<loc>([^<]+)</loc>',b).group(1); path=re.sub(r'^https?://[^/]+','',loc)
+           if path in edited_urls:
+            if '<lastmod>' in b: b=re.sub(r'<lastmod>[^<]*</lastmod>','<lastmod>2026-12-28</lastmod>',b)
+            else: b=b.replace('</loc>','</loc><lastmod>2026-12-28</lastmod>')
+           return b
+          sm2=re.sub(r'<url>.*?</url>',fix_block,sm,flags=re.S)
+          locs2=re.findall(r'<loc>([^<]+)</loc>',sm2); log(f'SITEMAP after={len(locs2)}'); assert len(locs2)==700 and locs==locs2
+          noindex=[p for p in files if re.search(r'noindex',read(p)[:3000],re.I)]
+          in_sm=[p for p in noindex if ('/'+os.path.dirname(p)+'/') in [re.sub(r'^https?://[^/]+','',l) for l in locs2]]
+          log(f'NOINDEX files={len(noindex)} in_sitemap={in_sm}')
+          open('sitemap.xml','w',encoding='utf-8').write(sm2)
+          inbound('AFTER')
+          s=read('produits/perplexity-pro-maroc/index.html'); log(f'PERPLEXITY words_after_body={len(text(body(s)).split())} wa={"wa.me" in s} prices={dict(prices(s))}')
+          for name,p in [('AR lovable','produits/lovable-pro-maroc/index.html'),('FR lovable','fr/produits/lovable-pro-maroc/index.html'),('EN lovable','en/products/lovable-pro/index.html')]:
+           s=read(p); t=re.search(r'<title>(.*?)</title>',s,re.I|re.S); d=re.search(r'name=["\']description["\']\s+content=["\']([^"\']*)',s,re.I)
+           log(f"{name} title_len={len(t.group(1).strip()) if t else 0} meta_len={len(d.group(1)) if d else 0} meta={d.group(1) if d else ''} wa={'wa.me' in s} prices={dict(prices(s))} trust={[h for h in sorted(set(hrefs(s))) if any(k in h for k in ('garantie','guarantee','payer','how-to-pay','faq','prix','prices'))]}")
+          open('seo-lovable-20261228.txt','w',encoding='utf-8').write('\n'.join(out))
+          PY
+      - name: Commit
+        run: |
+          git config user.name github-actions
+          git config user.email actions@github.com
+          git add -A
+          git commit -m 'SEO: Lovable inbound links + Perplexity comparison 2026-12-28'
+          git push
