@@ -1,4 +1,4 @@
-name: seo-batch17-fix
+name: seo-batch17-move
 on:
   push:
     paths: ['.github/workflows/seo-batch17.yml']
@@ -10,105 +10,32 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - name: Security cross links and AR expansion
+      - name: Move security card before FAQ heading
         run: |
           python3 - <<'PY'
-          import os,re,html,hashlib,collections
-          def read(p): return open(p,encoding='utf-8').read()
-          def write(p,s): open(p,'w',encoding='utf-8').write(s)
-          def text(s):
-           s=re.sub(r'<script.*?</script>|<style.*?</style>|<head.*?</head>',' ',s,flags=re.S|re.I)
-           return re.sub(r'\s+',' ',html.unescape(re.sub(r'<[^>]+>',' ',s))).strip()
-          def hrefs(s): return re.findall(r'href=["\']([^"\']+)',s)
-          FAMS={'nordvpn':'NordVPN','surfshark-vpn':'Surfshark VPN','bitdefender':'Bitdefender','malwarebytes':'Malwarebytes'}
-          def path(fam,lg):
-           if lg=='ar': return f'produits/{fam}-maroc/index.html'
-           if lg=='fr': return f'fr/produits/{fam}-maroc/index.html'
-           return f'en/products/{fam}/index.html'
-          def url(fam,lg): return '/'+path(fam,lg)[:-10]
-          DONORS={'ar':['blog/eviter-arnaque-abonnement-maroc/index.html','blog/compte-prive-vs-compte-partage-maroc/index.html','blog/garantie-abonnements-maroc/index.html'],'fr':['fr/blog/eviter-arnaque-abonnement-maroc/index.html','fr/blog/compte-prive-ou-compte-partage-maroc/index.html','fr/blog/acheter-sans-mot-de-passe-maroc/index.html'],'en':['en/blog/payment-proof-screenshot-safety/index.html','en/blog/what-can-seller-see-in-my-account/index.html','en/blog/buy-without-sharing-password/index.html']}
-          AR_EXP={
-          'nordvpn':['قبل أن تطلب NordVPN، من المفيد أن تفهم ما الذي يفعله VPN وما الذي لا يفعله. خدمة VPN تشفّر اتصالك بالإنترنت وتخفي عنوان اتصالك عن الشبكات التي تمر عبرها، وهذا يساعد خصوصاً عندما تستعمل شبكة واي فاي عمومية في مقهى أو فندق أو مكان عمل مشترك. لكن VPN وحده لا يفحص الملفات التي تحمّلها ولا يمنعك من فتح رابط خبيث أو تثبيت برنامج ضار، لذلك لا يغني عن حماية محدّثة للجهاز وعن الحذر في الروابط والرسائل.','عند المقارنة اسأل نفسك عن الحاجة الحقيقية: إذا كان همّك خصوصية الاتصال وتغيير موقع ظهورك على الإنترنت فأنت تنظر إلى VPN، وإذا كان همّك حماية الجهاز من البرامج الخبيثة والملفات المشبوهة فأنت تنظر إلى مضاد فيروسات. بعض الناس يحتاجون الاثنين معاً، وبعضهم يكفيهم واحد منهما حسب طريقة استعمالهم وأجهزتهم.','قبل الدفع أكّد عبر واتساب نوع الحساب الذي ستستلمه، وهل هو حساب خاص بك أم وصول مشترك، وما الأجهزة المدعومة، وكيف يتم التفعيل والتجديد، وماذا يغطي الضمان إذا توقف الوصول. واطلب أيضاً توضيح طريقة الدفع المناسبة لك والخطوات التي تتبعها بعد الدفع حتى يصلك التفعيل، ولا تشارك كلمة سر بريدك الرئيسي مع أي شخص أثناء التفعيل.'],
-          'surfshark-vpn':['قبل أن تطلب Surfshark VPN، فرّق بين حماية الاتصال وحماية الجهاز. خدمة VPN تشفّر حركة الإنترنت وتساعد على إخفاء عنوان اتصالك، وهو أمر مفيد على الشبكات العمومية وعندما تريد خصوصية أكبر أثناء التصفح. لكنها لا تفحص كل ملف تحمّله ولا تصلح جهازاً مصاباً أصلاً ببرنامج خبيث، لذلك تبقى عادات التحميل الحذرة وحماية الجهاز جزءاً مهماً من الأمان اليومي.','إذا كانت مشكلتك الأساسية هي الخصوصية على الشبكات المشتركة أو تغيير موقع ظهور الاتصال، فالمقارنة تبدأ من خدمات VPN. أما إذا كنت تقلق من الملفات المشبوهة والروابط الخبيثة والبرامج الضارة على الهاتف أو الحاسوب، فأنت تحتاج النظر إلى مضاد فيروسات أيضاً. اختيار الأداة الصحيحة يبدأ من نوع الخطر الذي تريد تقليله، لا من اسم المنتج وحده.','قبل الدفع أكّد عبر واتساب نوع الحساب الذي ستستلمه، وهل هو حساب خاص بك أم وصول مشترك، وما الأجهزة التي تنوي استعمالها، وكيف يتم التفعيل والتجديد، وماذا يغطي الضمان إذا توقف الوصول. واطلب توضيح طريقة الدفع المناسبة لك وما الذي سيصلك بعد الدفع خطوة بخطوة، واحتفظ ببيانات بريدك الرئيسي وكلمة سره لنفسك دائماً.'],
-          'bitdefender':['قبل أن تطلب Bitdefender، من المفيد أن تفهم دور مضاد الفيروسات. هذا النوع من الحماية يركّز على الجهاز نفسه: فحص الملفات والتطبيقات والتنبيه إلى البرامج الخبيثة والسلوك المشبوه قبل أن يضر بملفاتك أو حساباتك. لكنه لا يحوّل اتصالاً عمومياً إلى اتصال خاص، ولا يخفي عنوان اتصالك عن الشبكة التي تستعملها، فهذه مهمة VPN وليست مهمة مضاد الفيروسات.','إذا كان همّك الأساسي هو تحميل الملفات وفتح المرفقات وحماية حاسوب العائلة أو العمل من البرامج الضارة، فالمقارنة تبدأ من مضادات الفيروسات. أما إذا كنت تستعمل شبكات واي فاي عمومية كثيراً وتريد تشفير الاتصال وإخفاء عنوانه، فقد تحتاج VPN إلى جانب حماية الجهاز. الأداتان تكملان بعضهما ولا تحل واحدة منهما محل الأخرى في كل الحالات.','قبل الدفع أكّد عبر واتساب نوع الحساب أو الترخيص الذي ستستلمه، وهل هو خاص بك أم وصول مشترك، وما الأجهزة المدعومة، وكيف يتم التفعيل والتجديد، وماذا يغطي الضمان إذا توقف الوصول. واطلب توضيح طريقة الدفع المناسبة لك والخطوات التي تتبعها بعد الدفع، ولا تمنح أي شخص كلمة سر بريدك الرئيسي بحجة التفعيل.'],
-          'malwarebytes':['قبل أن تطلب Malwarebytes، فرّق بين تنظيف الجهاز وحماية الاتصال. أدوات مكافحة البرامج الخبيثة تركّز على اكتشاف البرامج الضارة والسلوك المشبوه على الجهاز والتعامل معه، وهذا مهم عندما تحمّل ملفات أو تثبّت برامج من مصادر مختلفة. لكنها لا تشفّر اتصالك بالإنترنت ولا تخفي عنوان اتصالك على شبكة عمومية، فتلك مهمة VPN منفصلة عن حماية الجهاز.','إذا لاحظت بطئاً غريباً أو نوافذ مشبوهة أو كنت تقلق من ملفات حمّلتها سابقاً، فابدأ بمقارنة أدوات حماية الجهاز. أما إذا كان هدفك خصوصية التصفح على الشبكات المشتركة أو تغيير موقع ظهور الاتصال، فانظر إلى خدمات VPN. وقد يحتاج بعض المستخدمين النوعين معاً، خصوصاً عندما يجمعون بين العمل عن بعد وتحميل ملفات كثيرة.','قبل الدفع أكّد عبر واتساب نوع الحساب أو الترخيص الذي ستستلمه، وهل هو خاص بك أم وصول مشترك، وما الأجهزة المدعومة، وكيف يتم التفعيل والتجديد، وماذا يغطي الضمان إذا توقف الوصول. واطلب توضيح طريقة الدفع المناسبة لك وما الذي سيصلك بعد الدفع بالضبط، واحتفظ بكلمة سر بريدك الرئيسي لنفسك ولا تشاركها أثناء التفعيل.']}
-          def links_html(fam,lg):
-           sep='، ' if lg=='ar' else ', '
-           return sep.join(f'<a href="{url(o,lg)}">{FAMS[o]}</a>' for o in FAMS if o!=fam)
-          def block(fam,lg):
-           if lg=='ar':
-            ps=''.join(f'<p>{p}</p>' for p in AR_EXP[fam])
-            return f'<!-- seo-batch17-security --><div class="card"><h2>كيف تختار بين VPN ومضاد الفيروسات؟</h2>{ps}<p>للمقارنة مع باقي أدوات الحماية عند Said Digital، اطّلع أيضاً على {links_html(fam,lg)}، ثم أكّد اختيارك ونوع الحساب عبر واتساب قبل الدفع.</p></div>'
-           if lg=='fr':
-            return f'<!-- seo-batch17-security --><div class="card"><h2>VPN ou antivirus : comment choisir ?</h2><p>Un VPN chiffre votre connexion et aide à masquer votre adresse de connexion, notamment sur les réseaux Wi-Fi publics. Un antivirus protège plutôt l\'appareil contre les fichiers et programmes malveillants. Les deux outils se complètent et ne répondent pas au même besoin. Avant de payer, confirmez sur WhatsApp le type de compte proposé, les appareils concernés, l\'activation, le renouvellement et ce que couvre la garantie, ainsi que le moyen de paiement qui vous convient.</p><p>Pour comparer les autres outils de sécurité chez Said Digital, voyez aussi {links_html(fam,lg)}.</p></div>'
-           return f'<!-- seo-batch17-security --><div class="card"><h2>VPN or antivirus: how to choose?</h2><p>A VPN encrypts your connection and helps hide your connection address, especially on public Wi-Fi. Antivirus software instead protects the device against malicious files and programs. The two tools complement each other and solve different problems. Before paying, confirm on WhatsApp the type of account offered, the devices covered, activation, renewal and what the guarantee covers, plus the payment method that suits you.</p><p>To compare the other security tools at Said Digital, see also {links_html(fam,lg)}.</p></div>'
-          def donor_block(lg):
-           sep='، ' if lg=='ar' else ', '
-           ls=sep.join(f'<a href="{url(o,lg)}">{FAMS[o]}</a>' for o in FAMS)
-           if lg=='ar': return f'<!-- seo-batch17-security --><p>إذا كنت تقارن أدوات الحماية قبل الاشتراك، فتذكّر الفرق بين VPN الذي يحمي اتصالك وبين مضاد الفيروسات الذي يحمي جهازك من البرامج الخبيثة. يمكنك الاطلاع على صفحات {ls} عند Said Digital، ثم تأكيد نوع الحساب والضمان وطريقة الدفع عبر واتساب قبل أن تقرر.</p>'
-           if lg=='fr': return f'<!-- seo-batch17-security --><p>Si vous comparez des outils de sécurité avant de vous abonner, retenez la différence entre un VPN, qui protège votre connexion, et un antivirus, qui protège votre appareil contre les programmes malveillants. Vous pouvez consulter les pages {ls} chez Said Digital, puis confirmer le type de compte, la garantie et le moyen de paiement sur WhatsApp avant de décider.</p>'
-           return f'<!-- seo-batch17-security --><p>If you are comparing security tools before subscribing, remember the difference between a VPN, which protects your connection, and antivirus software, which protects your device against malicious programs. You can view the {ls} pages at Said Digital, then confirm the account type, guarantee and payment method on WhatsApp before deciding.</p>'
-          files=[]
-          for r,d,fs in os.walk('.'):
-           if '/.git' in r: continue
-           for f in fs:
-            if f.endswith('.html'): files.append(os.path.join(r,f)[2:])
-          blog=[p for p in files if re.search(r'(^|/)blog/.+index\.html$',p)]
-          def inbound(fam,lg):
-           u=url(fam,lg)
-           return sorted([d for d in blog if (d.startswith(lg+'/') if lg!='ar' else not d.startswith(('fr/','en/'))) and u in hrefs(read(d))])
-          def prod_inbound(fam,lg):
-           u=url(fam,lg); return sorted([path(o,lg) for o in FAMS if o!=fam and u in hrefs(read(path(o,lg)))])
-          before={}; out=[]; edited=[]
-          sm0=read('sitemap.xml'); urls0=re.findall(r'<loc>(.*?)</loc>',sm0)
-          home0={h:hashlib.sha256(open(h,'rb').read()).hexdigest() for h in ['index.html','fr/index.html','en/index.html'] if os.path.exists(h)}
-          for lg in ['ar','fr','en']:
-           for fam in FAMS:
-            p=path(fam,lg); s=read(p); assert 'seo-batch17-security' not in s,p
-            hs=hrefs(s)
-            assert any('comment-payer' in h or 'how-to-pay' in h for h in hs),('payment missing',p)
-            assert any('contact' in h for h in hs),('contact missing',p)
-            assert any('garantie' in h or 'guarantee' in h for h in hs),('guarantee missing',p)
-            before[(fam,lg)]=(len(text(s).split()),len(inbound(fam,lg)),len(prod_inbound(fam,lg)),collections.Counter(re.findall(r'\d+',text(s))))
-          for ds in DONORS.values():
-           for d in ds:
-            assert os.path.exists(d),d; assert 'seo-batch17-security' not in read(d),d
-          for lg in ['ar','fr','en']:
-           for fam in FAMS:
-            p=path(fam,lg); s=read(p); b=block(fam,lg)
-            assert not re.search(r'\d',text(b)),('digit in added text',p)
-            if '<details' in s: s=s.replace('<details',b+'<details',1)
-            elif '<footer' in s: s=s.replace('<footer',b+'<footer',1)
-            else: raise SystemExit('no anchor '+p)
-            write(p,s); edited.append(p)
-          for lg,ds in DONORS.items():
-           for d in ds:
-            s=read(d); b=donor_block(lg); assert not re.search(r'\d',text(b))
-            if '<footer' in s: s=s.replace('<footer',b+'<footer',1)
-            elif '</body>' in s: s=s.replace('</body>',b+'</body>',1)
-            else: raise SystemExit('no donor anchor '+d)
-            write(d,s); edited.append(d)
-          sm=read('sitemap.xml')
-          for p in edited:
-           u='https://saiddigital.dpdns.org/'+p[:-10]
-           pat=re.compile(r'(<loc>'+re.escape(u)+r'</loc>\s*<lastmod>)[^<]*(</lastmod>)')
-           sm,n=pat.subn(r'\g<1>2026-12-28\g<2>',sm)
-           out.append(f'SITEMAP_LASTMOD {p} replaced={n}')
-          write('sitemap.xml',sm)
-          urls1=re.findall(r'<loc>(.*?)</loc>',sm)
-          assert len(urls0)==700 and sorted(urls0)==sorted(urls1),('sitemap changed',len(urls0),len(urls1))
-          home1={h:hashlib.sha256(open(h,'rb').read()).hexdigest() for h in home0}
-          assert home0==home1,'homepage changed'
-          out.append(f'SITEMAP count={len(urls1)} urlset_hash={hashlib.sha256(chr(10).join(sorted(urls1)).encode()).hexdigest()}')
-          out.append('HOME_UNCHANGED '+str(home1))
-          for lg in ['ar','fr','en']:
-           for fam in FAMS:
-            p=path(fam,lg); s=read(p); bw,be,bp,bdig=before[(fam,lg)]
-            assert bdig==collections.Counter(re.findall(r'\d+',text(s))),('digit tokens changed',p)
-            out.append(f'RESULT {fam} {lg} {p} words {bw}->{len(text(s).split())} editorial_in {be}->{len(inbound(fam,lg))} {inbound(fam,lg)} product_in {bp}->{len(prod_inbound(fam,lg))}')
-          out.append('EDITED '+str(edited))
-          out.append('DIGIT_TOKENS_UNCHANGED all 12 product pages')
-          write('seo-batch17-report.txt',chr(10).join(out))
+          import re,hashlib
+          fams=['nordvpn','surfshark-vpn','bitdefender','malwarebytes']
+          paths=[f'produits/{f}-maroc/index.html' for f in fams]+[f'fr/produits/{f}-maroc/index.html' for f in fams]+[f'en/products/{f}/index.html' for f in fams]
+          out=[]
+          for p in paths:
+           s=open(p,encoding='utf-8').read()
+           m=re.search(r'<!-- seo-batch17-security --><div class="card">.*?</div>(?=<details)',s,re.S)
+           assert m,p
+           block=m.group(0); s2=s[:m.start()]+s[m.end():]
+           faq=list(re.finditer(r'<h2[^>]*>.*?</h2>',s2[:s2.index('<details')]))[-1]
+           assert faq,(p,'faq not found')
+           start=faq.start()
+           pre=s2.rfind('<div class="card">',0,start)
+           if pre!=-1 and start-pre<40: start=pre
+           s2=s2[:start]+block+s2[start:]
+           assert sorted(re.findall(r'href="[^"]+"',s))==sorted(re.findall(r'href="[^"]+"',s2)),p
+           open(p,'w',encoding='utf-8').write(s2); out.append('MOVED '+p)
+          sm=open('sitemap.xml',encoding='utf-8').read(); urls=re.findall(r'<loc>(.*?)</loc>',sm)
+          out.append(f'SITEMAP {len(urls)} {hashlib.sha256(chr(10).join(sorted(urls)).encode()).hexdigest()}')
+          # check fr donor sitemap presence
+          out.append('FR_DONOR_IN_SITEMAP '+str('fr/blog/compte-prive-ou-compte-partage-maroc' in sm))
+          out.append('FR_DONOR_VS_IN_SITEMAP '+str('fr/blog/compte-prive-vs-compte-partage-maroc' in sm))
+          open('seo-batch17-move.txt','w',encoding='utf-8').write(chr(10).join(out))
           print(chr(10).join(out))
           PY
       - name: Commit changes
@@ -116,5 +43,5 @@ jobs:
           git config user.name github-actions[bot]
           git config user.email github-actions[bot]@users.noreply.github.com
           git add -A
-          git diff --cached --quiet || git commit -m "SEO batch17 security cross-links and AR expansion"
+          git diff --cached --quiet || git commit -m "SEO batch17 move security card before FAQ"
           git push
