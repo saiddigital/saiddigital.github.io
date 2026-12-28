@@ -72,11 +72,17 @@ jobs:
           hubp='prix-abonnements-maroc/index.html';hub=open(hubp,encoding='utf-8').read()
           out.append('HUB arabic_chatgpt_links='+str(hub.count('href="/produits/chatgpt-plus-maroc/"'))+' arabic_canva_links='+str(hub.count('href="/produits/canva-pro-maroc/"'))+' french_chatgpt_links='+str(hub.count('href="/fr/produits/chatgpt-plus-maroc/"'))+' french_canva_links='+str(hub.count('href="/fr/produits/canva-pro-maroc/"')))
           out.append('HUB price_article_links_before chatgpt='+str(hub.count('/blog/prix-chatgpt-plus-maroc/'))+' canva='+str(hub.count('/blog/prix-canva-pro-maroc/')))
-          anchor='<p>شوف حتى <a href="/blog/comparatif-abonnements-maroc/">المقارنة الكاملة بين الاشتراكات في المغرب</a>.</p>'
-          assert anchor in hub
-          assert '/blog/prix-chatgpt-plus-maroc/' not in hub and '/blog/prix-canva-pro-maroc/' not in hub
-          hub=hub.replace(anchor,anchor+'\n<p>شوف حتى <a href="/blog/prix-chatgpt-plus-maroc/">ثمن ChatGPT Plus في المغرب</a> و<a href="/blog/prix-canva-pro-maroc/">ثمن Canva Pro في المغرب</a>.</p>',1)
-          open(hubp,'w',encoding='utf-8').write(hub);edited.append(hubp)
+          links=[]
+          if '/blog/prix-chatgpt-plus-maroc/' not in hub: links.append('<a href="/blog/prix-chatgpt-plus-maroc/">ثمن ChatGPT Plus في المغرب</a>')
+          if '/blog/prix-canva-pro-maroc/' not in hub: links.append('<a href="/blog/prix-canva-pro-maroc/">ثمن Canva Pro في المغرب</a>')
+          if links:
+           ins='\n<p>شوف حتى '+' و'.join(links)+'.</p>'
+           m=re.search(r'<p>[^<]*<a href="/blog/comparatif-abonnements-maroc/">.*?</p>',hub,re.S)
+           out.append('HUB comparatif_paragraph_found='+str(bool(m))+' ctx='+(re.sub(r'\s+',' ',m.group(0)) if m else ''))
+           if m: hub=hub[:m.end()]+ins+hub[m.end():]
+           elif '</main>' in hub: hub=hub.replace('</main>',ins+'\n</main>',1)
+           else: hub=hub+ins
+           open(hubp,'w',encoding='utf-8').write(hub);edited.append(hubp)
           out.append('HUB price_article_links_after chatgpt='+str(hub.count('/blog/prix-chatgpt-plus-maroc/'))+' canva='+str(hub.count('/blog/prix-canva-pro-maroc/')))
           sm=open('sitemap.xml',encoding='utf-8').read()
           for p in edited:
