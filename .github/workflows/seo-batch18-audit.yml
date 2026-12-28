@@ -1,0 +1,98 @@
+name: seo-batch18-audit
+on:
+  push:
+    paths: ['.github/workflows/seo-batch18-audit.yml']
+  workflow_dispatch:
+permissions: {contents: write}
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Audit AI tools families
+        run: |
+          python3 - <<'PY'
+          import os,re,html,glob,collections
+          FAMS=['cursor-pro','grok','gemini','chatgpt-pro']
+          EXTRA=['osn-plus','leonardo-ai','adobe-creative-cloud']
+          def path(lang,f):
+           return {'ar':f'produits/{f}-maroc/index.html','fr':f'fr/produits/{f}-maroc/index.html','en':f'en/products/{f}/index.html'}[lang]
+          def url_of(p):
+           u='/'+p.replace('index.html','')
+           return u
+          def norm(h):
+           h=html.unescape(h).split('#')[0].split('?')[0]
+           h=re.sub(r'^https?://[^/]+','',h)
+           if not h.startswith('/'): return None
+           if h.endswith('index.html'): h=h[:-10]
+           if not h.endswith('/') and '.' not in h.rsplit('/',1)[-1]: h+='/'
+           return h
+          files=[p for p in glob.glob('**/*.html',recursive=True) if not p.startswith('.github')]
+          inbound=collections.defaultdict(lambda: collections.Counter())
+          donors=collections.defaultdict(list)
+          for p in files:
+           s=open(p,encoding='utf-8',errors='ignore').read()
+           src=url_of(p)
+           kind='editorial' if '/blog/' in src else ('product' if ('/produits/' in src or '/products/' in src) else 'other')
+           for h in re.findall(r'href=["\']([^"\']+)',s):
+            n=norm(h)
+            if n and n!=src:
+             inbound[n][kind]+=1
+             if kind=='editorial': donors[n].append(src)
+          def words(s):
+           t=re.sub(r'<script.*?</script>|<style.*?</style>',' ',s,flags=re.S|re.I)
+           t=re.sub(r'<[^>]+>',' ',t)
+           return len(html.unescape(t).split())
+          def clean(x): return re.sub(r'\s+',' ',html.unescape(re.sub(r'<[^>]+>',' ',x))).strip()
+          out=[]
+          sm=open('sitemap.xml',encoding='utf-8').read()
+          out.append(f"sitemap_urls={sm.count('<loc>')} html_files={len(files)}")
+          for lang in ['ar','fr','en']:
+           for f in FAMS+(EXTRA if lang=='ar' else []):
+            p=path(lang,f); exists=os.path.exists(p)
+            if not exists: out.append(f'{lang} {f} MISSING {p}'); continue
+            s=open(p,encoding='utf-8',errors='ignore').read(); u=url_of(p)
+            title=clean((re.search(r'<title[^>]*>(.*?)</title>',s,re.S|re.I) or [None,''])[1])
+            meta=re.search(r'<meta[^>]+name=["\']description["\'][^>]+content=["\']([^"\']*)',s,re.I) or re.search(r'<meta[^>]+content=["\']([^"\']*)["\'][^>]+name=["\']description',s,re.I)
+            h1=clean((re.search(r'<h1[^>]*>(.*?)</h1>',s,re.S|re.I) or [None,''])[1])
+            hrefs=[norm(h) or h for h in re.findall(r'href=["\']([^"\']+)',s)]
+            flags={k:any(k in h for h in hrefs) for k in ['contact','garantie','guarantee','paiement','payment','payer','whatsapp','wa.me']}
+            prices=sorted(set(re.findall(r'[^\s<>]{0,12}(?:درهم|MAD|USD|EUR|GBP|€|\$)[^\s<>]{0,12}',clean(s))))[:12]
+            digits=sorted(set(re.findall(r'[0-9][0-9.,]*',clean(s))))
+            out.append(f"{lang} {f} words={words(s)} editorial_in={inbound[u]['editorial']} product_in={inbound[u]['product']} other_in={inbound[u]['other']} in_sitemap={('https://saiddigital.dpdns.org'+u) in sm} flags={flags}")
+            out.append(f"  title={title} | meta={(meta.group(1) if meta else 'NONE')} | h1={h1}")
+            out.append(f"  prices={prices} digits={digits} editorial_donors={sorted(set(donors[u]))}")
+          # blog slugs
+          for pref in ['blog','fr/blog','en/blog']:
+           slugs=sorted(d.split('/')[-2] if d.endswith('/') else d for d in glob.glob(pref+'/*/index.html'))
+           out.append(f'BLOG {pref} count={len(slugs)} slugs={slugs}')
+          # FR slug check
+          fp='fr/blog/compte-prive-ou-compte-partage-maroc/index.html'
+          out.append(f'FRslug exists={os.path.exists(fp)} in_sitemap={"fr/blog/compte-prive-ou-compte-partage-maroc" in sm}')
+          if os.path.exists(fp):
+           s=open(fp,encoding='utf-8',errors='ignore').read()
+           out.append('FRslug noindex='+str('noindex' in s.lower())+' canonical='+str(re.findall(r'rel=["\']canonical["\'][^>]*href=["\']([^"\']+)',s))+' hreflang='+str(re.findall(r'hreflang=["\']([^"\']+)["\'][^>]*href=["\']([^"\']+)',s)))
+           for lang,href in re.findall(r'hreflang=["\']([^"\']+)["\'][^>]*href=["\']([^"\']+)',s):
+            out.append(f'  equiv {lang} {href} in_sitemap={href in sm}')
+          # thinnest AR product pages
+          ar=[]
+          for p in glob.glob('produits/*/index.html'):
+           s=open(p,encoding='utf-8',errors='ignore').read(); ar.append((words(s),p,inbound[url_of(p)]['editorial'],inbound[url_of(p)]['product']))
+          out.append('THINNEST_AR '+str(sorted(ar)[:25]))
+          out.append('ZERO_EDITORIAL_AR '+str([p for w,p,e,pr in sorted(ar) if e==0]))
+          # cross-link pattern sample: security batch markers
+          hits=[]
+          for p in files:
+           s=open(p,encoding='utf-8',errors='ignore').read()
+           if 'seo-batch' in s or 'cross' in s.lower() and 'card' in s.lower(): hits.append(p)
+          out.append('MARKER_FILES '+str(hits[:30]))
+          open('seo-batch18-audit.txt','w',encoding='utf-8').write('\n'.join(out)+'\n')
+          print('\n'.join(out))
+          PY
+      - name: Commit audit
+        run: |
+          git config user.name github-actions
+          git config user.email github-actions@github.com
+          git add seo-batch18-audit.txt
+          git diff --cached --quiet || git commit -m "SEO batch 18 audit AI tools"
+          git push
