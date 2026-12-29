@@ -1,0 +1,24 @@
+name: seo-batch33-paths
+on: {push: {paths: ['.github/workflows/seo-batch33-paths.yml']}}
+permissions: {contents: write}
+jobs:
+  a:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          python3 - <<'PY'
+          import os,re,html
+          out=[]
+          for r,d,fs in os.walk('.'):
+           for fn in fs:
+            if fn=='index.html':
+             f=os.path.join(r,fn)[2:]; s=open(f,encoding='utf-8',errors='ignore').read()
+             m=re.search(r'<html[^>]*lang="([^"]+)',s)
+             if m and m.group(1).startswith('ar') and 'noindex' not in s and not re.search(r'apple-tv|peacock',f,re.I):
+              t=re.sub(r'<!--.*?-->|<script.*?</script>|<style.*?</style>',' ',s,flags=re.S); w=len(html.unescape(re.sub(r'<[^>]+>',' ',t)).split())
+              if w<300: out.append((w,f))
+          out.sort(); open('seo-batch33-paths.txt','w').write(chr(10).join(str(w)+' '+f for w,f in out))
+          PY
+          git config user.name saiddigital; git config user.email actions@github.com
+          git add seo-batch33-paths.txt; git commit -m 'seo batch33 paths' || true; git push
