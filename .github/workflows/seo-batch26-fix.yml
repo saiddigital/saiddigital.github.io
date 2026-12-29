@@ -28,6 +28,17 @@ jobs:
                   if 'hreflang="ar"' in p.read_text(encoding='utf-8',errors='ignore'):
                       out.append(str(p))
               return out
+          def attr(tag,name):
+              m=re.search(name+r'="([^"]*)"',tag)
+              return m.group(1) if m else None
+          def parse_alts(s):
+              out=[]
+              for tag in re.findall(r'<link[^>]*>',s):
+                  if attr(tag,'rel')=='alternate' and attr(tag,'hreflang'):
+                      out.append((attr(tag,'hreflang'),attr(tag,'href')))
+              return out
+          def parse_canon(s):
+              return [attr(tag,'href') for tag in re.findall(r'<link[^>]*>',s) if attr(tag,'rel')=='canonical']
           report=[]
           before_plain=plain_ar()
           report.append('plain-ar before (%d): %s'%(len(before_plain),before_plain))
@@ -40,20 +51,26 @@ jobs:
           for lang,urlpath in PAGES:
               p=pathlib.Path(urlpath.strip('/')+'/index.html')
               s=p.read_text(encoding='utf-8'); orig=s
-              alts_before=re.findall(r'<link rel="alternate" hreflang="([^"]+)" href="([^"]+)">',s)
-              canon=re.findall(r'<link rel="canonical" href="([^"]+)">',s)
+              alts_before=parse_alts(s)
+              canon=parse_canon(s)
               report.append('%s hreflang before=%s canonical=%s'%(urlpath,alts_before,canon))
               assert canon==[BASE+urlpath], canon
-              # hreflang: replace whole alternate block with reciprocal set
               block='\n'.join('<link rel="alternate" hreflang="%s" href="%s">'%(h,u) for h,u in EXPECTED)
-              s2,n=re.subn(r'(?:<link rel="alternate" hreflang="[^"]+" href="[^"]+">\s*)+',block+'\n',s,count=1)
-              assert n==1, urlpath
-              s=s2
-              alts_after=re.findall(r'<link rel="alternate" hreflang="([^"]+)" href="([^"]+)">',s)
+              done=[False]
+              def repl(m):
+                  tag=m.group(0)
+                  if attr(tag,'rel')=='alternate' and attr(tag,'hreflang'):
+                      if not done[0]:
+                          done[0]=True; return block
+                      return ''
+                  return tag
+              s=re.sub(r'<link[^>]*>',repl,s)
+              s=re.sub(r'\n\s*\n\s*\n','\n\n',s,count=2)
+              assert done[0], urlpath
+              alts_after=parse_alts(s)
               assert alts_after==EXPECTED, alts_after
               report.append('%s hreflang after=%s'%(urlpath,alts_after))
-              # meta description
-              m=re.search(r'<meta name="description" content="([^"]*)">',s)
+              m=re.search(r'<meta name="description" content="([^"]*)">',s) or re.search(r'<meta content="([^"]*)" name="description">',s)
               if not m:
                   og=re.search(r'<meta property="og:description" content="([^"]*)">',s)
                   report.append('%s meta MISSING og=%s'%(urlpath,bool(og)))
@@ -66,8 +83,7 @@ jobs:
                       cut=d[:157].rsplit(' ',1)[0].rstrip(' ,;:.-')
                       s=s.replace('content="%s"'%d,'content="%s"'%cut,1)
                       report.append('%s meta fix=trimmed %d->%d'%(urlpath,len(d),len(cut)))
-              # FAQ JSON-LD sync from visible details
-              details=re.findall(r'<details><summary>(.*?)</summary><p>(.*?)</p></details>',s,re.S)
+              details=re.findall(r'<details[^>]*>\s*<summary[^>]*>(.*?)</summary>\s*<p[^>]*>(.*?)</p>',s,re.S)
               faq_fix=0
               if details and 'FAQPage' in s:
                   clean=lambda x: html.unescape(re.sub(r'<[^>]+>','',x)).strip()
@@ -86,7 +102,6 @@ jobs:
               else:
                   report.append('%s faq visible=%d jsonld=%s'%(urlpath,len(details),'FAQPage' in s))
               report.append('%s faq fix=%d'%(urlpath,faq_fix))
-              # BreadcrumbList
               bc=0
               if 'BreadcrumbList' not in s:
                   title=html.unescape(re.search(r'<title>(.*?)</title>',s,re.S).group(1)).strip()
@@ -96,7 +111,6 @@ jobs:
                   assert '</head>' in s
                   s=s.replace('</head>',tag+'</head>',1); bc=1
               report.append('%s breadcrumb added=%d'%(urlpath,bc))
-              # WhatsApp source tags on bare links
               bare='href="https://wa.me/212726634456"'
               tagged='href="https://wa.me/212726634456?text=Hello%%20Said%%20Digital%%20(from%%20%s)"'%urlpath.lstrip('/')
               wa_before=len(re.findall(r'wa\.me/212726634456',s))
@@ -104,7 +118,6 @@ jobs:
               wa_added=s.count(bare)
               s=s.replace(bare,tagged)
               report.append('%s whatsapp total=%d tagged_before=%d tags_added=%d bare_after=%d'%(urlpath,wa_before,wa_tagged_before,wa_added,s.count(bare)))
-              # same-language internal links in body/footer (outside header/nav)
               body=s.split('</header>',1)[-1]
               body=re.sub(r'<nav\b.*?</nav>','',body,flags=re.S)
               missing=[(t,l) for t,l in zip(TARGETS[lang],LABELS[lang]) if ('href="%s"'%t) not in body]
@@ -118,7 +131,6 @@ jobs:
               if s!=orig:
                   p.write_text(s,encoding='utf-8'); edited.append(urlpath)
           report.append('pages edited=%d %s'%(len(edited),edited))
-          # sitemap: lastmod + hreflang entries for edited pages only
           sm=sm_before; sm_hreflang_fixes=0; sm_lastmod=0; sm_alt_present=0
           for lang,urlpath in PAGES:
               loc=BASE+urlpath
@@ -137,7 +149,6 @@ jobs:
                   link=re.search(r'[^\n]*<xhtml:link[^>]*hreflang="ar-MA"[^>]*/>',blk)
                   if link:
                       clone=link.group(0).replace('hreflang="ar-MA"','hreflang="x-default"')
-                      # ensure clone href is Arabic packs URL
                       clone=re.sub(r'href="[^"]+"','href="%s"'%(BASE+AR),clone)
                       blk=blk.replace(link.group(0),link.group(0)+'\n'+clone,1)
                       sm_hreflang_fixes+=1
