@@ -1,0 +1,91 @@
+name: seo-batch31-audit
+on:
+  push:
+    paths: ['.github/workflows/seo-batch31-audit.yml']
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Audit BreadcrumbList coverage
+        run: |
+          python3 - <<'PY'
+          import os, re, json, html
+          import xml.etree.ElementTree as ET
+          BASE='https://saiddigital.dpdns.org'
+          pages={}
+          for root,dirs,files in os.walk('.'):
+              dirs[:]=[d for d in dirs if d not in ('.git','.github')]
+              if 'index.html' not in files: continue
+              rel=os.path.relpath(root,'.').replace(os.sep,'/')
+              path='/' if rel=='.' else '/'+rel+'/'
+              fp=os.path.join(root,'index.html')
+              t=open(fp,encoding='utf-8',errors='replace').read()
+              noindex=any('robots' in m.lower() and 'noindex' in m.lower() for m in re.findall(r'<meta[^>]*>',t,re.I))
+              types=[]; bc=[]; errs=0
+              for b in re.findall(r'<script type="application/ld\+json">(.*?)</script>',t,re.S|re.I):
+                  try:
+                      d=json.loads(b)
+                  except Exception:
+                      errs+=1; continue
+                  items=d if isinstance(d,list) else [d]
+                  for it in items:
+                      if isinstance(it,dict):
+                          types.append(it.get('@type'))
+                          if it.get('@type')=='BreadcrumbList': bc.append(it)
+              h1=re.search(r'<h1[^>]*>(.*?)</h1>',t,re.S|re.I)
+              h1=html.unescape(re.sub(r'<[^>]+>','',h1.group(1))).strip() if h1 else ''
+              wa=re.findall(r'https://wa\.me/[^"\'<> ]+',t)
+              pages[path]=dict(file=fp,noindex=noindex,types=types,bc=bc,errs=errs,h1=h1,wa=wa)
+          idx={p:v for p,v in pages.items() if not v['noindex']}
+          lacking=sorted(p for p,v in idx.items() if not v['bc'])
+          homes=[p for p in lacking if p in ('/','/fr/','/en/')]
+          bidx=[p for p in lacking if p in ('/blog/','/fr/blog/','/en/blog/')]
+          frozen=[p for p in lacking if 'apple-tv' in p or 'peacock' in p]
+          blogart=[p for p in lacking if re.fullmatch(r'/(fr/|en/)?blog/[^/]+/',p)]
+          other=[p for p in lacking if p not in homes+bidx+frozen+blogart]
+          cand=sorted(blogart+bidx)
+          sm=open('sitemap.xml',encoding='utf-8').read()
+          root=ET.fromstring(sm); ns={'s':'http://www.sitemaps.org/schemas/sitemap/0.9'}
+          locs=[e.findtext('s:loc',namespaces=ns) for e in root.findall('s:url',ns)]
+          lms=[e.findtext('s:lastmod',namespaces=ns) for e in root.findall('s:url',ns)]
+          smpaths=[u[len(BASE):] if u.startswith(BASE) else u for u in locs]
+          L=[]
+          L.append('SEO batch31 audit 2026-12-29')
+          L.append(f"total_index_html={len(pages)} indexable={len(idx)} noindex={len(pages)-len(idx)}")
+          L.append(f"noindex_pages={sorted(p for p,v in pages.items() if v['noindex'])}")
+          L.append(f"breadcrumb_pages_indexable={sum(1 for v in idx.values() if v['bc'])} lacking={len(lacking)}")
+          L.append(f"blog_articles={len(blogart)} blog_indexes={len(bidx)} frozen={len(frozen)} homepages={len(homes)} other={len(other)}")
+          L.append(f"article_type_indexable={sum(1 for v in idx.values() if 'Article' in v['types'])} article_lacking_bc={sum(1 for p in lacking if 'Article' in idx[p]['types'])} article_with_bc={sum(1 for p,v in idx.items() if 'Article' in v['types'] and v['bc'])}")
+          L.append(f"sitemap_count={len(locs)} unique={len(set(locs))} sitemap_equals_indexable_set={set(smpaths)==set(idx)} in_sitemap_not_indexable={sorted(set(smpaths)-set(idx))} indexable_not_sitemap={sorted(set(idx)-set(smpaths))}")
+          L.append(f"candidate_count={len(cand)} candidate_in_sitemap={sum(1 for p in cand if p in smpaths)} candidate_lastmod_2026-12-29={sum(1 for p in cand if p in smpaths and lms[smpaths.index(p)]=='2026-12-29')}")
+          L.append(f"candidate_missing_h1={[p for p in cand if not idx[p]['h1']]}")
+          L.append(f"candidate_jsonld_parse_errors={sum(idx[p]['errs'] for p in cand)} all_indexable_parse_errors={sum(v['errs'] for v in idx.values())}")
+          bare=[(p,u) for p in cand for u in idx[p]['wa'] if '?text=' not in u]
+          L.append(f"candidate_wa_total={sum(len(idx[p]['wa']) for p in cand)} candidate_wa_bare={len(bare)} {bare[:20]}")
+          L.append(f"duplicate_bc_indexable={[p for p,v in idx.items() if len(v['bc'])>1]}")
+          for p in homes+bidx+frozen+other: L.append('LACKING_NONCANDIDATE '+p)
+          for p in cand: L.append('CANDIDATE '+p+' | '+idx[p]['h1'])
+          # existing pattern examples: first bc article per language + any 2-item bc
+          seen=set()
+          for p in sorted(idx):
+              if idx[p]['bc'] and re.fullmatch(r'/(fr/|en/)?blog/[^/]+/',p):
+                  lang='fr' if p.startswith('/fr/') else 'en' if p.startswith('/en/') else 'ar'
+                  if lang not in seen:
+                      seen.add(lang); L.append('EXAMPLE_BC_'+lang+' '+p+' '+json.dumps(idx[p]['bc'][0],ensure_ascii=False))
+          two=[p for p,v in idx.items() if v['bc'] and len(v['bc'][0].get('itemListElement',[]))==2]
+          L.append(f'two_item_bc_count={len(two)} examples={two[:5]}')
+          if two: L.append('EXAMPLE_2ITEM '+two[0]+' '+json.dumps(idx[two[0]]['bc'][0],ensure_ascii=False))
+          open('seo-batch31-audit.txt','w',encoding='utf-8').write('\n'.join(L)+'\n')
+          print('\n'.join(L[:14]))
+          PY
+      - name: Commit audit report
+        run: |
+          git config user.name github-actions
+          git config user.email github-actions@github.com
+          git add seo-batch31-audit.txt
+          git diff --cached --quiet || git commit -m 'SEO batch31 audit report'
+          git push
