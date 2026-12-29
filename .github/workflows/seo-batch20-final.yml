@@ -1,0 +1,107 @@
+name: seo-batch20-final
+on:
+  push:
+    paths: ['.github/workflows/seo-batch20-final.yml']
+permissions:
+  contents: write
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: apply
+        run: |
+          python3 - <<'PY'
+          import re,os,glob,html,hashlib
+          out=[]
+          def log(x=''):
+           print(x);out.append(str(x))
+          def read(p): return open(p,encoding='utf-8').read()
+          def write(p,s): open(p,'w',encoding='utf-8').write(s)
+          files=glob.glob('**/index.html',recursive=True)
+          def hrefs(s): return re.findall(r'href=["\']([^"\']+)',s)
+          def words(s):
+           s=re.sub(r'<script.*?</script>',' ',s,flags=re.S|re.I);s=re.sub(r'<style.*?</style>',' ',s,flags=re.S|re.I)
+           return len(re.sub(r'<[^>]+>',' ',html.unescape(s)).split())
+          def isprod(p): return bool(re.match(r'^(fr/|en/)?produits?/[^/]+/index\.html$',p) or re.match(r'^en/products/[^/]+/index\.html$',p))
+          def isblog(p): return '/blog/' in '/'+p and not p.endswith('blog/index.html')
+          def lang(p): return 'fr' if p.startswith('fr/') else 'en' if p.startswith('en/') else 'ar'
+          # verify missing families anywhere in paths
+          for k in ['apple-one','autodesk','autocad']:
+           hits=[p for p in files if k in p.lower()]
+           log(f'PATHCHECK {k} {hits}')
+           assert not [p for p in hits if isprod(p)],k
+          T={
+           'ar':['produit/adobe-creative-cloud-maroc/index.html','produit/apple-music-maroc/index.html'],
+           'fr':['fr/produits/adobe-creative-cloud-maroc/index.html','fr/produits/apple-music-maroc/index.html'],
+           'en':['en/products/adobe-creative-cloud-morocco/index.html','en/products/apple-music-morocco/index.html']}
+          D={
+           'ar':['blog/canva-gratuit-ou-pro-maroc/index.html','blog/abonnements-createur-contenu-maroc/index.html','blog/outils-contenu-ia-maroc/index.html'],
+           'fr':['fr/blog/abonnements-createur-contenu-maroc/index.html','fr/blog/canva-gratuit-ou-pro/index.html','fr/blog/abonnements-freelances-maroc/index.html'],
+           'en':['en/blog/canva-free-or-pro-morocco/index.html','en/blog/cheap-canva-pro-morocco/index.html','en/blog/cheap-spotify-premium-morocco/index.html']}
+          targets=[p for v in T.values() for p in v];donors=[p for v in D.values() for p in v]
+          for p in targets+donors: assert os.path.exists(p),p
+          assert not any(x in p for p in targets+donors for x in ['apple-tv','peacock'])
+          home0=hashlib.sha256(open('index.html','rb').read()).hexdigest()
+          sm0=read('sitemap.xml');urls0=re.findall(r'<loc>([^<]+)</loc>',sm0)
+          assert len(urls0)==700 and len(set(urls0))==700
+          def counts():
+           allh={p:hrefs(read(p)) for p in files};res={}
+           for p in targets:
+            u='/'+p[:-10];v={u,u.rstrip('/'),'https://saiddigital.dpdns.org'+u}
+            ed=[q for q in files if q!=p and isblog(q) and lang(q)==lang(p) and any(h in v for h in allh[q])]
+            pr=[q for q in files if q!=p and isprod(q) and lang(q)==lang(p) and any(h in v for h in allh[q])]
+            res[p]=(len(ed),len(pr),words(read(p)))
+           return res
+          before=counts();log(f'BEFORE {before}')
+          edited=[]
+          def insert(p,block,marker):
+           s=read(p)
+           if marker in s: log(f'SKIP {p}');return
+           assert not re.search(r'\d',re.sub(r'href="[^"]+"','',block)),block
+           if '</main>' in s: s=s.replace('</main>',block+'</main>',1)
+           elif '</body>' in s: s=s.replace('</body>',block+'</body>',1)
+           else: raise Exception('no anchor '+p)
+           write(p,s);edited.append(p);log(f'EDITED {p}')
+          cross={
+           'ar':('كيفاش تختار بيناتهم؟','إلا كانت الخدمة ديالك هي التصميم ولا المونتاج ولا الصور، شوف <a href="{adobe}">Adobe Creative Cloud في المغرب</a>. وإلا بغيتي غير تسمع الموسيقى وتلقى الأغاني اللي كتعجبك بسهولة، شوف <a href="{apple}">Apple Music في المغرب</a>. الاختيار الصحيح هو اللي كيخدم الحاجة ديالك كل نهار، ماشي غير الاسم اللي معروف كثر.'),
+           'fr':('Comment choisir entre les deux ?','Si votre besoin principal est le design, la photo ou la vidéo, regardez <a href="{adobe}">Adobe Creative Cloud au Maroc</a>. Si vous voulez surtout écouter de la musique et retrouver facilement vos titres préférés, regardez <a href="{apple}">Apple Music au Maroc</a>. Le bon choix est celui qui correspond à votre usage quotidien.'),
+           'en':('How to choose between them','If your main need is design, photo or video work, look at <a href="{adobe}">Adobe Creative Cloud in Morocco</a>. If you mainly want to listen to music and find your favourite tracks easily, look at <a href="{apple}">Apple Music in Morocco</a>. The right choice is the one that matches how you actually spend your time.')}
+          for L in ['ar','fr','en']:
+           ad,ap=T[L];h,body=cross[L]
+           block=f'<section class="seo-batch-cross"><h2>{h}</h2><p>'+body.format(adobe='/'+ad[:-10],apple='/'+ap[:-10])+'</p></section>'
+           for p in T[L]: insert(p,block,'seo-batch-cross')
+          donor={
+           'ar':'<p class="seo-batch-donor">إلا كنتي كتقلب على أدوات للخدمة الإبداعية، قارن <a href="{adobe}">Adobe Creative Cloud في المغرب</a> مع الحاجة ديالك في التصميم والمونتاج. وإلا كانت الموسيقى هي الأهم عندك، شوف حتى <a href="{apple}">Apple Music في المغرب</a> قبل ما تختار.</p>',
+           'fr':'<p class="seo-batch-donor">Si vous cherchez des outils pour créer, comparez <a href="{adobe}">Adobe Creative Cloud au Maroc</a> avec vos besoins en design et en vidéo. Et si la musique compte davantage pour vous, regardez aussi <a href="{apple}">Apple Music au Maroc</a> avant de choisir.</p>',
+           'en':'<p class="seo-batch-donor">If you are choosing tools for creative work, compare <a href="{adobe}">Adobe Creative Cloud in Morocco</a> with what you need for design and video. And if music matters more to you, also look at <a href="{apple}">Apple Music in Morocco</a> before you decide.</p>'}
+          for L in ['ar','fr','en']:
+           ad,ap=T[L];block=donor[L].format(adobe='/'+ad[:-10],apple='/'+ap[:-10])
+           for p in D[L]: insert(p,block,'seo-batch-donor')
+          # sitemap lastmod only edited
+          sm=sm0
+          for p in edited:
+           u='https://saiddigital.dpdns.org/'+p[:-10]
+           pat=re.compile(r'(<url>\s*<loc>'+re.escape(u)+r'</loc>\s*<lastmod>)[^<]+(</lastmod>)')
+           sm,n=pat.subn(r'\g<1>2026-12-29\g<2>',sm)
+           log(f'LASTMOD {p} {n}')
+           assert n==1,p
+          urls=re.findall(r'<loc>([^<]+)</loc>',sm)
+          assert len(urls)==700 and set(urls)==set(urls0)
+          write('sitemap.xml',sm);edited.append('sitemap.xml')
+          assert hashlib.sha256(open('index.html','rb').read()).hexdigest()==home0
+          after=counts();log(f'AFTER {after}')
+          for p in targets:
+           s=read(p);log(f'FINAL {p} words={words(s)} h1={len(re.findall(chr(60)+"h1[ >]",s,re.I))} cross={"seo-batch-cross" in s}')
+          log(f'EDITED_COUNT {len(edited)} {edited}')
+          log('SITEMAP 700 identical set')
+          write('seo-batch20-final.txt','\n'.join(out)+'\n')
+          PY
+      - name: commit
+        run: |
+          git config user.name github-actions
+          git config user.email actions@github.com
+          git add -A
+          git diff --cached --stat
+          git diff --cached --quiet || git commit -m "SEO batch20 Adobe Apple Music cross-links and editorial donors"
+          git push
