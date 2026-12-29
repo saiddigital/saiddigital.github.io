@@ -1,0 +1,52 @@
+name: seo-batch39-verify
+on:
+  push:
+    paths: ['.github/workflows/seo-batch39-verify.yml']
+  workflow_dispatch:
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Verify live
+        run: |
+          python3 - <<'PY'
+          import re,json,html,urllib.parse,urllib.request,collections,concurrent.futures
+          from pathlib import Path
+          repo_urls=re.findall(r'<loc>(.*?)</loc>',Path('sitemap.xml').read_text(errors='ignore'))
+          def fetch(u):
+              try:
+                  req=urllib.request.Request(u,headers={'User-Agent':'Mozilla/5.0 SaidDigitalVerify'})
+                  with urllib.request.urlopen(req,timeout=25) as r: return u,r.status,r.read().decode('utf-8','ignore')
+              except Exception as e: return u,getattr(e,'code',str(e)),''
+          _,st,sm=fetch('https://saiddigital.dpdns.org/sitemap.xml')
+          live_urls=re.findall(r'<loc>(.*?)</loc>',sm)
+          print('sitemap live status',st,'count',len(live_urls),'identical_set_order_to_repo',live_urls==repo_urls)
+          def meta(s,a,v):
+              m=re.search(r'<meta[^>]+'+a+r'=[\"\']'+re.escape(v)+r'[\"\'][^>]*>',s,re.I)
+              if not m: return None
+              c=re.search(r'content=[\"\'](.*?)[\"\']',m.group(0),re.I|re.S); return html.unescape(c.group(1)) if c else ''
+          with concurrent.futures.ThreadPoolExecutor(20) as ex: results=list(ex.map(fetch,repo_urls))
+          stats=collections.Counter(); titles=[]; og=collections.Counter(); samples={}; official_check=[]; money=[]
+          for u,status,s in results:
+              path=urllib.parse.urlparse(u).path; frozen=('apple-tv' in path or 'peacock' in path)
+              stats['status_'+str(status)]+=1
+              if status!=200: stats['non200_sample_'+u]+=1; continue
+              t=re.search(r'<title[^>]*>(.*?)</title>',s,re.I|re.S); titles.append(html.unescape(t.group(1)).strip() if t else '')
+              for a,v,k in [('name','twitter:title','twt_missing'),('name','twitter:description','twd_missing'),('property','og:url','ogurl_missing'),('property','og:image','ogimg_missing')]:
+                  if not meta(s,a,v): stats[k]+=1; stats[k+('_frozen' if frozen else '_nonfrozen')]+=1
+              if meta(s,'property','og:url') and meta(s,'property','og:url').rstrip('/')!=u.rstrip('/'): stats['ogurl_not_self']+=1
+              og[meta(s,'property','og:image')]+=1
+              for j in re.findall(r'<script[^>]+application/ld\+json[^>]*>(.*?)</script>',s,re.I|re.S):
+                  try: json.loads(j)
+                  except Exception: stats['jsonld_invalid']+=1
+              if 'claude-vs' in path or 'chatgpt-vs-gemini' in path or 'canva-gratuit-vs' in path or 'canva-free-vs' in path:
+                  official_check.append([u,'anthropic.com' in s,'openai.com' in s,'canva.com' in s,meta(s,'property','og:image')])
+              if ('/produits/' in path or '/products/' in path) and ('chatgpt-plus' in path or 'canva-pro' in path):
+                  wa=re.findall(r'href=[\"\'](https://wa\.me/[^\"\']*)',s)
+                  money.append([u,'120' in s,'30' in s,len(wa),sum(1 for x in wa if 'text=' in x),'FAQPage' in s,meta(s,'name','twitter:title') is not None,meta(s,'property','og:image')])
+              if u=='https://saiddigital.dpdns.org/':
+                  samples['homepage']={'twt':meta(s,'name','twitter:title'),'ogurl':meta(s,'property','og:url'),'ogimg':meta(s,'property','og:image'),'has120':'120' in s,'has30':'30' in s}
+          print(json.dumps({'stats':dict(stats),'titles_unique':len(set(titles)),'og_distinct':len(og),'og_top':og.most_common(25),'generic':og.get('https://saiddigital.dpdns.org/og-said-digital.jpg',0),'homepage':samples.get('homepage'),'official_check':official_check,'money':money},ensure_ascii=False,indent=1))
+          print('repo claude-vs urls',[u for u in repo_urls if 'claude-vs' in u])
+          PY
