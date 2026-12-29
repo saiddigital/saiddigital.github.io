@@ -1,0 +1,40 @@
+name: SEO batch 25b verify live
+on:
+  push:
+    paths: ['.github/workflows/seo-batch25b-verify.yml']
+permissions:
+  contents: write
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Verify live
+        run: |
+          python3 - << 'PY'
+          import urllib.request,re,json
+          base='https://saiddigital.dpdns.org'
+          out=[]
+          for path in ['/en/products/','/prix-abonnements-maroc/','/fr/prix-abonnements-maroc/','/en/prices/']:
+              s=urllib.request.urlopen(base+path,timeout=30).read().decode('utf-8','ignore')
+              types=[]
+              for b in re.findall(r'<script[^>]*type="application/ld\+json"[^>]*>(.*?)</script>',s,re.S|re.I):
+                  try:
+                      d=json.loads(b); types.append(d.get('@type'))
+                      if d.get('@type') in ('ItemList','Product'): out.append(path+' '+json.dumps(d,ensure_ascii=False)[:1200])
+                  except Exception: types.append('PARSE_ERROR')
+              out.append(f'{path} jsonld_types={types}')
+          live=urllib.request.urlopen(base+'/sitemap.xml',timeout=30).read().decode('utf-8','ignore')
+          repo=open('sitemap.xml',encoding='utf-8').read()
+          ll=re.findall(r'<loc>([^<]+)</loc>',live); rl=re.findall(r'<loc>([^<]+)</loc>',repo)
+          out.append(f'LIVE_SITEMAP count={len(ll)} repo_count={len(rl)} identical={ll==rl}')
+          open('seo-batch25b-verify.txt','w',encoding='utf-8').write('\n'.join(out))
+          print('\n'.join(out))
+          PY
+      - name: Commit report
+        run: |
+          git config user.name github-actions
+          git config user.email actions@github.com
+          git add seo-batch25b-verify.txt
+          git diff --cached --quiet || git commit -m 'SEO batch 25b live verification'
+          git push
