@@ -1,0 +1,88 @@
+name: seo-batch31-verify
+on:
+  push:
+    paths: ['.github/workflows/seo-batch31-verify.yml']
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Live verify 92 pages and sitemap
+        run: |
+          python3 - <<'PY'
+          import re, json, time, urllib.request, urllib.parse
+          import xml.etree.ElementTree as ET
+          BASE='https://saiddigital.dpdns.org'
+          rep=open('seo-batch31-report.txt',encoding='utf-8').read()
+          cand=[l.split(' ',1)[1].strip() for l in rep.splitlines() if l.startswith('EDITED ')]
+          assert len(cand)==92, len(cand)
+          def fetch(url):
+              req=urllib.request.Request(url,headers={'User-Agent':'Mozilla/5.0 batch31-verify','Cache-Control':'no-cache'})
+              with urllib.request.urlopen(req,timeout=30) as r:
+                  return r.status, r.read().decode('utf-8','replace')
+          def check(p):
+              try:
+                  st,t=fetch(BASE+urllib.parse.quote(p))
+              except Exception as e:
+                  return (p,'fetch_error '+str(e),None)
+              if st!=200: return (p,'status '+str(st),None)
+              bcs=[]; errs=0
+              for b in re.findall(r'<script type="application/ld\+json">(.*?)</script>',t,re.S|re.I):
+                  try: d=json.loads(b)
+                  except Exception: errs+=1; continue
+                  for it in (d if isinstance(d,list) else [d]):
+                      if isinstance(it,dict) and it.get('@type')=='BreadcrumbList': bcs.append(it)
+              if errs: return (p,'jsonld_errors '+str(errs),None)
+              if len(bcs)!=1: return (p,'breadcrumb_count '+str(len(bcs)),None)
+              elems=bcs[0].get('itemListElement',[])
+              exp=2 if p in ('/blog/','/fr/blog/','/en/blog/') else 3
+              if len(elems)!=exp or [e.get('position') for e in elems]!=list(range(1,exp+1)): return (p,'bad_positions '+json.dumps(elems,ensure_ascii=False),None)
+              if elems[-1].get('item')!=BASE+p: return (p,'last_item_mismatch '+str(elems[-1].get('item')),None)
+              bare=[u for u in re.findall(r'https://wa\.me/[^"\'<> ]+',t) if '?text=' not in u]
+              if bare: return (p,'wa_bare '+str(bare),None)
+              return (p,'ok',bcs[0])
+          fails=[]; oks={}
+          for p in cand:
+              pp,res,bc=check(p)
+              if res=='ok': oks[p]=bc
+              else: fails.append((pp,res))
+              time.sleep(0.05)
+          # retry failures once after pause (CDN propagation)
+          if fails:
+              time.sleep(20); retry=[]
+              for p,_ in fails:
+                  pp,res,bc=check(p)
+                  if res=='ok': oks[p]=bc
+                  else: retry.append((pp,res))
+              fails=retry
+          untouched=['/','/fr/','/en/','/en/products/apple-tv-plus/','/en/products/peacock/','/fr/produits/apple-tv-plus/','/fr/produits/peacock/','/produits/apple-tv-plus/','/produits/peacock/']
+          un_results=[]
+          for p in untouched:
+              try:
+                  st,t=fetch(BASE+p); un_results.append((p,st,t.count('BreadcrumbList')))
+              except Exception as e: un_results.append((p,'err',str(e)))
+          # live sitemap vs repo sitemap
+          def parse(s):
+              root=ET.fromstring(s); ns={'s':'http://www.sitemaps.org/schemas/sitemap/0.9'}
+              return [(e.findtext('s:loc',namespaces=ns),e.findtext('s:lastmod',namespaces=ns)) for e in root.findall('s:url',ns)]
+          st,sm_live=fetch(BASE+'/sitemap.xml')
+          live=parse(sm_live); repo=parse(open('sitemap.xml',encoding='utf-8').read())
+          L=['SEO batch31 live verify 2026-12-29',f'live_edited_checked={len(cand)} live_ok={len(oks)} live_failures={len(fails)} {fails}',f'live_sitemap_status={st} live_sitemap_count={len(live)} order_identical_to_repo={[u for u,_ in live]==[u for u,_ in repo]} lastmods_identical_to_repo={live==repo}',f'edited_lastmod_2026-12-29_live={sum(1 for u,lm in live if u[len(BASE):] in cand and lm=="2026-12-29")}',f'untouched_live_status_breadcrumbcount={un_results}']
+          for lang,prefix in [('ar','/blog/'),('fr','/fr/blog/'),('en','/en/blog/')]:
+              arts=[p for p in cand if p.startswith(prefix) and p!=prefix][:2]
+              for p in arts: L.append('SPOT_'+lang+' '+p+' '+json.dumps(oks.get(p),ensure_ascii=False))
+          for p in ['/blog/','/fr/blog/','/en/blog/']:
+              L.append('SPOT_INDEX '+p+' '+json.dumps(oks.get(p),ensure_ascii=False))
+          open('seo-batch31-verify.txt','w',encoding='utf-8').write('\n'.join(L)+'\n')
+          print('\n'.join(L[:5]))
+          PY
+      - name: Commit verify report
+        run: |
+          git config user.name github-actions
+          git config user.email github-actions@github.com
+          git add seo-batch31-verify.txt
+          git diff --cached --quiet || git commit -m 'SEO batch31 live verify report'
+          git push
