@@ -1,0 +1,169 @@
+name: seo-batch39-fix
+on:
+  push:
+    paths: ['.github/workflows/seo-batch39-fix.yml']
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  fix:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Fix head gaps and og images
+        run: |
+          python3 - <<'PY'
+          import re,json,html,urllib.parse,collections,itertools,hashlib
+          from pathlib import Path
+          root=Path('.')
+          urls=re.findall(r'<loc>(.*?)</loc>',(root/'sitemap.xml').read_text(errors='ignore'))
+          assert len(urls)==700, len(urls)
+          def fpath(u):
+              p=urllib.parse.urlparse(u).path.lstrip('/')
+              return Path('index.html') if not p else Path(p+'index.html') if p.endswith('/') else Path(p)
+          def meta(s,attr,val):
+              m=re.search(r'<meta[^>]+'+attr+r'=[\"\']'+re.escape(val)+r'[\"\'][^>]*>',s,re.I)
+              if not m: return None
+              c=re.search(r'content=[\"\'](.*?)[\"\']',m.group(0),re.I|re.S)
+              return html.unescape(c.group(1)) if c else ''
+          def title_of(s):
+              m=re.search(r'<title[^>]*>(.*?)</title>',s,re.I|re.S)
+              return html.unescape(re.sub(r'<[^>]+>',' ',m.group(1))).strip() if m else ''
+          def esc(x): return html.escape(x,quote=True)
+          def webp_dim(p):
+              b=p.read_bytes()[:40]
+              try:
+                  if b[12:16]==b'VP8X':
+                      return (int.from_bytes(b[24:27],'little')+1,int.from_bytes(b[27:30],'little')+1)
+                  if b[12:16]==b'VP8L':
+                      v=int.from_bytes(b[21:25],'little'); return ((v&0x3fff)+1,((v>>14)&0x3fff)+1)
+                  if b[12:15]==b'VP8':
+                      return (int.from_bytes(b[26:28],'little')&0x3fff,int.from_bytes(b[28:30],'little')&0x3fff)
+              except Exception: pass
+              return (None,None)
+          # keyword in slug -> existing logo file stem
+          MAP=[('chatgpt','chatgpt'),('canva','canva'),('netflix','netflix'),('spotify','spotify'),('youtube','youtube'),('disney','disney'),('hbo-max','hbo-max'),('prime-video','prime-video'),('amazon-prime','prime-video'),('paramount','paramount'),('crunchyroll','crunchyroll'),('deezer','deezer'),('tidal','tidal'),('twitch','twitch'),('capcut','capcut'),('grammarly','grammarly'),('notion','notion'),('microsoft-365','microsoft-365'),('office-365','microsoft-365'),('windows','windows'),('adobe','adobe'),('nordvpn','nordvpn'),('expressvpn','expressvpn'),('surfshark','surfshark'),('proton','proton'),('icloud','icloud'),('google-one','google-one'),('duolingo','duolingo'),('linkedin','linkedin'),('coursera','coursera'),('udemy','udemy'),('shahid','shahid'),('osn','osn'),('anghami','anghami'),('apple-music','apple-music'),('gemini','gemini'),('claude','claude'),('perplexity','perplexity'),('midjourney','midjourney'),('leonardo','leonardo'),('elevenlabs','elevenlabs'),('quillbot','quillbot'),('figma','figma'),('zoom','zoom'),('dropbox','dropbox')]
+          logo={}
+          for kw,stem in MAP:
+              f=root/'assets'/'logos'/(stem+'.webp')
+              if f.exists(): logo[kw]=(f,webp_dim(f))
+          print('logos available',sorted(set(v[0].name for v in logo.values())),{k:v[1] for k,v in list(logo.items())[:5]})
+          GENERIC='https://saiddigital.dpdns.org/assets/og-said-digital.jpg'
+          stats=collections.Counter(); edited=[]; og_dist=collections.Counter(); frozen_hash={}; bodies={}
+          pages_info=[]
+          for u in urls:
+              f=fpath(u); s=f.read_text(errors='ignore'); path=urllib.parse.urlparse(u).path
+              slug=path.strip('/').split('/')[-1] if path.strip('/') else 'home'
+              lang='fr' if path.startswith('/fr/') else 'en' if path.startswith('/en/') else 'ar'
+              frozen=('apple-tv' in path or 'peacock' in path)
+              pages_info.append(dict(url=u,path=path,slug=slug,lang=lang,title=title_of(s),frozen=frozen))
+              if frozen:
+                  frozen_hash[str(f)]=hashlib.sha256(s.encode()).hexdigest(); og_dist[meta(s,'property','og:image')]+=1; continue
+              orig=s
+              body_m=re.search(r'<body.*',s,re.I|re.S); bodies[u]=body_m.group(0) if body_m else ''
+              title=title_of(s); desc=meta(s,'name','description') or ''
+              # og:url where missing
+              if not meta(s,'property','og:url'):
+                  tag='<meta property="og:url" content="'+esc(u)+'">'
+                  m=re.search(r'<meta[^>]+property=[\"\']og:type[\"\'][^>]*>',s,re.I) or re.search(r'<link[^>]+rel=[\"\']canonical[\"\'][^>]*>',s,re.I)
+                  if m: s=s[:m.end()]+'\n'+tag+s[m.end():]; stats['og_url_added']+=1
+              # twitter title/description where missing
+              add=[]
+              if not meta(s,'name','twitter:title') and title: add.append('<meta name="twitter:title" content="'+esc(title)+'">'); stats['twitter_title_added']+=1
+              if not meta(s,'name','twitter:description') and desc: add.append('<meta name="twitter:description" content="'+esc(desc)+'">'); stats['twitter_desc_added']+=1
+              if add:
+                  m=re.search(r'<meta[^>]+name=[\"\']twitter:image[\"\'][^>]*>',s,re.I) or re.search(r'<meta[^>]+name=[\"\']twitter:card[\"\'][^>]*>',s,re.I)
+                  if m: s=s[:m.end()]+'\n'+'\n'.join(add)+s[m.end():]
+                  else: stats['twitter_insert_failed']+=1
+              # og:image differentiation from existing logos, earliest keyword in slug
+              cand=[(slug.find(kw),kw) for kw in logo if kw in slug]
+              if cand:
+                  kw=sorted(cand)[0][1]; lf,(w,h)=logo[kw]
+                  newurl='https://saiddigital.dpdns.org/assets/logos/'+lf.name
+                  if meta(s,'property','og:image')==GENERIC:
+                      s=re.sub(r'(<meta[^>]+property=[\"\']og:image[\"\'][^>]+content=[\"\'])'+re.escape(GENERIC)+r'([\"\'])',r'\g<1>'+newurl+r'\g<2>',s,count=1)
+                      s=re.sub(r'(<meta[^>]+name=[\"\']twitter:image[\"\'][^>]+content=[\"\'])'+re.escape(GENERIC)+r'([\"\'])',r'\g<1>'+newurl+r'\g<2>',s,count=1)
+                      # width/height: replace existing or insert after og:image
+                      if meta(s,'property','og:image:width'):
+                          s=re.sub(r'(<meta[^>]+property=[\"\']og:image:width[\"\'][^>]+content=[\"\'])[^\"\']*([\"\'])',r'\g<1>'+str(w)+r'\g<2>',s,count=1)
+                          s=re.sub(r'(<meta[^>]+property=[\"\']og:image:height[\"\'][^>]+content=[\"\'])[^\"\']*([\"\'])',r'\g<1>'+str(h)+r'\g<2>',s,count=1)
+                      elif w:
+                          m=re.search(r'<meta[^>]+property=[\"\']og:image[\"\'][^>]*>',s,re.I)
+                          s=s[:m.end()]+'\n<meta property="og:image:width" content="'+str(w)+'">\n<meta property="og:image:height" content="'+str(h)+'">'+s[m.end():]
+                      # Article/schema image consistency: generic image inside JSON-LD only
+                      def fixj(m): return m.group(0).replace(GENERIC,newurl)
+                      s2=re.sub(r'<script[^>]+application/ld\+json[^>]*>.*?</script>',fixj,s,flags=re.I|re.S)
+                      if s2!=s: stats['schema_image_updated']+=1; s=s2
+                      stats['og_differentiated']+=1; stats['og_'+lf.name]+=1
+              og_dist[meta(s,'property','og:image')]+=1
+              # money-page WhatsApp source tag fix (bare wa.me without text=)
+              if ('/produits/' in path or '/products/' in path) and ('chatgpt-plus' in slug or 'canva-pro' in slug):
+                  def fixwa(m):
+                      href=m.group(1)
+                      if 'text=' in href: return m.group(0)
+                      sep='&' if '?' in href else '?'
+                      stats['wa_source_fixed']+=1
+                      return m.group(0).replace(href,href+sep+'text='+urllib.parse.quote('Bonjour Said Digital, je viens de la page '+path))
+                  s=re.sub(r'href=[\"\'](https://wa\.me/[^\"\']*)[\"\']',fixwa,s)
+              if s!=orig:
+                  # body must be unchanged (head-only edits)
+                  bm=re.search(r'<body.*',s,re.I|re.S)
+                  assert (bm.group(0) if bm else '')==bodies[u], ('body changed',u)
+                  f.write_text(s); edited.append(u); stats['pages_edited']+=1
+          # verify frozen untouched, titles, jsonld, head counts
+          for u in urls:
+              f=fpath(u); s=f.read_text(errors='ignore')
+              if str(f) in frozen_hash: assert hashlib.sha256(s.encode()).hexdigest()==frozen_hash[str(f)]
+          titles=[p['title'] for p in pages_info]
+          print(json.dumps({'stats':dict(stats),'edited_sample':edited[:5],'og_distinct':len(og_dist),'og_distribution_top':og_dist.most_common(40),'generic_left':og_dist.get(GENERIC,0),'titles_unique':len(set(titles)),'frozen':sorted(frozen_hash)},ensure_ascii=False,indent=1))
+          # refined cannibalisation: same lang + same product keyword + same intent core in slug
+          PROD=[kw for kw,_ in MAP]+['apple-tv','peacock','chatgpt-plus','canva-pro','netflix-premium','spotify-premium','youtube-premium','disney-plus','hbo','xbox','playstation','psn','steam','roblox','fortnite','vpn','antivirus','kaspersky','bitdefender','mcafee','norton','avast']
+          GENERIC_TOK=set('maroc morocco marocain pas cher cheap prix price abonnement subscription compte account acheter buy sans carte bancaire internationale international en au aux de des du la le les et a pour sur dans with in the for and or 2025 2026 officiel official premium pro plus mensuel annuel monthly yearly mois an year month dh mad eur usd offre promo code reduction discount livraison instantanee rapide garantie support whatsapp said digital'.split())
+          def prod_of(slug):
+              c=[(slug.find(k),-len(k),k) for k in PROD if k in slug]
+              return sorted(c)[0][2] if c else None
+          def intent(slug,prod):
+              t=slug.replace(prod,' ') if prod else slug
+              return frozenset(w for w in t.split('-') if w and w not in GENERIC_TOK and not w.isdigit())
+          groups=collections.defaultdict(list)
+          for p in pages_info:
+              pr=prod_of(p['slug'])
+              if not pr: continue
+              it=intent(p['slug'],pr)
+              groups[(p['lang'],pr,tuple(sorted(it)))].append(p)
+          real=[g for g in groups.values() if len(g)>1]
+          real.sort(key=lambda g:(-len(g),g[0]['lang'],g[0]['slug']))
+          # title near-duplicates same lang+product, jaccard>=0.75 minus generic tokens
+          def ttoks(t):
+              t=re.sub(r'[^0-9a-z\u0600-\u06ff ]',' ',t.lower())
+              return set(w for w in t.split() if len(w)>1 and w not in GENERIC_TOK)
+          pairs=0; pair_ex=[]
+          bylp=collections.defaultdict(list)
+          for p in pages_info:
+              pr=prod_of(p['slug'])
+              if pr: bylp[(p['lang'],pr)].append(p)
+          for k,ps in bylp.items():
+              for a,b in itertools.combinations(ps,2):
+                  A,B=ttoks(a['title']),ttoks(b['title'])
+                  if A and B and len(A&B)/len(A|B)>=0.75:
+                      pairs+=1
+                      if len(pair_ex)<15: pair_ex.append([a['url'],a['title'],b['url'],b['title']])
+          # educational-like blog lacking official external (recount from files)
+          edu_words=['comment','how-to','how','guide','tutoriel','tutorial','c-est-quoi','what-is','explique','difference','vs','كيف','شرح','الفرق','ما-هو']
+          edu_lacking=[]; blog_lacking=0
+          for p in pages_info:
+              if '/blog/' not in p['path']: continue
+              s=fpath(p['url']).read_text(errors='ignore')
+              links=re.findall(r'<a[^>]+href=[\"\'](https?://[^\"\']+)',s,re.I)
+              off=[L for L in links if 'saiddigital' not in L and 'wa.me' not in L and 'whatsapp' not in L]
+              if not off:
+                  blog_lacking+=1
+                  if any(w in p['slug'] for w in edu_words): edu_lacking.append(p['url'])
+          print(json.dumps({'cannib_refined_groups':len(real),'cannib_refined_pages':sum(len(g) for g in real),'cannib_top10':[[x['url']+' | '+x['title'] for x in g] for g in real[:10]],'title_near_dup_same_product_pairs':pairs,'pair_examples':pair_ex,'blog_lacking_official':blog_lacking,'educational_like_lacking':len(edu_lacking),'educational_like_sample':edu_lacking[:25]},ensure_ascii=False,indent=1))
+          PY
+      - name: Commit fix
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A -- '*.html'
+          if git diff --cached --quiet; then echo "no changes"; else git commit -m "seo batch39: twitter/og head gaps and per-product og images"; git push; fi
