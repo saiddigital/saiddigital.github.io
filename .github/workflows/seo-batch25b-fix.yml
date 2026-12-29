@@ -1,0 +1,72 @@
+name: SEO batch 25b fix
+on:
+  push:
+    paths: ['.github/workflows/seo-batch25b-fix.yml']
+permissions:
+  contents: write
+jobs:
+  fix:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Fix
+        run: |
+          python3 - << 'PY'
+          import os,re,json
+          base='https://saiddigital.dpdns.org'
+          def offer(url,price,cur):
+              return {'@type':'Offer','url':url,'priceCurrency':cur,'price':price,'availability':'https://schema.org/InStock','seller':{'@type':'Organization','name':'Said Digital'}}
+          def product(name,url,desc,price,cur):
+              return {'@context':'https://schema.org','@type':'Product','name':name,'url':url,'description':desc,'brand':{'@type':'Brand','name':'Said Digital'},'offers':offer(url,price,cur)}
+          lines=[]; edited=[]
+          # 1. EN products ItemList mirroring AR/FR (3 items, same order), EN names/URLs, confirmed USD offers only
+          assert os.path.exists('en/products/capcut-pro/index.html')
+          items=[('ChatGPT Plus — private account',base+'/en/products/chatgpt-plus/','15','USD'),('Canva Pro — on your own email',base+'/en/products/canva-pro/','9','USD'),('CapCut Pro',base+'/en/products/capcut-pro/',None,None)]
+          il={'@context':'https://schema.org','@type':'ItemList','name':'Digital subscriptions — Said Digital','itemListElement':[]}
+          for i,(name,url,price,cur) in enumerate(items,1):
+              prod={'@type':'Product','name':name,'url':url}
+              if price: prod['offers']=offer(url,price,cur)
+              il['itemListElement'].append({'@type':'ListItem','position':i,'item':prod})
+          p='en/products/index.html'; s=open(p,encoding='utf-8').read()
+          if 'ItemList' not in s:
+              s=s.replace('</head>','<script type="application/ld+json">'+json.dumps(il,ensure_ascii=False)+'</script>\n</head>',1)
+              open(p,'w',encoding='utf-8').write(s); edited.append('en/products')
+              lines.append('en/products: ItemList added, 3 ListItems, 2 Offers (15 USD, 9 USD), CapCut Pro name/url only')
+          else: lines.append('en/products: ItemList already present, skipped')
+          # 2. Prix hubs Product+offers, batch24 convention, confirmed prices only
+          hubs={
+           'prix-abonnements-maroc':[product('ChatGPT Plus',base+'/produits/chatgpt-plus-maroc/','اشتراك ChatGPT Plus بحساب خاص في المغرب بـ120 درهم في الشهر، مع التفعيل عبر واتساب.','120','MAD'),product('Canva Pro',base+'/produits/canva-pro-maroc/','اشتراك Canva Pro على إيميلك الخاص بـ30 درهم في السنة، مع التفعيل عبر واتساب.','30','MAD')],
+           'fr/prix-abonnements-maroc':[product('ChatGPT Plus',base+'/fr/produits/chatgpt-plus-maroc/','Abonnement ChatGPT Plus avec compte privé au Maroc pour 120 MAD par mois, activation via WhatsApp.','120','MAD'),product('Canva Pro',base+'/fr/produits/canva-pro-maroc/','Abonnement Canva Pro sur votre propre e-mail pour 30 MAD par an, activation via WhatsApp.','30','MAD')],
+           'en/prices':[product('ChatGPT Plus',base+'/en/products/chatgpt-plus/','ChatGPT Plus private account, not shared: 15 USD/EUR/GBP/month in developed countries.','15','USD'),product('Canva Pro',base+'/en/products/canva-pro/','Canva Pro on your own email: 9 USD/EUR/GBP/year in developed countries.','9','USD')]}
+          for c,prods in hubs.items():
+              p=c+'/index.html'; s=open(p,encoding='utf-8').read()
+              if '"Product"' not in s:
+                  tags=''.join('<script type="application/ld+json">'+json.dumps(x,ensure_ascii=False)+'</script>\n' for x in prods)
+                  s=s.replace('</head>',tags+'</head>',1)
+                  open(p,'w',encoding='utf-8').write(s); edited.append(c)
+                  lines.append(f"{c}: 2 Product+Offer blocks added ({prods[0]['offers']['price']} {prods[0]['offers']['priceCurrency']}, {prods[1]['offers']['price']} {prods[1]['offers']['priceCurrency']})")
+              else: lines.append(f'{c}: Product already present, skipped')
+          sm=open('sitemap.xml',encoding='utf-8').read()
+          before=re.findall(r'<loc>([^<]+)</loc>',sm)
+          for c in edited:
+              url=base+'/'+c+'/'
+              def repl(m,url=url):
+                  blk=m.group(0)
+                  if f'<loc>{url}</loc>' in blk: blk=re.sub(r'<lastmod>[^<]*</lastmod>','<lastmod>2026-12-29</lastmod>',blk)
+                  return blk
+              sm=re.sub(r'<url>.*?</url>',repl,sm,flags=re.S)
+          after=re.findall(r'<loc>([^<]+)</loc>',sm)
+          assert len(before)==700 and after==before,(len(before),len(after))
+          open('sitemap.xml','w',encoding='utf-8').write(sm)
+          lines.append(f'SITEMAP before={len(before)} after={len(after)} identical_set_and_order={after==before}')
+          lines.append(f'EDITED {edited} + sitemap.xml')
+          open('seo-batch25b-report.txt','w',encoding='utf-8').write('\n'.join(lines))
+          print('\n'.join(lines))
+          PY
+      - name: Commit fixes
+        run: |
+          git config user.name github-actions
+          git config user.email actions@github.com
+          git add sitemap.xml seo-batch25b-report.txt en/products/index.html prix-abonnements-maroc/index.html fr/prix-abonnements-maroc/index.html en/prices/index.html
+          git diff --cached --quiet || git commit -m 'SEO batch 25b: ItemList and Product schema'
+          git push
