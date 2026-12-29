@@ -1,0 +1,147 @@
+ALIASES_NOT_IN_LOGOS ['hbo', 'googleai', 'icloud', 'figma', 'grammarly', 'linkedin', 'coursera', 'udemy', 'expressvpn', 'psplus', 'xbox', 'steam', 'hulu', 'paramount', 'deezer', 'anghami', 'canal', 'bein']
+GENERIC_NONFROZEN 550 SINGLE_ALIAS 16 MULTI 12 NONE 522
+SINGLE_BY [('chatgpt', 4), ('prime', 3), ('applemusic', 3), ('grok', 3), ('microsoft365', 3)]
+MAP1 ('/', 'chatgpt')
+MAP1 ('/en/blog/cheap-subscriptions-morocco/', 'chatgpt')
+MAP1 ('/en/', 'chatgpt')
+MAP1 ('/produits/prime-video-maroc/', 'prime')
+MAP1 ('/fr/produits/prime-video-maroc/', 'prime')
+MAP1 ('/en/products/prime-video/', 'prime')
+MAP1 ('/produits/apple-music-maroc/', 'applemusic')
+MAP1 ('/fr/produits/apple-music-maroc/', 'applemusic')
+MAP1 ('/en/products/apple-music/', 'applemusic')
+MAP1 ('/produits/grok-maroc/', 'grok')
+MAP1 ('/fr/produits/grok-maroc/', 'grok')
+MAP1 ('/en/products/grok/', 'grok')
+MAP1 ('/produits/microsoft-365-maroc/', 'microsoft365')
+MAP1 ('/fr/produits/microsoft-365-maroc/', 'microsoft365')
+MAP1 ('/en/products/microsoft-365/', 'microsoft365')
+MAP1 ('/en/blog/subscription-offline-without-internet/', 'chatgpt')
+MULTI_BY_FIRST [('chatgpt', 12)]
+MAPMULTI ('/blog/abonnements-enseignants-maroc/', ['chatgpt', 'canva'])
+MAPMULTI ('/en/prices/', ['chatgpt', 'canva'])
+MAPMULTI ('/en/how-to-pay/', ['chatgpt', 'canva'])
+MAPMULTI ('/blog/fin-abonnement-que-se-passe-t-il-maroc/', ['chatgpt', 'canva'])
+MAPMULTI ('/blog/acheter-sans-mot-de-passe-maroc/', ['chatgpt', 'canva'])
+MAPMULTI ('/fr/blog/acheter-sans-mot-de-passe-maroc/', ['chatgpt', 'canva'])
+MAPMULTI ('/en/blog/buy-without-sharing-password/', ['chatgpt', 'canva'])
+MAPMULTI ('/blog/offrir-abonnement-cadeau-maroc/', ['chatgpt', 'canva'])
+MAPMULTI ('/fr/blog/offrir-abonnement-cadeau-maroc/', ['chatgpt', 'canva'])
+MAPMULTI ('/en/blog/gift-a-subscription/', ['chatgpt', 'canva'])
+MAPMULTI ('/blog/abonnement-hors-ligne-maroc/', ['chatgpt', 'canva'])
+MAPMULTI ('/fr/blog/abonnement-hors-ligne-maroc/', ['chatgpt', 'canva'])
+EDUCAT comment 4 NOEXT 4 ['/comment-payer/', '/fr/comment-payer/', '/blog/comment-commander-said-digital-maroc/', '/fr/blog/comment-commander-said-digital-maroc/']
+EDUCAT how 2 NOEXT 2 ['/en/how-to-pay/', '/en/blog/how-to-order-said-digital/']
+EDUCAT difference 0 NOEXT 0 []
+EDUCAT vs 20 NOEXT 6 ['/blog/claude-vs-chatgpt-maroc/', '/blog/netflix-profil-pin-vs-compte-prive-maroc/', '/blog/spotify-partage-vs-compte-maroc/', '/blog/capcut-pro-compte-vs-votre-compte-maroc/', '/blog/canva-pro-email-vs-invitation-equipe-maroc/', '/blog/youtube-premium-place-famille-vs-individuel-maroc/']
+EDUCAT gratuit 19 NOEXT 14 ['/blog/abonnements-freelances-maroc/', '/fr/blog/abonnements-freelances-maroc/', '/blog/chatgpt-plus-gratuit-maroc/', '/blog/canva-pro-gratuit-maroc/', '/blog/capcut-pro-gratuit-maroc/', '/blog/youtube-premium-gratuit-maroc/', '/blog/spotify-premium-gratuit-maroc/', '/blog/netflix-gratuit-maroc/', '/blog/claude-gratuit-maroc/', '/blog/gemini-gratuit-maroc/', '/blog/alternatives-chatgpt-gratuit/', '/blog/abonnement-freelance-travailleur-independant-maroc/', '/fr/blog/abonnement-freelance-travailleur-independant-maroc/', '/en/blog/subscription-for-freelancer-solo-worker/']
+EDUCAT guide 0 NOEXT 0 []
+EDUCAT pourquoi 0 NOEXT 0 []
+EDUCAT avis 0 NOEXT 0 []
+EDUCAT cestquoi 0 NOEXT 0 []
+EDUCAT fonctionne 4 NOEXT 4 ['/en/blog/subscription-carpentry-workshop/', '/en/blog/subscription-aluminium-glazing-workshop/', '/en/blog/subscription-marble-granite-workshop/', '/en/blog/subscription-metalwork-workshop/']
+EDUCAT utiliser 9 NOEXT 9 ['/blog/abonnement-un-mois-seulement-pause-maroc/', '/fr/blog/abonnement-un-mois-seulement-pause-maroc/', '/en/blog/one-month-only-pause-subscription/', '/blog/acheter-maroc-utiliser-autre-pays/', '/fr/blog/acheter-maroc-utiliser-autre-pays/', '/en/blog/buy-in-one-country-use-in-another/', '/blog/pause-abonnement-vacances-maroc/', '/fr/blog/pause-abonnement-vacances-maroc/', '/en/blog/pause-subscription-holiday/']
+EDUCAT choisir 0 NOEXT 0 []
+EDUCAT meilleur 1 NOEXT 1 ['/blog/meilleurs-outils-ia-maroc/']
+EDUCAT alternative 2 NOEXT 2 ['/blog/alternatives-chatgpt-gratuit/', '/blog/alternatives-canva-pro/']
+EDUCAT partager 3 NOEXT 1 ['/en/blog/buy-without-sharing-password/']
+EDUCAT annuler 6 NOEXT 6 ['/blog/annuler-commande-avant-activation-maroc/', '/fr/blog/annuler-commande-avant-activation-maroc/', '/en/blog/cancel-order-before-activation/', '/blog/annuler-rembourser-apres-activation-maroc/', '/fr/blog/annuler-rembourser-apres-activation-maroc/', '/en/blog/cancel-refund-after-activation/']
+EDUCAT renouveler 12 NOEXT 12 ['/blog/renouvellement-abonnement-chatgpt-canva-maroc/', '/fr/blog/renouvellement-abonnement-chatgpt-canva-maroc/', '/en/blog/chatgpt-canva-subscription-renewal/', '/blog/abonnement-sans-renouvellement-automatique-maroc/', '/fr/blog/abonnement-sans-renouvellement-automatique-maroc/', '/en/blog/subscription-no-auto-renewal/', '/blog/renouveler-abonnement-avant-fin-maroc/', '/fr/blog/renouveler-abonnement-avant-fin-maroc/', '/en/blog/renew-subscription-before-it-ends/', '/blog/prix-renouvellement-change-maroc/', '/fr/blog/prix-renouvellement-change-maroc/', '/en/blog/price-change-at-renewal/']
+EDUCAT activer 3 NOEXT 2 ['/en/blog/subscription-activated-wrong-email/', '/en/blog/paid-but-subscription-not-activated/']
+EDUCAT installer 1 NOEXT 1 ['/en/blog/pay-in-installments/']
+EXT_DOMAINS [('www.canva.com', 19), ('help.openai.com', 18), ('www.netflix.com', 2), ('www.spotify.com', 2), ('www.capcut.com', 2), ('www.youtube.com', 2)]
+TOPLEVEL 8 NOIMG 8
+TOP /produits/ | جميع الاشتراكات الرقمية في المغرب بالدرهم | Said Digital |imgs 0 |og https://saiddigital.dpdns.org/og-said-digital.jpg
+TOP /comment-payer/ | طريقة الخلاص في المغرب | Said Digital |imgs 0 |og https://saiddigital.dpdns.org/og-said-digital.jpg
+TOP /garantie/ | الضمان والاستبدال | Said Digital — اشتراكات رقمية في المغرب |imgs 0 |og https://saiddigital.dpdns.org/og-said-digital.jpg
+TOP /contact/ | تواصل معانا — واتساب +212726634456 | Said Digital |imgs 0 |og https://saiddigital.dpdns.org/og-said-digital.jpg
+TOP /faq/ | الأسئلة الشائعة | Said Digital |imgs 0 |og https://saiddigital.dpdns.org/og-said-digital.jpg
+TOP /prix-abonnements-maroc/ | أثمنة الاشتراكات الرقمية في المغرب بالدرهم | Said Digital |imgs 0 |og https://saiddigital.dpdns.org/og-said-digital.jpg
+TOP /a-propos/ | شكون حنا — Said Digital، اشتراكات رقمية في المغرب بالدرهم |imgs 0 |og https://saiddigital.dpdns.org/og-said-digital.jpg
+TOP /abonnements-ia-maroc/ | اشتراكات الذكاء الاصطناعي في المغرب بالدرهم — Said Digital |imgs 0 |og https://saiddigital.dpdns.org/og-said-digital.jpg
+PROD_PATHS 126 NOIMG 124
+PROD /produits/ |imgs 0 |og https://saiddigital.dpdns.org/og-said-digital.jpg
+PROD /fr/produits/ |imgs 0 |og https://saiddigital.dpdns.org/og-said-digital.jpg
+PROD /produits/chatgpt-plus-maroc/ |imgs 0 |og https://saiddigital.dpdns.org/assets/logos/chatgpt.webp
+PROD /produits/canva-pro-maroc/ |imgs 0 |og https://saiddigital.dpdns.org/assets/logos/canva.webp
+PROD /fr/produits/chatgpt-plus-maroc/ |imgs 0 |og https://saiddigital.dpdns.org/assets/logos/chatgpt.webp
+PROD /fr/produits/canva-pro-maroc/ |imgs 0 |og https://saiddigital.dpdns.org/assets/logos/canva.webp
+PROD /produits/capcut-pro-maroc/ |imgs 1 |og https://saiddigital.dpdns.org/assets/logos/capcut.webp
+PROD /fr/produits/capcut-pro-maroc/ |imgs 1 |og https://saiddigital.dpdns.org/assets/logos/capcut.webp
+PROD /en/products/ |imgs 0 |og https://saiddigital.dpdns.org/og-said-digital.jpg
+PROD /en/products/chatgpt-plus/ |imgs 0 |og https://saiddigital.dpdns.org/assets/logos/chatgpt.webp
+PROD /en/products/canva-pro/ |imgs 0 |og https://saiddigital.dpdns.org/assets/logos/canva.webp
+PROD /produits/claude-pro-maroc/ |imgs 0 |og https://saiddigital.dpdns.org/assets/logos/claude.webp
+PROD /fr/produits/claude-pro-maroc/ |imgs 0 |og https://saiddigital.dpdns.org/assets/logos/claude.webp
+PROD /en/products/claude-pro/ |imgs 0 |og https://saiddigital.dpdns.org/assets/logos/claude.webp
+PROD /produits/netflix-maroc/ |imgs 0 |og https://saiddigital.dpdns.org/assets/logos/netflix.webp
+PROD /fr/produits/netflix-maroc/ |imgs 0 |og https://saiddigital.dpdns.org/assets/logos/netflix.webp
+PROD /en/products/netflix/ |imgs 0 |og https://saiddigital.dpdns.org/assets/logos/netflix.webp
+PROD /en/products/capcut-pro/ |imgs 0 |og https://saiddigital.dpdns.org/assets/logos/capcut.webp
+PROD /produits/youtube-premium-maroc/ |imgs 0 |og https://saiddigital.dpdns.org/assets/logos/youtube.webp
+PROD /fr/produits/youtube-premium-maroc/ |imgs 0 |og https://saiddigital.dpdns.org/assets/logos/youtube.webp
+PROD /en/products/youtube-premium/ |imgs 0 |og https://saiddigital.dpdns.org/assets/logos/youtube.webp
+PROD /produits/spotify-premium-maroc/ |imgs 0 |og https://saiddigital.dpdns.org/assets/logos/spotify.webp
+PROD /fr/produits/spotify-premium-maroc/ |imgs 0 |og https://saiddigital.dpdns.org/assets/logos/spotify.webp
+PROD /en/products/spotify-premium/ |imgs 0 |og https://saiddigital.dpdns.org/assets/logos/spotify.webp
+PROD /produits/gemini-maroc/ |imgs 0 |og https://saiddigital.dpdns.org/assets/logos/gemini.webp
+PROD /fr/produits/gemini-maroc/ |imgs 0 |og https://saiddigital.dpdns.org/assets/logos/gemini.webp
+PROD /en/products/gemini/ |imgs 0 |og https://saiddigital.dpdns.org/assets/logos/gemini.webp
+PROD /produits/perplexity-pro-maroc/ |imgs 0 |og https://saiddigital.dpdns.org/assets/logos/perplexity.webp
+PROD /fr/produits/perplexity-pro-maroc/ |imgs 0 |og https://saiddigital.dpdns.org/assets/logos/perplexity.webp
+PROD /en/products/perplexity-pro/ |imgs 0 |og https://saiddigital.dpdns.org/assets/logos/perplexity.webp
+PROD /produits/disney-plus-maroc/ |imgs 0 |og https://saiddigital.dpdns.org/assets/logos/disney.webp
+PROD /fr/produits/disney-plus-maroc/ |imgs 0 |og https://saiddigital.dpdns.org/assets/logos/disney.webp
+PROD /en/products/disney-plus/ |imgs 0 |og https://saiddigital.dpdns.org/assets/logos/disney.webp
+PROD /produits/duolingo-super-maroc/ |imgs 0 |og https://saiddigital.dpdns.org/assets/logos/duolingo.webp
+PROD /fr/produits/duolingo-super-maroc/ |imgs 0 |og https://saiddigital.dpdns.org/assets/logos/duolingo.webp
+PROD /en/products/duolingo-super/ |imgs 0 |og https://saiddigital.dpdns.org/assets/logos/duolingo.webp
+PROD /produits/shahid-vip-maroc/ |imgs 0 |og https://saiddigital.dpdns.org/assets/logos/shahid.webp
+PROD /fr/produits/shahid-vip-maroc/ |imgs 0 |og https://saiddigital.dpdns.org/assets/logos/shahid.webp
+PROD /en/products/shahid-vip/ |imgs 0 |og https://saiddigital.dpdns.org/assets/logos/shahid.webp
+PROD /produits/prime-video-maroc/ |imgs 0 |og https://saiddigital.dpdns.org/og-said-digital.jpg
+PROD /fr/produits/prime-video-maroc/ |imgs 0 |og https://saiddigital.dpdns.org/og-said-digital.jpg
+PROD /en/products/prime-video/ |imgs 0 |og https://saiddigital.dpdns.org/og-said-digital.jpg
+PROD /produits/surfshark-vpn-maroc/ |imgs 0 |og https://saiddigital.dpdns.org/assets/logos/surfshark.webp
+PROD /fr/produits/surfshark-vpn-maroc/ |imgs 0 |og https://saiddigital.dpdns.org/assets/logos/surfshark.webp
+PROD /en/products/surfshark-vpn/ |imgs 0 |og https://saiddigital.dpdns.org/assets/logos/surfshark.webp
+PROD /produits/osn-plus-maroc/ |imgs 0 |og https://saiddigital.dpdns.org/assets/logos/osn.webp
+PROD /fr/produits/osn-plus-maroc/ |imgs 0 |og https://saiddigital.dpdns.org/assets/logos/osn.webp
+PROD /en/products/osn-plus/ |imgs 0 |og https://saiddigital.dpdns.org/assets/logos/osn.webp
+PROD /produits/crunchyroll-premium-maroc/ |imgs 0 |og https://saiddigital.dpdns.org/assets/logos/crunchyroll.webp
+PROD /fr/produits/crunchyroll-premium-maroc/ |imgs 0 |og https://saiddigital.dpdns.org/assets/logos/crunchyroll.webp
+PROD /en/products/crunchyroll-premium/ |imgs 0 |og https://saiddigital.dpdns.org/assets/logos/crunchyroll.webp
+PROD /produits/apple-music-maroc/ |imgs 0 |og https://saiddigital.dpdns.org/og-said-digital.jpg
+PROD /fr/produits/apple-music-maroc/ |imgs 0 |og https://saiddigital.dpdns.org/og-said-digital.jpg
+PROD /en/products/apple-music/ |imgs 0 |og https://saiddigital.dpdns.org/og-said-digital.jpg
+PROD /produits/cursor-pro-maroc/ |imgs 0 |og https://saiddigital.dpdns.org/og-said-digital.jpg
+PROD /fr/produits/cursor-pro-maroc/ |imgs 0 |og https://saiddigital.dpdns.org/og-said-digital.jpg
+PROD /en/products/cursor-pro/ |imgs 0 |og https://saiddigital.dpdns.org/og-said-digital.jpg
+PROD /produits/grok-maroc/ |imgs 0 |og https://saiddigital.dpdns.org/og-said-digital.jpg
+PROD /fr/produits/grok-maroc/ |imgs 0 |og https://saiddigital.dpdns.org/og-said-digital.jpg
+PROD /en/products/grok/ |imgs 0 |og https://saiddigital.dpdns.org/og-said-digital.jpg
+PROD /produits/adobe-creative-cloud-maroc/ |imgs 0 |og https://saiddigital.dpdns.org/assets/logos/adobe.webp
+PROD /fr/produits/adobe-creative-cloud-maroc/ |imgs 0 |og https://saiddigital.dpdns.org/assets/logos/adobe.webp
+PROD /en/products/adobe-creative-cloud/ |imgs 0 |og https://saiddigital.dpdns.org/assets/logos/adobe.webp
+PROD /produits/lovable-pro-maroc/ |imgs 0 |og https://saiddigital.dpdns.org/og-said-digital.jpg
+PROD /fr/produits/lovable-pro-maroc/ |imgs 0 |og https://saiddigital.dpdns.org/og-said-digital.jpg
+PROD /en/products/lovable-pro/ |imgs 0 |og https://saiddigital.dpdns.org/og-said-digital.jpg
+PROD /produits/openart-ai-maroc/ |imgs 0 |og https://saiddigital.dpdns.org/og-said-digital.jpg
+PROD /fr/produits/openart-ai-maroc/ |imgs 0 |og https://saiddigital.dpdns.org/og-said-digital.jpg
+PROD /en/products/openart-ai/ |imgs 0 |og https://saiddigital.dpdns.org/og-said-digital.jpg
+PROD /produits/nordvpn-maroc/ |imgs 0 |og https://saiddigital.dpdns.org/assets/logos/nordvpn.webp
+PROD /fr/produits/nordvpn-maroc/ |imgs 0 |og https://saiddigital.dpdns.org/assets/logos/nordvpn.webp
+PROD /en/products/nordvpn/ |imgs 0 |og https://saiddigital.dpdns.org/assets/logos/nordvpn.webp
+PROD /produits/midjourney-maroc/ |imgs 0 |og https://saiddigital.dpdns.org/assets/logos/midjourney.webp
+PROD /fr/produits/midjourney-maroc/ |imgs 0 |og https://saiddigital.dpdns.org/assets/logos/midjourney.webp
+PROD /en/products/midjourney/ |imgs 0 |og https://saiddigital.dpdns.org/assets/logos/midjourney.webp
+PROD /produits/leonardo-ai-maroc/ |imgs 0 |og https://saiddigital.dpdns.org/assets/logos/leonardo.webp
+PROD /fr/produits/leonardo-ai-maroc/ |imgs 0 |og https://saiddigital.dpdns.org/assets/logos/leonardo.webp
+PROD /en/products/leonardo-ai/ |imgs 0 |og https://saiddigital.dpdns.org/assets/logos/leonardo.webp
+PROD /produits/microsoft-365-maroc/ |imgs 0 |og https://saiddigital.dpdns.org/og-said-digital.jpg
+PROD /fr/produits/microsoft-365-maroc/ |imgs 0 |og https://saiddigital.dpdns.org/og-said-digital.jpg
+SAMPLE_MISSING /blog/chatgpt-plus-pour-freelances-maroc/
+SAMPLE_MISSING /fr/blog/chatgpt-plus-pour-restaurants-maroc/
+SAMPLE_MISSING /en/blog/chatgpt-plus-for-freelancers-morocco/
+SAMPLE_MISSING /blog/comment-partager-abonnement-netflix-maroc/
+SAMPLE_MISSING /chatgpt-plus-maroc/
