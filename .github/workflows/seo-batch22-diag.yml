@@ -1,0 +1,30 @@
+name: seo-batch22-diag
+on:
+  push:
+    paths: ['.github/workflows/seo-batch22-diag.yml']
+permissions:
+  contents: read
+jobs:
+  diag:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Diagnose
+        run: |
+          python3 - <<'PY'
+          import re
+          p='.github/workflows/seo-batch22-final.yml'
+          s=open(p,encoding='utf-8').read()
+          s=s.replace("'orthographe'","'orthographe','etudiant','travail','bureau','email','lettre','student','work','office','universite'")
+          s=s.replace("'graphique'","'graphique','canva','freelance','marketing','agence','architecte'")
+          s=s.replace("'certificat'","'certificat','etudiant','student','universite','teacher','enseignant'")
+          s=s.replace('if score>0: scored.append','scored.append')
+          s=s.replace('seo-cross','seo-cross-batch22')
+          s=s.replace('seo-guide','seo-guide-batch22')
+          s=s.replace('seo-donor','seo-donor-batch22')
+          s=s.replace('assert all(cross.values())',"print('CHECK cross',fam,lg,cross)")
+          s=s.replace('assert len(after_in.get(p,[]))>=len(before_in.get(p,[]))+3',"print('CHECK inbound',fam,lg,len(before_in.get(p,[])),len(after_in.get(p,[])))")
+          code=re.search(r"python3 - <<'PY'\n(.*?)\n\s*PY\n",s,re.S).group(1)
+          code='\n'.join(line[10:] if line.startswith(' '*10) else line for line in code.splitlines())
+          exec(compile(code,'batch22','exec'),{'__name__':'__main__'})
+          PY
