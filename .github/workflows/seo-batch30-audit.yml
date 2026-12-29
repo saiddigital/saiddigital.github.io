@@ -1,0 +1,88 @@
+name: seo-batch30-audit
+on:
+  push:
+    paths: ['.github/workflows/seo-batch30-audit.yml']
+permissions:
+  contents: write
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: audit
+        run: |
+          python3 - <<'PY'
+          import os,re,json,glob,collections,hashlib,html
+          out=[]
+          def blocks(s): return re.findall(r'<script[^>]*type=["\']application/ld\+json["\'][^>]*>(.*?)</script>',s,re.S|re.I)
+          def objs(s):
+           r=[]
+           for b in blocks(s):
+            try: r.append(json.loads(b))
+            except Exception as e: r.append({'BADJSON':str(e)})
+           return r
+          def walk(o):
+           if isinstance(o,dict):
+            yield o
+            for v in o.values(): yield from walk(v)
+           elif isinstance(o,list):
+            for v in o: yield from walk(v)
+          def clean(x): return html.unescape(re.sub(r'\s+',' ',re.sub(r'<[^>]+>',' ',x or ''))).strip()
+          pats={'AR':'blog/**/index.html','FR':'fr/blog/**/index.html','EN':'en/blog/**/index.html'}
+          allf=[]
+          for lang,pat in pats.items():
+           fs=sorted(glob.glob(pat,recursive=True)); allf+= [(lang,f) for f in fs]
+           out.append(f'{lang} files={len(fs)} hub={[f for f in fs if f.count("/")==(1 if lang=="AR" else 2)]}')
+          out.append(f'TOTAL blog files={len(allf)}')
+          cnt=collections.Counter(); dates=collections.Counter(); artkeys=collections.Counter(); wa=collections.Counter(); watag=collections.Counter(); samples=[]; bsamples=[]; dsamples=[]; miss=collections.Counter()
+          for lang,f in allf:
+           s=open(f,encoding='utf-8',errors='ignore').read(); os_=[o for b in objs(s) for o in walk(b)]
+           types=[o.get('@type') for o in os_ if o.get('@type')]
+           hasA='Article' in types; hasB='BreadcrumbList' in types
+           cnt[(lang,'article' if hasA else 'noarticle')]+=1; cnt[(lang,'bread' if hasB else 'nobread')]+=1; cnt[('ALL','article' if hasA else 'noarticle')]+=1; cnt[('ALL','bread' if hasB else 'nobread')]+=1
+           if hasA and len([x for x in samples if x.startswith(lang)])<2:
+            a=[o for o in os_ if o.get('@type')=='Article'][0]; samples.append(lang+' '+f+' '+json.dumps(a,ensure_ascii=False)[:1200])
+           if hasA:
+            for o in os_:
+             if o.get('@type')=='Article': artkeys[tuple(sorted(o.keys()))]+=1
+           if hasB and len(bsamples)<4:
+            b=[o for o in os_ if o.get('@type')=='BreadcrumbList'][0]; bsamples.append(lang+' '+f+' '+json.dumps(b,ensure_ascii=False)[:900])
+           if not hasA:
+            vis=re.sub(r'<script.*?</script>','',s,flags=re.S|re.I)
+            ds=re.findall(r'2026-12-\d\d',vis)
+            dates[(lang,tuple(sorted(set(ds))))]+=1
+            if len([x for x in dsamples if x.startswith(lang)])<2:
+             m=re.search(r'.{0,120}2026-12-\d\d.{0,60}',vis)
+             dsamples.append(lang+' '+f+' CTX='+(clean(m.group(0)) if m else 'NODATE'))
+            for key,rx in [('h1',r'<h1[^>]*>(.*?)</h1>'),('title',r'<title[^>]*>(.*?)</title>'),('desc',r'<meta[^>]+name=["\']description["\'][^>]+content=["\'](.*?)["\']'),('canon',r'<link[^>]+rel=["\']canonical["\'][^>]+href=["\'](.*?)["\']'),('lang',r'<html[^>]+lang=["\']([^"\']+)')]:
+             if not re.search(rx,s,re.S|re.I): miss[(lang,key)]+=1
+            if 'noindex' in s.lower(): miss[(lang,'noindex')]+=1
+            for u in re.findall(r'https://wa\.me/[^"\'\s<>]+',s):
+             if '?text=' in u:
+              wa[(lang,'tagged')]+=1; watag[u.split('?text=')[1][:45]]+=1
+             else: wa[(lang,'bare')]+=1
+          out.append('COUNTS '+str(dict(cnt)))
+          out.append('NOARTICLE DATES '+str(dict(dates)))
+          out.append('ARTICLE KEYS '+str(artkeys.most_common(10)))
+          out.append('MISSING '+str(dict(miss)))
+          out.append('WA noarticle '+str(dict(wa)))
+          out.append('WA tag prefixes '+str(watag.most_common(25)))
+          out.append('ARTICLE SAMPLES'); out+=samples
+          out.append('BREAD SAMPLES'); out+=bsamples
+          out.append('DATE SAMPLES'); out+=dsamples
+          for p in ['index.html','blog/index.html','fr/index.html','fr/blog/index.html','en/index.html','en/blog/index.html']:
+           out.append(f'EXISTS {p} {os.path.exists(p)}')
+           if os.path.exists(p):
+            s=open(p,encoding='utf-8',errors='ignore').read(); h=re.search(r'<h1[^>]*>(.*?)</h1>',s,re.S|re.I); t=re.search(r'<title[^>]*>(.*?)</title>',s,re.S|re.I); out.append(' NAME h1='+clean(h.group(1) if h else '')[:120]+' title='+clean(t.group(1) if t else '')[:120])
+          sm=open('sitemap.xml',encoding='utf-8').read(); locs=re.findall(r'<loc>(.*?)</loc>',sm); out.append(f'SITEMAP count={len(locs)} sha256={hashlib.sha256(chr(10).join(locs).encode()).hexdigest()} lastmod={collections.Counter(re.findall(chr(60)+"lastmod>(.*?)"+chr(60)+"/lastmod>",sm))}')
+          out.append('SITEMAP blog locs='+str(sum(1 for x in locs if '/blog/' in x)))
+          open('seo-batch30-audit.txt','w',encoding='utf-8').write('\n'.join(out)+'\n')
+          print('\n'.join(out))
+          PY
+      - name: commit
+        run: |
+          git config user.name saiddigital
+          git config user.email actions@github.com
+          git add seo-batch30-audit.txt
+          git commit -m "seo batch30 audit" || echo nothing
+          git push
