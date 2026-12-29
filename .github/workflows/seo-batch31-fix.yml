@@ -1,0 +1,137 @@
+name: seo-batch31-fix
+on:
+  push:
+    paths: ['.github/workflows/seo-batch31-fix.yml']
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  fix:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Add BreadcrumbList to 92 blog pages
+        run: |
+          python3 - <<'PY'
+          import os, re, json, html, urllib.parse
+          import xml.etree.ElementTree as ET
+          BASE='https://saiddigital.dpdns.org'; DATE='2026-12-29'
+          def scan():
+              pages={}
+              for root,dirs,files in os.walk('.'):
+                  dirs[:]=[d for d in dirs if d not in ('.git','.github')]
+                  if 'index.html' not in files: continue
+                  rel=os.path.relpath(root,'.').replace(os.sep,'/')
+                  path='/' if rel=='.' else '/'+rel+'/'
+                  fp=os.path.join(root,'index.html')
+                  t=open(fp,encoding='utf-8').read()
+                  noindex=any('robots' in m.lower() and 'noindex' in m.lower() for m in re.findall(r'<meta[^>]*>',t,re.I))
+                  bc=0; errs=0; types=[]
+                  for b in re.findall(r'<script type="application/ld\+json">(.*?)</script>',t,re.S|re.I):
+                      try: d=json.loads(b)
+                      except Exception: errs+=1; continue
+                      for it in (d if isinstance(d,list) else [d]):
+                          if isinstance(it,dict):
+                              types.append(it.get('@type'))
+                              if it.get('@type')=='BreadcrumbList': bc+=1
+                  h1=re.search(r'<h1[^>]*>(.*?)</h1>',t,re.S|re.I)
+                  h1=html.unescape(re.sub(r'<[^>]+>','',h1.group(1))).strip() if h1 else ''
+                  wa=re.findall(r'https://wa\.me/[^"\'<> ]+',t)
+                  pages[path]=dict(file=fp,text=t,noindex=noindex,bc=bc,errs=errs,types=types,h1=h1,wa=wa)
+              return pages
+          def sitemap_parse(s):
+              root=ET.fromstring(s); ns={'s':'http://www.sitemaps.org/schemas/sitemap/0.9'}
+              return [(e.findtext('s:loc',namespaces=ns),e.findtext('s:lastmod',namespaces=ns)) for e in root.findall('s:url',ns)]
+          pages=scan(); idx={p:v for p,v in pages.items() if not v['noindex']}
+          lacking=sorted(p for p,v in idx.items() if v['bc']==0)
+          homes=[p for p in lacking if p in ('/','/fr/','/en/')]
+          bidx=[p for p in lacking if p in ('/blog/','/fr/blog/','/en/blog/')]
+          frozen=[p for p in lacking if 'apple-tv' in p or 'peacock' in p]
+          blogart=[p for p in lacking if re.fullmatch(r'/(fr/|en/)?blog/[^/]+/',p)]
+          other=[p for p in lacking if p not in homes+bidx+frozen+blogart]
+          cand=sorted(blogart+bidx)
+          assert len(idx)==700 and sum(1 for v in idx.values() if v['bc'])==599, (len(idx),)
+          assert (len(lacking),len(blogart),len(bidx),len(frozen),len(homes),len(other))==(101,89,3,6,3,0), (len(lacking),len(blogart),len(bidx),len(frozen),len(homes),other)
+          assert all(idx[p]['h1'] and idx[p]['errs']==0 for p in cand)
+          sm=open('sitemap.xml',encoding='utf-8').read(); before=sitemap_parse(sm)
+          assert len(before)==700 and len(set(u for u,_ in before))==700
+          assert set(u[len(BASE):] for u,_ in before)==set(idx)
+          bare_before=[(p,u) for p in cand for u in idx[p]['wa'] if '?text=' not in u]
+          wa_fixed=0; newtexts={}
+          for p in cand:
+              lang='fr' if p.startswith('/fr/') else 'en' if p.startswith('/en/') else 'ar'
+              home={'ar':'/','fr':'/fr/','en':'/en/'}[lang]
+              blog={'ar':'/blog/','fr':'/fr/blog/','en':'/en/blog/'}[lang]
+              blogname='المدونة' if lang=='ar' else 'Blog'
+              elems=[{"@type":"ListItem","position":1,"name":"Said Digital","item":BASE+home},{"@type":"ListItem","position":2,"name":blogname,"item":BASE+blog}]
+              if p not in bidx:
+                  elems.append({"@type":"ListItem","position":3,"name":idx[p]['h1'],"item":BASE+p})
+              assert all(e['item'][len(BASE):] in idx for e in elems)
+              obj={"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":elems}
+              script='<script type="application/ld+json">'+json.dumps(obj,ensure_ascii=False).replace('</','<\\/')+'</script>'
+              t=idx[p]['text']
+              assert t.lower().count('</head>')==1, p
+              t=re.sub(r'</head>',lambda m: script+'</head>',t,count=1,flags=re.I)
+              # WhatsApp bare fix only if found, source-tagged
+              def fixwa(m):
+                  global wa_fixed
+                  u=m.group(0)
+                  if '?text=' in u: return u
+                  wa_fixed+=1
+                  greet={'ar':'سلام، بغيت معلومات على ','fr':'Bonjour, je souhaite des informations sur ','en':'Hello, I would like information about '}[lang]
+                  return u+'?text='+urllib.parse.quote(greet+idx[p]['h1']+' (from '+p+')')
+              t=re.sub(r'https://wa\.me/[^"\'<> ]+',fixwa,t)
+              newtexts[p]=t
+          # verify edited in memory
+          for p,t in newtexts.items():
+              bcs=0
+              for b in re.findall(r'<script type="application/ld\+json">(.*?)</script>',t,re.S|re.I):
+                  d=json.loads(b)
+                  for it in (d if isinstance(d,list) else [d]):
+                      if isinstance(it,dict) and it.get('@type')=='BreadcrumbList': bcs+=1
+              assert bcs==1, (p,bcs)
+              assert all('?text=' in u for u in re.findall(r'https://wa\.me/[^"\'<> ]+',t)), p
+          # sitemap per-entry edit
+          candset=set(cand); changed=0; already=0; seen=set()
+          def fixblock(m):
+              global changed, already
+              block=m.group(0)
+              loc=re.search(r'<loc>(.*?)</loc>',block,re.S).group(1).strip()
+              path=loc[len(BASE):] if loc.startswith(BASE) else loc
+              if path not in candset: return block
+              seen.add(path)
+              lm=re.search(r'<lastmod>(.*?)</lastmod>',block,re.S)
+              if lm and lm.group(1).strip()==DATE: already+=1; return block
+              changed+=1
+              if lm: return block[:lm.start()]+'<lastmod>'+DATE+'</lastmod>'+block[lm.end():]
+              return re.sub(r'</loc>',lambda x:'</loc><lastmod>'+DATE+'</lastmod>',block,count=1)
+          newsm=re.sub(r'<url>.*?</url>',fixblock,sm,flags=re.S)
+          assert seen==candset, (len(seen),)
+          after=sitemap_parse(newsm)
+          assert len(after)==700 and [u for u,_ in after]==[u for u,_ in before]
+          for (u,old),(u2,new) in zip(before,after):
+              if u[len(BASE):] in candset: assert new==DATE, u
+              else: assert new==old, u
+          # write
+          for p,t in newtexts.items(): open(idx[p]['file'],'w',encoding='utf-8').write(t)
+          open('sitemap.xml','w',encoding='utf-8').write(newsm)
+          # rescan verify totals
+          pages2=scan(); idx2={p:v for p,v in pages2.items() if not v['noindex']}
+          bc_after=sum(1 for v in idx2.values() if v['bc'])
+          lacking_after=sorted(p for p,v in idx2.items() if v['bc']==0)
+          assert bc_after==691 and len(lacking_after)==9, (bc_after,lacking_after)
+          assert set(lacking_after)==set(homes+frozen)
+          assert all(idx2[p]['bc']==1 and idx2[p]['errs']==0 for p in cand)
+          L=['SEO batch31 report 2026-12-29',f'audit_indexable=700 breadcrumb_before=599 lacking_before=101 blog_articles=89 blog_indexes=3 frozen=6 homepages=3 other=0',f'edited={len(cand)} breadcrumb_after={bc_after} lacking_after={len(lacking_after)}',f'whatsapp_bare_found={len(bare_before)} whatsapp_fixed={wa_fixed} whatsapp_bare_after=0',f'sitemap_before=700 sitemap_after=700 order_identical=True set_identical=True lastmod_changed={changed} lastmod_already_2026-12-29={already}',f'lacking_after_list={lacking_after}']
+          L+=['EDITED '+p for p in cand]
+          open('seo-batch31-report.txt','w',encoding='utf-8').write('\n'.join(L)+'\n')
+          print('\n'.join(L[:6]))
+          PY
+      - name: Commit batch31
+        run: |
+          git config user.name github-actions
+          git config user.email github-actions@github.com
+          git add -A
+          git diff --cached --stat | tail -5
+          git commit -m 'SEO batch31: BreadcrumbList on 92 blog pages + sitemap lastmod'
+          git push
