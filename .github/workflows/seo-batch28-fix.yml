@@ -1,0 +1,94 @@
+name: seo-batch28-fix
+on:
+  push:
+    paths: ['.github/workflows/seo-batch28-fix.yml']
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  fix:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Apply batch28 schema fix
+        run: |
+          python3 - <<'PY'
+          import re,json,copy,html,collections
+          EDIT=['en/products/index.html','en/prices/index.html']
+          ALL4=['en/products/index.html','prix-abonnements-maroc/index.html','fr/prix-abonnements-maroc/index.html','en/prices/index.html']
+          MAD={'ChatGPT':('120','15'),'Canva':('30','9')}
+          log=[]
+          def walk(x,conv):
+              if isinstance(x,dict):
+                  if x.get('@type')=='Product':
+                      name=str(x.get('name',''))
+                      key=next((k for k in MAD if k in name),None)
+                      off=x.get('offers')
+                      if key and isinstance(off,dict) and off.get('priceCurrency')=='USD' and str(off.get('price'))==MAD[key][1]:
+                          mad=copy.deepcopy(off); mad['priceCurrency']='MAD'; mad['price']=MAD[key][0]
+                          x['offers']=[mad,off]; conv.append((name,MAD[key][0]+' MAD','kept '+MAD[key][1]+' USD'))
+                  for v in x.values(): walk(v,conv)
+              elif isinstance(x,list):
+                  for v in x: walk(v,conv)
+          def stats(f,s):
+              types=collections.Counter(); offers=[]; items=0
+              for blk in re.findall(r'<script[^>]*type="application/ld\+json"[^>]*>(.*?)</script>',s,re.S):
+                  d=json.loads(blk); stack=[d]
+                  while stack:
+                      x=stack.pop()
+                      if isinstance(x,dict):
+                          if '@type' in x: types[str(x['@type'])]+=1
+                          if x.get('@type')=='ItemList': items=len(x.get('itemListElement',[]))
+                          if x.get('@type')=='Product':
+                              o=x.get('offers'); o=o if isinstance(o,list) else [o] if o else []
+                              offers.append((x.get('name'),[(q.get('price'),q.get('priceCurrency')) for q in o]))
+                          stack.extend(x.values())
+                      elif isinstance(x,list): stack.extend(x)
+              wa=re.findall(r'href="(https://wa\.me/[^"]*)"',s)
+              md=re.search(r'<meta[^>]*name="description"[^>]*content="([^"]*)"',s)
+              return 'file=%s ld=%s itemlist_items=%d products=%s wa_total=%d wa_bare=%d meta_len=%d breadcrumb=%d faq=%d'%(f,json.dumps(types),items,repr(offers),len(wa),sum(1 for w in wa if '?' not in w),len(html.unescape(md.group(1))) if md else -1,types.get('BreadcrumbList',0),types.get('FAQPage',0))
+          for f in ALL4:
+              s0=open(f,encoding='utf-8').read(); log.append('BEFORE '+stats(f,s0))
+          for f in EDIT:
+              s=open(f,encoding='utf-8').read(); conv=[]
+              def repl(m):
+                  d=json.loads(m.group(2)); before=json.dumps(d,ensure_ascii=False,sort_keys=True)
+                  walk(d,conv)
+                  if json.dumps(d,ensure_ascii=False,sort_keys=True)==before: return m.group(0)
+                  return m.group(1)+'\n'+json.dumps(d,ensure_ascii=False,indent=2)+'\n</script>'
+              s2=re.sub(r'(<script[^>]*type="application/ld\+json"[^>]*>)(.*?)</script>',repl,s,flags=re.S)
+              assert len(conv)==2,(f,conv)
+              log.append('converted %s %s'%(f,repr(conv)))
+              if f=='en/products/index.html' and 'href="/en/prices/"' not in s2:
+                  block='<nav aria-label="See also"><p>See also: <a href="/en/prices/">Prices</a> \u00b7 <a href="/en/guarantee/">Guarantee</a> \u00b7 <a href="/en/faq/">FAQ</a> \u00b7 <a href="/en/contact/">Contact</a></p></nav>\n'
+                  assert '</main>' in s2 or '</body>' in s2
+                  s2=s2.replace('</main>',block+'</main>',1) if '</main>' in s2 else s2.replace('</body>',block+'</body>',1)
+                  log.append('added see-also link block to en/products (prices/guarantee/faq/contact, no digits)')
+              open(f,'w',encoding='utf-8').write(s2)
+          sm=open('sitemap.xml',encoding='utf-8').read()
+          locs_before=re.findall(r'<loc>(.*?)</loc>',sm)
+          assert len(locs_before)==700 and len(set(locs_before))==700
+          for f in EDIT:
+              url='https://saiddigital.dpdns.org/'+f.replace('index.html','')
+              pat=re.compile(r'<url>\s*<loc>'+re.escape(url)+r'</loc>.*?</url>',re.S)
+              ms=pat.findall(sm); assert len(ms)==1,(url,len(ms))
+              new=re.sub(r'<lastmod>[^<]*</lastmod>','<lastmod>2026-12-29</lastmod>',ms[0],count=1)
+              log.append('sitemap entry %s changed=%s'%(url,new!=ms[0]))
+              sm=sm.replace(ms[0],new,1)
+          locs_after=re.findall(r'<loc>(.*?)</loc>',sm)
+          assert locs_after==locs_before
+          open('sitemap.xml','w',encoding='utf-8').write(sm)
+          log.append('sitemap_count=%d identical_order=%s'%(len(locs_after),locs_after==locs_before))
+          for f in ALL4:
+              s=open(f,encoding='utf-8').read(); log.append('AFTER '+stats(f,s))
+          log.append('note: AR/FR price hubs already had Product+Offer 120/30 MAD, breadcrumb, tagged WhatsApp, meta<=170, FAQ sync; left untouched')
+          log.append('note: en/products already had ItemList (3 items) and en/prices already had Product, but offers were USD 15/9 only; MAD offers added, USD kept as visible developed-country prices')
+          open('seo-batch28-report.txt','w',encoding='utf-8').write('\n'.join(log)+'\n')
+          print('\n'.join(log))
+          PY
+          git config user.name saiddigital
+          git config user.email saiddigital@users.noreply.github.com
+          git add en/products/index.html en/prices/index.html sitemap.xml seo-batch28-report.txt
+          git status --porcelain
+          git commit -m "SEO batch28: MAD Product offers on EN products and prices" || echo nochange
+          git push
