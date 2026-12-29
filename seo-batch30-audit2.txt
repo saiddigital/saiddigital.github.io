@@ -1,0 +1,34 @@
+CNT {('AR', 'page', 'index', 'noarticle'): 155, ('AR', 'sitemap'): 215, ('AR', 'page', 'index', 'article'): 60, ('AR', 'hub', 'index', 'article'): 1, ('FR', 'page', 'index', 'noarticle'): 148, ('FR', 'sitemap'): 166, ('FR', 'page', 'index', 'article'): 18, ('FR', 'page', 'noindex', 'noarticle'): 2, ('FR', 'hub', 'index', 'article'): 1, ('EN', 'page', 'index', 'noarticle'): 147, ('EN', 'sitemap'): 167, ('EN', 'page', 'index', 'article'): 20, ('EN', 'hub', 'index', 'noarticle'): 1}
+LANGS {('AR', 'ar-MA'): 207, ('AR', 'ar-DZ'): 1, ('AR', 'ar'): 5, ('AR', 'ar-EG'): 1, ('AR', 'ar-TN'): 1, ('AR', 'fr-MA'): 1, ('FR', 'fr'): 158, ('FR', 'fr-MA'): 11, ('EN', 'en'): 168}
+NOINDEX ['fr/blog/compte-prive-ou-compte-partage-maroc/index.html article=False', 'fr/blog/compte-prive-vs-compte-partage-maroc/index.html article=False']
+CANONBAD ['fr/blog/compte-prive-ou-compte-partage-maroc/index.html can=https://saiddigital.dpdns.org/blog/compte-prive-vs-compte-partage-maroc/ exp=https://saiddigital.dpdns.org/fr/blog/compte-prive-ou-compte-partage-maroc/', 'fr/blog/compte-prive-vs-compte-partage-maroc/index.html can=https://saiddigital.dpdns.org/blog/compte-prive-vs-compte-partage-maroc/ exp=https://saiddigital.dpdns.org/fr/blog/compte-prive-vs-compte-partage-maroc/'] total=2
+DATES noarticle
+66 ('AR', 'dmy', (('26', 'دجنبر'),), 'mdy', (), 'iso', ())
+66 ('FR', 'dmy', (('26', 'décembre'),), 'mdy', (), 'iso', ())
+66 ('EN', 'dmy', (('26', 'December'),), 'mdy', (), 'iso', ())
+57 ('AR', 'dmy', (('25', 'دجنبر'),), 'mdy', (), 'iso', ())
+57 ('FR', 'dmy', (('25', 'décembre'),), 'mdy', (), 'iso', ())
+57 ('EN', 'dmy', (('25', 'December'),), 'mdy', (), 'iso', ())
+15 ('AR', 'dmy', (('27', 'دجنبر'),), 'mdy', (), 'iso', ())
+15 ('FR', 'dmy', (('27', 'décembre'),), 'mdy', (), 'iso', ())
+15 ('EN', 'dmy', (('27', 'December'),), 'mdy', (), 'iso', ())
+11 ('AR', 'dmy', (('24', 'دجنبر'),), 'mdy', (), 'iso', ())
+9 ('FR', 'dmy', (('24', 'décembre'),), 'mdy', (), 'iso', ())
+9 ('EN', 'dmy', (('24', 'December'),), 'mdy', (), 'iso', ())
+5 ('AR', 'dmy', (('23', 'دجنبر'),), 'mdy', (), 'iso', ())
+2 ('FR', 'dmy', (), 'mdy', (), 'iso', ())
+1 ('AR', 'dmy', (('23', 'décembre'),), 'mdy', (), 'iso', ())
+1 ('FR', 'dmy', (('23', 'décembre'),), 'mdy', (), 'iso', ())
+COMPARE article dateModified vs visible
+58 ('AR', ('2026-12-24',), (('24', 'دجنبر'),), ())
+20 ('EN', ('2026-12-24',), (('24', 'December'),), ())
+12 ('FR', ('2026-12-24',), (('24', 'décembre'),), ())
+6 ('FR', ('2026-12-23',), (('23', 'décembre'),), ())
+3 ('AR', ('2026-12-23',), (('23', 'دجنبر'),), ())
+1 ('FR', ('2026-12-24',), (('24', 'December'),), ())
+WA {('AR', 'bare'): 294, ('AR', 'tagged-from'): 323, ('FR', 'bare'): 292, ('FR', 'tagged-from'): 300, ('EN', 'bare'): 294, ('EN', 'tagged-from'): 294}
+AR blog/abonnement-agence-bancaire-maroc/index.html ['https://wa.me/212726634456', 'https://wa.me/212726634456?text=سلام سعيد، عندي وكالة بنكية وبغيت اشتراكات، هادا المنتج وعدد الأشخاص والبلاد والمدة، شنو الإجمالي؟ (from /blog/abonnement-agence', 'https://wa.me/212726634456?text=سلام سعيد، عندي وكالة بنكية وبغيت اشتراكات، هادا المنتج وعدد الأشخاص والبلاد والمدة، شنو الإجمالي؟ (from /blog/abonnement-agence', 'https://wa.me/212726634456']
+FR fr/blog/abonnement-agence-bancaire-maroc/index.html ['https://wa.me/212726634456', 'https://wa.me/212726634456?text=Bonjour Said, je tiens un agence bancaire et je veux des abonnements, voici le produit, le nombre de personnes, le pays et la du', 'https://wa.me/212726634456?text=Bonjour Said, je tiens un agence bancaire et je veux des abonnements, voici le produit, le nombre de personnes, le pays et la du', 'https://wa.me/212726634456']
+EN en/blog/buy-in-one-country-use-in-another/index.html ['https://wa.me/212726634456', 'https://wa.me/212726634456?text=Hi, I want to buy a subscription and use it in another country, here are my payment and usage countries, is it suitable and how ', 'https://wa.me/212726634456?text=Hi, I want to buy a subscription and use it in another country, here are my payment and usage countries, is it suitable and how ', 'https://wa.me/212726634456']
+BCNAMES {'/': {'الرئيسية': 16, 'Said Digital': 39}, '/fr/': {'Accueil': 16, 'Said Digital': 39}, '/en/': {'Home': 7, 'Said Digital': 39}}
+SITEMAP count=700 sha=e10c58482cef2cb21a756b01561cad2cbe21ad69c52f6bc8c57847da46161a07
