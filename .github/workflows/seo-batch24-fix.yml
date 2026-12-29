@@ -1,0 +1,39 @@
+name: SEO batch 24 fix
+on:
+  push:
+    paths: ['.github/workflows/seo-batch24-fix.yml']
+permissions:
+  contents: write
+jobs:
+  fix:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Fix anchors and lastmod
+        run: |
+          python3 - << 'PY'
+          import re
+          log=[]
+          p='prix-abonnements-maroc/index.html'; s=open(p,encoding='utf-8').read()
+          repl=[('ChatGPT Plus au Maroc en français','ChatGPT Plus في المغرب'),('Canva Pro au Maroc en français','Canva Pro في المغرب'),('Comment payer en français','كيفية الدفع')]
+          for a,b in repl:
+           log.append(f'ANCHOR {a} count={s.count(a)}'); s=s.replace(a,b)
+          open(p,'w',encoding='utf-8').write(s)
+          sm=open('sitemap.xml',encoding='utf-8').read(); before=re.findall(r'<loc>([^<]+)</loc>',sm)
+          for u in ['https://saiddigital.dpdns.org/fr/blog/prix-chatgpt-plus-maroc/','https://saiddigital.dpdns.org/fr/blog/prix-canva-pro-maroc/']:
+           pat=re.compile(r'(<loc>\s*'+re.escape(u)+r'\s*</loc>\s*<lastmod>)[^<]+(</lastmod>)')
+           sm,n=pat.subn(r'\g<1>2026-12-29\g<2>',sm); log.append(f'LASTMOD {u} updated={n}')
+          after=re.findall(r'<loc>([^<]+)</loc>',sm)
+          log.append(f'SITEMAP urls={len(after)} setIdentical={before==after}')
+          assert len(after)==700 and before==after
+          open('sitemap.xml','w',encoding='utf-8').write(sm)
+          open('seo-batch24-fix.txt','w',encoding='utf-8').write('\n'.join(log))
+          print('\n'.join(log))
+          PY
+      - name: Commit
+        run: |
+          git config user.name github-actions
+          git config user.email actions@github.com
+          git add -A
+          git diff --cached --quiet || git commit -m 'SEO batch 24 hub anchors and sitemap lastmod'
+          git push
