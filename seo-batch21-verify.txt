@@ -1,0 +1,14 @@
+repaired=0
+google-ai-plus ar words=590 editorial=3 cross=3 h1=1
+google-ai-plus fr words=642 editorial=3 cross=3 h1=1
+google-ai-plus en words=646 editorial=3 cross=3 h1=1
+leonardo-ai ar words=666 editorial=3 cross=3 h1=1
+leonardo-ai fr words=615 editorial=3 cross=3 h1=1
+leonardo-ai en words=623 editorial=3 cross=3 h1=1
+notion-plus ar words=600 editorial=3 cross=3 h1=1
+notion-plus fr words=669 editorial=3 cross=3 h1=1
+notion-plus en words=668 editorial=3 cross=3 h1=1
+osn-plus ar words=661 editorial=3 cross=3 h1=1
+osn-plus fr words=616 editorial=3 cross=3 h1=1
+osn-plus en words=741 editorial=3 cross=3 h1=1
+sitemap=700 unique=700
