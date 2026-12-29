@@ -1,0 +1,104 @@
+name: SEO batch32 audit
+on:
+  push:
+    paths: ['.github/workflows/seo-batch32-audit.yml']
+permissions:
+  contents: write
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Audit batch32 scope
+        run: |
+          python3 - <<'PY'
+          import os,re,json,html,hashlib,collections
+          from html.parser import HTMLParser
+          targets=["fr/produits/claude-pro-maroc/index.html","fr/produits/claude-max-5x-maroc/index.html","blog/abonnements-digitaux/index.html","blog/hisab-canva-pro-maroc/index.html","blog/hisab-canva-pro/index.html","blog/remboursement-abonnements-maroc/index.html","blog/commander-whatsapp-maroc/index.html","blog/abonnement-sarrete-que-faire-maroc/index.html","blog/delai-activation-abonnement-maroc/index.html","blog/capcut-pro-montage-maroc/index.html","blog/compte-prive-abonnement-maroc/index.html","blog/packs-ia-maroc/index.html","blog/alternatives-canva-pro/index.html","blog/payer-cash-plus-abonnement-maroc/index.html","blog/offres-abonnements-maroc/index.html"]
+          class P(HTMLParser):
+              def __init__(self):
+                  super().__init__();self.skip=0;self.inbody=False;self.text=[];self.headings=[];self.cur=None
+              def handle_starttag(self,t,a):
+                  if t=='body':self.inbody=True
+                  if t in('script','style','noscript','svg'):self.skip+=1
+                  if t in('h1','h2','h3'):self.cur=[t,'']
+              def handle_endtag(self,t):
+                  if t in('script','style','noscript','svg') and self.skip:self.skip-=1
+                  if self.cur and t==self.cur[0]:self.headings.append((t,' '.join(self.cur[1].split())));self.cur=None
+              def handle_data(self,d):
+                  if self.inbody and not self.skip:
+                      self.text.append(d)
+                      if self.cur:self.cur[1]+=d+' '
+          def parse(s):
+              p=P();p.feed(s);txt=' '.join(' '.join(p.text).split());return p,txt
+          def attr(s,pat):
+              m=re.search(pat,s,re.I|re.S);return html.unescape(m.group(1)).strip() if m else None
+          def meta(s,name):
+              for tag in re.findall(r'<meta[^>]+>',s,re.I):
+                  if re.search(r'(?:name|property)=["\']'+re.escape(name)+r'["\']',tag,re.I):
+                      return attr(tag,r'content=["\'](.*?)["\']')
+              return None
+          out=[]
+          files=[]
+          for root,dirs,fs in os.walk('.'):
+              if '.git' in root:continue
+              dirs[:]=[d for d in dirs if d!='.git']
+              for f in fs:
+                  if f=='index.html':files.append(os.path.join(root,f)[2:])
+          files.sort();out.append(f'INDEX_HTML={len(files)}')
+          noindex=[];titles=collections.Counter();metas=collections.Counter()
+          for f in files:
+              s=open(f,encoding='utf-8',errors='ignore').read()
+              r=meta(s,'robots')
+              if r and 'noindex' in r.lower():noindex.append((f,r))
+              t=attr(s,r'<title>(.*?)</title>');m=meta(s,'description')
+              if t:titles[t]+=1
+              if m:metas[m]+=1
+          out.append(f'NOINDEX={noindex}')
+          out.append(f'DUP_TITLES={[(k,v) for k,v in titles.items() if v>1][:20]}')
+          out.append(f'DUP_METAS_COUNT={sum(1 for v in metas.values() if v>1)}')
+          sm=open('sitemap.xml',encoding='utf-8').read() if os.path.exists('sitemap.xml') else ''
+          locs=re.findall(r'<loc>(.*?)</loc>',sm);out.append(f'SITEMAP_COUNT={len(locs)} HASH={hashlib.sha256(chr(10).join(locs).encode()).hexdigest()}')
+          entries=re.findall(r'<url>(.*?)</url>',sm,re.S)
+          smap={}
+          for e in entries:
+              l=attr(e,r'<loc>(.*?)</loc>');lm=attr(e,r'<lastmod>(.*?)</lastmod>');smap[l]=lm
+          for f in targets:
+              s=open(f,encoding='utf-8').read();p,txt=parse(s);words=len(txt.split())
+              title=attr(s,r'<title>(.*?)</title>');desc=meta(s,'description')
+              out.append(f'\n=== {f} words={words}')
+              out.append(f'TITLE len={len(title or "")} {title!r}')
+              out.append(f'META len={len(desc or "")} splice={".\\\'" in (desc or "")} {desc!r}')
+              out.append(f'OGT={meta(s,"og:title")!r} OGD_len={len(meta(s,"og:description") or "")} TWD_len={len(meta(s,"twitter:description") or "")} TWT={meta(s,"twitter:title")!r}')
+              out.append(f'HEADINGS={p.headings}')
+              out.append(f'BODY_START={txt[:700]!r}')
+              out.append(f'BODY_END={txt[-900:]!r}')
+              lds=re.findall(r'<script[^>]*type=["\']application/ld\+json["\'][^>]*>(.*?)</script>',s,re.I|re.S)
+              out.append(f'JSONLD_BLOCKS={len(lds)}')
+              for b in lds:
+                  try:
+                      j=json.loads(b);items=j if isinstance(j,list) else j.get('@graph',[j]) if isinstance(j,dict) else []
+                      for it in items:
+                          if isinstance(it,dict):out.append(f" LD type={it.get('@type')} headline={it.get('headline')!r} desc_len={len(it.get('description') or '')} dateModified={it.get('dateModified')} datePublished={it.get('datePublished')} faq_q={[q.get('name') for q in it.get('mainEntity',[])] if it.get('@type')=='FAQPage' else ''}")
+                  except Exception as e:out.append(f' LD_PARSE_ERROR={e}')
+              wa=re.findall(r'href=["\']([^"\']*wa\.me[^"\']*)["\']',s)
+              out.append(f'WA={wa} bare={sum(1 for x in wa if "?text=" not in x)}')
+              hrefs=sorted(set(re.findall(r'href=["\'](/[^"\'#]*)["\']',s)))
+              out.append(f'INTERNAL_HREFS={hrefs}')
+              for kw in ['آخر تحديث','dateModified']:
+                  for m in re.finditer(re.escape(kw),s):out.append(f'CTX {kw}: {s[max(0,m.start()-120):m.start()+180]!r}');break
+              url='https://saiddigital.dpdns.org/'+f[:-len('index.html')]
+              out.append(f'SITEMAP {url} lastmod={smap.get(url)}')
+              # structure tail tags
+              tail=s[-3500:]
+              out.append(f'TAIL_HTML={tail!r}')
+          open('seo-batch32-audit.txt','w',encoding='utf-8').write('\n'.join(out))
+          print('\n'.join(out[:8]))
+          PY
+      - name: Commit audit
+        run: |
+          git config user.name github-actions
+          git config user.email github-actions@github.com
+          git add seo-batch32-audit.txt
+          git diff --cached --quiet || git commit -m "SEO batch32 audit"
+          git push
