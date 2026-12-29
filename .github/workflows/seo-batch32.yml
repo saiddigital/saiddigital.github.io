@@ -1,0 +1,135 @@
+name: SEO batch32
+on:
+  push:
+    paths: ['.github/workflows/seo-batch32.yml']
+permissions:
+  contents: write
+jobs:
+  batch32:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Apply batch32 edits and validate
+        run: |
+          python3 - <<'PY'
+          import os,re,json,html,collections
+          from html.parser import HTMLParser
+          class P(HTMLParser):
+              def __init__(self):
+                  super().__init__();self.skip=0;self.inbody=False;self.text=[]
+              def handle_starttag(self,t,a):
+                  if t=='body':self.inbody=True
+                  if t in('script','style','noscript','svg'):self.skip+=1
+              def handle_endtag(self,t):
+                  if t in('script','style','noscript','svg') and self.skip:self.skip-=1
+              def handle_data(self,d):
+                  if self.inbody and not self.skip:self.text.append(d)
+          def words(s):
+              p=P();p.feed(s);return len(' '.join(' '.join(p.text).split()).split())
+          def read(f):return open(f,encoding='utf-8').read()
+          def write(f,s):open(f,'w',encoding='utf-8').write(s)
+          report=[]
+          titles={
+          'blog/abonnements-digitaux/index.html':('اشتراكات رقمية | Said Digital','اشتراكات رقمية في المغرب بالدرهم وبلا بطاقة دولية | Said Digital'),
+          'blog/hisab-canva-pro-maroc/index.html':('حساب كانفا برو | Said Digital','حساب كانفا برو في المغرب على إيميلك بـ30 درهم/عام | Said Digital'),
+          'blog/hisab-canva-pro/index.html':('حساب Canva Pro | Said Digital','حساب Canva Pro في المغرب: عام كامل على إيميلك | Said Digital')}
+          for f,(old,new) in titles.items():
+              assert 40<=len(new)<=65,(f,len(new))
+              s=read(f)
+              if new not in s:
+                  assert f'<title>{old}</title>' in s,f
+                  s=s.replace(f'<title>{old}</title>',f'<title>{new}</title>',1)
+                  s=re.sub(r'(<meta[^>]*(?:property|name)=["\'](?:og:title|twitter:title)["\'][^>]*content=["\'])'+re.escape(old)+r'(["\'])',r'\g<1>'+new+r'\g<2>',s)
+                  s=re.sub(r'(<meta[^>]*content=["\'])'+re.escape(old)+r'(["\'][^>]*(?:property|name)=["\'](?:og:title|twitter:title)["\'])',r'\g<1>'+new+r'\g<2>',s)
+                  s=s.replace(f'"headline": "{old}"',f'"headline": "{new}"').replace(f'"headline":"{old}"',f'"headline":"{new}"')
+                  write(f,s)
+              report.append(f'TITLE {f} len={len(new)} {new}')
+          sections={
+          'blog/remboursement-abonnements-maroc/index.html':"""<h2>قبل ما تطلب الاسترجاع: شنو تجهّز؟</h2><p>إلا بغيتي تطلب الاسترجاع، أحسن حاجة هي تجهّز المعلومات ديال الطلب ديالك قبل ما تصيفط الرسالة، باش ما يضيعش الوقت في الأسئلة والجواب. صيفط من نفس رقم واتساب اللي طلبتي بيه إلا كان ممكن، وذكر اسم الاشتراك بالضبط، والمدة اللي اخترتي، وتاريخ الخلاص، وطريقة الخلاص اللي استعملتي. إلا كان المشكل تقني، زيد تصويرة واضحة لرسالة الخطأ كما بانت ليك، بلا ما تبان فيها كلمة السر أو أي رمز تحقق، حيت هاد المعلومات ما خاصهاش تتشارك مع حتى واحد.</p><ul><li>اسم الاشتراك ونوع الحساب والمدة المتفق عليها في واتساب.</li><li>تاريخ الخلاص وطريقتو، وإثبات الخلاص إلا طلب منك.</li><li>تصويرة لرسالة الخطأ إلا كان الاشتراك ما تفعّلش أو وقف.</li><li>شنو جرّبتي بنفسك قبل ما تتواصل، بحال إعادة فتح التطبيق.</li></ul><p>من بعد ما توصل هاد المعلومات، الحالة ديالك كتتراجع على حساب <a href="/garantie/">صفحة الضمان</a> والاتفاق اللي كان في المحادثة قبل الخلاص. إلا عندك سؤال عام قبل ما تفتح طلب، شوف <a href="/faq/">الأسئلة الشائعة</a>، أو تواصل عبر <a href="/contact/">صفحة التواصل</a>، أو صيفط مباشرة في <a href="{WA}">واتساب</a>. المهم هو تبقى المحادثة وحدة وواضحة، باش كل التفاصيل تبقى مجموعين في بلاصة وحدة وما يوقع حتى خلط بين طلب وطلب آخر.</p>""",
+          'blog/commander-whatsapp-maroc/index.html':"""<h2>مثال رسالة طلب واضحة في واتساب</h2><p>الرسالة الأولى الواضحة كتختصر بزاف ديال الوقت. بدل ما تصيفط غير سلام وتسنّى الجواب، كتب مباشرة شنو بغيتي: اسم الاشتراك، المدة اللي مناسبة ليك، ونوع الحساب إلا كنتي عارفو، بحال حساب خاص أو بروفايل. إلا كان الاشتراك كيتفعّل على الإيميل ديالك، بحال <a href="/produits/canva-pro-maroc/">Canva Pro</a>، ذكر بلي عندك إيميل جاهز، ولكن ما تصيفطش كلمة السر ديال الإيميل ديالك لأي واحد، حيت ما كاين حتى سبب باش تتشارك.</p><ul><li>اسم الاشتراك والمدة: شهر، عام، أو مدة أخرى معروضة.</li><li>نوع الحساب اللي بغيتي إلا كان عندك اختيار واضح.</li><li>سؤالك على الثمن النهائي والتوفر قبل أي خلاص.</li><li>طريقة الخلاص اللي كتفضّل من الطرق المعروضة في الموقع.</li></ul><p>من بعد الرسالة، التوفر والثمن النهائي ونوع الحساب كيتأكدو ليك في واتساب قبل الخلاص، وما كتخلّص حتى كتكون الصورة كاملة عندك. تفاصيل طرق الخلاص كاينة في <a href="/comment-payer/">صفحة كيفاش تخلص</a>، والأسئلة العامة مجاوبة في <a href="/faq/">الأسئلة الشائعة</a>. إلا بغيتي تبدا، صيفط الطلب ديالك في <a href="{WA}">واتساب</a> بنفس هاد الترتيب، وغادي يكون النقاش قصير وواضح من الأول.</p>""",
+          'blog/abonnement-sarrete-que-faire-maroc/index.html':"""<h2>شنو المعلومات اللي كتعاون في تشخيص التوقف؟</h2><p>ملي كيوقف اشتراك وسط المدة، أول خطوة هي ما تبدّلش بزاف ديال الحوايج في نفس الوقت، حيت هكذا كيولي صعيب تعرف شنو كان السبب. جرّب الأساسيات: تأكد بلي الاتصال بالإنترنت خدام، سكّر التطبيق وفتحو من جديد، وشوف واش رسالة الخطأ كتبقى هي نفسها. إلا بقات، خود تصويرة واضحة للرسالة كما بانت، ولاحظ التوقيت اللي وقف فيه الاشتراك، واش كان خدام قبل بصفة عادية أو المشكل بدا من أول استعمال.</p><ul><li>اسم الاشتراك ونوع الحساب والمدة المتفق عليها.</li><li>تصويرة رسالة الخطأ بلا كلمة سر وبلا رمز تحقق.</li><li>الجهاز والتطبيق أو المتصفح اللي كتستعمل.</li><li>شنو جرّبتي بنفسك وشنو كانت النتيجة في كل مرة.</li></ul><p>صيفط هاد المعلومات في نفس محادثة واتساب ديال الطلب إلا كان ممكن، باش يتربط المشكل بالطلب الصحيح. الحالات اللي كيغطيها الضمان موضحة في <a href="/garantie/">صفحة الضمان</a>، والأسئلة العامة في <a href="/faq/">الأسئلة الشائعة</a>، وتقدر توصل عبر <a href="/contact/">صفحة التواصل</a> أو مباشرة في <a href="{WA}">واتساب</a>. كل ما كانت المعلومات دقيقة من الأول، كل ما كان التشخيص أسرع وأوضح.</p>""",
+          'blog/delai-activation-abonnement-maroc/index.html':"""<h2>علاش ما كايناش مدة تفعيل ثابتة لكلشي؟</h2><p>مدة التفعيل ما يمكنش تكون وحدة عند جميع الاشتراكات، حيت كل منتوج عندو طريقتو: كاين اللي كيتفعّل على الإيميل ديالك، وكاين اللي كيكون حساب جاهز، وكاين اللي كيكون بروفايل داخل حساب. زيد على هادشي التوفر في لحظة الطلب، واش المعلومات اللازمة من عندك كاملة، بحال الإيميل الصحيح إلا كان مطلوب. لهذا السبب، المدة كتتأكد ليك في واتساب قبل الخلاص على حساب الاشتراك اللي اخترتي، ماشي بوعد عام كيصلح لكل الحالات.</p><ul><li>سول على مدة التفعيل ديال الاشتراك ديالك بالضبط قبل الخلاص.</li><li>جهّز الإيميل الصحيح إلا كان التفعيل غادي يكون عليه.</li><li>تأكد من اسم الاشتراك والمدة ونوع الحساب في نفس الرسالة.</li><li>خلي إثبات الخلاص عندك حتى يكمل التفعيل وتتأكد بنفسك.</li></ul><p>إلا كانت عندك حاجة مستعجلة، قولها صراحة في الرسالة الأولى باش يتجاوب عليك على حساب الوضع الحقيقي، ماشي بتخمين. طرق الخلاص موضحة في <a href="/comment-payer/">صفحة كيفاش تخلص</a>، والأسئلة العامة في <a href="/faq/">الأسئلة الشائعة</a>، وتقدر تسول قبل ما تطلب عبر <a href="/contact/">صفحة التواصل</a> أو في <a href="{WA}">واتساب</a> بلا حتى التزام بالخلاص.</p>""",
+          'blog/capcut-pro-montage-maroc/index.html':"""<h2>قبل ما تطلب CapCut Pro: شنو تحدّد؟</h2><p>قبل ما تطلب <a href="/produits/capcut-pro-maroc/">CapCut Pro</a>، حدّد أولا فين غادي تستعملو أكثر: الهاتف، الحاسوب، أو بجوج، وشنو نوع الخدمة اللي كتدير بيه، بحال مونتاج فيديوهات قصيرة للسوشيال ميديا أو خدمة للزبناء. هاد التفاصيل كتعاونك تختار المدة المناسبة وتسول الأسئلة الصحيحة، بدل ما تختار غير على حساب الاسم. سول أيضا على نوع الحساب وكيفاش غادي يكون الدخول، وواش خاصك إيميل ديالك أو لا، حيت هاد النقطة خاصها تكون واضحة قبل الخلاص.</p><ul><li>الجهاز الرئيسي اللي غادي تخدم بيه كل نهار.</li><li>المدة اللي مناسبة لخدمتك: تجربة قصيرة أو استعمال طويل.</li><li>نوع الحساب وطريقة الدخول كما غادي تتأكد في واتساب.</li><li>الثمن النهائي والتوفر قبل ما تخلّص أي حاجة.</li></ul><p>إلا كنتي كتقارن مع أدوات تصميم أخرى، شوف حتى <a href="/produits/canva-pro-maroc/">Canva Pro</a>، حيت بزاف ديال صناع المحتوى كيستعملو المونتاج والتصميم بجوج. طرق الخلاص كاينة في <a href="/comment-payer/">صفحة كيفاش تخلص</a>، والأسئلة العامة في <a href="/faq/">الأسئلة الشائعة</a>، وتقدر تأكد التوفر والثمن في <a href="{WA}">واتساب</a> قبل ما تقرر.</p>""",
+          'blog/compte-prive-abonnement-maroc/index.html':"""<h2>أسئلة تسولها قبل ما تختار نوع الحساب</h2><p>الاختيار بين حساب خاص وبروفايل وحساب مشترك ما كيتبناش غير على الثمن، بل على كيفاش غادي تستعمل الاشتراك كل نهار. إلا كانت الخدمة فيها محادثات أو ملفات شخصية، الخصوصية كتولي مهمة بزاف. وإلا كانت غير للمشاهدة أو الاستماع، البروفايل يقدر يكون كافي على حساب المنتوج. المهم هو تفهم شنو غادي تاخد بالضبط قبل الخلاص: شكون آخر يقدر يشوف أو يبدّل، واش الدخول على إيميلك، وشنو كيوقع ملي تسالي المدة.</p><ul><li>واش الحساب خاص بيك بوحدك أو بروفايل داخل حساب آخر؟</li><li>واش التفعيل على الإيميل ديالك أو حساب جاهز كيتسلّم ليك؟</li><li>شنو المدة بالضبط، وواش التجديد كيكون بطلب جديد؟</li><li>شنو كيوقع إلا وقف الاشتراك وسط المدة المتفق عليها؟</li></ul><p>هاد الأسئلة هي نفسها اللي خاصك تسولها في واتساب قبل الخلاص، والجواب خاصو يكون واضح قبل ما تخلّص. مثال على حساب خاص هو <a href="/produits/chatgpt-plus-maroc/">ChatGPT Plus</a>، والأسئلة العامة مجاوبة في <a href="/faq/">الأسئلة الشائعة</a>، وحالات الضمان في <a href="/garantie/">صفحة الضمان</a>. إلا بقى عندك شك في نوع حساب معين، سول في <a href="{WA}">واتساب</a> وذكر اسم الاشتراك باش يكون الجواب دقيق.</p>""",
+          'blog/packs-ia-maroc/index.html':"""<h2>كيفاش تقارن باك ذكاء اصطناعي بلا ما تخلّط؟</h2><p>الباك كيبان مغري ملي كيجمع بزاف ديال الأدوات، ولكن المقارنة الصحيحة كتبدا من الخدمة ديالك ماشي من عدد الأدوات. كتب شنو كتحتاج فعلا كل أسبوع: كتابة ونصوص، برمجة، صور، أو تحليل ملفات، ومن بعد شوف واش كل أداة في الباك عندها دور واضح عندك أو غير زيادة. إلا كانت أداة وحدة كتغطي الحاجة الرئيسية، بحال <a href="/produits/chatgpt-plus-maroc/">ChatGPT Plus</a> للكتابة والتحليل، يقدر الاشتراك المنفرد يكون أبسط من باك كبير ما غاديش تستعمل نصّو.</p><ul><li>شنو الأدوات اللي داخلين في الباك بالضبط، وحدة بوحدة؟</li><li>شنو نوع كل حساب وشنو المدة ديال كل اشتراك؟</li><li>واش المدد كيبداو في نفس الوقت أو كل وحدة بوحدها؟</li><li>شنو الثمن النهائي ديال الباك كما غادي يتأكد قبل الخلاص؟</li></ul><p>هاد التفاصيل خاصها تتأكد في واتساب قبل الخلاص، حيت محتوى الباكات يقدر يتبدّل على حساب التوفر. إلا بغيتي تقارن مع أدوات التصميم، شوف <a href="/produits/canva-pro-maroc/">Canva Pro</a>، والأسئلة العامة في <a href="/faq/">الأسئلة الشائعة</a>، وتقدر تطلب توضيح أي باك عبر <a href="/contact/">صفحة التواصل</a> أو في <a href="{WA}">واتساب</a> بذكر اسم الباك كما هو معروض.</p>""",
+          'blog/alternatives-canva-pro/index.html':"""<h2>كيفاش تختار البديل المناسب لخدمتك؟</h2><p>البديل المناسب ما كيتختارش غير حيت سميتو معروفة، بل حيت كيغطي الخدمة اللي كتدير كل نهار. قبل ما تقرر، جرّب تسول راسك: واش كتصاوب منشورات سوشيال ميديا، عروض تقديمية، شعارات، أو فيديوهات قصيرة؟ واش كتخدم بوحدك أو مع فريق؟ واش خاصك قوالب جاهزة تختصر الوقت أو حرية تصميم كاملة؟ هاد الأسئلة كتفرّق بين أداة غادي تستعملها كل أسبوع وأداة غادي تخلّص عليها وتنساها، وخا تكون قوية على الورق.</p><ul><li>نوع التصاميم اللي كتصاوب أكثر: منشورات، عروض، أو مطبوعات.</li><li>واش كتحتاج قوالب جاهزة أو كتصمّم من الصفر كل مرة.</li><li>الجهاز اللي كتخدم بيه وواش الخدمة بوحدك أو جماعية.</li><li>المدة والثمن النهائي كما غادي يتأكدو قبل الخلاص.</li></ul><p>للمقارنة، <a href="/produits/canva-pro-maroc/">Canva Pro</a> عند Said Digital بـ30 درهم/عام على إيميلك، وهو الثمن المؤكد المعروض في الموقع. إلا كان البديل اللي كتفكر فيه أنسب لخدمتك، قارن على هاد الأساس ماشي على الوعود. طرق الخلاص في <a href="/comment-payer/">صفحة كيفاش تخلص</a>، والأسئلة العامة في <a href="/faq/">الأسئلة الشائعة</a>، وتقدر تسول في <a href="{WA}">واتساب</a> قبل ما تختار.</p>""",
+          'blog/payer-cash-plus-abonnement-maroc/index.html':"""<h2>خطوات الخلاص بـCash Plus بلا غلط</h2><p>الخلاص بـCash Plus ساهل، ولكن الغلط كيوقع غالبا ملي كيتخلّص قبل ما تتأكد التفاصيل. الترتيب الصحيح هو: أولا تأكد في واتساب من الاشتراك والمدة ونوع الحساب والثمن النهائي، ومن بعد خود معلومات الخلاص من نفس المحادثة، حيت هي المرجع الوحيد. ما تخلّصش لأي رقم أو اسم وصلك من بلاصة أخرى، وخا يبان ليك مشابه، وراجع المبلغ حرف بحرف قبل ما تأكد العملية في الوكالة أو التطبيق.</p><ul><li>أكّد الثمن النهائي ومعلومات الخلاص في واتساب قبل ما تتحرك.</li><li>راجع الاسم والمبلغ كما وصلوك في المحادثة بالضبط.</li><li>احتفظ بإثبات الخلاص وصوّرو بصورة واضحة وكاملة.</li><li>صيفط الإثبات في نفس محادثة الطلب باش يتربط بطلبك.</li></ul><p>من بعد ما تصيفط الإثبات، خلي المحادثة مفتوحة حتى يتأكد الاستلام ويكمل التفعيل على حساب الاتفاق. طرق الخلاص الأخرى موضحة في <a href="/comment-payer/">صفحة كيفاش تخلص</a>، والأسئلة العامة في <a href="/faq/">الأسئلة الشائعة</a>، وتقدر توصل عبر <a href="/contact/">صفحة التواصل</a>. إلا ما كنتيش متأكد من أي تفصيلة قبل الخلاص، سول في <a href="{WA}">واتساب</a> وما تستعجلش، حيت التصحيح من بعد أصعب من التأكد من قبل.</p>""",
+          'blog/offres-abonnements-maroc/index.html':"""<h2>كيفاش تقرا عرض اشتراك وتقارنو بعقلانية؟</h2><p>العرض المزيان ما كيتحكمش عليه غير من الرقم اللي باين كبير، بل من شنو داخل فيه بالضبط. ملي تقارن جوج عروض، حطّهم على نفس الأساس: نفس الاشتراك، نفس المدة، ونفس نوع الحساب، حيت حساب خاص ماشي هو بروفايل، وشهر ماشي هو عام. من بعد، شوف واش الثمن النهائي واضح، وواش التوفر مؤكد، وواش كاينة معلومات ناقصة خاصك تسول عليها قبل الخلاص، بحال طريقة الدخول أو واش التفعيل على إيميلك.</p><ul><li>المدة بالضبط: شهر واحد، عام كامل، أو مدة أخرى معروضة.</li><li>نوع الحساب: خاص، بروفايل، أو مشترك كما هو موضح.</li><li>الثمن النهائي المؤكد في واتساب قبل أي خلاص.</li><li>شنو كيوقع إلا وقف الاشتراك وسط المدة المتفق عليها.</li></ul><p>الأثمنة المؤكدة المعروضة في الموقع هي <a href="/produits/chatgpt-plus-maroc/">ChatGPT Plus</a> بـ120 درهم/شهر و<a href="/produits/canva-pro-maroc/">Canva Pro</a> بـ30 درهم/عام على إيميلك، وأي عرض آخر خاص ثمنو يتأكد في واتساب قبل الخلاص. الأسئلة العامة مجاوبة في <a href="/faq/">الأسئلة الشائعة</a>، وحالات الضمان في <a href="/garantie/">صفحة الضمان</a>، وتقدر تسول على أي عرض في <a href="{WA}">واتساب</a> بذكر اسمو والمدة اللي بغيتي.</p>"""}
+          for f,sec in sections.items():
+              s=read(f);before=words(s)
+              heading=re.search(r'<h2>(.*?)</h2>',sec).group(1)
+              if heading not in s:
+                  wa=re.findall(r'href=["\']([^"\']*wa\.me[^"\']*)["\']',s)
+                  assert wa and all('?text=' in x for x in wa),f
+                  sec=sec.replace('{WA}',wa[0])
+                  marker='<h2>أسئلة شائعة</h2>'
+                  assert marker in s,f
+                  s=s.replace(marker,sec+marker,1)
+                  assert 'آخر تحديث: 24 دجنبر 2026' in s,f
+                  s=s.replace('آخر تحديث: 24 دجنبر 2026','آخر تحديث: 29 دجنبر 2026')
+                  assert '"dateModified": "2026-12-24"' in s or '"dateModified":"2026-12-24"' in s,f
+                  s=s.replace('2026-12-24','2026-12-29')
+                  write(f,s)
+              after=words(read(f))
+              report.append(f'WORDS {f} before={before} after={after}')
+              assert after>300,(f,after)
+          edited=list(titles)+list(sections)
+          sm=read('sitemap.xml')
+          locs_before=re.findall(r'<loc>(.*?)</loc>',sm)
+          assert len(locs_before)==700,len(locs_before)
+          def smap(x):
+              d={}
+              for e in re.findall(r'<url>(.*?)</url>',x,re.S):
+                  l=re.search(r'<loc>(.*?)</loc>',e).group(1);m=re.search(r'<lastmod>(.*?)</lastmod>',e);d[l]=m.group(1) if m else None
+              return d
+          before_map=smap(sm)
+          changed=0;already=0
+          for f in edited:
+              url='https://saiddigital.dpdns.org/'+f[:-len('index.html')]
+              assert url in before_map,url
+              if before_map[url]=='2026-12-29':already+=1;continue
+              pat=r'(<url>\s*<loc>'+re.escape(url)+r'</loc>\s*<lastmod>)[^<]*(</lastmod>)'
+              sm,n=re.subn(pat,r'\g<1>2026-12-29\g<2>',sm,count=1)
+              assert n==1,(url,n)
+              changed+=1
+          write('sitemap.xml',sm)
+          locs_after=re.findall(r'<loc>(.*?)</loc>',sm);after_map=smap(sm)
+          assert locs_after==locs_before and len(locs_after)==700
+          for url,lm in before_map.items():
+              if url not in ['https://saiddigital.dpdns.org/'+f[:-len('index.html')] for f in edited]:assert after_map[url]==lm,url
+          report.append(f'SITEMAP count={len(locs_after)} identical_order=True lastmod_changed={changed} already_2026-12-29={already} edited={len(edited)}')
+          # validation
+          all_titles=collections.Counter();all_metas=collections.Counter()
+          for root,dirs,fs in os.walk('.'):
+              dirs[:]=[d for d in dirs if d!='.git']
+              for fn in fs:
+                  if fn=='index.html':
+                      x=read(os.path.join(root,fn))
+                      t=re.search(r'<title>(.*?)</title>',x,re.S)
+                      if t:all_titles[html.unescape(t.group(1)).strip()]+=1
+                      m=re.search(r'<meta[^>]*name=["\']description["\'][^>]*content=["\'](.*?)["\']',x,re.I|re.S)
+                      if m:all_metas[html.unescape(m.group(1)).strip()]+=1
+          dup_t=[k for k,v in all_titles.items() if v>1]
+          report.append(f'DUP_TITLES_SITEWIDE={dup_t}')
+          assert not dup_t
+          for f in edited:
+              s=read(f)
+              for b in re.findall(r'<script[^>]*type=["\']application/ld\+json["\'][^>]*>(.*?)</script>',s,re.I|re.S):json.loads(b)
+              wa=re.findall(r'href=["\']([^"\']*wa\.me[^"\']*)["\']',s)
+              assert all('?text=' in x for x in wa),f
+              for href in sorted(set(re.findall(r'href=["\'](/[^"\'#]*)["\']',s))):
+                  p=href.lstrip('/')
+                  ok=os.path.exists(p) or os.path.exists(os.path.join(p,'index.html'))
+                  assert ok,(f,href)
+              report.append(f'OK {f} jsonld=parse bare_wa=0 links_exist=True')
+          write('seo-batch32-report.txt','\n'.join(report)+'\n')
+          print('\n'.join(report))
+          PY
+      - name: Commit batch32
+        run: |
+          git config user.name github-actions
+          git config user.email github-actions@github.com
+          git add blog/abonnements-digitaux/index.html blog/hisab-canva-pro-maroc/index.html blog/hisab-canva-pro/index.html blog/remboursement-abonnements-maroc/index.html blog/commander-whatsapp-maroc/index.html blog/abonnement-sarrete-que-faire-maroc/index.html blog/delai-activation-abonnement-maroc/index.html blog/capcut-pro-montage-maroc/index.html blog/compte-prive-abonnement-maroc/index.html blog/packs-ia-maroc/index.html blog/alternatives-canva-pro/index.html blog/payer-cash-plus-abonnement-maroc/index.html blog/offres-abonnements-maroc/index.html sitemap.xml seo-batch32-report.txt
+          git diff --cached --stat
+          git diff --cached --quiet || git commit -m "SEO batch32: 3 titles, 10 AR blog expansions"
+          git push
