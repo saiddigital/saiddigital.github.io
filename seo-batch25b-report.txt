@@ -4,3 +4,4 @@ fr/prix-abonnements-maroc: 2 Product+Offer blocks added (120 MAD, 30 MAD)
 en/prices: 2 Product+Offer blocks added (15 USD, 9 USD)
 SITEMAP before=700 after=700 identical_set_and_order=True
 EDITED ['en/products', 'prix-abonnements-maroc', 'fr/prix-abonnements-maroc', 'en/prices'] + sitemap.xml
+REDEPLOY trigger: pages deployment 1094 queued over one hour
