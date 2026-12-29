@@ -1,0 +1,36 @@
+name: seo-batch22-final3
+on:
+  push:
+    paths: ['.github/workflows/seo-batch22-final3.yml']
+permissions:
+  contents: write
+jobs:
+  apply:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Patch and run batch
+        run: |
+          python3 - <<'PY'
+          import re
+          p='.github/workflows/seo-batch22-final.yml'
+          s=open(p,encoding='utf-8').read()
+          s=s.replace("'orthographe'","'orthographe','etudiant','travail','bureau','email','lettre','student','work','office','universite'")
+          s=s.replace("'graphique'","'graphique','canva','freelance','marketing','agence','architecte'")
+          s=s.replace("'certificat'","'certificat','etudiant','student','universite','teacher','enseignant'")
+          s=s.replace('if score>0: scored.append','scored.append')
+          s=s.replace('seo-cross','seo-cross-batch22')
+          s=s.replace('seo-guide','seo-guide-batch22')
+          s=s.replace('seo-donor','seo-donor-batch22')
+          open(p,'w',encoding='utf-8').write(s)
+          code=re.search(r"python3 - <<'PY'\n(.*?)\n\s*PY\n",s,re.S).group(1)
+          code='\n'.join(line[10:] if line.startswith(' '*10) else line for line in code.splitlines())
+          exec(compile(code,'batch22','exec'),{'__name__':'__main__'})
+          PY
+      - name: Commit
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          git diff --cached --quiet || git commit -m "SEO batch 22 Grammarly Figma Coursera edX linking and expansion [skip ci]"
+          git push
