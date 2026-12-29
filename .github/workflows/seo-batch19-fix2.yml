@@ -1,0 +1,35 @@
+name: seo-batch19-fix2
+on:
+  push:
+    paths: ['.github/workflows/seo-batch19-fix2.yml']
+permissions:
+  contents: write
+jobs:
+  fix:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Patch digit asserts
+        shell: python
+        run: |
+          from pathlib import Path
+          p=Path('.github/workflows/seo-batch19-final.yml')
+          lines=p.read_text().splitlines()
+          out=[]; n=0
+          for line in lines:
+              if 'assert not re.search' in line:
+                  indent=line[:len(line)-len(line.lstrip())]
+                  out.append(indent+"assert not any(c.isdigit() for c in re.sub(r'<[^>]+>',' ',block))")
+                  n+=1; print('replaced:',line)
+              else:
+                  out.append(line)
+          print('patched count',n)
+          assert n>=1
+          p.write_text('\n'.join(out)+'\n')
+      - name: Commit patch
+        run: |
+          git config user.name github-actions
+          git config user.email github-actions@github.com
+          git add .github/workflows/seo-batch19-final.yml
+          git diff --cached --quiet || git commit -m "SEO batch19 fix digit assert v2"
+          git push
