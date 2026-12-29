@@ -1,0 +1,33 @@
+name: seo-batch19-cleanup
+on:
+  push:
+    paths: ['.github/workflows/seo-batch19-cleanup.yml']
+permissions:
+  contents: write
+jobs:
+  cleanup:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Clean FR midjourney meta
+        shell: python
+        run: |
+          import re
+          from pathlib import Path
+          p=Path('fr/produits/midjourney-maroc/index.html')
+          s=p.read_text()
+          meta="Midjourney au Maroc : génération d’images par IA pour créateurs et marques, compte activé avec accompagnement en français et paiement local sécurisé ici."
+          assert 150<=len(meta)<=160,len(meta)
+          s2,n=re.subn(r'<meta name="description" content="[^"]*"\s*/>',f'<meta name="description" content="{meta}" />',s,count=1)
+          assert n==1,n
+          p.write_text(s2)
+          sm=Path('sitemap.xml').read_text()
+          print('sitemap urls',len(re.findall(r'<loc>',sm)))
+          print('meta len',len(meta))
+      - name: Commit cleanup
+        run: |
+          git config user.name github-actions
+          git config user.email github-actions@github.com
+          git add fr/produits/midjourney-maroc/index.html
+          git diff --cached --quiet || git commit -m "SEO batch19 clean FR midjourney meta"
+          git push
