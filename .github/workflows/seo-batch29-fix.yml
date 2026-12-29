@@ -1,0 +1,175 @@
+name: seo-batch29-fix
+on:
+  push:
+    paths: ['.github/workflows/seo-batch29-fix.yml']
+permissions:
+  contents: write
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: fix
+        run: |
+          python3 - <<'PY'
+          import os,re,json,glob,collections,html
+          from urllib.parse import urlparse,quote
+          FAMS={'AR':('produits/*/index.html','https://saiddigital.dpdns.org/','https://saiddigital.dpdns.org/produits/','produits/index.html'),
+          'FR':('fr/produits/*/index.html','https://saiddigital.dpdns.org/fr/','https://saiddigital.dpdns.org/fr/produits/','fr/produits/index.html'),
+          'EN':('en/products/*/index.html','https://saiddigital.dpdns.org/en/','https://saiddigital.dpdns.org/en/products/','en/products/index.html')}
+          FROZEN=('apple-tv','peacock')
+          CONFIRMED={('120','MAD'),('30','MAD'),('15','USD'),('15','EUR'),('15','GBP'),('9','USD'),('9','EUR'),('9','GBP'),('120.00','MAD'),('30.00','MAD')}
+          def clean(x): return re.sub(r'\s+',' ',html.unescape(re.sub(r'<[^>]+>',' ',x or ''))).strip()
+          def blocks(s): return list(re.finditer(r'<script[^>]*type=["\']application/ld\+json["\'][^>]*>(.*?)</script>',s,re.S|re.I))
+          def types(o):
+              t=[]
+              if isinstance(o,dict):
+                  if '@type' in o: t.append(o['@type'])
+                  for v in o.values(): t+=types(v)
+              elif isinstance(o,list):
+                  for v in o: t+=types(v)
+              return t
+          def offers(o):
+              r=[]
+              if isinstance(o,dict):
+                  if o.get('@type')=='Offer': r.append((str(o.get('price')),str(o.get('priceCurrency'))))
+                  for v in o.values(): r+=offers(v)
+              elif isinstance(o,list):
+                  for v in o: r+=offers(v)
+              return r
+          def strip_offers(o):
+              if isinstance(o,dict):
+                  if isinstance(o.get('offers'),dict) and o['offers'].get('@type')=='Offer': del o['offers']
+                  elif isinstance(o.get('offers'),list): o['offers']=[x for x in o['offers'] if not (isinstance(x,dict) and x.get('@type')=='Offer')]
+                  for v in list(o.values()): strip_offers(v)
+              elif isinstance(o,list):
+                  for v in o: strip_offers(v)
+          def visible(s):
+              s=re.sub(r'<script[^>]*type=["\']application/ld\+json["\'][^>]*>.*?</script>','',s,flags=re.S|re.I)
+              s=re.sub(r'https://wa\.me/\d+(\?text=\(from%20[^"\'\s<>]*\))?','WA',s)
+              return s
+          def idxname(path):
+              s=open(path,encoding='utf-8').read()
+              m=re.search(r'<h1[^>]*>(.*?)</h1>',s,re.S|re.I) or re.search(r'<title>(.*?)</title>',s,re.S|re.I)
+              return clean(m.group(1)) if m else 'Products'
+          report=[]; edited=[]; prod_added=collections.Counter(); bread_added=collections.Counter(); edited_fam=collections.Counter()
+          offers_removed=[]; offers_kept=[]; wa_before_bare=wa_before_tag=wa_after_bare=wa_after_tag=wa_changed=0; skipped=[]
+          edited_canonicals=set()
+          for fam,(pat,home,index_url,index_file) in FAMS.items():
+              iname=idxname(index_file)
+              report.append(f'INDEX {fam} name={iname} url={index_url}')
+              for f in sorted(glob.glob(pat)):
+                  if any(x in f for x in FROZEN): skipped.append(f+' frozen'); continue
+                  s0=open(f,encoding='utf-8').read(); s=s0
+                  can_m=re.search(r'rel=["\']canonical["\'][^>]*href=["\']([^"\']+)',s) or re.search(r'href=["\']([^"\']+)["\'][^>]*rel=["\']canonical',s)
+                  desc_m=re.search(r'name=["\']description["\'][^>]*content=["\']([^"\']*)',s) or re.search(r'content=["\']([^"\']*)["\'][^>]*name=["\']description',s)
+                  h1_m=re.search(r'<h1[^>]*>(.*?)</h1>',s,re.S|re.I)
+                  title_m=re.search(r'<title>(.*?)</title>',s,re.S|re.I)
+                  if not (can_m and desc_m and (h1_m or title_m)): skipped.append(f+' missing meta'); continue
+                  can=html.unescape(can_m.group(1)); desc=html.unescape(desc_m.group(1)); name=clean((h1_m or title_m).group(1))
+                  hasP=hasB=False
+                  # offer audit / removal (none expected)
+                  for m in list(blocks(s)):
+                      try:o=json.loads(m.group(1))
+                      except: continue
+                      tt=types(o)
+                      if 'Product' in tt: hasP=True
+                      if 'BreadcrumbList' in tt: hasB=True
+                      off=offers(o)
+                      if off:
+                          if all(x in CONFIRMED for x in off): offers_kept.append(f'{f} {off}')
+                          else:
+                              strip_offers(o); offers_removed.append(f'{f} {off}')
+                              newblock='<script type="application/ld+json">'+json.dumps(o,ensure_ascii=False)+'</script>'
+                              s=s.replace(m.group(0),newblock,1)
+                  additions=[]
+                  if not hasP:
+                      prod={'@context':'https://schema.org','@type':'Product','name':name,'url':can,'description':desc}
+                      additions.append('<script type="application/ld+json">'+json.dumps(prod,ensure_ascii=False)+'</script>')
+                      prod_added[fam]+=1
+                  if not hasB:
+                      bc={'@context':'https://schema.org','@type':'BreadcrumbList','itemListElement':[{'@type':'ListItem','position':1,'name':'Said Digital','item':home},{'@type':'ListItem','position':2,'name':iname,'item':index_url},{'@type':'ListItem','position':3,'name':name,'item':can}]}
+                      additions.append('<script type="application/ld+json">'+json.dumps(bc,ensure_ascii=False)+'</script>')
+                      bread_added[fam]+=1
+                  if additions:
+                      if '</head>' not in s: skipped.append(f+' no head'); continue
+                      s=s.replace('</head>','\n'.join(additions)+'\n</head>',1)
+                  # WhatsApp
+                  path=urlparse(can).path
+                  for u in re.findall(r'https://wa\.me/[^"\'\s<>]+',s):
+                      if 'text=' in html.unescape(u): wa_before_tag+=1
+                      else: wa_before_bare+=1
+                  def wa_repl(m):
+                      global wa_changed
+                      wa_changed+=1
+                      return m.group(1)+'?text=(from%20'+quote(path,safe='/')+')'
+                  s=re.sub(r'(https://wa\.me/\d+)(?=["\'\s<>])',wa_repl,s)
+                  for u in re.findall(r'https://wa\.me/[^"\'\s<>]+',s):
+                      if 'text=' in html.unescape(u): wa_after_tag+=1
+                      else: wa_after_bare+=1
+                  if s!=s0:
+                      assert visible(s)==visible(s0), 'visible changed '+f
+                      open(f,'w',encoding='utf-8').write(s)
+                      edited.append(f); edited_fam[fam]+=1; edited_canonicals.add(can)
+          # validation edited
+          bad=[]; dup=[]; targets_missing=[]
+          def url_to_file(u):
+              p=urlparse(u).path.lstrip('/')
+              return (p+'index.html') if (p=='' or p.endswith('/')) else p
+          for f in edited:
+              s=open(f,encoding='utf-8').read(); pc=bc=0
+              for m in blocks(s):
+                  try:o=json.loads(m.group(1))
+                  except Exception as e: bad.append((f,str(e))); continue
+                  tt=types(o); pc+=tt.count('Product'); bc+=tt.count('BreadcrumbList')
+                  if 'BreadcrumbList' in tt:
+                      def walk(o):
+                          if isinstance(o,dict):
+                              if o.get('@type')=='ListItem' and o.get('item'):
+                                  tf=url_to_file(o['item'])
+                                  if not os.path.exists(tf): targets_missing.append((f,o['item'],tf))
+                              for v in o.values(): walk(v)
+                          elif isinstance(o,list):
+                              for v in o: walk(v)
+                      walk(o)
+              if pc>1 or bc>1: dup.append((f,pc,bc))
+          # sitemap per-entry lastmod only for edited
+          sm=open('sitemap.xml',encoding='utf-8').read()
+          locs_before=re.findall(r'<loc>(.*?)</loc>',sm)
+          assert len(locs_before)==700, len(locs_before)
+          assert not any('compte-prive-vs-compte-partage' in x for x in locs_before)
+          matched=0
+          def sm_repl(m):
+              global matched
+              block=m.group(0); loc=re.search(r'<loc>(.*?)</loc>',block).group(1)
+              if loc in edited_canonicals:
+                  matched+=1
+                  if '<lastmod>' in block: block=re.sub(r'<lastmod>.*?</lastmod>','<lastmod>2026-12-29</lastmod>',block,count=1)
+                  else: block=block.replace('</loc>','</loc><lastmod>2026-12-29</lastmod>',1)
+              return block
+          sm2=re.sub(r'<url>.*?</url>',sm_repl,sm,flags=re.S)
+          locs_after=re.findall(r'<loc>(.*?)</loc>',sm2)
+          assert locs_before==locs_after and len(locs_after)==700
+          open('sitemap.xml','w',encoding='utf-8').write(sm2)
+          report.append(f'EDITED total={len(edited)} by_fam={dict(edited_fam)}')
+          report.append(f'PRODUCT_ADDED total={sum(prod_added.values())} by_fam={dict(prod_added)}')
+          report.append(f'BREADCRUMB_ADDED total={sum(bread_added.values())} by_fam={dict(bread_added)}')
+          report.append(f'OFFERS_KEPT {len(offers_kept)} {offers_kept}')
+          report.append(f'OFFERS_REMOVED {len(offers_removed)} {offers_removed}')
+          report.append(f'WA before bare={wa_before_bare} tagged={wa_before_tag} after bare={wa_after_bare} tagged={wa_after_tag} changed={wa_changed}')
+          report.append(f'VALIDATION badjson={bad} duplicates={dup} breadcrumb_targets_missing={targets_missing}')
+          report.append(f'SITEMAP count={len(locs_after)} matched_edited={matched} edited_canonicals={len(edited_canonicals)} unmatched_edited={sorted(edited_canonicals-set(locs_after))}')
+          report.append(f'SKIPPED {skipped}')
+          report.append('EDITED_FILES:'); report+=edited
+          open('seo-batch29-report.txt','w',encoding='utf-8').write('\n'.join(report)+'\n')
+          print('\n'.join(report))
+          assert not bad and not dup and not targets_missing
+          PY
+      - name: commit
+        run: |
+          git config user.name saiddigital
+          git config user.email actions@github.com
+          git add -A
+          git status --short | head -200
+          git commit -m "seo batch29 product and breadcrumb schema" || echo nothing
+          git push
