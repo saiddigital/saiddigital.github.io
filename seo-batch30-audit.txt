@@ -1,0 +1,43 @@
+AR files=216 hub=['blog/index.html']
+FR files=169 hub=['fr/blog/index.html']
+EN files=168 hub=['en/blog/index.html']
+TOTAL blog files=553
+COUNTS {('AR', 'noarticle'): 155, ('AR', 'nobread'): 207, ('ALL', 'noarticle'): 453, ('ALL', 'nobread'): 537, ('AR', 'article'): 61, ('ALL', 'article'): 100, ('AR', 'bread'): 9, ('ALL', 'bread'): 16, ('FR', 'noarticle'): 150, ('FR', 'nobread'): 162, ('FR', 'article'): 19, ('FR', 'bread'): 7, ('EN', 'noarticle'): 148, ('EN', 'nobread'): 168, ('EN', 'article'): 20}
+NOARTICLE DATES {('AR', ()): 155, ('FR', ()): 150, ('EN', ()): 148}
+ARTICLE KEYS [(('@context', '@type', 'author', 'dateModified', 'description', 'headline', 'inLanguage', 'publisher'), 89), (('@context', '@type', 'author', 'dateModified', 'description', 'headline', 'image', 'inLanguage', 'mainEntityOfPage', 'publisher'), 11)]
+MISSING {('FR', 'h1'): 2, ('FR', 'desc'): 2, ('FR', 'noindex'): 2}
+WA noarticle {('AR', 'bare'): 294, ('AR', 'tagged'): 323, ('FR', 'bare'): 292, ('FR', 'tagged'): 300, ('EN', 'bare'): 294, ('EN', 'tagged'): 296}
+WA tag prefixes [('%D8%B3%D9%84%D8%A7%D9%85%20%D8%B3%D8%B9%D9%8A', 198), ('%D8%B3%D9%84%D8%A7%D9%85%D8%8C%20%D8%A8%D8%BA', 56), ('Bonjour%20Said%2C%20je%20tiens%20un%20magasin', 28), ('Bonjour%20Said%2C%20je%20tiens%20un%20cabinet', 20), ('%D8%B3%D9%84%D8%A7%D9%85%20Said%20Digital%20(', 18), ('%D8%B3%D9%84%D8%A7%D9%85%D8%8C%20%D8%A3%D9%86', 9), ('%D8%B3%D9%84%D8%A7%D9%85%D8%8C%20%D9%82%D8%A8', 8), ('Bonjour%20Said%2C%20je%20tiens%20un%20entrepr', 8), ('Bonjour%2C%20avant%20d%27acheter%20je%20veux%', 8), ('Bonjour%2C%20je%20veux%20conna%C3%AEtre%20le%', 8), ('Hello%2C%20I%27d%20like%20the%20price%20and%2', 6), ('Hi%2C%20before%20buying%20I%20want%20to%20kno', 6), ('%D8%B3%D9%84%D8%A7%D9%85%D8%8C%20%D8%BA%D8%A7', 4), ('%D8%B3%D9%84%D8%A7%D9%85%D8%8C%20%D8%B9%D9%86', 4), ('%D8%B3%D9%84%D8%A7%D9%85%D8%8C%20%D8%A8%D8%AF', 4), ('%D8%B3%D9%84%D8%A7%D9%85%D8%8C%20%D8%A7%D9%84', 4), ('%D8%B3%D9%84%D8%A7%D9%85%D8%8C%20%D8%AE%D9%84', 4), ('Bonjour%20Said%2C%20j%27ai%20une%20agence%20d', 4), ('Bonjour%2C%20nous%20voulons%20des%20abonnemen', 4), ('Bonjour%20Said%2C%20j%27ai%20un%20magasin%20d', 4), ('Bonjour%20Said%2C%20j%27ai%20une%20entreprise', 4), ('Bonjour%20Said%2C%20je%20tiens%20un%20boutiqu', 4), ('Bonjour%20Said%20Digital%20(from%20/fr/blog/a', 4), ('Bonjour%2C%20je%20veux%20confirmer%20le%20pri', 4), ('Bonjour%2C%20je%20veux%20acheter%20un%20abonn', 4)]
+ARTICLE SAMPLES
+AR blog/abonnement-sarrete-que-faire-maroc/index.html {"@context": "https://schema.org", "@type": "Article", "headline": "ماذا يحدث إذا توقف الاشتراك؟", "description": "تواصل في واتساب بما وقع وصورة الشاشة، والضمان طول المدة المدفوعة حسب صفحة الضمان.", "inLanguage": "ar-MA", "dateModified": "2026-12-24", "author": {"@type": "Organization", "name": "Said Digital"}, "publisher": {"@type": "Organization", "name": "Said Digital"}}
+AR blog/abonnements-algerie/index.html {"@context": "https://schema.org", "@type": "Article", "headline": "اشتراكات رقمية — الجزائر", "description": "ChatGPT Plus وCanva Pro واشتراكات رقمية لزبناء الجزائر: اللغة العربية والفرنسية، العملة الدينار الجزائري، والثمن حسب بلدك يتأكد في واتساب.", "inLanguage": "ar-MA", "dateModified": "2026-12-24", "author": {"@type": "Organization", "name": "Said Digital"}, "publisher": {"@type": "Organization", "name": "Said Digital"}}
+FR fr/blog/abonnement-pas-cher-maroc/index.html {"@context": "https://schema.org", "@type": "Article", "headline": "Abonnement pas cher au Maroc", "description": "ChatGPT Plus 120 DH/mois en compte privé et Canva Pro 30 DH/an sur votre e-mail; les autres prix sont confirmés sur WhatsApp.", "inLanguage": "fr-MA", "dateModified": "2026-12-24", "author": {"@type": "Organization", "name": "Said Digital"}, "publisher": {"@type": "Organization", "name": "Said Digital"}}
+FR fr/blog/abonnement-pas-cher/index.html {"@context": "https://schema.org", "@type": "Article", "headline": "Abonnement pas cher — guides honnêtes par produit", "description": "Prix confirmés en dirhams: ChatGPT Plus 120 DH/mois en compte privé, Canva Pro 30 DH/an sur votre e-mail. Dans les. Dans les pays développés: ChatGPT Plus 15.", "inLanguage": "fr-MA", "dateModified": "2026-12-24", "author": {"@type": "Organization", "name": "Said Digital"}, "publisher": {"@type": "Organization", "name": "Said Digital"}}
+EN en/blog/cheap-canva-pro-morocco/index.html {"@context": "https://schema.org", "@type": "Article", "headline": "Cheap Canva Pro in Morocco", "description": "Looking for cheap Canva Pro in Morocco? Official free option, limits, shared-account warnings, and Said Digital's clear offer on WhatsApp.", "inLanguage": "en", "dateModified": "2026-12-24", "author": {"@type": "Organization", "name": "Said Digital"}, "publisher": {"@type": "Organization", "name": "Said Digital"}}
+EN en/blog/cheap-canva-pro/index.html {"@context": "https://schema.org", "@type": "Article", "headline": "Cheap Canva Pro", "description": "Cheap Canva Pro without scams: official free tier or trial, limits, shared-account risks, and developed-country price 9 USD/EUR/GBP per year at Said Digital.", "inLanguage": "en", "dateModified": "2026-12-24", "author": {"@type": "Organization", "name": "Said Digital"}, "publisher": {"@type": "Organization", "name": "Said Digital"}}
+BREAD SAMPLES
+AR blog/abonnements-boutiques-vente-en-ligne-maroc/index.html {"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "الرئيسية", "item": "https://saiddigital.dpdns.org/"}, {"@type": "ListItem", "position": 2, "name": "اشتراكات أصحاب المحلات والبيع أونلاين في المغرب بالدرهم", "item": "https://saiddigital.dpdns.org/blog/abonnements-boutiques-vente-en-ligne-maroc/"}]}
+AR blog/abonnements-createur-contenu-maroc/index.html {"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "الرئيسية", "item": "https://saiddigital.dpdns.org/"}, {"@type": "ListItem", "position": 2, "name": "اشتراكات صانع المحتوى في المغرب: شنو تحتاج بالصح للريلز والتصميم؟", "item": "https://saiddigital.dpdns.org/blog/abonnements-createur-contenu-maroc/"}]}
+AR blog/abonnements-etudiants-maroc/index.html {"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "الرئيسية", "item": "https://saiddigital.dpdns.org/"}, {"@type": "ListItem", "position": 2, "name": "اشتراكات الطلبة في المغرب بالدرهم — شنو تحتاج للدراسة بلا بطاقة دولية؟", "item": "https://saiddigital.dpdns.org/blog/abonnements-etudiants-maroc/"}]}
+AR blog/abonnements-freelances-maroc/index.html {"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "الرئيسية", "item": "https://saiddigital.dpdns.org/"}, {"@type": "ListItem", "position": 2, "name": "اشتراكات الخدمة الحرة في المغرب بالدرهم — أدوات الفريلانس بلا بطاقة دولية", "item": "https://saiddigital.dpdns.org/blog/abonnements-freelances-maroc/"}]}
+DATE SAMPLES
+AR blog/abonnement-agence-bancaire-maroc/index.html CTX=NODATE
+AR blog/abonnement-agence-immobiliere-maroc/index.html CTX=NODATE
+FR fr/blog/abonnement-agence-bancaire-maroc/index.html CTX=NODATE
+FR fr/blog/abonnement-agence-immobiliere-maroc/index.html CTX=NODATE
+EN en/blog/buy-in-one-country-use-in-another/index.html CTX=NODATE
+EN en/blog/buy-without-sharing-password/index.html CTX=NODATE
+EXISTS index.html True
+ NAME h1=49 اشتراك Premium بأحسن ثمن. title=ChatGPT Plus بـ120 درهم في المغرب | Said Digital
+EXISTS blog/index.html True
+ NAME h1=مدونة Said Digital — أدلة الاشتراكات الرقمية في المغرب title=مدونة Said Digital — أدلة الاشتراكات الرقمية في المغرب
+EXISTS fr/index.html True
+ NAME h1=Abonnements digitaux pas chers, type de compte annoncé avant le paiement title=Abonnements pas chers au Maroc — 120 DH | Said Digital
+EXISTS fr/blog/index.html True
+ NAME h1=Blog Said Digital — guides des abonnements digitaux au Maroc title=Blog Said Digital — guides des abonnements digitaux au Maroc
+EXISTS en/index.html True
+ NAME h1=Cheap digital subscriptions, with the account type stated before you pay title=Cheap subscriptions — ChatGPT Plus 15/month | Said Digital
+EXISTS en/blog/index.html True
+ NAME h1=Cheap digital subscriptions — honest guides, prices by country title=Cheap digital subscriptions blog | Said Digital
+SITEMAP count=700 sha256=e10c58482cef2cb21a756b01561cad2cbe21ad69c52f6bc8c57847da46161a07 lastmod=Counter({'2026-12-28': 458, '2026-12-29': 242})
+SITEMAP blog locs=551
