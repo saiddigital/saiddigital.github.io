@@ -105,10 +105,10 @@ jobs:
               out.append(f'EXPAND {f} {p} before={before} after={words(s)} added_sentences={len(chosen)}')
           # meta fix: FR midjourney dangling meta verified in audit
           p='fr/produits/midjourney-maroc/index.html'; s=read(p)
-          new_meta="Midjourney au Maroc : génération d'images par IA pour créateurs et marques, compte activé avec accompagnement en français et paiement local sécurisé ici."
+          new_meta="Midjourney au Maroc : génération d’images par IA pour créateurs et marques, compte activé avec accompagnement en français et paiement local sécurisé ici."
           assert 150<=len(new_meta)<=160, len(new_meta)
           m=re.search(r'(<meta[^>]+name=["\']description["\'][^>]+content=["\'])([^"\']*)(["\'])',s)
-          assert m and m.group(2).strip().endswith("l'"), m.group(2) if m else None
+          assert m and m.group(2).strip().endswith("avec l"), m.group(2) if m else None
           s=s[:m.start()]+m.group(1)+new_meta+m.group(3)+s[m.end():]
           Path(p).write_text(s); out.append(f'META_FIX {p} oldlen={len(m.group(2))} newlen={len(new_meta)}')
           # donors: 3 per language
