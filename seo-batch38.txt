@@ -1,0 +1,19 @@
+sitemap 700 frozen ['https://saiddigital.dpdns.org/produits/apple-tv-plus-maroc/', 'https://saiddigital.dpdns.org/fr/produits/apple-tv-plus-maroc/', 'https://saiddigital.dpdns.org/en/products/apple-tv-plus/', 'https://saiddigital.dpdns.org/produits/peacock-maroc/', 'https://saiddigital.dpdns.org/fr/produits/peacock-maroc/', 'https://saiddigital.dpdns.org/en/products/peacock/']
+sitemap files found 700 missing []
+coverage before of 700 {'theme': 0, 'manifest': 0, 'favicon': 689, 'apple': 1}
+cluster ar chatgpt 3
+cluster fr chatgpt 2
+cluster en chatgpt 4
+cluster ar canva 2
+cluster fr canva 2
+cluster en canva 3
+cluster links added {'chatgpt': 12, 'canva': 4} official links added 16 alt added 0
+faq added ('chatgpt', 'ar') 2 schema synced True
+faq added ('chatgpt', 'fr') 2 schema synced True
+faq added ('chatgpt', 'en') 2 schema synced True
+faq added ('canva', 'ar') 2 schema synced True
+faq added ('canva', 'fr') 2 schema synced True
+faq added ('canva', 'en') 2 schema synced True
+faq total added 12
+coverage after {'theme': 694, 'manifest': 694, 'favicon': 700, 'apple': 694} pages edited 694
+sitemap locs unchanged 700 lastmod Counter({'2026-12-29': 694, '2026-12-28': 6})
