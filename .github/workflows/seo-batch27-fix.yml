@@ -1,0 +1,159 @@
+name: seo-batch27-fix
+on:
+  push:
+    paths: ['.github/workflows/seo-batch27-fix.yml']
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  fix:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Fix batch27 hreflang and gaps
+        run: |
+          python3 - <<'PY'
+          import os,re,json,glob,collections,html
+          PAGES=['/fr/abonnements-ia-maroc/','/fr/blog/chatgpt-gratuit-ou-plus-maroc/','/fr/blog/canva-gratuit-ou-pro-maroc/','/fr/blog/eviter-arnaque-abonnement-maroc/','/fr/blog/abonnements-etudiants-maroc/','/fr/blog/abonnements-freelances-maroc/','/fr/blog/abonnements-createur-contenu-maroc/','/fr/blog/abonnements-boutiques-vente-en-ligne-maroc/','/abonnements-ia-maroc/','/blog/chatgpt-gratuit-ou-plus-maroc/','/blog/canva-gratuit-ou-pro-maroc/','/blog/eviter-arnaque-abonnement-maroc/','/blog/abonnements-etudiants-maroc/','/blog/abonnements-freelances-maroc/','/blog/abonnements-createur-contenu-maroc/','/blog/abonnements-boutiques-vente-en-ligne-maroc/','/blog/compte-prive-vs-compte-partage-maroc/','/blog/hisab-khas-ou-moshtarak-maroc/']
+          TGT={'ar':['/prix-abonnements-maroc/','/garantie/','/faq/','/contact/'],'fr':['/fr/prix-abonnements-maroc/','/fr/garantie/','/fr/faq/','/fr/contact/']}
+          BASE='https://saiddigital.dpdns.org'
+          def strip(s): return html.unescape(re.sub(r'\s+',' ',re.sub(r'<[^>]+>',' ',s))).strip()
+          # repo conventions: labels, breadcrumb home/blog names
+          labels=collections.defaultdict(collections.Counter); bc_names={}
+          for f in glob.glob('**/*.html',recursive=True):
+              try: s=open(f,encoding='utf-8',errors='ignore').read()
+              except: continue
+              for ts in TGT.values():
+                  for t in ts:
+                      for txt in re.findall(r'<a[^>]+href="'+re.escape(t)+r'"[^>]*>(.*?)</a>',s,re.S):
+                          v=strip(txt)
+                          if v and len(v)<=40 and not re.search(r'[0-9]',v): labels[t][v]+=1
+              if 'BreadcrumbList' in s:
+                  for blk in re.findall(r'<script type="application/ld\+json">(.*?)</script>',s,re.S):
+                      try: d=json.loads(blk)
+                      except: continue
+                      for it in (d if isinstance(d,list) else [d]):
+                          if isinstance(it,dict) and it.get('@type')=='BreadcrumbList':
+                              for el in it.get('itemListElement',[]):
+                                  item=el.get('item','')
+                                  if isinstance(item,dict): item=item.get('@id','')
+                                  path=re.sub(r'^https?://[^/]+','',str(item))
+                                  if path in ('/','/fr/','/blog/','/fr/blog/') and el.get('name'):
+                                      bc_names.setdefault(path,el['name'])
+          out=['bc_names_paths=%s'%sorted(bc_names)]
+          cnt=collections.Counter(); details=[]; edits={}
+          for p in PAGES:
+              f=p.strip('/')+'/index.html'
+              assert os.path.exists(f),f
+              s=open(f,encoding='utf-8').read(); orig=s
+              lm=re.search(r'<html[^>]+lang="([^"]+)"',s)
+              lang='fr' if (lm and lm.group(1).lower().startswith('fr')) else 'ar'
+              can=re.search(r'rel="canonical"[^>]*href="([^"]+)"',s)
+              canon=can.group(1) if can else BASE+p
+              n=s.count('hreflang="fr-MA"')+s.count("hreflang='fr-MA'")
+              assert n>=1,(p,'no fr-MA hreflang')
+              s=s.replace('hreflang="fr-MA"','hreflang="fr"').replace("hreflang='fr-MA'","hreflang='fr'")
+              cnt['head_pages']+=1; cnt['head_occurrences']+=n
+              # WhatsApp bare -> page tagged pattern if present else site Hello pattern
+              tagged=re.findall(r'href="(https://wa\.me/212726634456\?text=[^"]*\(from%20'+re.escape(p.lstrip('/'))+r'\)[^"]*)"',s)
+              repl=tagged[0] if tagged else 'https://wa.me/212726634456?text=Hello%20Said%20Digital%20(from%20'+p.lstrip('/')+')'
+              bare=s.count('href="https://wa.me/212726634456"')
+              if bare: s=s.replace('href="https://wa.me/212726634456"','href="'+repl+'"')
+              cnt['wa_tags']+=bare
+              # missing same-language links (body after header, as previous batches)
+              body=s.split('</header>',1)[-1]
+              missing=[t for t in TGT[lang] if ('href="'+t+'"') not in body and ('href="'+BASE+t+'"') not in body]
+              if missing:
+                  links=[]
+                  for t in missing:
+                      lab=labels[t].most_common(1)[0][0] if labels[t] else t.strip('/').split('/')[-1].replace('-',' ').title()
+                      assert not re.search(r'[0-9]',lab)
+                      links.append('<a href="'+t+'">'+html.escape(lab)+'</a>')
+                  block='<p class="seo-links">'+' &middot; '.join(links)+'</p>'
+                  if '</main>' in s: s=s.replace('</main>',block+'</main>',1); where='main'
+                  elif '</footer>' in s: s=s.replace('</footer>',block+'</footer>',1); where='footer'
+                  else: s=s.replace('</body>',block+'</body>',1); where='body'
+                  cnt['link_blocks']+=1; cnt['link_block_links']+=len(missing)
+                  details.append('%s link_block lang=%s missing=%s where=%s'%(p,lang,missing,where))
+              # BreadcrumbList
+              if 'BreadcrumbList' not in s:
+                  h1=re.search(r'<h1[^>]*>(.*?)</h1>',s,re.S)
+                  title=re.search(r'<title>(.*?)</title>',s,re.S)
+                  name=strip(h1.group(1)) if h1 else (strip(title.group(1)) if title else p)
+                  home_path='/fr/' if lang=='fr' else '/'
+                  blog_path='/fr/blog/' if lang=='fr' else '/blog/'
+                  items=[{'@type':'ListItem','position':1,'name':bc_names.get(home_path,'Said Digital'),'item':BASE+home_path}]
+                  if '/blog/' in p and blog_path in bc_names:
+                      items.append({'@type':'ListItem','position':2,'name':bc_names[blog_path],'item':BASE+blog_path})
+                  items.append({'@type':'ListItem','position':len(items)+1,'name':name,'item':canon})
+                  bc={'@context':'https://schema.org','@type':'BreadcrumbList','itemListElement':items}
+                  tag='<script type="application/ld+json">'+json.dumps(bc,ensure_ascii=False)+'</script>'
+                  assert '</head>' in s
+                  s=s.replace('</head>',tag+'</head>',1)
+                  cnt['breadcrumbs']+=1
+              # FAQ sync: visible summary vs FAQPage names
+              vis=[strip(x) for x in re.findall(r'<summary[^>]*>(.*?)</summary>',s,re.S)]
+              for blk in re.findall(r'<script type="application/ld\+json">(.*?)</script>',s,re.S):
+                  try: d=json.loads(blk)
+                  except: continue
+                  for it in (d if isinstance(d,list) else [d]):
+                      if isinstance(it,dict) and it.get('@type')=='FAQPage':
+                          qs=[q.get('name','') for q in it.get('mainEntity',[])]
+                          if vis and qs!=vis:
+                              details.append('%s FAQ_MISMATCH json=%r vis=%r'%(p,qs,vis))
+                              cnt['faq_mismatch_unfixed']+=1
+              # meta description over 170: trim existing only
+              md=re.search(r'(<meta[^>]+name="description"[^>]*content=")([^"]*)(")',s)
+              if not md: cnt['meta_missing']+=1; details.append(p+' meta missing')
+              elif len(md.group(2))>170:
+                  cut=md.group(2)[:167].rsplit(' ',1)[0].rstrip(' ,;:')
+                  s=s[:md.start(2)]+cut+s[md.end(2):]; cnt['meta_trimmed']+=1
+              # verify canonical unchanged, no fr-MA hreflang left
+              can2=re.search(r'rel="canonical"[^>]*href="([^"]+)"',s)
+              assert can2 and can2.group(1)==canon,(p,'canonical changed')
+              assert 'hreflang="fr-MA"' not in s and 'hreflang="fr"' in s,p
+              assert s!=orig,p
+              edits[f]=s
+              details.append('%s lang=%s hreflang_fixed=%d wa_bare_tagged=%d breadcrumb_now=%s'%(p,lang,n,bare,'BreadcrumbList' in s))
+          # sitemap: one-by-one entry edit, only lastmod (no fr-MA present), verify set/order
+          sm=open('sitemap.xml',encoding='utf-8').read()
+          locs_before=re.findall(r'<loc>([^<]+)</loc>',sm)
+          assert len(locs_before)==700,len(locs_before)
+          assert 'fr-MA' not in sm,'unexpected fr-MA in sitemap'
+          def fix_entry(m):
+              e=m.group(0)
+              lm=re.search(r'<loc>([^<]+)</loc>',e)
+              if not lm: return e
+              path=re.sub(r'^https?://[^/]+','',lm.group(1))
+              if path in PAGES:
+                  cnt['sitemap_entries_touched']+=1
+                  if '<lastmod>' in e:
+                      e2=re.sub(r'<lastmod>[^<]*</lastmod>','<lastmod>2026-12-29</lastmod>',e,count=1)
+                  else:
+                      e2=e.replace('</loc>','</loc><lastmod>2026-12-29</lastmod>',1)
+                  if e2!=e: cnt['sitemap_lastmod_changed']+=1
+                  return e2
+              return e
+          sm2=re.sub(r'<url>.*?</url>',fix_entry,sm,flags=re.S)
+          locs_after=re.findall(r'<loc>([^<]+)</loc>',sm2)
+          assert locs_after==locs_before,'sitemap URL set/order changed'
+          assert len(locs_after)==700
+          assert cnt['sitemap_entries_touched']==18,cnt
+          # write only after all assertions
+          for f,s in edits.items(): open(f,'w',encoding='utf-8').write(s)
+          open('sitemap.xml','w',encoding='utf-8').write(sm2)
+          out.append('COUNTS '+json.dumps(dict(cnt),sort_keys=True))
+          out.append('sitemap_urls=700 identical_set_order=True fr-MA_in_sitemap=0')
+          out.extend(details)
+          open('seo-batch27-report.txt','w',encoding='utf-8').write('\n'.join(out)+'\n')
+          print('\n'.join(out))
+          PY
+      - name: Commit changes
+        run: |
+          git config user.name github-actions
+          git config user.email github-actions@github.com
+          git status --short
+          git add -A
+          git diff --cached --stat
+          git diff --cached --quiet || git commit -m 'seo batch27: fr hreflang fix on 18 pages, breadcrumb, whatsapp tags, link blocks, sitemap lastmod'
+          git push
