@@ -1,0 +1,222 @@
+SITEMAP 700 e10c58482cef2cb21a756b01561cad2cbe21ad69c52f6bc8c57847da46161a07 Counter({'2026-12-29': 692, '2026-12-28': 8})
+INDEXHTML 702
+FROZEN 6 ['en/products/apple-tv-plus/index.html', 'en/products/peacock/index.html', 'fr/produits/apple-tv-plus-maroc/index.html', 'fr/produits/peacock-maroc/index.html', 'produits/apple-tv-plus-maroc/index.html', 'produits/peacock-maroc/index.html']
+SHORTEST
+24 fr/blog/compte-prive-vs-compte-partage-maroc/index.html
+90 fr/blog/compte-prive-ou-compte-partage-maroc/index.html
+225 blog/hisab-canva-pro/index.html
+225 blog/ichtirak-chatgpt-plus/index.html
+226 blog/abonnements-golfe/index.html
+233 blog/abonnements-digitaux-maroc/index.html
+236 blog/abonnements-algerie/index.html
+238 blog/chatgpt-claude-pack-maroc/index.html
+243 blog/outils-createur-contenu-maroc/index.html
+245 blog/limites-chatgpt-gratuit-maroc/index.html
+249 blog/activer-canva-pro-email-maroc/index.html
+250 blog/abonnements-maroc/index.html
+254 blog/said-digital-mowthouq/index.html
+258 blog/chatgpt-kiwqef-f-nass-maroc/index.html
+262 blog/chatgpt-etudes-maroc/index.html
+262 blog/payer-abonnement-wafacash-maroc/index.html
+263 blog/tafil-youtube-premium-maroc/index.html
+264 blog/abonnements-enseignants-maroc/index.html
+264 blog/hisab-canva-pro-maroc/index.html
+266 blog/comparatif-prix-abonnements-maroc/index.html
+266 blog/payer-abonnement-cash-plus-maroc/index.html
+269 blog/ichtirak-chatgpt-maroc/index.html
+271 blog/acheter-canva-pro-maroc/index.html
+274 blog/payer-abonnement-virement-maroc/index.html
+276 blog/payer-abonnement-cih-maroc/index.html
+284 blog/claude-vs-chatgpt-maroc/index.html
+287 blog/prix-canva-pro-maroc/index.html
+289 blog/garantie-abonnements-maroc/index.html
+289 fr/blog/canva-pro-pas-cher-maroc/index.html
+289 fr/blog/chatgpt-plus-pas-cher-maroc/index.html
+293 blog/alternatives-chatgpt-gratuit/index.html
+298 blog/canva-pro-design-maroc/index.html
+311 fr/blog/abonnement-pas-cher-maroc/index.html
+314 blog/prix-chatgpt-plus-maroc/index.html
+317 blog/meilleurs-outils-ia-maroc/index.html
+330 fr/blog/acheter-chatgpt-plus-maroc/index.html
+334 en/blog/cheap-subscriptions-morocco/index.html
+341 en/about/index.html
+342 blog/ichtirak-netflix-maroc/index.html
+347 contact/index.html
+TARGET blog/hisab-canva-pro/index.html 225 ar-MA حساب Canva Pro في المغرب: عام كامل على إيميلك | Said Digital
+ LINKS ['/', '/blog/', '/blog/abonnements-algerie/', '/blog/abonnements-egypte/', '/blog/abonnements-golfe/', '/blog/abonnements-maroc/', '/blog/abonnements-tunisie/', '/comment-payer/', '/contact/', '/en/blog/cheap-subscriptions/', '/en/blog/subscriptions-international/', '/faq/', '/favicon.ico', '/favicon.png', '/fr/blog/abonnements-europe-francophone/', '/garantie/', '/produits/', '/produits/canva-pro-maroc/', '/produits/capcut-pro-maroc/', '/produits/chatgpt-plus-maroc/']
+ WA ['https://wa.me/212726634456?text=%D8%B3%D9%84%D8%A7%D9%85%20Said%20Digital%20(from%20/blog/hisab-canva-pro/)', 'https://wa.me/212726634456?text=%D8%B3%D9%84%D8%A7%D9%85%20Said%20Digital%20(from%20/blog/hisab-canva-pro/)', 'https://wa.me/212726634456?text=%D8%B3%D9%84%D8%A7%D9%85%20Said%20Digital%20(from%20/blog/hisab-canva-pro/)'] DATES ['dateModified": "2026-12-24"']
+ HEADINGS ['حساب Canva Pro', 'العرض الصريح', 'الطلب حسب بلدك', 'أسئلة شائعة', 'شوف حتى']
+ TAIL  نطلب؟</summary><p>واتساب +212726634456.</p></details> <h2>شوف حتى</h2> <p><a href="/blog/">المدونة</a> · <a href="/en/blog/cheap-subscriptions/">Cheap subscriptions</a> · <a href="/produits/chatgpt-plus-maroc/">ChatGPT Plus</a> · <a href="/produits/canva-pro-maroc/">Canva Pro</a> · <a href="/produits/capcut-pro-maroc/">CapCut Pro</a> · <a href="/comment-payer/">كيفاش تخلص</a> · <a href="/garantie/">الضمان</a> · <a href="/faq/">الأسئلة الشائعة</a></p> <footer><p>Said Digital متجر مستقل، ماشي موزع رسمي للشركات صاحبة المنتجات. الأسماء والعلامات ديال أصحابها.</p> <p>آخر تحديث: 24 دجنبر 2026 · الطلب والدعم: <a href="https://wa.me/212726634456?text=%D8%B3%D9%84%D8%A7%D9%85%20Said%20Digital%20(from%20/blog/hisab-canva-pro/)">واتساب +212726634456</a> · <a href="/garantie/">الضمان</a> · <a href="/contact/">تواصل معانا</a> · <a href="/faq/">الأسئلة الشائعة</a></p></footer> </div> </body> </html> 
+TARGET blog/ichtirak-chatgpt-plus/index.html 225 ar-MA اشتراك ChatGPT Plus | Said Digital
+ LINKS ['/', '/blog/', '/blog/abonnements-algerie/', '/blog/abonnements-egypte/', '/blog/abonnements-golfe/', '/blog/abonnements-maroc/', '/blog/abonnements-tunisie/', '/comment-payer/', '/contact/', '/en/blog/cheap-subscriptions/', '/en/blog/subscriptions-international/', '/faq/', '/favicon.ico', '/favicon.png', '/fr/blog/abonnements-europe-francophone/', '/garantie/', '/produits/', '/produits/canva-pro-maroc/', '/produits/capcut-pro-maroc/', '/produits/chatgpt-plus-maroc/']
+ WA ['https://wa.me/212726634456?text=%D8%B3%D9%84%D8%A7%D9%85%20Said%20Digital%20(from%20/blog/ichtirak-chatgpt-plus/)', 'https://wa.me/212726634456?text=%D8%B3%D9%84%D8%A7%D9%85%20Said%20Digital%20(from%20/blog/ichtirak-chatgpt-plus/)', 'https://wa.me/212726634456?text=%D8%B3%D9%84%D8%A7%D9%85%20Said%20Digital%20(from%20/blog/ichtirak-chatgpt-plus/)'] DATES ['dateModified": "2026-12-24"']
+ HEADINGS ['اشتراك ChatGPT Plus', 'العرض الصريح', 'الطلب حسب بلدك', 'أسئلة شائعة', 'شوف حتى']
+ TAIL </summary><p>واتساب +212726634456.</p></details> <h2>شوف حتى</h2> <p><a href="/blog/">المدونة</a> · <a href="/en/blog/cheap-subscriptions/">Cheap subscriptions</a> · <a href="/produits/chatgpt-plus-maroc/">ChatGPT Plus</a> · <a href="/produits/canva-pro-maroc/">Canva Pro</a> · <a href="/produits/capcut-pro-maroc/">CapCut Pro</a> · <a href="/comment-payer/">كيفاش تخلص</a> · <a href="/garantie/">الضمان</a> · <a href="/faq/">الأسئلة الشائعة</a></p> <footer><p>Said Digital متجر مستقل، ماشي موزع رسمي للشركات صاحبة المنتجات. الأسماء والعلامات ديال أصحابها.</p> <p>آخر تحديث: 24 دجنبر 2026 · الطلب والدعم: <a href="https://wa.me/212726634456?text=%D8%B3%D9%84%D8%A7%D9%85%20Said%20Digital%20(from%20/blog/ichtirak-chatgpt-plus/)">واتساب +212726634456</a> · <a href="/garantie/">الضمان</a> · <a href="/contact/">تواصل معانا</a> · <a href="/faq/">الأسئلة الشائعة</a></p></footer> </div> </body> </html> 
+TARGET blog/abonnements-golfe/index.html 226 ar اشتراكات رقمية — الخليج | Said Digital
+ LINKS ['/', '/blog/', '/blog/abonnements-algerie/', '/blog/abonnements-egypte/', '/blog/abonnements-golfe/', '/blog/abonnements-maroc/', '/blog/abonnements-tunisie/', '/comment-payer/', '/contact/', '/en/blog/cheap-subscriptions/', '/en/blog/subscriptions-international/', '/faq/', '/favicon.ico', '/favicon.png', '/fr/blog/abonnements-europe-francophone/', '/garantie/', '/produits/', '/produits/canva-pro-maroc/', '/produits/capcut-pro-maroc/', '/produits/chatgpt-plus-maroc/']
+ WA ['https://wa.me/212726634456?text=%D8%B3%D9%84%D8%A7%D9%85%20Said%20Digital%20(from%20/blog/abonnements-golfe/)', 'https://wa.me/212726634456?text=%D8%B3%D9%84%D8%A7%D9%85%20Said%20Digital%20(from%20/blog/abonnements-golfe/)', 'https://wa.me/212726634456?text=%D8%B3%D9%84%D8%A7%D9%85%20Said%20Digital%20(from%20/blog/abonnements-golfe/)'] DATES ['dateModified": "2026-12-24"']
+ HEADINGS ['اشتراكات رقمية — الخليج', 'الثمن والدفع حسب بلدك', 'كيفاش تطلب', 'أسئلة شائعة', 'شوف حتى']
+ TAIL ادي يتأكد ليك الثمن والدفع قبل الخلاص.</p></details> <h2>شوف حتى</h2> <p><a href="/blog/">المدونة</a> · <a href="/en/blog/cheap-subscriptions/">Cheap subscriptions</a> · <a href="/produits/chatgpt-plus-maroc/">ChatGPT Plus</a> · <a href="/produits/canva-pro-maroc/">Canva Pro</a> · <a href="/produits/capcut-pro-maroc/">CapCut Pro</a> · <a href="/comment-payer/">كيفاش تخلص</a> · <a href="/garantie/">الضمان</a> · <a href="/faq/">الأسئلة الشائعة</a></p> <footer><p>Said Digital متجر مستقل، ماشي موزع رسمي للشركات صاحبة المنتجات. الأسماء والعلامات ديال أصحابها.</p> <p>آخر تحديث: 24 دجنبر 2026 · الطلب والدعم: <a href="https://wa.me/212726634456?text=%D8%B3%D9%84%D8%A7%D9%85%20Said%20Digital%20(from%20/blog/abonnements-golfe/)">واتساب +212726634456</a> · <a href="/garantie/">الضمان</a> · <a href="/contact/">تواصل معانا</a> · <a href="/faq/">الأسئلة الشائعة</a></p></footer> </div> </body> </html> 
+TARGET blog/abonnements-digitaux-maroc/index.html 233 ar-MA اشتراكات رقمية في المغرب بالدرهم | Said Digital
+ LINKS ['/', '/blog/', '/blog/abonnements-algerie/', '/blog/abonnements-egypte/', '/blog/abonnements-golfe/', '/blog/abonnements-maroc/', '/blog/abonnements-tunisie/', '/blog/hisab-khas-ou-moshtarak-maroc/', '/comment-payer/', '/contact/', '/en/blog/cheap-subscriptions/', '/en/blog/subscriptions-international/', '/faq/', '/favicon.ico', '/favicon.png', '/fr/blog/abonnements-europe-francophone/', '/garantie/', '/prix-abonnements-maroc/', '/produits/', '/produits/canva-pro-maroc/', '/produits/capcut-pro-maroc/', '/produits/chatgpt-plus-maroc/']
+ WA ['https://wa.me/212726634456?text=%D8%B3%D9%84%D8%A7%D9%85%20Said%20Digital%20(from%20/blog/abonnements-digitaux-maroc/)', 'https://wa.me/212726634456?text=%D8%B3%D9%84%D8%A7%D9%85%20Said%20Digital%20(from%20/blog/abonnements-digitaux-maroc/)', 'https://wa.me/212726634456?text=%D8%B3%D9%84%D8%A7%D9%85%20Said%20Digital%20(from%20/blog/abonnements-digitaux-maroc/)'] DATES ['dateModified": "2026-12-24"']
+ HEADINGS ['اشتراكات رقمية في المغرب', 'الأثمنة المؤكدة', 'كيفاش تختار', 'أسئلة شائعة', 'شوف حتى']
+ TAIL mary><p>واتساب +212726634456.</p></details> <h2>شوف حتى</h2> <p><a href="/blog/">المدونة</a> · <a href="/en/blog/cheap-subscriptions/">Cheap subscriptions</a> · <a href="/produits/chatgpt-plus-maroc/">ChatGPT Plus</a> · <a href="/produits/canva-pro-maroc/">Canva Pro</a> · <a href="/produits/capcut-pro-maroc/">CapCut Pro</a> · <a href="/comment-payer/">كيفاش تخلص</a> · <a href="/garantie/">الضمان</a> · <a href="/faq/">الأسئلة الشائعة</a></p> <footer><p>Said Digital متجر مستقل، ماشي موزع رسمي للشركات صاحبة المنتجات. الأسماء والعلامات ديال أصحابها.</p> <p>آخر تحديث: 24 دجنبر 2026 · الطلب والدعم: <a href="https://wa.me/212726634456?text=%D8%B3%D9%84%D8%A7%D9%85%20Said%20Digital%20(from%20/blog/abonnements-digitaux-maroc/)">واتساب +212726634456</a> · <a href="/garantie/">الضمان</a> · <a href="/contact/">تواصل معانا</a> · <a href="/faq/">الأسئلة الشائعة</a></p></footer> </div> </body> </html> 
+TARGET blog/abonnements-algerie/index.html 236 ar-DZ اشتراكات رقمية — الجزائر | Said Digital
+ LINKS ['/', '/blog/', '/blog/abonnements-algerie/', '/blog/abonnements-egypte/', '/blog/abonnements-golfe/', '/blog/abonnements-maroc/', '/blog/abonnements-tunisie/', '/comment-payer/', '/contact/', '/en/blog/cheap-subscriptions/', '/en/blog/subscriptions-international/', '/faq/', '/favicon.ico', '/favicon.png', '/fr/blog/abonnements-europe-francophone/', '/garantie/', '/produits/', '/produits/canva-pro-maroc/', '/produits/capcut-pro-maroc/', '/produits/chatgpt-plus-maroc/']
+ WA ['https://wa.me/212726634456?text=%D8%B3%D9%84%D8%A7%D9%85%20Said%20Digital%20(from%20/blog/abonnements-algerie/)', 'https://wa.me/212726634456?text=%D8%B3%D9%84%D8%A7%D9%85%20Said%20Digital%20(from%20/blog/abonnements-algerie/)', 'https://wa.me/212726634456?text=%D8%B3%D9%84%D8%A7%D9%85%20Said%20Digital%20(from%20/blog/abonnements-algerie/)'] DATES ['dateModified": "2026-12-24"']
+ HEADINGS ['اشتراكات رقمية — الجزائر', 'الثمن والدفع حسب بلدك', 'كيفاش تطلب', 'أسئلة شائعة', 'شوف حتى']
+ TAIL ي يتأكد ليك الثمن والدفع قبل الخلاص.</p></details> <h2>شوف حتى</h2> <p><a href="/blog/">المدونة</a> · <a href="/en/blog/cheap-subscriptions/">Cheap subscriptions</a> · <a href="/produits/chatgpt-plus-maroc/">ChatGPT Plus</a> · <a href="/produits/canva-pro-maroc/">Canva Pro</a> · <a href="/produits/capcut-pro-maroc/">CapCut Pro</a> · <a href="/comment-payer/">كيفاش تخلص</a> · <a href="/garantie/">الضمان</a> · <a href="/faq/">الأسئلة الشائعة</a></p> <footer><p>Said Digital متجر مستقل، ماشي موزع رسمي للشركات صاحبة المنتجات. الأسماء والعلامات ديال أصحابها.</p> <p>آخر تحديث: 24 دجنبر 2026 · الطلب والدعم: <a href="https://wa.me/212726634456?text=%D8%B3%D9%84%D8%A7%D9%85%20Said%20Digital%20(from%20/blog/abonnements-algerie/)">واتساب +212726634456</a> · <a href="/garantie/">الضمان</a> · <a href="/contact/">تواصل معانا</a> · <a href="/faq/">الأسئلة الشائعة</a></p></footer> </div> </body> </html> 
+TARGET blog/chatgpt-claude-pack-maroc/index.html 238 ar-MA ChatGPT + Claude — واش تحتاج بجوج؟ | Said Digital
+ LINKS ['/', '/blog/', '/blog/abonnements-algerie/', '/blog/abonnements-egypte/', '/blog/abonnements-golfe/', '/blog/abonnements-maroc/', '/blog/abonnements-tunisie/', '/comment-payer/', '/contact/', '/en/blog/cheap-subscriptions/', '/en/blog/subscriptions-international/', '/faq/', '/favicon.ico', '/favicon.png', '/fr/blog/abonnements-europe-francophone/', '/garantie/', '/produits/', '/produits/canva-pro-maroc/', '/produits/capcut-pro-maroc/', '/produits/chatgpt-plus-maroc/', '/produits/google-ai-plus-maroc/']
+ WA ['https://wa.me/212726634456?text=%D8%B3%D9%84%D8%A7%D9%85%20Said%20Digital%20(from%20/blog/chatgpt-claude-pack-maroc/)', 'https://wa.me/212726634456?text=%D8%B3%D9%84%D8%A7%D9%85%20Said%20Digital%20(from%20/blog/chatgpt-claude-pack-maroc/)', 'https://wa.me/212726634456?text=%D8%B3%D9%84%D8%A7%D9%85%20Said%20Digital%20(from%20/blog/chatgpt-claude-pack-maroc/)'] DATES ['dateModified": "2026-12-24"']
+ HEADINGS ['ChatGPT + Claude — واش تحتاج بجوج؟', 'الجواب العملي', 'الطلب', 'أسئلة شائعة', 'شوف حتى']
+ TAIL mmary><p>واتساب +212726634456.</p></details> <h2>شوف حتى</h2> <p><a href="/blog/">المدونة</a> · <a href="/en/blog/cheap-subscriptions/">Cheap subscriptions</a> · <a href="/produits/chatgpt-plus-maroc/">ChatGPT Plus</a> · <a href="/produits/canva-pro-maroc/">Canva Pro</a> · <a href="/produits/capcut-pro-maroc/">CapCut Pro</a> · <a href="/comment-payer/">كيفاش تخلص</a> · <a href="/garantie/">الضمان</a> · <a href="/faq/">الأسئلة الشائعة</a></p> <footer><p>Said Digital متجر مستقل، ماشي موزع رسمي للشركات صاحبة المنتجات. الأسماء والعلامات ديال أصحابها.</p> <p>آخر تحديث: 24 دجنبر 2026 · الطلب والدعم: <a href="https://wa.me/212726634456?text=%D8%B3%D9%84%D8%A7%D9%85%20Said%20Digital%20(from%20/blog/chatgpt-claude-pack-maroc/)">واتساب +212726634456</a> · <a href="/garantie/">الضمان</a> · <a href="/contact/">تواصل معانا</a> · <a href="/faq/">الأسئلة الشائعة</a></p></footer> </div> </body> </html> 
+TARGET blog/outils-createur-contenu-maroc/index.html 243 ar-MA أدوات صناع المحتوى في المغرب | Said Digital
+ LINKS ['/', '/blog/', '/blog/abonnements-algerie/', '/blog/abonnements-egypte/', '/blog/abonnements-golfe/', '/blog/abonnements-maroc/', '/blog/abonnements-tunisie/', '/comment-payer/', '/contact/', '/en/blog/cheap-subscriptions/', '/en/blog/subscriptions-international/', '/faq/', '/favicon.ico', '/favicon.png', '/fr/blog/abonnements-europe-francophone/', '/garantie/', '/produits/', '/produits/adobe-creative-cloud-maroc/', '/produits/apple-music-maroc/', '/produits/canva-pro-maroc/', '/produits/capcut-pro-maroc/', '/produits/chatgpt-plus-maroc/']
+ WA ['https://wa.me/212726634456?text=%D8%B3%D9%84%D8%A7%D9%85%20Said%20Digital%20(from%20/blog/outils-createur-contenu-maroc/)', 'https://wa.me/212726634456?text=%D8%B3%D9%84%D8%A7%D9%85%20Said%20Digital%20(from%20/blog/outils-createur-contenu-maroc/)', 'https://wa.me/212726634456?text=%D8%B3%D9%84%D8%A7%D9%85%20Said%20Digital%20(from%20/blog/outils-createur-contenu-maroc/)'] DATES ['dateModified": "2026-12-24"']
+ HEADINGS ['أدوات صناع المحتوى في المغرب', 'التركيبة العملية', 'الطلب', 'أسئلة شائعة', 'شوف حتى']
+ TAIL a> · <a href="/comment-payer/">كيفاش تخلص</a> · <a href="/garantie/">الضمان</a> · <a href="/faq/">الأسئلة الشائعة</a></p> <footer><p>Said Digital متجر مستقل، ماشي موزع رسمي للشركات صاحبة المنتجات. الأسماء والعلامات ديال أصحابها.</p> <p>آخر تحديث: 24 دجنبر 2026 · الطلب والدعم: <a href="https://wa.me/212726634456?text=%D8%B3%D9%84%D8%A7%D9%85%20Said%20Digital%20(from%20/blog/outils-createur-contenu-maroc/)">واتساب +212726634456</a> · <a href="/garantie/">الضمان</a> · <a href="/contact/">تواصل معانا</a> · <a href="/faq/">الأسئلة الشائعة</a></p></footer> </div> <p class="seo-batch-donor">إلا كنتي كتقلب على أدوات للخدمة الإبداعية، قارن <a href="/produits/adobe-creative-cloud-maroc/">Adobe Creative Cloud في المغرب</a> مع الحاجة ديالك في التصميم والمونتاج. وإلا كانت الموسيقى هي الأهم عندك، شوف حتى <a href="/produits/apple-music-maroc/">Apple Music في المغرب</a> قبل ما تختار.</p></body> </html> 
+TARGET blog/limites-chatgpt-gratuit-maroc/index.html 245 ar-MA حدود ChatGPT المجاني — شنو كيوقف وإمتى | Said Digital
+ LINKS ['/', '/blog/', '/blog/abonnements-algerie/', '/blog/abonnements-egypte/', '/blog/abonnements-golfe/', '/blog/abonnements-maroc/', '/blog/abonnements-tunisie/', '/comment-payer/', '/contact/', '/en/blog/cheap-subscriptions/', '/en/blog/subscriptions-international/', '/faq/', '/favicon.ico', '/favicon.png', '/fr/blog/abonnements-europe-francophone/', '/garantie/', '/produits/', '/produits/canva-pro-maroc/', '/produits/capcut-pro-maroc/', '/produits/chatgpt-plus-maroc/']
+ WA ['https://wa.me/212726634456?text=%D8%B3%D9%84%D8%A7%D9%85%20Said%20Digital%20(from%20/blog/limites-chatgpt-gratuit-maroc/)', 'https://wa.me/212726634456?text=%D8%B3%D9%84%D8%A7%D9%85%20Said%20Digital%20(from%20/blog/limites-chatgpt-gratuit-maroc/)', 'https://wa.me/212726634456?text=%D8%B3%D9%84%D8%A7%D9%85%20Said%20Digital%20(from%20/blog/limites-chatgpt-gratuit-maroc/)'] DATES ['dateModified": "2026-12-24"']
+ HEADINGS ['حدود ChatGPT المجاني — شنو كيوقف وإمتى', 'شنو داخل في المجاني؟', 'إمتى تولي الحدود مشكل؟', 'الثمن في المغرب', 'أسئلة شائعة', 'شوف حتى']
+ TAIL </summary><p>120 درهم/شهر.</p></details> <h2>شوف حتى</h2> <p><a href="/blog/">المدونة</a> · <a href="/en/blog/cheap-subscriptions/">Cheap subscriptions</a> · <a href="/produits/chatgpt-plus-maroc/">ChatGPT Plus</a> · <a href="/produits/canva-pro-maroc/">Canva Pro</a> · <a href="/produits/capcut-pro-maroc/">CapCut Pro</a> · <a href="/comment-payer/">كيفاش تخلص</a> · <a href="/garantie/">الضمان</a> · <a href="/faq/">الأسئلة الشائعة</a></p> <footer><p>Said Digital متجر مستقل، ماشي موزع رسمي للشركات صاحبة المنتجات. الأسماء والعلامات ديال أصحابها.</p> <p>آخر تحديث: 24 دجنبر 2026 · الطلب والدعم: <a href="https://wa.me/212726634456?text=%D8%B3%D9%84%D8%A7%D9%85%20Said%20Digital%20(from%20/blog/limites-chatgpt-gratuit-maroc/)">واتساب +212726634456</a> · <a href="/garantie/">الضمان</a> · <a href="/contact/">تواصل معانا</a> · <a href="/faq/">الأسئلة الشائعة</a></p></footer> </div> </body> </html> 
+TARGET blog/activer-canva-pro-email-maroc/index.html 249 ar-MA كيفاش تفعل Canva Pro على الإيميل ديالك | Said Digital
+ LINKS ['/', '/blog/', '/blog/abonnements-algerie/', '/blog/abonnements-egypte/', '/blog/abonnements-golfe/', '/blog/abonnements-maroc/', '/blog/abonnements-tunisie/', '/comment-payer/', '/contact/', '/en/blog/cheap-subscriptions/', '/en/blog/subscriptions-international/', '/faq/', '/favicon.ico', '/favicon.png', '/fr/blog/abonnements-europe-francophone/', '/garantie/', '/produits/', '/produits/canva-pro-maroc/', '/produits/capcut-pro-maroc/', '/produits/chatgpt-plus-maroc/', '/produits/leonardo-ai-maroc/']
+ WA ['https://wa.me/212726634456?text=%D8%B3%D9%84%D8%A7%D9%85%20Said%20Digital%20(from%20/blog/activer-canva-pro-email-maroc/)', 'https://wa.me/212726634456?text=%D8%B3%D9%84%D8%A7%D9%85%20Said%20Digital%20(from%20/blog/activer-canva-pro-email-maroc/)', 'https://wa.me/212726634456?text=%D8%B3%D9%84%D8%A7%D9%85%20Said%20Digital%20(from%20/blog/activer-canva-pro-email-maroc/)'] DATES ['dateModified": "2026-12-24"']
+ HEADINGS ['كيفاش تفعل Canva Pro على الإيميل ديالك', 'قبل التفعيل', 'الخطوات', 'إلا كنتي أستاذ أو تلميذ', 'أسئلة شائعة', 'شوف حتى']
+ TAIL  تعطي كلمة السر لحتى واحد.</p></details> <h2>شوف حتى</h2> <p><a href="/blog/">المدونة</a> · <a href="/en/blog/cheap-subscriptions/">Cheap subscriptions</a> · <a href="/produits/chatgpt-plus-maroc/">ChatGPT Plus</a> · <a href="/produits/canva-pro-maroc/">Canva Pro</a> · <a href="/produits/capcut-pro-maroc/">CapCut Pro</a> · <a href="/comment-payer/">كيفاش تخلص</a> · <a href="/garantie/">الضمان</a> · <a href="/faq/">الأسئلة الشائعة</a></p> <footer><p>Said Digital متجر مستقل، ماشي موزع رسمي للشركات صاحبة المنتجات. الأسماء والعلامات ديال أصحابها.</p> <p>آخر تحديث: 24 دجنبر 2026 · الطلب والدعم: <a href="https://wa.me/212726634456?text=%D8%B3%D9%84%D8%A7%D9%85%20Said%20Digital%20(from%20/blog/activer-canva-pro-email-maroc/)">واتساب +212726634456</a> · <a href="/garantie/">الضمان</a> · <a href="/contact/">تواصل معانا</a> · <a href="/faq/">الأسئلة الشائعة</a></p></footer> </div> </body> </html> 
+TARGET blog/abonnements-maroc/index.html 250 ar-MA اشتراكات رقمية — المغرب | Said Digital
+ LINKS ['/', '/blog/', '/blog/abonnements-algerie/', '/blog/abonnements-egypte/', '/blog/abonnements-golfe/', '/blog/abonnements-maroc/', '/blog/abonnements-tunisie/', '/comment-payer/', '/contact/', '/en/blog/cheap-subscriptions/', '/en/blog/subscriptions-international/', '/faq/', '/favicon.ico', '/favicon.png', '/fr/blog/abonnements-europe-francophone/', '/garantie/', '/produits/', '/produits/canva-pro-maroc/', '/produits/capcut-pro-maroc/', '/produits/chatgpt-plus-maroc/']
+ WA ['https://wa.me/212726634456?text=%D8%B3%D9%84%D8%A7%D9%85%20Said%20Digital%20(from%20/blog/abonnements-maroc/)', 'https://wa.me/212726634456?text=%D8%B3%D9%84%D8%A7%D9%85%20Said%20Digital%20(from%20/blog/abonnements-maroc/)', 'https://wa.me/212726634456?text=%D8%B3%D9%84%D8%A7%D9%85%20Said%20Digital%20(from%20/blog/abonnements-maroc/)'] DATES ['dateModified": "2026-12-24"']
+ HEADINGS ['اشتراكات رقمية — المغرب', 'الثمن والدفع حسب بلدك', 'كيفاش تطلب', 'أسئلة شائعة', 'شوف حتى']
+ TAIL ادي يتأكد ليك الثمن والدفع قبل الخلاص.</p></details> <h2>شوف حتى</h2> <p><a href="/blog/">المدونة</a> · <a href="/en/blog/cheap-subscriptions/">Cheap subscriptions</a> · <a href="/produits/chatgpt-plus-maroc/">ChatGPT Plus</a> · <a href="/produits/canva-pro-maroc/">Canva Pro</a> · <a href="/produits/capcut-pro-maroc/">CapCut Pro</a> · <a href="/comment-payer/">كيفاش تخلص</a> · <a href="/garantie/">الضمان</a> · <a href="/faq/">الأسئلة الشائعة</a></p> <footer><p>Said Digital متجر مستقل، ماشي موزع رسمي للشركات صاحبة المنتجات. الأسماء والعلامات ديال أصحابها.</p> <p>آخر تحديث: 24 دجنبر 2026 · الطلب والدعم: <a href="https://wa.me/212726634456?text=%D8%B3%D9%84%D8%A7%D9%85%20Said%20Digital%20(from%20/blog/abonnements-maroc/)">واتساب +212726634456</a> · <a href="/garantie/">الضمان</a> · <a href="/contact/">تواصل معانا</a> · <a href="/faq/">الأسئلة الشائعة</a></p></footer> </div> </body> </html> 
+PRODUCT_SCHEMA 128 LACK_ORG_NONFROZEN 113
+ PRODLACK en/products/adobe-creative-cloud/index.html
+ PRODLACK en/products/apple-music/index.html
+ PRODLACK en/products/bitdefender/index.html
+ PRODLACK en/products/capcut-pro/index.html
+ PRODLACK en/products/chatgpt-pro/index.html
+ PRODLACK en/products/claude-max-5x/index.html
+ PRODLACK en/products/claude-pro/index.html
+ PRODLACK en/products/coursera/index.html
+ PRODLACK en/products/crunchyroll-premium/index.html
+ PRODLACK en/products/cursor-pro/index.html
+ PRODLACK en/products/disney-plus/index.html
+ PRODLACK en/products/duolingo-super/index.html
+ PRODLACK en/products/edx/index.html
+ PRODLACK en/products/figma/index.html
+ PRODLACK en/products/gemini/index.html
+ PRODLACK en/products/google-ai-plus/index.html
+ PRODLACK en/products/google-ai-pro/index.html
+ PRODLACK en/products/grammarly/index.html
+ PRODLACK en/products/grok/index.html
+ PRODLACK en/products/leonardo-ai/index.html
+ PRODLACK en/products/lovable-pro/index.html
+ PRODLACK en/products/malwarebytes/index.html
+ PRODLACK en/products/microsoft-365/index.html
+ PRODLACK en/products/midjourney/index.html
+ PRODLACK en/products/netflix/index.html
+ PRODLACK en/products/nordvpn/index.html
+ PRODLACK en/products/notion-plus/index.html
+ PRODLACK en/products/openart-ai/index.html
+ PRODLACK en/products/osn-plus/index.html
+ PRODLACK en/products/perplexity-pro/index.html
+ PRODLACK en/products/prime-video/index.html
+ PRODLACK en/products/shahid-vip/index.html
+ PRODLACK en/products/spotify-premium/index.html
+ PRODLACK en/products/subscription-bundles/index.html
+ PRODLACK en/products/surfshark-vpn/index.html
+ PRODLACK en/products/tod/index.html
+ PRODLACK en/products/youtube-premium/index.html
+ PRODLACK fr/produits/adobe-creative-cloud-maroc/index.html
+ PRODLACK fr/produits/apple-music-maroc/index.html
+ PRODLACK fr/produits/bitdefender-maroc/index.html
+ PRODLACK fr/produits/capcut-pro-maroc/index.html
+ PRODLACK fr/produits/chatgpt-pro-maroc/index.html
+ PRODLACK fr/produits/claude-max-5x-maroc/index.html
+ PRODLACK fr/produits/claude-pro-maroc/index.html
+ PRODLACK fr/produits/coursera-maroc/index.html
+ PRODLACK fr/produits/crunchyroll-premium-maroc/index.html
+ PRODLACK fr/produits/cursor-pro-maroc/index.html
+ PRODLACK fr/produits/disney-plus-maroc/index.html
+ PRODLACK fr/produits/duolingo-super-maroc/index.html
+ PRODLACK fr/produits/edx-maroc/index.html
+ PRODLACK fr/produits/figma-maroc/index.html
+ PRODLACK fr/produits/gemini-maroc/index.html
+ PRODLACK fr/produits/google-ai-plus-maroc/index.html
+ PRODLACK fr/produits/google-ai-pro-maroc/index.html
+ PRODLACK fr/produits/grammarly-maroc/index.html
+ PRODLACK fr/produits/grok-maroc/index.html
+ PRODLACK fr/produits/index.html
+ PRODLACK fr/produits/leonardo-ai-maroc/index.html
+ PRODLACK fr/produits/lovable-pro-maroc/index.html
+ PRODLACK fr/produits/malwarebytes-maroc/index.html
+ PRODLACK fr/produits/microsoft-365-maroc/index.html
+ PRODLACK fr/produits/midjourney-maroc/index.html
+ PRODLACK fr/produits/netflix-maroc/index.html
+ PRODLACK fr/produits/nordvpn-maroc/index.html
+ PRODLACK fr/produits/notion-plus-maroc/index.html
+ PRODLACK fr/produits/openart-ai-maroc/index.html
+ PRODLACK fr/produits/osn-plus-maroc/index.html
+ PRODLACK fr/produits/packs-abonnements-maroc/index.html
+ PRODLACK fr/produits/perplexity-pro-maroc/index.html
+ PRODLACK fr/produits/prime-video-maroc/index.html
+ PRODLACK fr/produits/shahid-vip-maroc/index.html
+ PRODLACK fr/produits/spotify-premium-maroc/index.html
+ PRODLACK fr/produits/surfshark-vpn-maroc/index.html
+ PRODLACK fr/produits/tod-maroc/index.html
+ PRODLACK fr/produits/youtube-premium-maroc/index.html
+ PRODLACK produits/adobe-creative-cloud-maroc/index.html
+ PRODLACK produits/apple-music-maroc/index.html
+ PRODLACK produits/bitdefender-maroc/index.html
+ PRODLACK produits/capcut-pro-maroc/index.html
+ PRODLACK produits/chatgpt-pro-maroc/index.html
+ PRODLACK produits/claude-max-5x-maroc/index.html
+ PRODLACK produits/claude-pro-maroc/index.html
+ PRODLACK produits/coursera-maroc/index.html
+ PRODLACK produits/crunchyroll-premium-maroc/index.html
+ PRODLACK produits/cursor-pro-maroc/index.html
+ PRODLACK produits/disney-plus-maroc/index.html
+ PRODLACK produits/duolingo-super-maroc/index.html
+ PRODLACK produits/edx-maroc/index.html
+ PRODLACK produits/figma-maroc/index.html
+ PRODLACK produits/gemini-maroc/index.html
+ PRODLACK produits/google-ai-plus-maroc/index.html
+ PRODLACK produits/google-ai-pro-maroc/index.html
+ PRODLACK produits/grammarly-maroc/index.html
+ PRODLACK produits/grok-maroc/index.html
+ PRODLACK produits/index.html
+ PRODLACK produits/leonardo-ai-maroc/index.html
+ PRODLACK produits/lovable-pro-maroc/index.html
+ PRODLACK produits/malwarebytes-maroc/index.html
+ PRODLACK produits/microsoft-365-maroc/index.html
+ PRODLACK produits/midjourney-maroc/index.html
+ PRODLACK produits/netflix-maroc/index.html
+ PRODLACK produits/nordvpn-maroc/index.html
+ PRODLACK produits/notion-plus-maroc/index.html
+ PRODLACK produits/openart-ai-maroc/index.html
+ PRODLACK produits/osn-plus-maroc/index.html
+ PRODLACK produits/packs-abonnements-maroc/index.html
+ PRODLACK produits/perplexity-pro-maroc/index.html
+ PRODLACK produits/prime-video-maroc/index.html
+ PRODLACK produits/shahid-vip-maroc/index.html
+ PRODLACK produits/spotify-premium-maroc/index.html
+ PRODLACK produits/surfshark-vpn-maroc/index.html
+ PRODLACK produits/tod-maroc/index.html
+ PRODLACK produits/youtube-premium-maroc/index.html
+PATTERN ^(fr/)?produits/[^/]+/index\.html$ 82 74
+PATTERN ^en/products/[^/]+/index\.html$ 41 37
+UTILITY abonnements-ia-maroc/index.html True False False
+UTILITY fr/abonnements-ia-maroc/index.html True False False
+UTILITY en/about/index.html True False False
+ORG_EX a-propos/index.html {"@context": "https://schema.org", "@type": "AboutPage", "name": "شكون حنا — Said Digital", "url": "https://saiddigital.dpdns.org/a-propos/", "inLanguage": "ar-MA", "about": {"@type": "Organization", "name": "Said Digital", "url": "https://saiddigital.dpdns.org/", "founder": {"@type": "Person", "name": "Said"}, "contactPoint": {"@type": "ContactPoint", "telephone": "+212726634456", "contactType": "customer service", "availableLanguage": ["ar-MA", "fr-MA"]}}}
+ORG_EX blog/abonnement-agence-bancaire-maroc/index.html {"@context": "https://schema.org", "@type": "Article", "headline": "عندي وكالة بنكية، واش الاشتراكات تنفعني للعروض والردود؟", "description": "وكالة بنكية: Canva وChatGPT ؟ حساب لكل شخص، بلا أرقام الحسابات، كشوفات الزبناء، بطائق التعريف، وطلبات القروض بحساب مشترك. المغرب 30 درهم/عام و120 درهم/شهر.", "url": "https://saiddigital.dpdns.org/blog/abonnement-agence-bancaire-maroc/", "mainEntityOfPage": "https://saiddigital.dpdns.org/blog/abonnement-agence-bancaire-maroc/", "inLanguage": "ar-MA", "dateModified": "2026-12-26", "author": {"@type": "Organization", "name": "Said Digital"}, "publisher": {"@type": "Organization", "name": "Said Digital"}}
+ORG_EX blog/abonnement-agence-immobiliere-maroc/index.html {"@context": "https://schema.org", "@type": "Article", "headline": "حنا وكالة عقارية، واش الاشتراكات تنفعنا للإعلانات والعروض؟", "description": "وكالة عقارية بغات ChatGPT Plus وCanva Pro للإعلانات والعروض؟ حساب خاص لكل شخص وتفعيل Canva بالإيميل، بلا تخفيض وكالات مخترع. المغرب 120 درهم/شهر و30 درهم/عام.", "url": "https://saiddigital.dpdns.org/blog/abonnement-agence-immobiliere-maroc/", "mainEntityOfPage": "https://saiddigital.dpdns.org/blog/abonnement-agence-immobiliere-maroc/", "inLanguage": "ar-MA", "dateModified": "2026-12-25", "author": {"@type": "Organization", "name": "Said Digital"}, "publisher": {"@type": "Organization", "name": "Said Digital"}}
+ORG_EX blog/abonnement-agence-marketing-imprimerie-maroc/index.html {"@context": "https://schema.org", "@type": "Article", "headline": "عندي وكالة تسويق ولا مطبعة، واش الاشتراكات تنفعنا لخدمة الزبناء؟", "description": "وكالة تسويق ولا مطبعة بغات Canva Pro وChatGPT Plus لخدمة الزبناء؟ حساب لكل شخص، ملفات الزبناء سرية وبلا ضمان نتائج. المغرب 30 درهم/عام و120 درهم/شهر.", "url": "https://saiddigital.dpdns.org/blog/abonnement-agence-marketing-imprimerie-maroc/", "mainEntityOfPage": "https://saiddigital.dpdns.org/blog/abonnement-agence-marketing-imprimerie-maroc/", "inLanguage": "ar-MA", "dateModified": "2026-12-26", "author": {"@type": "Organization", "name": "Said Digital"}, "publisher": {"@type": "Organization", "name": "Said Digital"}}
+HOME_LINKS False False ORG True
+HOME_TAIL ull; if (!btn) return; var p = byId(btn.getAttribute("data-order")); if (p) openOrder(p); }); document.getElementById("close").addEventListener("click", closeOrder); document.getElementById("modal-policy-link").addEventListener("click", closeOrder); overlay.addEventListener("click", function(e){ if (e.target === overlay) closeOrder(); }); document.addEventListener("keydown", function(e){ if (!overlay.classList.contains("open")) return; if (e.key === "Escape") closeOrder(); if (e.key === "Tab") { var focusables = overlay.querySelectorAll("button, a[href], select, textarea"); var first = focusables[0], last = focusables[focusables.length - 1]; if (e.shiftKey && document.activeElement === first) { e.preventDefault(); last.focus(); } else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); } } }); var refundTpl = document.getElementById("refund-template-text"); var copyRefundBtn = document.getElementById("copy-refund-template"); var waRefundLink = document.getElementById("wa-refund-template"); if (refundTpl && waRefundLink) { waRefundLink.href = "https://wa.me/212726634456?text=" + encodeURIComponent(refundTpl.innerText.trim()); } if (refundTpl && copyRefundBtn) { copyRefundBtn.addEventListener("click", function(){ var doneRefund = function(){ copyRefundBtn.textContent = "تنسخ القالب \u2713"; copyRefundBtn.classList.add("copied"); setTimeout(function(){ copyRefundBtn.textContent = "نسخ قالب الرسالة"; copyRefundBtn.classList.remove("copied"); }, 2600); }; var fallbackRefund = function(){ var ta = document.createElement("textarea"); ta.value = refundTpl.innerText.trim(); ta.style.position = "fixed"; ta.style.opacity = "0"; document.body.appendChild(ta); ta.select(); try { document.execCommand("copy"); doneRefund(); } catch(err){ copyRefundBtn.textContent = "حدّد نص القالب باش تنسخو"; } document.body.removeChild(ta); }; if (navigator.clipboard && navigator.clipboard.writeText) { navigator.clipboard.writeText(refundTpl.innerText.trim()).then(doneRefund, fallbackRefund); } else { fallbackRefund(); } }); } copyBtn.addEventListener("click", function(){ function done(){ copyLabel.textContent = "تنسخات الرسالة ✓"; copyBtn.classList.add("copied"); setTimeout(function(){ copyLabel.textContent = "ولا نسخ الرسالة"; copyBtn.classList.remove("copied"); }, 2600); } function fallback(){ msgEl.focus(); msgEl.select(); try { document.execCommand("copy"); done(); } catch(err){ copyLabel.textContent = "حدّد النص باش تنسخو"; } } if (navigator.clipboard && navigator.clipboard.writeText) { navigator.clipboard.writeText(msgEl.value).then(done, fallback); } else fallback(); }); document.getElementById("year").textContent = new Date().getFullYear(); render(); try { var params = new URLSearchParams(window.location.search); var wanted = params.get("product"); var wantedCat = params.get("cat"); var hashId = (window.location.hash || "").replace(/^#product-/, ""); if (!wanted && hashId && hashId !== window.location.hash && byId(hashId)) wanted = hashId; if (wanted && byId(wanted)) goToProduct(wanted); else if (wantedCat && CATEGORIES[wantedCat]) setFilter(wantedCat, true); } catch(err) {} })(); </script> </body> </html> 
+STEP4 en/blog/subscription-prices-developed-countries/index.html ['dateModified":"2026-12-29"'] ['Last updated: 24 December 2026 · WhatsApp  +212726634456   \n  If you are choosing tools for crea']
+STEP4 fr/blog/prix-abonnements-pays-developpes/index.html ['dateModified":"2026-12-29"'] ['Last updated: 24 December 2026 · WhatsApp  +212726634456']
+TOPDIRS Counter({'fr': 219, 'en': 217, 'blog': 216, 'produits': 42, 'a-propos': 1, 'abonnements-ia-maroc': 1, 'comment-payer': 1, 'contact': 1, 'faq': 1, 'garantie': 1, 'index.html': 1, 'prix-abonnements-maroc': 1})
