@@ -1,0 +1,42 @@
+CANDIDATES ["en/products/adobe-creative-cloud/index.html", "en/products/apple-music/index.html", "fr/produits/adobe-creative-cloud-maroc/index.html", "fr/produits/apple-music-maroc/index.html", "produits/adobe-creative-cloud-maroc/index.html", "produits/apple-music-maroc/index.html"]
+SITEMAP 700 uniq=700
+TARGET en/products/adobe-creative-cloud/index.html lang=en words=556 h1=1 titlelen=58 metalen=158 title='Cheap Adobe Creative Cloud subscription — price by country' meta='Adobe Creative Cloud subscription: Photoshop, Premiere, Illustrator, After Effects and the other Adobe apps in one subscription. Price by country and account.'
+ LINKS contact=True guarantee=True payment=True whatsapp=True prices=['120 MAD', '30 MAD', '15 USD', '9 USD', '15 USD', '120 MAD', '9 USD', '30 MAD'] cross20=False
+ HREFS_SAMPLE ['/en/guarantee/', '/en/guarantee/', '/en/how-to-pay/', '/en/how-to-pay/', '/en/contact/']
+ EDITORIAL 0 []
+ PRODUCTIN 0 []
+ IN_SITEMAP True
+TARGET en/products/apple-music/index.html lang=en words=528 h1=1 titlelen=49 metalen=157 title='Cheap Apple Music subscription — price by country' meta='Apple Music subscription: ad-free music, offline downloads and lyrics, on iPhone and Android. Price by country and account type confirmed on WhatsApp before.'
+ LINKS contact=True guarantee=True payment=True whatsapp=True prices=['120 MAD', '30 MAD', '15 USD', '9 USD', '15 USD', '120 MAD', '9 USD', '30 MAD'] cross20=False
+ HREFS_SAMPLE ['/en/guarantee/', '/en/guarantee/', '/en/how-to-pay/', '/en/how-to-pay/', '/en/contact/']
+ EDITORIAL 2 ['en/blog/subscription-prices-developed-countries/index.html', 'en/blog/subscription-music-instrument-shop/index.html']
+ PRODUCTIN 0 []
+ IN_SITEMAP True
+TARGET fr/produits/adobe-creative-cloud-maroc/index.html lang=fr words=523 h1=1 titlelen=57 metalen=158 title='Adobe Creative Cloud au Maroc — sans carte internationale' meta='Abonnement Adobe Creative Cloud au Maroc (prix Adobe Creative Cloud Maroc) : Photoshop, Premiere, Illustrator, After Effects et les autres applications Adobe.'
+ LINKS contact=True guarantee=True payment=True whatsapp=True prices=['120 MAD', '30 MAD'] cross20=False
+ HREFS_SAMPLE ['/fr/garantie/', '/fr/garantie/', '/fr/comment-payer/', '/fr/comment-payer/', '/fr/contact/']
+ EDITORIAL 0 []
+ PRODUCTIN 0 []
+ IN_SITEMAP True
+TARGET fr/produits/apple-music-maroc/index.html lang=fr words=502 h1=1 titlelen=48 metalen=153 title='Apple Music au Maroc — sans carte internationale' meta='Abonnement Apple Music au Maroc (prix Apple Music Maroc) : musique sans publicité, téléchargement hors-ligne et paroles, sur iPhone et Android. Paiement.'
+ LINKS contact=True guarantee=True payment=True whatsapp=True prices=['120 MAD', '30 MAD'] cross20=False
+ HREFS_SAMPLE ['/fr/garantie/', '/fr/garantie/', '/fr/comment-payer/', '/fr/comment-payer/', '/fr/contact/']
+ EDITORIAL 2 ['fr/blog/prix-abonnements-pays-developpes/index.html', 'fr/blog/abonnement-magasin-instruments-musique-maroc/index.html']
+ PRODUCTIN 0 []
+ IN_SITEMAP True
+TARGET produits/adobe-creative-cloud-maroc/index.html lang=ar words=604 h1=1 titlelen=48 metalen=154 title='Adobe Creative Cloud في المغرب — بلا بطاقة دولية' meta='اشتراك Adobe Creative Cloud في المغرب (Adobe Creative Cloud Maroc prix): Photoshop وPremiere وIllustrator وAfter Effects وباقي برامج Adobe في اشتراك واحد.'
+ LINKS contact=True guarantee=True payment=True whatsapp=True prices=['120 درهم', '30 درهم'] cross20=False
+ HREFS_SAMPLE ['/garantie/', '/garantie/', '/comment-payer/', '/comment-payer/', '/contact/']
+ EDITORIAL 0 []
+ PRODUCTIN 0 []
+ IN_SITEMAP True
+TARGET produits/apple-music-maroc/index.html lang=ar words=544 h1=1 titlelen=54 metalen=159 title='Apple Music في المغرب — بلا بطاقة دولية | Said Digital' meta='اشتراك Apple Music في المغرب (Apple Music Maroc prix): موسيقى بلا إعلانات، تحميل بلا إنترنت، وكلمات الأغاني، على آيفون وأندرويد. خلاص بالدرهم بلا بطاقة دولية،.'
+ LINKS contact=True guarantee=True payment=True whatsapp=True prices=['120 درهم', '30 درهم'] cross20=False
+ HREFS_SAMPLE ['/garantie/', '/garantie/', '/comment-payer/', '/comment-payer/', '/contact/']
+ EDITORIAL 1 ['blog/spotify-premium-gratuit-maroc/index.html']
+ PRODUCTIN 1 ['produits/spotify-premium-maroc/index.html']
+ IN_SITEMAP True
+DONORCAND ar blogs=216 top=[(9, 'blog/canva-pro-design-maroc/index.html'), (8, 'blog/index.html'), (8, 'blog/abonnement-magasin-instruments-musique-maroc/index.html'), (7, 'blog/spotify-premium-gratuit-maroc/index.html'), (7, 'blog/perdre-conversations-designs-abonnement-maroc/index.html'), (7, 'blog/abonnement-photocopie-maroc/index.html'), (6, 'blog/capcut-pro-montage-maroc/index.html'), (6, 'blog/abonnement-photographe-mariage-evenement-maroc/index.html'), (4, 'blog/compte-prive-vs-compte-partage-maroc/index.html'), (4, 'blog/abonnement-restaurant-cafe-maroc/index.html'), (4, 'blog/abonnement-hors-ligne-maroc/index.html'), (4, 'blog/abonnement-architecte-bureau-etudes-maroc/index.html'), (3, 'blog/outils-createur-contenu-maroc/index.html'), (3, 'blog/canva-gratuit-ou-pro-maroc/index.html'), (3, 'blog/abonnements-freelances-maroc/index.html')]
+DONORCAND fr blogs=169 top=[(15, 'fr/blog/prix-abonnements-pays-developpes/index.html'), (15, 'fr/blog/abonnement-magasin-instruments-musique-maroc/index.html'), (8, 'fr/blog/index.html'), (6, 'fr/blog/perdre-conversations-designs-abonnement-maroc/index.html'), (6, 'fr/blog/abonnements-createur-contenu-maroc/index.html'), (6, 'fr/blog/abonnement-restaurant-cafe-maroc/index.html'), (6, 'fr/blog/abonnement-photographe-mariage-evenement-maroc/index.html'), (6, 'fr/blog/abonnement-photocopie-maroc/index.html'), (6, 'fr/blog/abonnement-optique-maroc/index.html'), (6, 'fr/blog/abonnement-magasin-meubles-maroc/index.html'), (6, 'fr/blog/abonnement-architecture-decoration-maroc/index.html'), (5, 'fr/blog/canva-gratuit-ou-pro-maroc/index.html'), (5, 'fr/blog/abonnements-boutiques-vente-en-ligne-maroc/index.html'), (5, 'fr/blog/abonnement-maroquinerie-maroc/index.html'), (5, 'fr/blog/abonnement-magasin-electronique-informatique-maroc/index.html')]
+DONORCAND en blogs=168 top=[(19, 'en/blog/subscription-music-instrument-shop/index.html'), (13, 'en/blog/subscription-prices-developed-countries/index.html'), (10, 'en/blog/subscription-architecture-interior-design/index.html'), (7, 'en/blog/subscription-architect-design-office/index.html'), (7, 'en/blog/index.html'), (6, 'en/blog/subscription-wedding-event-photographer/index.html'), (6, 'en/blog/subscription-restaurant-cafe/index.html'), (6, 'en/blog/subscription-private-school-nursery/index.html'), (6, 'en/blog/subscription-leather-goods-shop/index.html'), (6, 'en/blog/subscription-electronics-shop/index.html'), (6, 'en/blog/losing-conversations-designs-subscription/index.html'), (5, 'en/blog/subscription-travel-agency-transport/index.html'), (5, 'en/blog/subscription-solar-panel-company/index.html'), (5, 'en/blog/subscription-optician-shop/index.html'), (4, 'en/blog/what-can-seller-see-in-my-account/index.html')]
+ZERO_EDITORIAL_PRODUCTS 24 ['en/products/adobe-creative-cloud/index.html', 'en/products/apple-tv-plus/index.html', 'en/products/google-ai-plus/index.html', 'en/products/leonardo-ai/index.html', 'en/products/notion-plus/index.html', 'en/products/osn-plus/index.html', 'en/products/peacock/index.html', 'en/products/subscription-bundles/index.html', 'fr/produits/adobe-creative-cloud-maroc/index.html', 'fr/produits/apple-tv-plus-maroc/index.html', 'fr/produits/google-ai-plus-maroc/index.html', 'fr/produits/leonardo-ai-maroc/index.html', 'fr/produits/notion-plus-maroc/index.html', 'fr/produits/osn-plus-maroc/index.html', 'fr/produits/packs-abonnements-maroc/index.html', 'fr/produits/peacock-maroc/index.html', 'produits/adobe-creative-cloud-maroc/index.html', 'produits/apple-tv-plus-maroc/index.html', 'produits/google-ai-plus-maroc/index.html', 'produits/leonardo-ai-maroc/index.html', 'produits/notion-plus-maroc/index.html', 'produits/osn-plus-maroc/index.html', 'produits/packs-abonnements-maroc/index.html', 'produits/peacock-maroc/index.html']
