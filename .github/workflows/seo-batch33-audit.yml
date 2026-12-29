@@ -1,0 +1,95 @@
+name: seo-batch33-audit
+on: {push: {paths: ['.github/workflows/seo-batch33-audit.yml']}}
+permissions: {contents: write}
+jobs:
+  a:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          python3 - <<'PY'
+          import os,re,html,json,collections
+          out=[]
+          def p(*a): out.append(' '.join(str(x) for x in a))
+          files=[]
+          for r,d,fs in os.walk('.'):
+           if '.git' in r: continue
+           for f in fs:
+            if f=='index.html': files.append(os.path.join(r,f)[2:])
+          files.sort(); p('INDEX_COUNT',len(files))
+          sm=open('sitemap.xml').read(); locs=re.findall(r'<loc>(.*?)</loc>',sm); p('SITEMAP',len(locs),locs[:3])
+          def read(f): return open(f,encoding='utf-8',errors='ignore').read()
+          def meta(s,attr,val):
+           m=re.search(r'<meta[^>]+'+attr+r'=["\']'+re.escape(val)+r'["\'][^>]*content=["\']([^"\']*)',s,re.I) or re.search(r'<meta[^>]+content=["\']([^"\']*)["\'][^>]*'+attr+r'=["\']'+re.escape(val),s,re.I)
+           return html.unescape(m.group(1)) if m else None
+          def ld(s):
+           r=[]
+           for b in re.findall(r'<script type="application/ld\+json">(.*?)</script>',s,re.S):
+            try: r.append(json.loads(b))
+            except Exception as e: r.append({'PARSE_ERROR':str(e),'raw':b[:200]})
+           return r
+          def types(o):
+           t=[]
+           if isinstance(o,dict):
+            if '@type' in o: t.append(o['@type'])
+            for v in o.values(): t+=types(v)
+           elif isinstance(o,list):
+            for v in o: t+=types(v)
+           return t
+          for f in ['fr/produits/claude-pro-maroc/index.html','fr/produits/claude-max-5x-maroc/index.html']:
+           s=read(f); p('\nCLAUDE',f)
+           for a,v in [('name','description'),('property','og:description')]:
+            x=meta(s,a,v); p(v,len(x) if x else None,repr(x))
+           for o in ld(s): p('LD',types(o),repr(o.get('description')) if isinstance(o,dict) else '',len(o.get('description','')) if isinstance(o,dict) else '')
+          for f in ['index.html','fr/index.html','en/index.html']:
+           s=read(f); p('\nHOME',f,re.search(r'<html[^>]*lang="([^"]+)',s).group(1) if re.search(r'<html[^>]*lang="([^"]+)',s) else '?','LD', [types(o) for o in ld(s)])
+           p('ogimage',meta(s,'property','og:image'))
+           p('icons/logo',re.findall(r'(?:href|src)="([^"]*(?:logo|icon|favicon)[^"]*)"',s,re.I)[:10])
+           for o in ld(s):
+            if 'Organization' in types(o) or 'WebSite' in types(o): p('ORGWEB',json.dumps(o,ensure_ascii=False)[:800])
+          p('\nROOT_ASSETS',[x for x in os.listdir('.') if re.search(r'logo|icon|favicon',x,re.I)])
+          for d in ['assets','images','img','static']:
+           if os.path.isdir(d): p(d,os.listdir(d)[:50])
+          p('\nUTILITY')
+          for f in files:
+           if re.search(r'(garantie|guarantee|faq|contact|comment-payer|how-to-pay|a-propos|about|paiement|payment|damane|daman)',f,re.I):
+            s=read(f); p(f,[types(o) for o in ld(s)],'noindex' if 'noindex' in s else '')
+          for f in ['en/blog/subscription-prices-developed-countries/index.html','fr/blog/prix-abonnements-pays-developpes/index.html']:
+           s=read(f) if os.path.exists(f) else ''; p('\nFAQPAGE',f,os.path.exists(f),[types(o) for o in ld(s)])
+           p('headings',re.findall(r'<h[23][^>]*>(.*?)</h[23]>',s,re.S))
+           txt=re.sub(r'<script.*?</script>|<style.*?</style>',' ',s,flags=re.S); txt=html.unescape(re.sub(r'<[^>]+>',' ',txt)); txt=re.sub(r'\s+',' ',txt)
+           p('tail',txt[-2500:])
+          def words(s):
+           s=re.sub(r'<!--.*?-->|<script.*?</script>|<style.*?</style>',' ',s,flags=re.S)
+           s=html.unescape(re.sub(r'<[^>]+>',' ',s)); return len(s.split()),re.sub(r'\s+',' ',s)
+          ar=[]
+          for f in files:
+           s=read(f); m=re.search(r'<html[^>]*lang="([^"]+)',s)
+           if m and m.group(1).startswith('ar') and 'noindex' not in s and not re.search(r'apple-tv|peacock',f,re.I):
+            w,t=words(s); title=re.search(r'<title>(.*?)</title>',s,re.S)
+            ar.append((w,f,html.unescape(title.group(1)) if title else '', 'dateModified' in s, re.findall(r'href="(https://wa\.me[^"]*)"',s)[:2]))
+          ar.sort(); p('\nARABIC_UNDER300',sum(1 for x in ar if x[0]<300),'total_ar',len(ar))
+          for x in ar[:60]: p(x)
+          p('\nPRODUCT_INDEX')
+          for idx in ['produits/index.html','fr/produits/index.html','en/products/index.html','en/produits/index.html','products/index.html']:
+           p(idx,os.path.exists(idx))
+           if os.path.exists(idx):
+            s=read(idx); hrefs=re.findall(r'href="([^"]+)"',s); p('links',len(hrefs),hrefs[:20])
+          for pref in ['produits/','fr/produits/','en/products/','en/produits/']:
+           prods=[f for f in files if f.startswith(pref) and f.count('/')==pref.count('/')+1]
+           idx=pref+'index.html'; s=read(idx) if os.path.exists(idx) else ''
+           missing=[f for f in prods if f.split('/')[-2] not in s]
+           p('PRODS',pref,len(prods),'not_in_index',len(missing),missing)
+          titles=collections.Counter()
+          for f in files:
+           m=re.search(r'<title>(.*?)</title>',read(f),re.S)
+           if m: titles[html.unescape(m.group(1).strip())]+=1
+          p('\nDUP_TITLES',sum(1 for v in titles.values() if v>1),[t for t,v in titles.items() if v>1][:10])
+          wa=collections.Counter()
+          for f in files:
+           for h in re.findall(r'href="(https://wa\.me[^"]*)"',read(f)): wa[re.sub(r'text=[^&]*','text=...',h)[:120]]+=1
+          p('WA_PATTERNS',wa.most_common(10))
+          open('seo-batch33-audit.txt','w').write('\n'.join(out))
+          PY
+          git config user.name saiddigital; git config user.email actions@github.com
+          git add seo-batch33-audit.txt; git commit -m 'seo batch33 audit' || true; git push
