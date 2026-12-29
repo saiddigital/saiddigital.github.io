@@ -1,0 +1,38 @@
+CROSSLINK produits/microsoft-365-maroc/index.html words 586->595
+CROSSLINK produits/duolingo-super-maroc/index.html words 522->531
+CROSSLINK produits/capcut-pro-maroc/index.html words 706->715
+CROSSLINK produits/crunchyroll-premium-maroc/index.html words 567->577
+CROSSLINK fr/produits/microsoft-365-maroc/index.html words 560->571
+CROSSLINK fr/produits/duolingo-super-maroc/index.html words 509->520
+CROSSLINK fr/produits/capcut-pro-maroc/index.html words 888->899
+CROSSLINK fr/produits/crunchyroll-premium-maroc/index.html words 619->631
+CROSSLINK en/products/microsoft-365/index.html words 573->584
+CROSSLINK en/products/duolingo-super/index.html words 466->615
+CROSSLINK en/products/capcut-pro/index.html words 621->632
+CROSSLINK en/products/crunchyroll-premium/index.html words 597->609
+PRICE blog/prix-chatgpt-plus-maroc/index.html hreflang ['ar-MA', 'fr']->[ar-MA,fr,x-default] schemaAdded=yes price=120 MAD
+PRICE fr/blog/prix-chatgpt-plus-maroc/index.html hreflang ['ar-MA']->[ar-MA,fr,x-default] schemaAdded=yes price=120 MAD
+PRICE blog/prix-canva-pro-maroc/index.html hreflang ['ar-MA', 'fr']->[ar-MA,fr,x-default] schemaAdded=yes price=30 MAD
+PRICE fr/blog/prix-canva-pro-maroc/index.html hreflang ['ar-MA']->[ar-MA,fr,x-default] schemaAdded=yes price=30 MAD
+HUB /fr/produits/chatgpt-plus-maroc/->/produits/chatgpt-plus-maroc/ count=1 anchors=['ChatGPT Plus au Maroc en français']
+HUB /fr/produits/canva-pro-maroc/->/produits/canva-pro-maroc/ count=1 anchors=['Canva Pro au Maroc en français']
+HUB /fr/comment-payer/->/comment-payer/ count=1 anchors=['comment payer sans carte bancaire']
+SITEMAP lastmod https://saiddigital.dpdns.org/produits/microsoft-365-maroc/ updated=1
+SITEMAP lastmod https://saiddigital.dpdns.org/produits/duolingo-super-maroc/ updated=1
+SITEMAP lastmod https://saiddigital.dpdns.org/produits/capcut-pro-maroc/ updated=1
+SITEMAP lastmod https://saiddigital.dpdns.org/produits/crunchyroll-premium-maroc/ updated=1
+SITEMAP lastmod https://saiddigital.dpdns.org/fr/produits/microsoft-365-maroc/ updated=1
+SITEMAP lastmod https://saiddigital.dpdns.org/fr/produits/duolingo-super-maroc/ updated=1
+SITEMAP lastmod https://saiddigital.dpdns.org/fr/produits/capcut-pro-maroc/ updated=1
+SITEMAP lastmod https://saiddigital.dpdns.org/fr/produits/crunchyroll-premium-maroc/ updated=1
+SITEMAP lastmod https://saiddigital.dpdns.org/en/products/microsoft-365/ updated=1
+SITEMAP lastmod https://saiddigital.dpdns.org/en/products/duolingo-super/ updated=1
+SITEMAP lastmod https://saiddigital.dpdns.org/en/products/capcut-pro/ updated=1
+SITEMAP lastmod https://saiddigital.dpdns.org/en/products/crunchyroll-premium/ updated=1
+SITEMAP lastmod https://saiddigital.dpdns.org/blog/prix-chatgpt-plus-maroc/ updated=1
+SITEMAP lastmod https://saiddigital.dpdns.org/fr/blog/prix-chatgpt-plus-maroc/ updated=0
+SITEMAP lastmod https://saiddigital.dpdns.org/blog/prix-canva-pro-maroc/ updated=1
+SITEMAP lastmod https://saiddigital.dpdns.org/fr/blog/prix-canva-pro-maroc/ updated=0
+SITEMAP lastmod https://saiddigital.dpdns.org/prix-abonnements-maroc/ updated=1
+SITEMAP urls=700 setIdentical=True
+CHANGED 18 ['produits/microsoft-365-maroc/index.html', 'produits/duolingo-super-maroc/index.html', 'produits/capcut-pro-maroc/index.html', 'produits/crunchyroll-premium-maroc/index.html', 'fr/produits/microsoft-365-maroc/index.html', 'fr/produits/duolingo-super-maroc/index.html', 'fr/produits/capcut-pro-maroc/index.html', 'fr/produits/crunchyroll-premium-maroc/index.html', 'en/products/microsoft-365/index.html', 'en/products/duolingo-super/index.html', 'en/products/capcut-pro/index.html', 'en/products/crunchyroll-premium/index.html', 'blog/prix-chatgpt-plus-maroc/index.html', 'fr/blog/prix-chatgpt-plus-maroc/index.html', 'blog/prix-canva-pro-maroc/index.html', 'fr/blog/prix-canva-pro-maroc/index.html', 'prix-abonnements-maroc/index.html', 'sitemap.xml']
