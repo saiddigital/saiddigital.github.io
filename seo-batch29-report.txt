@@ -1,0 +1,130 @@
+INDEX AR name=جميع الاشتراكات الرقمية في المغرب بالدرهم — Said Digital url=https://saiddigital.dpdns.org/produits/
+INDEX FR name=Tous les abonnements digitaux au Maroc en dirhams — Said Digital url=https://saiddigital.dpdns.org/fr/produits/
+INDEX EN name=Products: cheap subscriptions, account type stated before you pay url=https://saiddigital.dpdns.org/en/products/
+EDITED total=117 by_fam={'AR': 39, 'FR': 39, 'EN': 39}
+PRODUCT_ADDED total=109 by_fam={'AR': 36, 'FR': 36, 'EN': 37}
+BREADCRUMB_ADDED total=114 by_fam={'AR': 38, 'FR': 38, 'EN': 38}
+OFFERS_KEPT 6 ["produits/canva-pro-maroc/index.html [('30', 'MAD')]", "produits/chatgpt-plus-maroc/index.html [('120', 'MAD')]", "fr/produits/canva-pro-maroc/index.html [('30', 'MAD')]", "fr/produits/chatgpt-plus-maroc/index.html [('120', 'MAD')]", "en/products/canva-pro/index.html [('9', 'USD')]", "en/products/chatgpt-plus/index.html [('15', 'USD')]"]
+OFFERS_REMOVED 0 []
+WA before bare=172 tagged=183 after bare=0 tagged=355 changed=172
+VALIDATION badjson=[] duplicates=[] breadcrumb_targets_missing=[]
+SITEMAP count=700 matched_edited=117 edited_canonicals=117 unmatched_edited=[]
+SKIPPED ['produits/apple-tv-plus-maroc/index.html frozen', 'produits/peacock-maroc/index.html frozen', 'fr/produits/apple-tv-plus-maroc/index.html frozen', 'fr/produits/peacock-maroc/index.html frozen', 'en/products/apple-tv-plus/index.html frozen', 'en/products/peacock/index.html frozen']
+EDITED_FILES:
+produits/adobe-creative-cloud-maroc/index.html
+produits/apple-music-maroc/index.html
+produits/bitdefender-maroc/index.html
+produits/canva-pro-maroc/index.html
+produits/capcut-pro-maroc/index.html
+produits/chatgpt-plus-maroc/index.html
+produits/chatgpt-pro-maroc/index.html
+produits/claude-max-5x-maroc/index.html
+produits/claude-pro-maroc/index.html
+produits/coursera-maroc/index.html
+produits/crunchyroll-premium-maroc/index.html
+produits/cursor-pro-maroc/index.html
+produits/disney-plus-maroc/index.html
+produits/duolingo-super-maroc/index.html
+produits/edx-maroc/index.html
+produits/figma-maroc/index.html
+produits/gemini-maroc/index.html
+produits/google-ai-plus-maroc/index.html
+produits/google-ai-pro-maroc/index.html
+produits/grammarly-maroc/index.html
+produits/grok-maroc/index.html
+produits/leonardo-ai-maroc/index.html
+produits/lovable-pro-maroc/index.html
+produits/malwarebytes-maroc/index.html
+produits/microsoft-365-maroc/index.html
+produits/midjourney-maroc/index.html
+produits/netflix-maroc/index.html
+produits/nordvpn-maroc/index.html
+produits/notion-plus-maroc/index.html
+produits/openart-ai-maroc/index.html
+produits/osn-plus-maroc/index.html
+produits/packs-abonnements-maroc/index.html
+produits/perplexity-pro-maroc/index.html
+produits/prime-video-maroc/index.html
+produits/shahid-vip-maroc/index.html
+produits/spotify-premium-maroc/index.html
+produits/surfshark-vpn-maroc/index.html
+produits/tod-maroc/index.html
+produits/youtube-premium-maroc/index.html
+fr/produits/adobe-creative-cloud-maroc/index.html
+fr/produits/apple-music-maroc/index.html
+fr/produits/bitdefender-maroc/index.html
+fr/produits/canva-pro-maroc/index.html
+fr/produits/capcut-pro-maroc/index.html
+fr/produits/chatgpt-plus-maroc/index.html
+fr/produits/chatgpt-pro-maroc/index.html
+fr/produits/claude-max-5x-maroc/index.html
+fr/produits/claude-pro-maroc/index.html
+fr/produits/coursera-maroc/index.html
+fr/produits/crunchyroll-premium-maroc/index.html
+fr/produits/cursor-pro-maroc/index.html
+fr/produits/disney-plus-maroc/index.html
+fr/produits/duolingo-super-maroc/index.html
+fr/produits/edx-maroc/index.html
+fr/produits/figma-maroc/index.html
+fr/produits/gemini-maroc/index.html
+fr/produits/google-ai-plus-maroc/index.html
+fr/produits/google-ai-pro-maroc/index.html
+fr/produits/grammarly-maroc/index.html
+fr/produits/grok-maroc/index.html
+fr/produits/leonardo-ai-maroc/index.html
+fr/produits/lovable-pro-maroc/index.html
+fr/produits/malwarebytes-maroc/index.html
+fr/produits/microsoft-365-maroc/index.html
+fr/produits/midjourney-maroc/index.html
+fr/produits/netflix-maroc/index.html
+fr/produits/nordvpn-maroc/index.html
+fr/produits/notion-plus-maroc/index.html
+fr/produits/openart-ai-maroc/index.html
+fr/produits/osn-plus-maroc/index.html
+fr/produits/packs-abonnements-maroc/index.html
+fr/produits/perplexity-pro-maroc/index.html
+fr/produits/prime-video-maroc/index.html
+fr/produits/shahid-vip-maroc/index.html
+fr/produits/spotify-premium-maroc/index.html
+fr/produits/surfshark-vpn-maroc/index.html
+fr/produits/tod-maroc/index.html
+fr/produits/youtube-premium-maroc/index.html
+en/products/adobe-creative-cloud/index.html
+en/products/apple-music/index.html
+en/products/bitdefender/index.html
+en/products/canva-pro/index.html
+en/products/capcut-pro/index.html
+en/products/chatgpt-plus/index.html
+en/products/chatgpt-pro/index.html
+en/products/claude-max-5x/index.html
+en/products/claude-pro/index.html
+en/products/coursera/index.html
+en/products/crunchyroll-premium/index.html
+en/products/cursor-pro/index.html
+en/products/disney-plus/index.html
+en/products/duolingo-super/index.html
+en/products/edx/index.html
+en/products/figma/index.html
+en/products/gemini/index.html
+en/products/google-ai-plus/index.html
+en/products/google-ai-pro/index.html
+en/products/grammarly/index.html
+en/products/grok/index.html
+en/products/leonardo-ai/index.html
+en/products/lovable-pro/index.html
+en/products/malwarebytes/index.html
+en/products/microsoft-365/index.html
+en/products/midjourney/index.html
+en/products/netflix/index.html
+en/products/nordvpn/index.html
+en/products/notion-plus/index.html
+en/products/openart-ai/index.html
+en/products/osn-plus/index.html
+en/products/perplexity-pro/index.html
+en/products/prime-video/index.html
+en/products/shahid-vip/index.html
+en/products/spotify-premium/index.html
+en/products/subscription-bundles/index.html
+en/products/surfshark-vpn/index.html
+en/products/tod/index.html
+en/products/youtube-premium/index.html
