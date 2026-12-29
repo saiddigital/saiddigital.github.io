@@ -1,0 +1,45 @@
+name: SEO Batch21 Trim
+on:
+  push:
+    paths: ['.github/workflows/seo-batch21-trim.yml']
+permissions:
+  contents: write
+jobs:
+  trim:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Trim batch21 expansions to target length
+        run: |
+          python3 - <<'PY'
+          import re, html
+          NEW={
+           'produits/google-ai-plus-maroc/index.html':'<h2>قبل أن تطلب: ما الذي يجب تأكيده؟</h2><p>حدّد استعمالك الحقيقي أولا: الكتابة والتلخيص، البحث وتنظيم الأفكار، أم مهام الدراسة والعمل اليومية. اسأل قبل الدفع عن نوع الحساب، وهل سيكون على بريدك الخاص أم على حساب جاهز، وكيف يتم التفعيل، وما المدة المتفق عليها، وهل التجديد يدوي أم تلقائي. تأكد مما يحدث إذا توقف الوصول أثناء المدة وكيف تتواصل مع الدعم، ولا تشارك كلمة مرور بريدك الشخصي، واحتفظ برسائل التأكيد بعد التفعيل.</p>',
+           'produits/notion-plus-maroc/index.html':'<h2>قبل أن تطلب: ما الذي يجب تأكيده؟</h2><p>فكّر في طريقة عملك: ملاحظات شخصية للدراسة أو العمل الحر، أم مشاريع مشتركة مع فريق صغير؟ اسأل قبل الدفع هل ستكون مساحة العمل على بريدك الخاص أم على مساحة جاهزة، ومن يملك الصلاحيات، وكيف تتم دعوة الأعضاء، وما الذي يحدث لصفحاتك إذا انتهت المدة. تأكد من التفعيل والتجديد وخطوات الدعم، واحتفظ بنسخ احتياطية من الصفحات المهمة، فملكية مساحة العمل على حسابك أهم من أي ميزة إضافية.</p>',
+           'fr/produits/osn-plus-maroc/index.html':'<h2>Avant de commander : quoi confirmer ?</h2><p>Précisez votre usage : films et séries à la maison, sur télévision, téléphone ou ordinateur, et combien de personnes regarderont en même temps. Demandez s\'il s\'agit d\'un compte complet ou d\'un profil, la durée convenue, le renouvellement et la marche à suivre si l\'accès s\'interrompt. Le catalogue peut varier selon le pays, donc confirmez les contenus qui vous intéressent avant de payer.</p>',
+           'fr/produits/leonardo-ai-maroc/index.html':''}
+          def text(s):
+              s=re.sub(r'<script.*?</script>',' ',s,flags=re.S|re.I); s=re.sub(r'<style.*?</style>',' ',s,flags=re.S|re.I); s=re.sub(r'<!--.*?-->',' ',s,flags=re.S)
+              return re.sub(r'\s+',' ',html.unescape(re.sub(r'<[^>]+>',' ',s))).strip()
+          out=[]
+          for path,new in NEW.items():
+              s=open(path,encoding='utf-8').read(); before=len(text(s).split())
+              pat=re.compile(r'<h2>(?:قبل أن تطلب[^<]*|Avant de commander[^<]*)</h2><p>.*?</p>',re.S)
+              s2,n=pat.subn(new,s,count=1)
+              assert n==1,(path,n)
+              assert not re.search(r'[0-9]',text(new))
+              open(path,'w',encoding='utf-8').write(s2)
+              out.append(f"{path} words {before}->{len(text(s2).split())}")
+          sm=open('sitemap.xml',encoding='utf-8').read()
+          locs=re.findall(r'<loc>(.*?)</loc>',sm)
+          out.append(f"sitemap={len(locs)} unique={len(set(locs))}")
+          open('seo-batch21-trim.txt','w',encoding='utf-8').write('\n'.join(out)+'\n')
+          print('\n'.join(out))
+          PY
+      - name: Commit trim
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git add -A
+          git commit -m "SEO batch21 trim expansions to target" || echo "no changes"
+          git push
