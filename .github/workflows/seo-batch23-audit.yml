@@ -1,0 +1,101 @@
+name: seo-batch23-audit
+on:
+  push:
+    paths: ['.github/workflows/seo-batch23-audit.yml']
+permissions:
+  contents: read
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Audit batch23 read only
+        run: |
+          python3 - <<'PY'
+          import os,re,html,collections,glob
+          FAMS=['microsoft','duolingo','capcut','crunchyroll']
+          sm=open('sitemap.xml',encoding='utf-8').read()
+          locs=re.findall(r'<loc>(.*?)</loc>',sm)
+          paths=['/'+re.sub(r'^https?://[^/]+','',x).strip('/')+'/' if re.sub(r'^https?://[^/]+','',x).strip('/') else '/' for x in locs]
+          def lang(p):
+              return 'fr' if p.startswith('/fr/') else 'en' if p.startswith('/en/') else 'ar'
+          def filepath(p):
+              q=p.strip('/')
+              return (q+'/index.html') if q else 'index.html'
+          def read(p):
+              f=filepath(p)
+              return open(f,encoding='utf-8',errors='ignore').read() if os.path.exists(f) else ''
+          def text(s):
+              s=re.sub(r'<script.*?</script>|<style.*?</style>',' ',s,flags=re.S|re.I)
+              return html.unescape(re.sub(r'<[^>]+>',' ',s))
+          def words(s): return len(re.findall(r'[^\W\d_]+',text(s),flags=re.UNICODE))
+          def hrefs(s): return re.findall(r'href=["\']([^"\']+)["\']',s)
+          def norm(h):
+              h=html.unescape(h).split('#')[0].split('?')[0]
+              h=re.sub(r'^https?://[^/]+','',h)
+              if h and not h.endswith('/') and '.' not in h.rsplit('/',1)[-1]: h+='/'
+              return h
+          editorial=[p for p in paths if any(k in p for k in ['/blog/','/articles/','/article/','/guides/','/guide/','/how-to']) and not p.rstrip('/').endswith(('blog','articles','guides'))]
+          print('sitemap_urls',len(locs),'editorial_paths',len(editorial),collections.Counter(lang(p) for p in editorial))
+          print('segments',collections.Counter(tuple(p.strip('/').split('/')[:2]) for p in paths).most_common(25))
+          for p in ['/fr/produits/figma-maroc/','/fr/produits/grammarly-maroc/']:
+              s=read(p)
+              m=re.search(r'<meta[^>]*name="description"[^>]*content="([^"]*)"',s,re.I) or re.search(r'<meta[^>]*content="([^"]*)"[^>]*name="description"',s,re.I)
+              print('META_CHECK',p,'len',len(m.group(1)) if m else None,'desc',m.group(1) if m else None)
+          inbound=collections.defaultdict(list)
+          ed_text={}
+          for p in editorial:
+              s=read(p); ed_text[p]=s
+              for h in set(norm(x) for x in hrefs(s)):
+                  if h.startswith('/'): inbound[h].append(p)
+          KW={
+          'microsoft':['microsoft','office','word','excel','powerpoint','productivity','productivite','bureautique','windows','outlook','onedrive'],
+          'duolingo':['duolingo','language','langue','learn','apprendre','english','anglais','spanish','espagnol','apprentissage'],
+          'capcut':['capcut','video','editing','montage','creator','createur','tiktok','reels','shorts'],
+          'crunchyroll':['crunchyroll','anime','manga','streaming','series','film','episode']}
+          targets={}
+          for fam in FAMS:
+              hits=[p for p in paths if fam in p.lower()]
+              print('\n==',fam,'sitemap hits',hits)
+              for lg in ['ar','fr','en']:
+                  cand=[p for p in hits if lang(p)==lg and ('/produits/' in p or '/products/' in p)]
+                  print(fam,lg,'product_candidates',cand)
+                  if cand: targets[(fam,lg)]=cand[0]
+          for (fam,lg),p in sorted(targets.items()):
+              s=read(p); t=text(s); low=s.lower()
+              title=re.search(r'<title[^>]*>(.*?)</title>',s,re.S|re.I)
+              desc=re.search(r'<meta[^>]*name="description"[^>]*content="([^"]*)"',s,re.I) or re.search(r'<meta[^>]*content="([^"]*)"[^>]*name="description"',s,re.I)
+              hs=[re.sub(r'\s+',' ',text(x)).strip() for x in re.findall(r'<h1[^>]*>(.*?)</h1>',s,re.S|re.I)]
+              hs2=[re.sub(r'\s+',' ',text(x)).strip() for x in re.findall(r'<h2[^>]*>(.*?)</h2>',s,re.S|re.I)]
+              links=[norm(h) for h in hrefs(s)]
+              broken=sorted(set(h for h in links if h.startswith('/') and not h.startswith(('/cdn-cgi/','/assets/')) and '.' not in h.rsplit('/',1)[-1] and not os.path.exists(filepath(h))))
+              prices=sorted(set(re.findall(r'\d+[\d.,]*\s*(?:MAD|DH|USD|EUR|GBP|\$|€|£)|(?:MAD|USD|EUR|GBP|\$|€|£)\s*\d+[\d.,]*',t)))
+              cross={f:targets.get((f,lg)) in links for f in FAMS if f!=fam}
+              print('\nTARGET',fam,lg,p,'file',filepath(p),'exists',bool(s))
+              print(' words',words(s),'h1_count',len(hs),'h1',hs)
+              print(' title_len',len(title.group(1).strip()) if title else 0,title.group(1).strip() if title else None)
+              print(' desc_len',len(desc.group(1)) if desc else 0,desc.group(1) if desc else None)
+              print(' contact_links',[h for h in links if 'contact' in h],'guarantee_links',[h for h in links if 'garantie' in h or 'guarantee' in h or 'daman' in h],'payment_links',[h for h in links if 'paiement' in h or 'payment' in h or 'khalas' in h or 'payer' in h],'whatsapp','wa.me' in low)
+              print(' prices_in_text',prices,'broken_internal',broken)
+              print(' editorial_inbound',len(inbound.get(p,[])),inbound.get(p,[]))
+              print(' cross_links',cross,'h2',hs2[:14])
+              print(' markers',sorted(set(re.findall(r'seo-batch\d+[^"\'<> ]*',s)))[:10],'main_close',s.count('</main>'),'footer',s.count('<footer'))
+              scored=[]
+              for ep in editorial:
+                  if lang(ep)!=lg or ep==p: continue
+                  es=ed_text[ep]; et=text(es).lower(); score=sum((5 if k in ep.lower() else 0)+(2 if k in et else 0) for k in KW[fam])
+                  already=p in [norm(h) for h in hrefs(es)]
+                  if score>0: scored.append((-score,ep,already,words(es)))
+              print(' donor_candidates',sorted(scored)[:12])
+          prods=collections.defaultdict(set)
+          for p in paths:
+              m=re.search(r'/(?:produits|products)/([^/]+)/',p)
+              if m: prods[m.group(1)].add(lang(p))
+          print('\nALL_PRODUCT_SLUGS',len(prods))
+          for slug in sorted(prods): print(' slug',slug,sorted(prods[slug]))
+          print('\nREPORT_MENTIONS')
+          for f in sorted(glob.glob('seo-batch*-report.txt')):
+              c=open(f,encoding='utf-8',errors='ignore').read().lower()
+              print(f,{fam:(fam in c) for fam in FAMS+['apple','peacock','bundle','pack']})
+          print('\nBUNDLE_PACK_PATHS',[p for p in paths if 'bundle' in p or 'pack' in p][:60])
+          PY
