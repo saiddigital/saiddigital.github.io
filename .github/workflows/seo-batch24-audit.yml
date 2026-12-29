@@ -1,0 +1,64 @@
+name: SEO batch 24 audit
+on:
+  push:
+    paths: ['.github/workflows/seo-batch24-audit.yml']
+permissions:
+  contents: write
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Audit
+        run: |
+          python3 - << 'PY'
+          import os,re,html,collections
+          files=[]
+          for r,d,fs in os.walk('.'):
+           if '.git' in r: continue
+           for f in fs:
+            if f.endswith('.html'): files.append(os.path.join(r,f)[2:])
+          def url(p):
+           return '/'+p[:-10] if p.endswith('index.html') else '/'+p
+          def read(p): return open(p,encoding='utf-8',errors='ignore').read()
+          inbound=collections.Counter(); donors=collections.defaultdict(list)
+          for p in files:
+           s=read(p)
+           for h in re.findall(r'href=["\']([^"\'#?]+)',s):
+            h=h.replace('https://saiddigital.dpdns.org','')
+            if h.startswith('/'):
+             inbound[h]+=1
+             if '/blog/' in '/'+p: donors[h].append(p)
+          out=[]
+          sm=read('sitemap.xml') if os.path.exists('sitemap.xml') else ''
+          out.append('SITEMAP urls=%d'%len(re.findall(r'<loc>',sm)))
+          keys=['microsoft-365','duolingo','capcut','crunchyroll','figma-maroc','grammarly-maroc','prix-chatgpt','prix-canva','chatgpt-plus-maroc','canva-pro-maroc','prix-abonnements','comment-payer']
+          for p in sorted(files):
+           if not any(k in p for k in keys): continue
+           if '/blog/' in '/'+p and not any(k in p for k in ['prix-chatgpt','prix-canva','chatgpt','canva']): continue
+           s=read(p); u=url(p)
+           txt=re.sub(r'<script.*?</script>|<style.*?</style>',' ',s,flags=re.S|re.I)
+           txt=html.unescape(re.sub(r'<[^>]+>',' ',txt))
+           m=re.search(r'<meta[^>]+name=["\']description["\'][^>]+content=["\']([^"\']*)',s,re.I) or re.search(r'<meta[^>]+content=["\']([^"\']*)["\'][^>]+name=["\']description',s,re.I)
+           hl=re.findall(r'hreflang=["\']([^"\']+)["\'][^>]*href=["\']([^"\']+)',s)+[(b,a) for a,b in re.findall(r'href=["\']([^"\']+)["\'][^>]*hreflang=["\']([^"\']+)',s)]
+           prod='"@type": "Product"' in s or '"@type":"Product"' in s
+           frlinks=[h for h in re.findall(r'href=["\']([^"\']+)',s) if '/fr/' in h]
+           out.append(f"{p} url={u} words={len(txt.split())} meta={len(m.group(1)) if m else -1} inbound={inbound[u]} blogdonors={len(set(donors[u]))} productSchema={prod} hreflang={hl} frlinks={frlinks[:12]}")
+           if prod:
+            i=s.find('Product'); out.append('  SCHEMA '+re.sub(r'\s+',' ',s[max(0,i-200):i+700]))
+          out.append('XDEFAULT SAMPLES')
+          c=0
+          for p in sorted(files):
+           s=read(p)
+           if 'x-default' in s and c<6:
+            out.append(p+' '+str(re.findall(r'hreflang=["\']([^"\']+)["\'][^>]*href=["\']([^"\']+)',s)));c+=1
+          open('seo-batch24-audit.txt','w').write('\n'.join(out))
+          print('\n'.join(out))
+          PY
+      - name: Commit report
+        run: |
+          git config user.name github-actions
+          git config user.email actions@github.com
+          git add seo-batch24-audit.txt
+          git diff --cached --quiet || git commit -m 'SEO batch 24 audit report'
+          git push
