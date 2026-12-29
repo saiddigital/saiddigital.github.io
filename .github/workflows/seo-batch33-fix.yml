@@ -1,0 +1,142 @@
+name: seo-batch33-fix
+on: {push: {paths: ['.github/workflows/seo-batch33-fix.yml']}}
+permissions: {contents: write}
+jobs:
+  a:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          python3 - <<'PY'
+          import os,re,html,json,collections,traceback
+          LOG=[]; ED={}
+          def log(*a): LOG.append(' '.join(str(x) for x in a))
+          def rd(f): return ED.get(f,open(f,encoding='utf-8').read())
+          def words(s):
+           s=re.sub(r'<!--.*?-->|<script.*?</script>|<style.*?</style>',' ',s,flags=re.S)
+           return len(html.unescape(re.sub(r'<[^>]+>',' ',s)).split())
+          def insert_main(s,block):
+           for tag in ['</main>','<footer','</body>']:
+            i=s.rfind(tag)
+            if i>=0: return s[:i]+block+s[i:]
+           raise Exception('no insertion point')
+          def ldparse(s,f):
+           for b in re.findall(r'<script type="application/ld\+json">(.*?)</script>',s,re.S): json.loads(b)
+          try:
+           # 1 Claude FR meta/og + JSON-LD sync
+           claude={'fr/produits/claude-pro-maroc/index.html':"Claude Pro au Maroc avec Said Digital : l'assistant IA d'Anthropic pour écrire, coder et analyser, avec activation guidée via WhatsApp.",'fr/produits/claude-max-5x-maroc/index.html':"Claude Max 5x au Maroc avec Said Digital : plus de capacité pour vos projets IA exigeants, avec activation guidée via WhatsApp."}
+           for f,new in claude.items():
+            s=rd(f); assert len(new)<=160,new
+            for attr,val in [('name','description'),('property','og:description')]:
+             m=re.search(r'<meta[^>]*'+attr+r'="'+val+r'"[^>]*>',s)
+             assert m,(f,val)
+             old=re.search(r'content="([^"]*)"',m.group(0)).group(1); log('CLAUDE_BEFORE',f,val,len(html.unescape(old)),old)
+             s=s[:m.start()]+'<meta '+attr+'="'+val+'" content="'+new+'">'+s[m.end():]
+            n=0
+            def rep(m):
+             global n
+             v=json.loads('"'+m.group(1)+'"')
+             if 'Claude' in v and len(v)>80:
+              n+=1; return '"description": '+json.dumps(new,ensure_ascii=False)
+             return m.group(0)
+            s=re.sub(r'"description":\s*"((?:[^"\\]|\\.)*)"',rep,s); log('CLAUDE_LD_REPLACED',f,n,'newlen',len(new))
+            ED[f]=s
+           # 2 Organization / WebSite
+           org={"@context":"https://schema.org","@type":"Organization","@id":"https://saiddigital.dpdns.org/#organization","name":"Said Digital","url":"https://saiddigital.dpdns.org/","logo":"https://saiddigital.dpdns.org/og-said-digital.jpg"}
+           orgtag='<script type="application/ld+json">'+json.dumps(org,ensure_ascii=False)+'</script>\n'
+           util=['comment-payer/index.html','faq/index.html','garantie/index.html','fr/comment-payer/index.html','fr/faq/index.html','fr/garantie/index.html','en/contact/index.html','en/faq/index.html','en/guarantee/index.html','en/how-to-pay/index.html']
+           for f in util:
+            s=rd(f); assert '"Organization"' not in s,f
+            ED[f]=s.replace('</head>',orgtag+'</head>',1); log('ORG_ADDED',f)
+           s=rd('index.html'); assert '"WebSite"' not in s and '"Organization"' not in s
+           web={"@context":"https://schema.org","@type":"WebSite","@id":"https://saiddigital.dpdns.org/#website","name":"Said Digital","url":"https://saiddigital.dpdns.org/","inLanguage":"ar-MA","publisher":{"@id":"https://saiddigital.dpdns.org/#organization"}}
+           ED['index.html']=s.replace('</head>',orgtag+'<script type="application/ld+json">'+json.dumps(web,ensure_ascii=False)+'</script>\n</head>',1); log('HOME_AR_ORG_WEBSITE_ADDED; FR/EN already had both, untouched')
+           # 3 FAQ visible + schema
+           faqs={
+           'en/blog/subscription-prices-developed-countries/index.html':('Frequently asked questions',[("How much are ChatGPT Plus and Canva Pro for developed countries?","ChatGPT Plus is listed at 15 and Canva Pro at 9, in USD, EUR or GBP as shown for your country. The exact price is confirmed on WhatsApp before payment."),("Is the price confirmed before I pay?","Yes. Message Said Digital on WhatsApp first and the price and payment method are confirmed with you before any payment."),("How do I order?","Send a WhatsApp message naming the subscription you want. You will be guided through confirmation and activation step by step.")]),
+           'fr/blog/prix-abonnements-pays-developpes/index.html':('Questions fréquentes',[("Quels sont les prix de ChatGPT Plus et Canva Pro pour les pays développés ?","ChatGPT Plus est affiché à 15 et Canva Pro à 9, en USD, EUR ou GBP selon le pays. Le prix exact est confirmé sur WhatsApp avant le paiement."),("Le prix est-il confirmé avant le paiement ?","Oui. Écrivez d'abord à Said Digital sur WhatsApp : le prix et le moyen de paiement sont confirmés avec vous avant tout paiement."),("Comment commander ?","Envoyez un message WhatsApp en indiquant l'abonnement souhaité. Vous serez guidé étape par étape pour la confirmation et l'activation.")])}
+           for f,(h,qs) in faqs.items():
+            s=rd(f); assert 'FAQPage' not in s,f
+            block='<section><h2>'+h+'</h2>'+''.join('<h3>'+q+'</h3><p>'+a+'</p>' for q,a in qs)+'</section>\n'
+            schema={"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":q,"acceptedAnswer":{"@type":"Answer","text":a}} for q,a in qs]}
+            s=insert_main(s,block); s=s.replace('</head>','<script type="application/ld+json">'+json.dumps(schema,ensure_ascii=False)+'</script>\n</head>',1)
+            ED[f]=s; log('FAQ_ADDED',f,len(qs))
+           # 4 Arabic expansion: next 10 shortest under 300 (audit: 38 remain, not 40)
+           core=[('/produits/','تصفح المنتجات'),('/garantie/','صفحة الضمان'),('/faq/','الأسئلة الشائعة'),('/comment-payer/','طريقة الدفع')]
+           def section(f,title,paras,extra):
+            s=rd(f); wa=re.findall(r'href="(https://wa\.me[^"]*)"',s)
+            href=wa[0] if wa else 'https://wa.me/212600000000'
+            if '?' not in href: href+='?text='+f.replace('/','-')
+            links=[]
+            for u in extra:
+             cand=u.strip('/')+'/index.html'
+             if os.path.exists(cand): links.append((u,'رابط ذو صلة'))
+            for u,l in core:
+             if len(links)>=4: break
+             if u not in [x[0] for x in links]: links.append((u,l))
+            links=links[:4]
+            block='<section><h2>'+title+'</h2>'+''.join('<p>'+x+'</p>' for x in paras)+'<p>روابط مفيدة: '+'، '.join('<a href="'+u+'">'+l+'</a>' for u,l in links)+'.</p><p><a href="'+href+'">تواصل عبر واتساب لتأكيد التفاصيل قبل الدفع</a></p><p>آخر تحديث: 2026-12-29</p></section>\n'
+            ED[f]=insert_main(s,block); log('AR_EXPAND',f,'before',words(s),'after',words(ED[f]),'links',[u for u,l in links])
+           cities={'agadir/index.html':('أكادير','سواء كنت في أكادير نفسها أو في المناطق المجاورة لها، فالطلب يتم عن بعد بالكامل دون الحاجة إلى التنقل أو زيارة أي محل.'),'marrakech/index.html':('مراكش','سواء كنت في مراكش أو في ضواحيها، فالطلب يتم عن بعد بالكامل دون الحاجة إلى التنقل أو زيارة أي محل تجاري.'),'rabat/index.html':('الرباط','سواء كنت في الرباط أو في سلا وتمارة المجاورتين، فالطلب يتم عن بعد بالكامل دون الحاجة إلى التنقل أو زيارة أي محل.'),'tanger/index.html':('طنجة','سواء كنت في طنجة أو في المناطق القريبة منها في الشمال، فالطلب يتم عن بعد بالكامل دون الحاجة إلى التنقل أو زيارة أي محل.'),'casablanca/index.html':('الدار البيضاء','سواء كنت في الدار البيضاء أو في المحمدية والمناطق المجاورة، فالطلب يتم عن بعد بالكامل دون الحاجة إلى التنقل أو زيارة أي محل.')}
+           for f,(city,extra) in cities.items():
+            p1=extra+' تبدأ العملية باختيار الاشتراك الرقمي الذي تحتاجه فعلا، ثم ترسل رسالة واتساب توضح فيها اسم الخدمة والمدة التي تريدها، حتى يتم تأكيد التوفر والسعر النهائي وطريقة الدفع قبل أن تدفع أي مبلغ. من الأفضل أن تحدد منذ البداية هل الاشتراك لحسابك الشخصي أم لعملك، لأن طريقة التفعيل والمتابعة قد تختلف بحسب نوع الحساب والخدمة المطلوبة، ولأن التوضيح المبكر يختصر الوقت ويمنع أي التباس لاحق.'
+            p2='بعد تأكيد التفاصيل وإتمام الدفع بالطريقة المتفق عليها، يتم إرشادك خطوة بخطوة حتى يشتغل الاشتراك على حسابك أو جهازك بشكل صحيح. احتفظ دائما بمعلومات حسابك في مكان آمن، ولا تشارك كلمة المرور مع أي شخص لا تعرفه، وتواصل معنا مباشرة إذا واجهت أي مشكل أثناء التفعيل أو خلال مدة الاشتراك. كما يمكنك مراجعة شروط الضمان والأسئلة الشائعة قبل الطلب، حتى تكون الصورة واضحة لديك بخصوص الإصلاح أو الاستبدال وإضافة الأيام الضائعة أو استرجاع الأيام المتبقية عند الاقتضاء.'
+            section(f,'كيف تطلب اشتراكك الرقمي من '+city+'؟',[p1,p2],['/contact/'])
+           countries={'egypte/index.html':('مصر','إذا كنت في مصر وتبحث عن اشتراك رقمي، فأهم خطوة هي التأكد أولا من أن الخدمة متاحة لحسابك ومن أن طريقة الدفع مناسبة لك، لأن وسائل الدفع المتوفرة قد تختلف من بلد إلى آخر.'),'tunisie/index.html':('تونس','إذا كنت في تونس وتبحث عن اشتراك رقمي، فأهم خطوة هي التأكد أولا من أن الخدمة متاحة لحسابك ومن أن طريقة الدفع مناسبة لك، لأن وسائل الدفع المتوفرة قد تختلف من بلد إلى آخر.')}
+           for f,(country,first) in countries.items():
+            p1=first+' لذلك لا تعتمد على أي سعر تراه في صفحة عامة قبل التأكيد، بل أرسل رسالة واتساب تذكر فيها اسم الاشتراك والبلد ونوع الحساب الذي تريده، وسيتم تأكيد السعر النهائي وطريقة الدفع معك قبل أي التزام. هذا التأكيد المسبق يحميك من المفاجآت ويضمن أنك تعرف بالضبط ما ستحصل عليه وكم ستدفع وكيف سيتم التفعيل على حسابك.'
+            p2='بعد الاتفاق وإتمام الدفع بالطريقة المؤكدة، يتم إرشادك خلال خطوات التفعيل حتى تتأكد بنفسك من أن الاشتراك يعمل كما يجب. احرص على استعمال بريد إلكتروني يمكنك الوصول إليه دائما، واحتفظ ببيانات الدخول في مكان آمن، ولا تغير معلومات الحساب الأساسية دون أن تفهم أثر ذلك على الاشتراك. وإذا ظهر أي مشكل خلال المدة المتفق عليها، تواصل عبر واتساب مع شرح المشكل وتوقيت ظهوره، وراجع صفحة الضمان لمعرفة كيفية الإصلاح أو الاستبدال وإضافة الأيام الضائعة أو استرجاع الأيام المتبقية.'
+            section(f,'طلب اشتراك رقمي من '+country+': ما يجب تأكيده أولا',[p1,p2],['/contact/'])
+           section('blog/abonnements-digitaux/index.html','كيف تختار الاشتراك الرقمي المناسب لك؟',['قبل شراء أي اشتراك رقمي، اسأل نفسك عن الاستعمال الحقيقي الذي تحتاجه: هل ستستعمل الخدمة كل يوم في العمل أو الدراسة، أم تحتاجها مرة واحدة لمشروع محدد؟ هذا الفرق يغير اختيارك للمدة ونوع الحساب، ويمنعك من دفع ثمن مزايا لن تستعملها. قارن أيضا بين الحساب الخاص والحلول المشتركة من حيث الخصوصية والاستقرار، وانتبه إلى أن السعر الأرخص ظاهريا قد يصبح أغلى إذا توقف الاشتراك قبل نهاية المدة أو إذا اضطررت إلى إعادة التفعيل مرات متعددة دون دعم واضح.','عند التواصل عبر واتساب، اذكر اسم الخدمة والمدة المطلوبة والبلد الذي ستستعملها فيه، واطلب تأكيد السعر النهائي وطريقة الدفع وشروط الضمان قبل الدفع. اسأل كذلك عن كيفية التفعيل: هل يتم على بريدك الإلكتروني أم على حساب جاهز، وماذا يحدث إذا ظهر مشكل خلال المدة؟ إجابات واضحة عن هذه الأسئلة البسيطة تجعل قرارك أهدأ وتساعدك على اختيار اشتراك يناسب ميزانيتك واستعمالك الفعلي، بدل الاختيار المتسرع بناء على عنوان أو سعر وحده دون فهم التفاصيل.'],['/blog/','/contact/'])
+           section('blog/compte-chatgpt-plus-prive-maroc/index.html','ماذا يعني الحساب الخاص ولماذا يهمك؟',['الحساب الخاص يعني أنك تستعمل حسابا مخصصا لك وحدك، فتحتفظ بمحادثاتك وإعداداتك وملفاتك دون أن يطلع عليها شخص آخر أو يغيرها. هذه الخصوصية مهمة خصوصا إذا كنت تستعمل الخدمة في العمل أو الدراسة أو في مشاريع فيها معلومات حساسة، لأن مشاركة الحساب مع آخرين قد تعرضك لفقدان المحادثات أو تغيير كلمة المرور أو استهلاك حدود الاستعمال في وقت تحتاج فيه الخدمة فعلا. لذلك، قبل الطلب، تأكد من طبيعة الحساب الذي ستحصل عليه ومن طريقة تسليمه وتفعيله.','للحفاظ على حسابك، استعمل كلمة مرور قوية لا تستعملها في مواقع أخرى، وفعّل وسائل الحماية المتاحة، ولا تشارك بيانات الدخول مع أي شخص. عند التجديد، تواصل قبل انتهاء المدة حتى لا تنقطع خدمتك في وسط مشروع مهم، واطلب دائما تأكيد السعر وطريقة الدفع عبر واتساب قبل أي دفع جديد. وإذا واجهت مشكلا في الدخول أو التفعيل، أرسل وصفا دقيقا للمشكل دون إرسال كلمة المرور، وراجع شروط الضمان المتعلقة بالإصلاح أو الاستبدال وإضافة الأيام الضائعة أو استرجاع الأيام المتبقية.'],['/produits/chatgpt-plus-maroc/','/blog/'])
+           section('blog/claude-travail-maroc/index.html','استعمالات عملية لكلود في العمل اليومي',['يمكن أن يساعدك كلود في العمل على صياغة الرسائل والتقارير، وتلخيص المستندات الطويلة، وتنظيم الأفكار قبل اجتماع، ومراجعة النصوص بحثا عن الأخطاء أو الغموض. كما يستعمله كثيرون في البرمجة لشرح الأخطاء واقتراح حلول ومراجعة أجزاء من الشيفرة، وفي التحليل لمقارنة الخيارات وترتيب الأولويات. القيمة الحقيقية لا تأتي من سؤال واحد عام، بل من إعطاء سياق واضح: ما الهدف، ومن الجمهور، وما القيود، وما الشكل الذي تريد النتيجة عليه، ثم مراجعة الجواب وتعديله قبل الاعتماد عليه في قرار مهم.','اختر خطة الاشتراك بحسب حجم استعمالك الفعلي، فإذا كنت تستعمل الأداة يوميا في مهام طويلة فستحتاج قدرة أكبر مما يحتاجه استعمال خفيف ومتقطع. قبل الطلب، تأكد عبر واتساب من السعر النهائي وطريقة الدفع وطريقة التفعيل وشروط الضمان، ولا تشارك معلومات سرية خاصة بعملائك أو شركتك مع أي أداة دون إذن وسياسة واضحة. بهذه الطريقة تستفيد من سرعة المساعد الذكي في الكتابة والتحليل والبرمجة، مع الحفاظ على مسؤوليتك المهنية عن مراجعة النتائج والتأكد من صحتها قبل إرسالها أو نشرها.'],['/produits/claude-pro-maroc/','/blog/'])
+           # fix bare wa.me + dateModified on edited pages
+           for f in list(ED):
+            s=ED[f]
+            s=re.sub(r'href="(https://wa\.me/[^"]*?)"',lambda m:m.group(0) if '?' in m.group(1) else 'href="'+m.group(1)+'?text=source-'+f.replace('/','-')+'"',s)
+            s=re.sub(r'("dateModified"\s*:\s*")[^"]+',r'\g<1>2026-12-29',s)
+            ED[f]=s; ldparse(s,f)
+           # sitemap: same set/order, lastmod only on edited
+           sm=open('sitemap.xml',encoding='utf-8').read(); before=re.findall(r'<loc>(.*?)</loc>',sm); assert len(before)==700,len(before)
+           urls=set()
+           for f in ED:
+            u='https://saiddigital.dpdns.org/'+(f[:-len('index.html')])
+            urls.add(u)
+           def smrep(m):
+            block=m.group(0); loc=re.search(r'<loc>(.*?)</loc>',block).group(1)
+            if loc in urls:
+             if '<lastmod>' in block: block=re.sub(r'<lastmod>[^<]*</lastmod>','<lastmod>2026-12-29</lastmod>',block)
+             else: block=block.replace('</loc>','</loc><lastmod>2026-12-29</lastmod>')
+            return block
+           sm2=re.sub(r'<url>.*?</url>',smrep,sm,flags=re.S)
+           after=re.findall(r'<loc>(.*?)</loc>',sm2); assert before==after and len(after)==700
+           log('SITEMAP_OK',len(after),'edited_urls_in_sitemap',len(urls & set(after)),'edited_not_in_sitemap',sorted(urls-set(after)))
+           # titles unique overall
+           titles=collections.Counter()
+           for r,d,fs in os.walk('.'):
+            if '.git' in r: continue
+            for fn in fs:
+             if fn=='index.html':
+              path=os.path.join(r,fn)[2:]; s=rd(path); m=re.search(r'<title>(.*?)</title>',s,re.S)
+              if m: titles[html.unescape(m.group(1).strip())]+=1
+           log('DUP_TITLES',sum(1 for v in titles.values() if v>1))
+           assert not any(v>1 for v in titles.values())
+           # internal link targets in edited pages
+           bad=[]
+           for f,s in ED.items():
+            for h in re.findall(r'href="(/[^"]*)"',s):
+             h=h.split('#')[0].split('?')[0]
+             if not h or '.' in h.rstrip('/').split('/')[-1]: continue
+             if not os.path.exists(h.strip('/')+'/index.html') and h!='/': bad.append((f,h))
+           log('BAD_INTERNAL',bad[:20],len(bad))
+           log('EDITED_COUNT',len(ED),sorted(ED))
+           for f,s in ED.items():
+            os.makedirs(os.path.dirname(f) or '.',exist_ok=True); open(f,'w',encoding='utf-8').write(s)
+           open('sitemap.xml','w',encoding='utf-8').write(sm2)
+           log('SUCCESS')
+          except Exception:
+           log('FAILED',traceback.format_exc())
+          open('seo-batch33-result.txt','w',encoding='utf-8').write('\n'.join(LOG))
+          PY
+          git config user.name saiddigital; git config user.email actions@github.com
+          git add -A; git commit -m 'seo batch33' || true; git push
