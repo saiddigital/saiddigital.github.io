@@ -1,0 +1,35 @@
+name: seo-batch33-audit2
+on: {push: {paths: ['.github/workflows/seo-batch33-audit2.yml']}}
+permissions: {contents: write}
+jobs:
+  a:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          python3 - <<'PY'
+          import re,html,json
+          from html.parser import HTMLParser
+          out=[]
+          def p(*a): out.append(' '.join(str(x) for x in a))
+          class M(HTMLParser):
+           def handle_starttag(self,t,attrs):
+            if t=='meta':
+             d=dict(attrs)
+             if d.get('name')=='description' or d.get('property')=='og:description': p('META',d,len(d.get('content','')))
+          for f in ['fr/produits/claude-pro-maroc/index.html','fr/produits/claude-max-5x-maroc/index.html']:
+           p(f); M().feed(open(f).read())
+          pages=['blog/abonnements-digitaux/index.html','blog/compte-chatgpt-plus-prive-maroc/index.html','agadir/index.html','marrakech/index.html','rabat/index.html','tanger/index.html','egypte/index.html','tunisie/index.html','casablanca/index.html','blog/claude-travail-maroc/index.html','en/blog/subscription-prices-developed-countries/index.html','fr/blog/prix-abonnements-pays-developpes/index.html','index.html','comment-payer/index.html']
+          for f in pages:
+           s=open(f,encoding='utf-8').read(); p('\nPAGE',f,len(s))
+           p('wa',re.findall(r'href="(https://wa\.me[^"]*)"',s))
+           p('dates',re.findall(r'dateModified[^,}]*|2026-12-[0-9]{2}|آخر تحديث[^<]*|Dernière mise[^<]*|Last updated[^<]*',s)[:8])
+           p('ldtypes',re.findall(r'"@type":\s*"([^"]+)"',s))
+           p('mainclose',s.rfind('</main>'),'footer',s.rfind('<footer'),'bodyclose',s.rfind('</body>'))
+           i=s.rfind('</main>'); p('around_main',repr(s[max(0,i-600):i+200]))
+           p('h1',re.findall(r'<h1[^>]*>(.*?)</h1>',s,re.S))
+           p('internal_sample',[h for h in re.findall(r'href="(/[^"]*)"',s)][:25])
+          open('seo-batch33-audit2.txt','w').write('\n'.join(out))
+          PY
+          git config user.name saiddigital; git config user.email actions@github.com
+          git add seo-batch33-audit2.txt; git commit -m 'seo batch33 audit2' || true; git push
