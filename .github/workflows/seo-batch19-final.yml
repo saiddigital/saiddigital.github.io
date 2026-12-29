@@ -1,0 +1,193 @@
+name: seo-batch19-final
+on:
+  push:
+    paths: ['.github/workflows/seo-batch19-final.yml']
+permissions:
+  contents: write
+jobs:
+  final:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Apply batch19 edits
+        shell: python
+        run: |
+          import re,html,collections,hashlib
+          from pathlib import Path
+          out=[]
+          def words(s):
+              s=re.sub(r'<script.*?</script>|<style.*?</style>',' ',s,flags=re.S|re.I)
+              s=re.sub(r'<[^>]+>',' ',s); s=html.unescape(s)
+              return len([w for w in s.split() if any(c.isalnum() for c in w)])
+          def read(p): return Path(p).read_text(errors='ignore')
+          def hrefs(s): return re.findall(r'href=["\']([^"\']+)["\']',s)
+          def norm(h):
+              h=html.unescape(h).split('#')[0].split('?')[0]
+              h=re.sub(r'^https?://(saiddigital\.dpdns\.org|saiddigital\.github\.io)','',h)
+              if not h.startswith('/'): return None
+              if not h.endswith('/') and '.' not in h.rsplit('/',1)[-1]: h+='/'
+              return h
+          def inbound_map():
+              m=collections.defaultdict(list)
+              for p in sorted(str(x) for x in Path('.').rglob('*.html') if '.git' not in str(x)):
+                  seen=set()
+                  for h in hrefs(read(p)):
+                      n=norm(h)
+                      if n and n not in seen: seen.add(n); m[n].append(p)
+              return m
+          def classify(p):
+              if re.match(r'(fr/|en/)?blog/',p): return 'editorial'
+              if re.match(r'(fr/)?produits/|en/products/',p): return 'product'
+              return 'other'
+          FAMS=['claude-max-5x','midjourney','google-ai-pro']
+          NAMES={'claude-max-5x':'Claude Max','midjourney':'Midjourney','google-ai-pro':'Google AI Pro'}
+          def path(f,lang):
+              return {'ar':f'produits/{f}-maroc/index.html','fr':f'fr/produits/{f}-maroc/index.html','en':f'en/products/{f}/index.html'}[lang]
+          def url(f,lang): return '/'+path(f,lang)[:-10]
+          home_hash={p:hashlib.sha256(Path(p).read_bytes()).hexdigest() for p in ['index.html','fr/index.html','en/index.html'] if Path(p).exists()}
+          sm_before=read('sitemap.xml')
+          locs_before=re.findall(r'<loc>([^<]+)</loc>',sm_before)
+          assert len(locs_before)==700, len(locs_before)
+          assert not any('/fr/blog/compte-prive-vs-compte-partage-maroc/' in x for x in locs_before)
+          assert not any('/fr/blog/compte-prive-ou-compte-partage-maroc/' in x for x in locs_before)
+          # hreflang evidence, no change
+          for p in ['blog/hisab-khas-ou-moshtarak-maroc/index.html','blog/compte-prive-vs-compte-partage-maroc/index.html','fr/blog/compte-prive-vs-compte-partage-maroc/index.html','fr/blog/compte-prive-ou-compte-partage-maroc/index.html']:
+              s=read(p); out.append(f"HREFLANG_EVIDENCE {p} words={words(s)} links="+' ; '.join(re.findall(r'<link[^>]+rel=["\'](?:alternate|canonical)["\'][^>]*>',s))+' robots='+' ; '.join(re.findall(r'<meta[^>]+name=["\']robots["\'][^>]*>',s)))
+          before_in=inbound_map()
+          edited=[]
+          def insert_before_footer(p,block):
+              s=read(p)
+              if 'seo-batch19' in s: out.append('SKIP already '+p); return s
+              assert not re.search(r'\d',re.sub(r'href="[^"]*"','',block)), ('digit in added text',p,block)
+              assert '<footer' in s, p
+              s=s.replace('<footer',block+'\n<footer',1)
+              Path(p).write_text(s); edited.append(p); return s
+          # cross-links among 3 families, 9 pages
+          COPY={
+           'ar':('كيفاش تختار بين هاد الخدمات؟','قبل ما تقرر، قارن مع {links} باش تختار الخدمة اللي كتناسب طريقة الخدمة ديالك والهدف اللي باغي توصليه، حيث كل خدمة عندها استعمال مختلف وما كايناش خدمة وحدة صالحة لكلشي.'),
+           'fr':('Comment choisir entre ces services ?','Avant de décider, comparez avec {links} pour choisir le service adapté à votre façon de travailler et à votre objectif, car chaque service répond à un usage différent.'),
+           'en':('How to choose between these services','Before you decide, compare with {links} to choose the service that fits how you work and what you want to achieve, because each service suits a different kind of task.')}
+          JOIN={'ar':' و','fr':' et ','en':' and '}
+          for lang in ['ar','fr','en']:
+              for f in FAMS:
+                  others=[x for x in FAMS if x!=f]
+                  links=JOIN[lang].join(f'<a href="{url(x,lang)}">{NAMES[x]}</a>' for x in others)
+                  h,body=COPY[lang]
+                  block=f'<!-- seo-batch19-choose --><div class="card"><h2>{h}</h2><p>{body.format(links=links)}</p></div>'
+                  insert_before_footer(path(f,lang),block)
+          # AR expansion sentence pools, no digits/prices
+          SPECIFIC={
+           'claude-max-5x':['إلا كنتي كتخدم بزاف على الكتابة الطويلة ولا تحليل الوثائق ولا البرمجة، ركز على واش الأسلوب ديال الجواب كيناسب الخدمة ديالك اليومية.','هاد النوع ديال الخدمات كيعاون بزاف في تلخيص النصوص الطويلة وتنظيم الأفكار قبل ما تبدا أي مشروع ولا تقرير مهم.','جرب تسول راسك شنو هي المهمة اللي كتعاود عندك كل نهار، حيث الاختيار الصحيح كيتبنى على الاستعمال الحقيقي ماشي على الحماس.','إلا كنتي طالب ولا كاتب ولا مطور، قارن بين سهولة الاستعمال وجودة الجواب والطريقة اللي كتفضل تخدم بها.'],
+           'midjourney':['إلا كان الهدف ديالك هو الصور والهوية البصرية والمحتوى التسويقي، ركز على الأسلوب الفني اللي باغي توصليه قبل ما تطلب.','هاد النوع ديال الخدمات كينفع المصممين وصناع المحتوى وأصحاب المشاريع اللي كيحتاجو صور مختلفة لأفكار متعددة.','فكر في نوع الصور اللي غادي تنتج بزاف، واش هي بورتريهات ولا منتجات ولا خلفيات ولا رسومات توضيحية.','التجربة والصبر في كتابة الوصف كيفرقو بزاف في النتيجة، داكشي علاش خاصك تكون مستعد تجرب وتعدل.'],
+           'google-ai-pro':['إلا كنتي كتستعمل خدمات غوغل في الخدمة اليومية، ركز على واش هاد الاختيار غادي يسهل عليك البحث والكتابة والتنظيم.','هاد النوع ديال الخدمات كينفع اللي كيبغي يجمع بين المساعدة الذكية والأدوات اللي مولف يخدم بها كل نهار.','سول راسك واش الحاجة ديالك هي البحث السريع ولا الكتابة ولا تلخيص المعلومات ولا تنظيم المهام.','قارن بين الراحة في الاستعمال اليومي وبين الخدمات المتخصصة، حيث كل اختيار عندو نقاط قوة مختلفة.'],
+           'lovable-pro':['إلا كنتي باغي تبني موقع ولا تطبيق من وصف بسيط، ركز على واش الفكرة ديالك واضحة وقابلة للتجربة خطوة بخطوة.','هاد النوع ديال الخدمات كينفع أصحاب المشاريع الصغيرة واللي باغيين يجربو فكرة قبل ما يستثمرو فيها بزاف.','حضر وصف واضح للصفحات والوظائف اللي محتاجها، حيث الوضوح من الأول كيوفر عليك بزاف ديال التعديلات.','فكر في واش غادي تحتاج غير نموذج أولي للتجربة ولا مشروع غادي تطورو مع الوقت.'],
+           'spotify-premium':['إلا كنتي كتسمع الموسيقى ولا البودكاست بزاف، ركز على واش تجربة الاستماع اليومية ديالك غادي تولي أريح.','هاد النوع ديال الخدمات كينفع اللي كيبغي ينظم القوائم ديالو ويلقى المحتوى اللي كيعجبو بلا تعقيد.','فكر في الأجهزة اللي كتستعملها للاستماع، واش هي الهاتف ولا الحاسوب ولا بجوج، قبل ما تقرر.','سول راسك واش كتسمع غير مرة مرة ولا الاستماع جزء من الروتين اليومي ديالك في الخدمة والطريق.']}
+          GENERIC=['قبل ما تطلب، راجع نوع الحساب وطريقة التفعيل ومدة الاشتراك، وسول على أي نقطة ما واضحاش ليك قبل الدفع.','ما تشاركش معلومات الدخول ديالك مع حتى واحد، واحتفظ بها في بلاصة آمنة باش تحمي الحساب ديالك.','قارن بين البدائل على حساب الحاجة الحقيقية ديالك، ماشي غير على حساب الاسم المعروف ولا كلام الناس.','إلا كنتي متردد، بدا بتحديد المشكل اللي باغي تحلو، ومن بعد شوف واش هاد الخدمة هي الجواب المناسب ليه.','راجع واش الخدمة مناسبة للجهاز واللغة وطريقة الخدمة ديالك، حيث هاد التفاصيل كتفرق في التجربة اليومية.','سول قبل الدفع على الضمان وطريقة التجديد وشنو كيوقع إلا وقع مشكل في التفعيل ولا الدخول.','الاختيار المزيان هو اللي كيخدم الهدف ديالك بلا ما يزيد عليك تعقيد ما محتاجوش في الخدمة اليومية.','خد وقتك في القراءة والمقارنة، حيث قرار هادئ من الأول حسن من تغيير الاختيار من بعد.']
+          expand_targets={'claude-max-5x':'produits/claude-max-5x-maroc/index.html','midjourney':'produits/midjourney-maroc/index.html','google-ai-pro':'produits/google-ai-pro-maroc/index.html','lovable-pro':'produits/lovable-pro-maroc/index.html','spotify-premium':'produits/spotify-premium-maroc/index.html'}
+          for f,p in expand_targets.items():
+              s=read(p); before=words(s)
+              assert before<700, (p,before)
+              if 'seo-batch19-expand' in s: continue
+              sentences=list(SPECIFIC[f])
+              gi=abs(hash(f))%len(GENERIC)
+              pool=sentences+[GENERIC[(gi+i)%len(GENERIC)] for i in range(len(GENERIC))]
+              chosen=[]; cur=before+8
+              for sent in pool:
+                  if cur>=592: break
+                  chosen.append(sent); cur+=len([w for w in sent.split() if any(c.isalnum() for c in w)])
+              paras=''.join(f'<p>{sent}</p>' for sent in chosen)
+              block=f'<!-- seo-batch19-expand --><div class="card"><h2>كيفاش تختار وشنو تراجع قبل ما تطلب؟</h2>{paras}</div>'
+              assert not re.search(r'\d',block)
+              assert '<footer' in s
+              s=s.replace('<footer',block+'\n<footer',1)
+              Path(p).write_text(s)
+              if p not in edited: edited.append(p)
+              out.append(f'EXPAND {f} {p} before={before} after={words(s)} added_sentences={len(chosen)}')
+          # meta fix: FR midjourney dangling meta verified in audit
+          p='fr/produits/midjourney-maroc/index.html'; s=read(p)
+          new_meta="Midjourney au Maroc : génération d'images par IA pour créateurs et marques, compte activé avec accompagnement en français et paiement local sécurisé ici."
+          assert 150<=len(new_meta)<=160, len(new_meta)
+          m=re.search(r'(<meta[^>]+name=["\']description["\'][^>]+content=["\'])([^"\']*)(["\'])',s)
+          assert m and m.group(2).strip().endswith("l'"), m.group(2) if m else None
+          s=s[:m.start()]+m.group(1)+new_meta+m.group(3)+s[m.end():]
+          Path(p).write_text(s); out.append(f'META_FIX {p} oldlen={len(m.group(2))} newlen={len(new_meta)}')
+          # donors: 3 per language
+          DONOR_COPY={
+           'ar':('خدمات تقدر تقارن بينها قبل ما تطلب','إلا كنتي كتقارن بين خدمات الذكاء الاصطناعي، شوف {links} واختار على حساب الهدف وطريقة الخدمة ديالك.'),
+           'fr':('Services à comparer avant de commander','Si vous comparez des services d\'intelligence artificielle, regardez {links} et choisissez selon votre objectif et votre façon de travailler.'),
+           'en':('Services to compare before you order','If you are comparing AI services, look at {links} and choose according to your goal and how you work.')}
+          PREF={
+           'ar':['blog/eviter-arnaque-abonnements-maroc/index.html','blog/hisab-khas-ou-moshtarak-maroc/index.html','blog/garantie-abonnements-maroc/index.html'],
+           'fr':['fr/blog/eviter-arnaque-abonnement-maroc/index.html','fr/blog/compte-prive-ou-compte-partage-chatgpt-maroc/index.html','fr/blog/garantie-abonnements-maroc/index.html'],
+           'en':['en/blog/avoid-subscription-scams-morocco/index.html','en/blog/private-vs-shared-account-morocco/index.html','en/blog/subscription-guarantee-morocco/index.html']}
+          KW={'ar':['eviter','garantie','hisab','arnaque'],'fr':['eviter','garantie','compte-prive','renouvellement','acheter'],'en':['avoid','guarantee','private','payment','buy-without','scam']}
+          LANGPREFIX={'ar':'ar','fr':'fr','en':'en'}
+          donors={}
+          for lang in ['ar','fr','en']:
+              cand=[]
+              for p in PREF[lang]:
+                  if Path(p).exists(): cand.append(p)
+              base={'ar':'blog','fr':'fr/blog','en':'en/blog'}[lang]
+              for p in sorted(str(x) for x in Path(base).glob('*/index.html')):
+                  if any(k in p for k in KW[lang]) and p not in cand: cand.append(p)
+              chosen=[]
+              for p in cand:
+                  if len(chosen)>=3: break
+                  s=read(p)
+                  lm=re.search(r'<html[^>]+lang=["\']([^"\']+)',s)
+                  if not lm or not lm.group(1).startswith(LANGPREFIX[lang]): continue
+                  if words(s)<400: continue
+                  ns={norm(h) for h in hrefs(s)}
+                  if any(url(f,lang) in ns for f in FAMS): continue
+                  if 'seo-batch19' in s: continue
+                  chosen.append(p)
+              assert len(chosen)==3,(lang,chosen,cand)
+              donors[lang]=chosen
+              for p in chosen:
+                  links=JOIN[lang].join(f'<a href="{url(f,lang)}">{NAMES[f]}</a>' for f in FAMS)
+                  h,body=DONOR_COPY[lang]
+                  block=f'<!-- seo-batch19-donor --><div class="card"><h2>{h}</h2><p>{body.format(links=links)}</p></div>'
+                  insert_before_footer(p,block)
+                  out.append(f'DONOR {lang} {p}')
+          # sitemap lastmod edited only
+          edited_urls=sorted({'https://saiddigital.dpdns.org/'+p[:-10] for p in edited})
+          sm=sm_before; changed=0
+          def repl(m):
+              global changed
+              block=m.group(0); loc=re.search(r'<loc>([^<]+)</loc>',block).group(1)
+              if loc in edited_urls:
+                  if '<lastmod>' in block:
+                      nb=re.sub(r'<lastmod>[^<]*</lastmod>','<lastmod>2026-12-29</lastmod>',block)
+                  else:
+                      nb=block.replace('</loc>','</loc><lastmod>2026-12-29</lastmod>',1)
+                  if nb!=block: changed+=1
+                  return nb
+              return block
+          sm=re.sub(r'<url>.*?</url>',repl,sm,flags=re.S)
+          locs_after=re.findall(r'<loc>([^<]+)</loc>',sm)
+          assert locs_after==locs_before and len(locs_after)==700
+          Path('sitemap.xml').write_text(sm)
+          out.append(f'SITEMAP urls={len(locs_after)} lastmod_changed={changed} edited_urls={edited_urls}')
+          # validations
+          for p,h in home_hash.items(): assert hashlib.sha256(Path(p).read_bytes()).hexdigest()==h,p
+          assert not any('apple' in p.lower() for p in edited)
+          assert not any('peacock' in p.lower() for p in edited)
+          after_in=inbound_map()
+          for lang in ['ar','fr','en']:
+              for f in FAMS+['peacock']:
+                  u=url(f,lang)
+                  for label,mp in [('before',before_in),('after',after_in)]:
+                      src=[x for x in mp.get(u,[]) if x!=path(f,lang)]
+                      ed=len([x for x in src if classify(x)=='editorial']); pr=len([x for x in src if classify(x)=='product']); ot=len([x for x in src if classify(x)=='other'])
+                      out.append(f'INBOUND {label} {f} {lang} editorial={ed} product={pr} other={ot} words={words(read(path(f,lang)))}')
+          out.append('EDITED_FILES '+str(len(edited))+' '+','.join(sorted(edited)))
+          Path('seo-batch19-report.txt').write_text('\n'.join(out)+'\n')
+          print('\n'.join(out))
+      - name: Commit batch19
+        run: |
+          git config user.name github-actions
+          git config user.email github-actions@github.com
+          git add -A
+          git diff --cached --stat
+          git diff --cached --quiet || git commit -m "SEO batch19 cross-links donors AR expansion"
+          git push
