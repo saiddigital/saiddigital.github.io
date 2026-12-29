@@ -1,0 +1,107 @@
+name: seo-batch40-audit3
+on:
+  push:
+    paths: ['.github/workflows/seo-batch40-audit3.yml']
+permissions:
+  contents: write
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          python3 - <<'PY'
+          import re,html,collections,itertools,hashlib
+          from pathlib import Path
+          from urllib.parse import urlparse,unquote
+          out=[]
+          def p(*a): out.append(' '.join(str(x) for x in a))
+          urls=re.findall(r'<loc>(.*?)</loc>',Path('sitemap.xml').read_text(errors='ignore'))
+          pages=[]
+          for u in urls:
+           path=unquote(urlparse(u).path); rel=path.strip('/')
+           f=Path(rel)/'index.html' if rel else Path('index.html')
+           s=f.read_text(errors='ignore') if f.exists() else ''
+           t=re.search(r'<title[^>]*>(.*?)</title>',s,re.I|re.S); title=html.unescape(re.sub('<[^>]+>','',t.group(1))).strip() if t else ''
+           lang=re.search(r'<html[^>]*lang=[\"\']([^\"\']+)',s,re.I)
+           og=re.search(r'property=[\"\']og:image[\"\'][^>]*content=[\"\']([^\"\']*)',s,re.I)
+           hrefs=re.findall(r'<a[^>]+href=[\"\']([^\"\']+)',s,re.I)
+           ext=[h for h in hrefs if h.startswith('http') and 'saiddigital' not in h and 'wa.me' not in h and 'whatsapp' not in h]
+           body=re.sub(r'<script.*?</script>|<style.*?</style>',' ',s,flags=re.I|re.S)
+           text=html.unescape(re.sub('<[^>]+>',' ',body))
+           words=set(re.findall(r'[^\W_]+',text.lower(),flags=re.UNICODE))
+           pages.append(dict(path=path,f=f,s=s,title=title,lang=lang.group(1) if lang else '',og=og.group(1) if og else '',ext=ext,imgs=re.findall(r'<img[^>]+>',s,re.I),words=words))
+          frozen=[x for x in pages if 'apple-tv' in x['path'] or 'peacock' in x['path']]
+          p('FROZEN',[(x['path'],hashlib.sha256(x['s'].encode()).hexdigest()[:16]) for x in frozen])
+          home=next(x for x in pages if x['path']=='/')
+          p('HOME_HASH',hashlib.sha256(home['s'].encode()).hexdigest(),'HOME_OG',home['og'],'HOME_IMGS',len(home['imgs']))
+          sector=[x for x in pages if re.search(r'/blog/(abonnement|subscription)-',x['path'])]
+          p('SECTOR_ABONNEMENT',len(sector),collections.Counter(x['lang'] for x in sector))
+          pairs=[]; involved=collections.Counter()
+          for a,b in itertools.combinations(sector,2):
+           if a['lang']!=b['lang']: continue
+           j=len(a['words']&b['words'])/max(1,len(a['words']|b['words']))
+           if j>=0.70:
+            pairs.append((round(j,3),a['path'],b['path'])); involved[a['path']]+=1; involved[b['path']]+=1
+          pairs.sort(reverse=True)
+          p('SECTOR_J_PAIRS',len(pairs),'PAGES',len(involved))
+          for pr in pairs[:60]: p('JPAIR',pr)
+          by={x['path']:x for x in pages}
+          for path,c in involved.most_common():
+           x=by[path]; p('JINVOLVED',c,path,'|',x['lang'],'|',x['title'],'|og',x['og'],'|imgs',len(x['imgs']),'|ext',len(x['ext']))
+          # educational-like candidates
+          edu_kw=('comment-','how-','difference','-vs-','gratuit','-free','guide','pourquoi','why-','avis','review','c-est-quoi','what-is','kifach','chnou','fonctionne','utiliser','choisir','meilleur','best-','alternative','partager','sharing','annuler','cancel','activer','activate','installer','install','الفرق','كيف','شنو')
+          edu=[x for x in pages if any(k in x['path'].lower() for k in edu_kw) and x not in frozen]
+          edu_no=[x for x in edu if not x['ext']]
+          p('EDU2',len(edu),'NOEXT',len(edu_no))
+          for x in edu_no: p('EDU_NOEXT',x['path'],'|',x['lang'],'|',x['title'])
+          # product pages
+          prod=[x for x in pages if re.match(r'^/(fr/|en/)?(produits|products)/[^/]+/$',x['path'])]
+          p('PRODUCT_PAGES',len(prod),'NOIMG',sum(1 for x in prod if not x['imgs']),'GENERIC_OG',sum(1 for x in prod if 'og-said-digital' in x['og']),'LOGO_OG',sum(1 for x in prod if '/assets/logos/' in x['og']))
+          for x in prod:
+           if 'og-said-digital' in x['og']: p('PROD_GENERIC',x['path'],'|',x['title'])
+          # structure samples: first sector each lang + first edu_no
+          seen=set()
+          for x in sector+edu_no:
+           key=x['lang'] if x in sector else 'edu'
+           if key in seen: continue
+           seen.add(key); s=x['s']
+           p('STRUCT',x['path'],'len',len(s),'main',s.lower().count('</main>'),'article',s.lower().count('</article>'),'footer',s.lower().count('<footer'),'section',s.lower().count('<section'))
+           p('STRUCT_DM',re.findall(r'dateModified[^,}\]]{0,70}',s)[:3])
+           txt=re.sub(r'\s+',' ',html.unescape(re.sub('<[^>]+>',' ',re.sub(r'<script.*?</script>|<style.*?</style>',' ',s,flags=re.I|re.S))))
+           for kw in ('2026-','29/12','décembre 2026','December','دجنبر','آخر تحديث','Mis à jour','Last updated','Updated'):
+            i=txt.find(kw)
+            if i>=0: p('STRUCT_DATECTX',x['path'],kw,txt[max(0,i-90):i+130])
+           p('STRUCT_H2',[html.unescape(re.sub('<[^>]+>','',h)).strip() for h in re.findall(r'<h2[^>]*>(.*?)</h2>',s,re.I|re.S)][:15])
+           p('STRUCT_INTERNAL',[h for h in re.findall(r'href=[\"\']([^\"\']+)',s) if h.startswith('/')][:25])
+           p('STRUCT_WA',re.findall(r'https://wa\.me/[^\"\' ]+',s)[:3])
+           p('STRUCT_TAIL',s[-600:].replace('\n',' ')[:600])
+          # cannibalisation approx: same lang, slug core after removing intent/geo words
+          stop={'maroc','morocco','prix','price','acheter','buy','abonnement','subscription','pas','cher','cheap','en','ligne','online','au','in','the','de','du','des','pour','for','et','and','avec','with','sans','without','carte','card','bancaire','bank','paiement','payment','pay','comment','how','guide','avis','review','gratuit','free','meilleur','best','officiel','official','2026','2025','fr','en','blog','produits','products'}
+          groups=collections.defaultdict(list)
+          for x in pages:
+           slug=x['path'].strip('/').split('/')[-1] if x['path']!='/' else 'home'
+           core=tuple(sorted(t for t in slug.split('-') if t and t not in stop))
+           if core: groups[(x['lang'],core)].append(x['path'])
+          cann=[(k,v) for k,v in groups.items() if len(v)>1]
+          cann.sort(key=lambda kv:-len(kv[1]))
+          p('CANNIBAL_CORE_GROUPS',len(cann),'PAGES',sum(len(v) for k,v in cann))
+          for k,v in cann[:40]: p('CANNIBAL',k,v)
+          # same slug across intents: slug without lang prefix duplicates in different sections
+          slugmap=collections.defaultdict(list)
+          for x in pages:
+           parts=[q for q in x['path'].split('/') if q]
+           if parts and parts[0] in ('fr','en'): parts=parts[1:]
+           if parts: slugmap[parts[-1]].append(x['path'])
+          same=[(k,v) for k,v in slugmap.items() if len(v)>1]
+          p('SAME_SLUG_GROUPS',len(same))
+          for k,v in same[:40]: p('SAME_SLUG',k,v)
+          Path('seo-batch40-audit3.txt').write_text('\n'.join(out)+'\n',encoding='utf-8')
+          print('done')
+          PY
+      - run: |
+          git config user.name saiddigital
+          git config user.email saiddigital@users.noreply.github.com
+          git add seo-batch40-audit3.txt
+          git commit -m 'seo batch40 audit3' || echo 'no changes'
+          git push
