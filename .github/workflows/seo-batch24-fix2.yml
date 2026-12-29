@@ -1,0 +1,46 @@
+name: SEO batch 24 fix2
+on:
+  push:
+    paths: ['.github/workflows/seo-batch24-fix2.yml']
+permissions:
+  contents: write
+jobs:
+  fix:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Fix
+        run: |
+          python3 - << 'PY'
+          import re
+          log=[]
+          p='prix-abonnements-maroc/index.html'; s=open(p,encoding='utf-8').read()
+          def anch(m):
+           log.append('ANCHOR before='+m.group(2)); return m.group(1)+'كيفية الدفع'+m.group(3)
+          s,n=re.subn(r'(<a[^>]+href=["\']/comment-payer/["\'][^>]*>)([^<]*Comment[^<]*)(</a>)',anch,s)
+          log.append(f'ANCHOR replaced={n}')
+          open(p,'w',encoding='utf-8').write(s)
+          sm=open('sitemap.xml',encoding='utf-8').read(); before=re.findall(r'<loc>([^<]+)</loc>',sm)
+          targets=['fr/blog/prix-chatgpt-plus-maroc','fr/blog/prix-canva-pro-maroc']
+          def fixurl(m):
+           blk=m.group(0)
+           if any(t in blk for t in targets):
+            blk2,n=re.subn(r'<lastmod>[^<]+</lastmod>','<lastmod>2026-12-29</lastmod>',blk)
+            log.append(f'URLBLOCK {blk[:160]} lastmodReplaced={n}')
+            return blk2
+           return blk
+          sm=re.sub(r'<url>.*?</url>',fixurl,sm,flags=re.S)
+          after=re.findall(r'<loc>([^<]+)</loc>',sm)
+          log.append(f'SITEMAP urls={len(after)} setIdentical={before==after}')
+          assert len(after)==700 and before==after
+          open('sitemap.xml','w',encoding='utf-8').write(sm)
+          open('seo-batch24-fix2.txt','w',encoding='utf-8').write('\n'.join(log))
+          print('\n'.join(log))
+          PY
+      - name: Commit
+        run: |
+          git config user.name github-actions
+          git config user.email actions@github.com
+          git add -A
+          git diff --cached --quiet || git commit -m 'SEO batch 24 fix2 anchors and lastmod'
+          git push
