@@ -1,4 +1,5 @@
-ANCHOR replaced=0
+ANCHOR before=comment payer sans carte bancaire
+ANCHOR replaced=1
 URLBLOCK <url><loc>https://saiddigital.dpdns.org/fr/blog/prix-chatgpt-plus-maroc/</loc>
     <xhtml:link rel="alternate" hreflang="ar-MA" href="https://saiddigital.dpdns. lastmodReplaced=1
 URLBLOCK <url><loc>https://saiddigital.dpdns.org/fr/blog/prix-canva-pro-maroc/</loc>
