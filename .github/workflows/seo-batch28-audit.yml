@@ -1,0 +1,85 @@
+name: seo-batch28-audit
+on:
+  push:
+    paths: ['.github/workflows/seo-batch28-audit.yml']
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Audit batch28 pages
+        run: |
+          python3 - <<'PY'
+          import os,re,json,glob,collections,html
+          PAGES=['produits/index.html','fr/produits/index.html','en/products/index.html','prix-abonnements-maroc/index.html','fr/prix-abonnements-maroc/index.html','en/prices/index.html']
+          def strip(s): return html.unescape(re.sub(r'\s+',' ',re.sub(r'<[^>]+>',' ',s))).strip()
+          out=[]
+          out.append('en_dirs='+repr(sorted(os.path.basename(os.path.dirname(p)) for p in glob.glob('en/*/index.html'))))
+          out.append('fr_dirs='+repr(sorted(os.path.basename(os.path.dirname(p)) for p in glob.glob('fr/*/index.html'))))
+          sm=open('sitemap.xml',encoding='utf-8').read()
+          locs=re.findall(r'<loc>(.*?)</loc>',sm)
+          out.append('sitemap_count=%d unique=%d'%(len(locs),len(set(locs))))
+          for p in PAGES[2:]:
+              url='https://saiddigital.dpdns.org/'+p.replace('index.html','')
+              m=re.search(r'<url>\s*<loc>'+re.escape(url)+r'</loc>(.*?)</url>',sm,re.S)
+              out.append('sitemap_entry %s %s'%(url, strip(m.group(1)) if m else 'MISSING'))
+          for f in PAGES:
+              out.append('\n=== '+f+' exists='+str(os.path.exists(f)))
+              if not os.path.exists(f): continue
+              s=open(f,encoding='utf-8',errors='ignore').read()
+              out.append('bytes=%d lang=%s'%(len(s.encode()),(re.search(r'<html[^>]*lang="([^"]+)"',s) or [None,'?'])[1]))
+              t=re.search(r'<title>(.*?)</title>',s,re.S); out.append('title='+strip(t.group(1)) if t else 'title=MISSING')
+              md=re.search(r'<meta[^>]*name="description"[^>]*content="([^"]*)"',s) or re.search(r'<meta[^>]*content="([^"]*)"[^>]*name="description"',s)
+              out.append('meta_len=%d meta=%s'%((len(html.unescape(md.group(1))) if md else -1),(html.unescape(md.group(1)) if md else 'MISSING')))
+              can=re.search(r'rel="canonical"[^>]*href="([^"]+)"',s); out.append('canonical='+(can.group(1) if can else '?'))
+              types=collections.Counter()
+              for blk in re.findall(r'<script[^>]*type="application/ld\+json"[^>]*>(.*?)</script>',s,re.S):
+                  try: d=json.loads(blk)
+                  except Exception as e: out.append('LD_PARSE_ERR '+str(e)+' '+blk[:200]); continue
+                  stack=[d]
+                  while stack:
+                      x=stack.pop()
+                      if isinstance(x,dict):
+                          if '@type' in x: types[str(x['@type'])]+=1
+                          stack.extend(x.values())
+                      elif isinstance(x,list): stack.extend(x)
+                  for it in (d if isinstance(d,list) else [d]):
+                      if not isinstance(it,dict): continue
+                      if it.get('@type')=='ItemList':
+                          out.append('ITEMLIST name=%r n=%d'%(it.get('name'),len(it.get('itemListElement',[]))))
+                          for el in it.get('itemListElement',[]):
+                              out.append('  IL '+json.dumps(el,ensure_ascii=False)[:500])
+                      if it.get('@type') in ('Product','BreadcrumbList'):
+                          out.append(it['@type']+' '+json.dumps(it,ensure_ascii=False)[:900])
+                      if it.get('@type')=='FAQPage':
+                          for q in it.get('mainEntity',[]): out.append('  FAQ_Q '+str(q.get('name')))
+              out.append('ld_types='+json.dumps(types))
+              wa=re.findall(r'href="(https://wa\.me/[^"]*)"',s)
+              out.append('wa_total=%d bare=%d unique=%s'%(len(wa),sum(1 for w in wa if '?' not in w),repr(sorted(set(wa))[:8])))
+              links=[]
+              for href,txt in re.findall(r'<a[^>]*href="([^"]+)"[^>]*>(.*?)</a>',s,re.S):
+                  if any(k in href for k in ['prix','prices','garantie','guarantee','/faq','contact','produits','products']): links.append((href,strip(txt)[:60]))
+              out.append('key_links='+repr(sorted(set(links))))
+              heads=[strip(h) for h in re.findall(r'<(?:h2|h3|summary)[^>]*>(.*?)</(?:h2|h3|summary)>',s,re.S)]
+              out.append('heads='+repr(heads[:40]))
+              body=re.sub(r'<script.*?</script>',' ',s,flags=re.S); body=re.sub(r'<style.*?</style>',' ',body,flags=re.S); txt=strip(body)
+              for pat in [r'120[^.]{0,80}',r'30\s*(?:MAD|درهم|DH)[^.]{0,60}',r'15\s*(?:USD|EUR|GBP|\$|€|£)[^.]{0,60}',r'9\s*(?:USD|EUR|GBP|\$|€|£)[^.]{0,60}',r'(?:USD|EUR|GBP)[^.]{0,80}']:
+                  ms=re.findall(pat,txt)
+                  if ms: out.append('price_ctx %s => %s'%(pat,repr(ms[:6])))
+              if 'en/products' in f:
+                  cards=[]
+                  for href,txt2 in re.findall(r'<a[^>]*href="([^"]+)"[^>]*>(.*?)</a>',s,re.S):
+                      v=strip(txt2)
+                      if href.startswith('/') and v and len(v)<=70: cards.append((href,v))
+                  out.append('en_cards='+repr(sorted(set(cards))))
+          open('seo-batch28-audit.txt','w',encoding='utf-8').write('\n'.join(out)+'\n')
+          print('\n'.join(out))
+          PY
+          git config user.name saiddigital
+          git config user.email saiddigital@users.noreply.github.com
+          git add seo-batch28-audit.txt
+          git commit -m "SEO batch28 audit report" || echo nochange
+          git push
