@@ -16,10 +16,10 @@ jobs:
           FAMS=['capcut','crunchyroll','disney','prime']
           LABEL={'capcut':'CapCut Pro','crunchyroll':'Crunchyroll Premium','disney':'Disney+','prime':'Prime Video'}
           T={
-          ('capcut','ar'):'/produits/capcut-pro-maroc/',('capcut','fr'):'/fr/produits/capcut-pro-maroc/',('capcut','en'):'/en/products/capcut-pro-morocco/',
-          ('crunchyroll','ar'):'/produits/crunchyroll-premium-maroc/',('crunchyroll','fr'):'/fr/produits/crunchyroll-premium-maroc/',('crunchyroll','en'):'/en/products/crunchyroll-premium-morocco/',
-          ('disney','ar'):'/produits/disney-plus-maroc/',('disney','fr'):'/fr/produits/disney-plus-maroc/',('disney','en'):'/en/products/disney-plus-morocco/',
-          ('prime','ar'):'/produits/prime-video-maroc/',('prime','fr'):'/fr/produits/prime-video-maroc/',('prime','en'):'/en/products/prime-video-morocco/'}
+          ('capcut','ar'):'/produits/capcut-pro-maroc/',('capcut','fr'):'/fr/produits/capcut-pro-maroc/',('capcut','en'):'/en/products/capcut-pro-maroc/',
+          ('crunchyroll','ar'):'/produits/crunchyroll-premium-maroc/',('crunchyroll','fr'):'/fr/produits/crunchyroll-premium-maroc/',('crunchyroll','en'):'/en/products/crunchyroll-premium-maroc/',
+          ('disney','ar'):'/produits/disney-plus-maroc/',('disney','fr'):'/fr/produits/disney-plus-maroc/',('disney','en'):'/en/products/disney-plus-maroc/',
+          ('prime','ar'):'/produits/prime-video-maroc/',('prime','fr'):'/fr/produits/prime-video-maroc/',('prime','en'):'/en/products/prime-video-maroc/'}
           sm0=open('sitemap.xml',encoding='utf-8').read()
           locs0=re.findall(r'<loc>(.*?)</loc>',sm0)
           paths=['/'+re.sub(r'^https?://[^/]+','',x).strip('/')+'/' if re.sub(r'^https?://[^/]+','',x).strip('/') else '/' for x in locs0]
