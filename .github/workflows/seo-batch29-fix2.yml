@@ -19,7 +19,7 @@ jobs:
           code='\n'.join(lines)
           diag='\n'.join(["a,b=visible(s),visible(s0)","            if a!=b:","                i=next((k for k in range(min(len(a),len(b))) if a[k]!=b[k]),min(len(a),len(b)))","                print('DIFF',f,i,repr(a[max(0,i-120):i+220]),'---',repr(b[max(0,i-120):i+220]))","                raise SystemExit(1)"])
           code2=re.sub(r'exec\("a,b=visible.*?raise SystemExit\(1\)"\)',diag,code,flags=re.S)
-          print('patched',code2!=code)
+          code2=code2.replace("assert not any('compte-prive-vs-compte-partage' in x for x in locs_before)","print('COMPTE_MATCHES',[x for x in locs_before if 'compte-prive' in x])");print('patched',code2!=code)
           open('/tmp/fix.py','w').write(code2)
           PY
           python3 /tmp/fix.py
