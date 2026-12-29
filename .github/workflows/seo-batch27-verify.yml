@@ -1,0 +1,36 @@
+name: seo-batch27-verify
+on:
+  push:
+    paths: ['.github/workflows/seo-batch27-verify.yml']
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Verify live batch27
+        run: |
+          python3 - <<'PY'
+          import urllib.request,re,time
+          base='https://saiddigital.dpdns.org'
+          pages=['/fr/abonnements-ia-maroc/','/fr/blog/chatgpt-gratuit-ou-plus-maroc/','/blog/canva-gratuit-ou-pro-maroc/','/blog/compte-prive-vs-compte-partage-maroc/']
+          out=[]
+          for p in pages:
+              url=base+p+'?v='+str(int(time.time()))
+              s=urllib.request.urlopen(url,timeout=30).read().decode('utf-8','ignore')
+              hl=re.findall(r'hreflang="([^"]+)"[^>]*href="([^"]+)"',s)
+              out.append('%s hreflang=%s fr-MA_present=%s breadcrumb=%s bare_wa=%d'%(p,hl,'hreflang="fr-MA"' in s,'BreadcrumbList' in s,s.count('href="https://wa.me/212726634456"')))
+          sm=urllib.request.urlopen(base+'/sitemap.xml?v='+str(int(time.time())),timeout=30).read().decode('utf-8','ignore')
+          out.append('live_sitemap_urls=%d fr-MA=%d'%(len(re.findall(r'<loc>',sm)),sm.count('fr-MA')))
+          open('seo-batch27-verify.txt','w').write('\n'.join(out)+'\n')
+          print('\n'.join(out))
+          PY
+      - name: Commit report
+        run: |
+          git config user.name github-actions
+          git config user.email github-actions@github.com
+          git add seo-batch27-verify.txt
+          git diff --cached --quiet || git commit -m 'seo batch27 live verify report'
+          git push
