@@ -1,0 +1,45 @@
+HREFLANG_EVIDENCE blog/hisab-khas-ou-moshtarak-maroc/index.html words=433 links=<link rel="canonical" href="https://saiddigital.dpdns.org/blog/hisab-khas-ou-moshtarak-maroc/" /> ; <link rel="alternate" hreflang="ar-MA" href="https://saiddigital.dpdns.org/blog/hisab-khas-ou-moshtarak-maroc/" /> ; <link rel="alternate" hreflang="fr-MA" href="https://saiddigital.dpdns.org/blog/compte-prive-vs-compte-partage-maroc/" /> ; <link rel="alternate" hreflang="x-default" href="https://saiddigital.dpdns.org/blog/hisab-khas-ou-moshtarak-maroc/" /> robots=
+HREFLANG_EVIDENCE blog/compte-prive-vs-compte-partage-maroc/index.html words=651 links=<link rel="canonical" href="https://saiddigital.dpdns.org/blog/compte-prive-vs-compte-partage-maroc/" /> ; <link rel="alternate" hreflang="ar-MA" href="https://saiddigital.dpdns.org/blog/hisab-khas-ou-moshtarak-maroc/" /> ; <link rel="alternate" hreflang="fr-MA" href="https://saiddigital.dpdns.org/blog/compte-prive-vs-compte-partage-maroc/" /> ; <link rel="alternate" hreflang="x-default" href="https://saiddigital.dpdns.org/blog/hisab-khas-ou-moshtarak-maroc/" /> robots=
+HREFLANG_EVIDENCE fr/blog/compte-prive-vs-compte-partage-maroc/index.html words=20 links=<link rel="canonical" href="https://saiddigital.dpdns.org/blog/compte-prive-vs-compte-partage-maroc/" /> robots=<meta name="robots" content="noindex" />
+HREFLANG_EVIDENCE fr/blog/compte-prive-ou-compte-partage-maroc/index.html words=83 links=<link rel="canonical" href="https://saiddigital.dpdns.org/blog/compte-prive-vs-compte-partage-maroc/" /> robots=<meta name="robots" content="noindex" />
+EXPAND claude-max-5x produits/claude-max-5x-maroc/index.html before=480 after=603 added_sentences=6
+EXPAND midjourney produits/midjourney-maroc/index.html before=461 after=607 added_sentences=8
+EXPAND google-ai-pro produits/google-ai-pro-maroc/index.html before=489 after=600 added_sentences=6
+EXPAND lovable-pro produits/lovable-pro-maroc/index.html before=403 after=598 added_sentences=11
+EXPAND spotify-premium produits/spotify-premium-maroc/index.html before=421 after=597 added_sentences=10
+META_FIX fr/produits/midjourney-maroc/index.html oldlen=99 newlen=153
+DONOR ar blog/hisab-khas-ou-moshtarak-maroc/index.html
+DONOR ar blog/abonnement-agence-bancaire-maroc/index.html
+DONOR ar blog/abonnement-agence-immobiliere-maroc/index.html
+DONOR fr fr/blog/eviter-arnaque-abonnement-maroc/index.html
+DONOR fr fr/blog/abonnement-agence-bancaire-maroc/index.html
+DONOR fr fr/blog/abonnement-agence-immobiliere-maroc/index.html
+DONOR en en/blog/buy-without-sharing-password/index.html
+DONOR en en/blog/buying-subscription-during-sale-promo/index.html
+DONOR en en/blog/changing-phone-keeping-subscription/index.html
+SITEMAP urls=700 lastmod_changed=20 edited_urls=['https://saiddigital.dpdns.org/blog/abonnement-agence-bancaire-maroc/', 'https://saiddigital.dpdns.org/blog/abonnement-agence-immobiliere-maroc/', 'https://saiddigital.dpdns.org/blog/hisab-khas-ou-moshtarak-maroc/', 'https://saiddigital.dpdns.org/en/blog/buy-without-sharing-password/', 'https://saiddigital.dpdns.org/en/blog/buying-subscription-during-sale-promo/', 'https://saiddigital.dpdns.org/en/blog/changing-phone-keeping-subscription/', 'https://saiddigital.dpdns.org/en/products/claude-max-5x/', 'https://saiddigital.dpdns.org/en/products/google-ai-pro/', 'https://saiddigital.dpdns.org/en/products/midjourney/', 'https://saiddigital.dpdns.org/fr/blog/abonnement-agence-bancaire-maroc/', 'https://saiddigital.dpdns.org/fr/blog/abonnement-agence-immobiliere-maroc/', 'https://saiddigital.dpdns.org/fr/blog/eviter-arnaque-abonnement-maroc/', 'https://saiddigital.dpdns.org/fr/produits/claude-max-5x-maroc/', 'https://saiddigital.dpdns.org/fr/produits/google-ai-pro-maroc/', 'https://saiddigital.dpdns.org/fr/produits/midjourney-maroc/', 'https://saiddigital.dpdns.org/produits/claude-max-5x-maroc/', 'https://saiddigital.dpdns.org/produits/google-ai-pro-maroc/', 'https://saiddigital.dpdns.org/produits/lovable-pro-maroc/', 'https://saiddigital.dpdns.org/produits/midjourney-maroc/', 'https://saiddigital.dpdns.org/produits/spotify-premium-maroc/']
+INBOUND before claude-max-5x ar editorial=0 product=3 other=0 words=603
+INBOUND after claude-max-5x ar editorial=3 product=5 other=0 words=603
+INBOUND before midjourney ar editorial=0 product=3 other=0 words=607
+INBOUND after midjourney ar editorial=3 product=5 other=0 words=607
+INBOUND before google-ai-pro ar editorial=0 product=3 other=0 words=600
+INBOUND after google-ai-pro ar editorial=3 product=5 other=0 words=600
+INBOUND before peacock ar editorial=0 product=3 other=0 words=419
+INBOUND after peacock ar editorial=0 product=3 other=0 words=419
+INBOUND before claude-max-5x fr editorial=0 product=3 other=0 words=555
+INBOUND after claude-max-5x fr editorial=3 product=5 other=0 words=555
+INBOUND before midjourney fr editorial=0 product=3 other=0 words=568
+INBOUND after midjourney fr editorial=3 product=5 other=0 words=568
+INBOUND before google-ai-pro fr editorial=0 product=3 other=0 words=593
+INBOUND after google-ai-pro fr editorial=3 product=5 other=0 words=593
+INBOUND before peacock fr editorial=0 product=3 other=0 words=536
+INBOUND after peacock fr editorial=0 product=3 other=0 words=536
+INBOUND before claude-max-5x en editorial=0 product=3 other=0 words=598
+INBOUND after claude-max-5x en editorial=3 product=5 other=0 words=598
+INBOUND before midjourney en editorial=0 product=3 other=0 words=596
+INBOUND after midjourney en editorial=3 product=5 other=0 words=596
+INBOUND before google-ai-pro en editorial=0 product=3 other=0 words=626
+INBOUND after google-ai-pro en editorial=3 product=5 other=0 words=626
+INBOUND before peacock en editorial=0 product=3 other=0 words=578
+INBOUND after peacock en editorial=0 product=3 other=0 words=578
+EDITED_FILES 20 blog/abonnement-agence-bancaire-maroc/index.html,blog/abonnement-agence-immobiliere-maroc/index.html,blog/hisab-khas-ou-moshtarak-maroc/index.html,en/blog/buy-without-sharing-password/index.html,en/blog/buying-subscription-during-sale-promo/index.html,en/blog/changing-phone-keeping-subscription/index.html,en/products/claude-max-5x/index.html,en/products/google-ai-pro/index.html,en/products/midjourney/index.html,fr/blog/abonnement-agence-bancaire-maroc/index.html,fr/blog/abonnement-agence-immobiliere-maroc/index.html,fr/blog/eviter-arnaque-abonnement-maroc/index.html,fr/produits/claude-max-5x-maroc/index.html,fr/produits/google-ai-pro-maroc/index.html,fr/produits/midjourney-maroc/index.html,produits/claude-max-5x-maroc/index.html,produits/google-ai-pro-maroc/index.html,produits/lovable-pro-maroc/index.html,produits/midjourney-maroc/index.html,produits/spotify-premium-maroc/index.html
