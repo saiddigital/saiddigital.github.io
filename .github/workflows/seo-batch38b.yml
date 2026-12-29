@@ -1,0 +1,81 @@
+name: seo-batch38b
+on:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/seo-batch38b.yml']
+permissions:
+  contents: write
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: complete clusters
+        run: |
+          python3 - <<'PY'
+          import os,re,json,html,collections
+          DATE='2026-12-29'; rep=[]
+          clusters={
+          ('ar','chatgpt'):['/produits/chatgpt-plus-maroc/','/blog/prix-chatgpt-plus-maroc/','/blog/ichtirak-chatgpt-maroc/','/blog/chatgpt-plus-compte-prive-vs-partage-maroc/','/blog/compte-chatgpt-plus-prive-maroc/','/blog/chatgpt-gratuit-ou-plus-maroc/','/blog/limites-chatgpt-gratuit-maroc/'],
+          ('fr','chatgpt'):['/fr/produits/chatgpt-plus-maroc/','/fr/blog/prix-chatgpt-plus-maroc/','/fr/blog/acheter-chatgpt-plus-maroc/','/fr/blog/chatgpt-plus-compte-prive-vs-partage-maroc/','/fr/blog/compte-prive-chatgpt-plus/','/fr/blog/chatgpt-gratuit-ou-plus-maroc/'],
+          ('en','chatgpt'):['/en/products/chatgpt-plus/','/en/blog/cheap-chatgpt-plus-morocco/','/en/blog/cheap-chatgpt-plus/','/en/blog/chatgpt-plus-private-vs-shared-account/'],
+          ('ar','canva'):['/produits/canva-pro-maroc/','/blog/prix-canva-pro-maroc/','/blog/acheter-canva-pro-maroc/','/blog/activer-canva-pro-email-maroc/','/blog/canva-gratuit-ou-pro-maroc/','/blog/hisab-canva-pro-maroc/'],
+          ('fr','canva'):['/fr/produits/canva-pro-maroc/','/fr/blog/prix-canva-pro-maroc/','/fr/blog/canva-gratuit-ou-pro-maroc/','/fr/blog/canva-pro-email-vs-invitation-equipe-maroc/','/fr/blog/canva-pro-pas-cher-maroc/'],
+          ('en','canva'):['/en/products/canva-pro/','/en/blog/cheap-canva-pro-morocco/','/en/blog/cheap-canva-pro/','/en/blog/canva-pro-own-email-vs-team-invite/']}
+          heads={'ar':'روابط ذات صلة','fr':'À découvrir aussi','en':'You may also like'}
+          prefs={'ar':['دليل: ','اقرأ: ','تفاصيل: ','رابط مفيد: '],'fr':['Guide : ','Lire : ','Détails : ','Utile : '],'en':['Guide: ','Read: ','Details: ','Useful: ']}
+          upd={'ar':'آخر تحديث: ','fr':'Dernière mise à jour : ','en':'Last updated: '}
+          official={'chatgpt':'https://help.openai.com/en/articles/6950777-what-is-chatgpt-plus','canva':'https://www.canva.com/pricing/'}
+          olab={'ar':'المصدر الرسمي','fr':'Source officielle','en':'Official source'}
+          def fileof(p): return p.lstrip('/')+'index.html'
+          def titleof(p):
+           s=open(fileof(p),encoding='utf-8').read(); m=re.search(r'<title>(.*?)</title>',s,re.S|re.I)
+           return html.unescape(m.group(1).split('|')[0].strip()) if m else p
+          links=collections.Counter(); off=0; edited=set(); alt=0
+          for (lang,topic),urls in clusters.items():
+           urls=[u for u in urls if os.path.exists(fileof(u))]
+           rep.append('cluster '+lang+' '+topic+' '+str(len(urls)))
+           for idx,u in enumerate(urls):
+            f=fileof(u); s=open(f,encoding='utf-8').read()
+            if 'data-batch38b' in s: continue
+            items=[]
+            for j,t in enumerate(urls):
+             if t==u or t in s: continue
+             items.append('<li><a href="'+t+'">'+html.escape(prefs[lang][(idx+j)%4]+titleof(t))+'</a></li>'); links[topic]+=1
+            ext=''
+            if official[topic] not in s:
+             ext='<p><a href="'+official[topic]+'" rel="noopener" target="_blank">'+olab[lang]+'</a></p>'; off+=1
+            if not items and not ext: continue
+            sec='<section data-batch38b="cluster"><h2>'+heads[lang]+'</h2><p>'+upd[lang]+DATE+'</p>'
+            if items: sec+='<ul>'+''.join(items)+'</ul>'
+            sec+=ext+'</section>'
+            s=s.replace('</main>',sec+'</main>',1) if '</main>' in s else s.replace('</body>',sec+'</body>',1)
+            s=re.sub(r'((?:Dernière mise à jour|آخر تحديث|Last updated)[^<]{0,30}?)20\d\d-\d\d-\d\d',r'\g<1>'+DATE,s)
+            if '"dateModified"' in s: s=re.sub(r'("dateModified"\s*:\s*")[^"]+(")',r'\g<1>'+DATE+r'\g<2>',s)
+            else:
+             m=re.search(r'(<script type="application/ld\+json">)(.*?)(</script>)',s,re.S)
+             if m:
+              try:
+               o=json.loads(m.group(2))
+               if isinstance(o,dict): o['dateModified']=DATE; s=s[:m.start()]+m.group(1)+json.dumps(o,ensure_ascii=False)+m.group(3)+s[m.end():]
+              except Exception as e: rep.append('dm skip '+f)
+            def af(m):
+             global alt
+             tag=m.group(0)
+             if re.search(r'alt\s*=\s*["\'][^"\']+',tag,re.I): return tag
+             alt+=1; return tag[:-1]+' alt="'+html.escape(titleof(u),quote=True)+'">'
+            s=re.sub(r'<img\b[^>]*>',af,s,flags=re.I)
+            for m in re.finditer(r'<script type="application/ld\+json">(.*?)</script>',s,re.S): json.loads(m.group(1))
+            open(f,'w',encoding='utf-8').write(s); edited.add(f)
+          descs={'fr/blog/compte-prive-vs-compte-partage-maroc/index.html':'Compte ChatGPT Plus privé ou partagé au Maroc : différences de confidentialité, de sécurité et de prix, et pourquoi un compte privé à 120 MAD par mois protège vos conversations.','fr/blog/compte-prive-ou-compte-partage-maroc/index.html':'Faut-il choisir un compte privé ou un compte partagé au Maroc ? Comparaison claire des risques, de l’accès et du coût pour décider en confiance avant de commander.'}
+          for f,d in descs.items():
+           rep.append('desc check '+f+' exists '+str(os.path.exists(f)))
+           if os.path.exists(f):
+            s=open(f,encoding='utf-8').read()
+            if not re.search(r'name=["\']description',s,re.I) and '</head>' in s:
+             open(f,'w',encoding='utf-8').write(s.replace('</head>','<meta name="description" content="'+html.escape(d,quote=True)+'"> </head>',1).replace(' </head>','</head>')); edited.add(f); rep.append('desc added '+f)
+          rep.append('links added '+str(dict(links))+' official '+str(off)+' alt '+str(alt)+' pages edited '+str(len(edited)))
+          open('seo-batch38b.txt','w',encoding='utf-8').write(chr(10).join(rep)+chr(10)); print(chr(10).join(rep))
+          PY
+          git config user.name saiddigital; git config user.email actions@github.com
+          git add -A; git commit -m 'seo batch38 cluster completion real slugs'; git push
