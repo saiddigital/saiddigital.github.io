@@ -1,0 +1,13 @@
+/blog/acheter-canva-pro-maroc/ 271 -> 432
+/blog/payer-abonnement-virement-maroc/ 274 -> 449
+/blog/payer-abonnement-cih-maroc/ 276 -> 450
+/blog/claude-vs-chatgpt-maroc/ 284 -> 435
+/blog/prix-canva-pro-maroc/ 287 -> 464
+/blog/garantie-abonnements-maroc/ 289 -> 448
+/fr/blog/canva-pro-pas-cher-maroc/ 289 -> 472
+/fr/blog/chatgpt-plus-pas-cher-maroc/ 289 -> 496
+/blog/alternatives-chatgpt-gratuit/ 293 -> 460
+/blog/canva-pro-design-maroc/ 298 -> 457
+sitemap 700 identical order hash e10c58482cef2cb21a756b01561cad2cbe21ad69c52f6bc8c57847da46161a07
+lastmod Counter({'2026-12-29': 692, '2026-12-28': 8})
+under300 0 titles 700 unique jsonld ok bare-wa 0 on edited
