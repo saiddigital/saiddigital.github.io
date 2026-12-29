@@ -47,7 +47,7 @@ jobs:
           def visible(s):
               s=re.sub(r'<script[^>]*type=["\']application/ld\+json["\'][^>]*>.*?</script>','',s,flags=re.S|re.I)
               s=re.sub(r'https://wa\.me/\d+(\?text=\(from%20[^"\'\s<>]*\))?','WA',s)
-              return s
+              return re.sub(r'\s+',' ',s)
           def idxname(path):
               s=open(path,encoding='utf-8').read()
               m=re.search(r'<h1[^>]*>(.*?)</h1>',s,re.S|re.I) or re.search(r'<title>(.*?)</title>',s,re.S|re.I)
