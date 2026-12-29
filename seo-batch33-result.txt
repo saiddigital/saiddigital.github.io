@@ -18,7 +18,10 @@ HOME_AR_ORG_WEBSITE_ADDED; FR/EN already had both, untouched
 FAQ_ADDED en/blog/subscription-prices-developed-countries/index.html 3
 FAQ_ADDED fr/blog/prix-abonnements-pays-developpes/index.html 3
 FAILED Traceback (most recent call last):
-  File "<stdin>", line 74, in <module>
-  File "<stdin>", line 57, in section
-  File "<stdin>", line 4, in rd
-FileNotFoundError: [Errno 2] No such file or directory: 'agadir/index.html'
+  File "/tmp/run33.py", line 76, in <module>
+    cities={findpath('agadir'):('أكادير','سواء كنت في أكادير نفسها أو في المناطق المجاورة لها، فالطلب يتم عن بعد بالكامل دون الحاجة إلى التنقل أو زيارة أي محل.'),findpath('marrakech'):('مراكش','سواء كنت في مراكش أو في ضواحيها، فالطلب يتم عن بعد بالكامل دون الحاجة إلى التنقل أو زيارة أي محل تجاري.'),findpath('rabat'):('الرباط','سواء كنت في الرباط أو في سلا وتمارة المجاورتين، فالطلب يتم عن بعد بالكامل دون الحاجة إلى التنقل أو زيارة أي محل.'),findpath('tanger'):('طنجة','سواء كنت في طنجة أو في المناطق القريبة منها في الشمال، فالطلب يتم عن بعد بالكامل دون الحاجة إلى التنقل أو زيارة أي محل.'),findpath('casablanca'):('الدار البيضاء','سواء كنت في الدار البيضاء أو في المحمدية والمناطق المجاورة، فالطلب يتم عن بعد بالكامل دون الحاجة إلى التنقل أو زيارة أي محل.')}
+            ~~~~~~~~^^^^^^^^^^
+  File "/tmp/run33.py", line 18, in findpath
+    assert c,slug
+           ^
+AssertionError: agadir
