@@ -1,34 +1,11 @@
-CLAUDE_BEFORE fr/produits/claude-pro-maroc/index.html description 241 Claude Pro au Maroc chez Said Digital : abonnement sur votre compte, activation accompagnée et garantie expliquée avant paiement sur WhatsApp.'écriture, l'analyse et le code, payé en dirhams sans carte internationale. Prix et type de compte.
-CLAUDE_BEFORE fr/produits/claude-pro-maroc/index.html og:description 241 Claude Pro au Maroc chez Said Digital : abonnement sur votre compte, activation accompagnée et garantie expliquée avant paiement sur WhatsApp.'écriture, l'analyse et le code, payé en dirhams sans carte internationale. Prix et type de compte.
+CLAUDE_BEFORE fr/produits/claude-pro-maroc/index.html description 135 Claude Pro au Maroc avec Said Digital : l'assistant IA d'Anthropic pour écrire, coder et analyser, avec activation guidée via WhatsApp.
+CLAUDE_BEFORE fr/produits/claude-pro-maroc/index.html og:description 135 Claude Pro au Maroc avec Said Digital : l'assistant IA d'Anthropic pour écrire, coder et analyser, avec activation guidée via WhatsApp.
 CLAUDE_LD_REPLACED fr/produits/claude-pro-maroc/index.html 1 newlen 135
-CLAUDE_BEFORE fr/produits/claude-max-5x-maroc/index.html description 220 Claude Max au Maroc chez Said Digital : limites plus élevées, activation sur votre compte et garantie expliquée avant paiement sur WhatsApp.'utilisation bien plus grandes que Claude Pro, pour code, écriture et recherche.
-CLAUDE_BEFORE fr/produits/claude-max-5x-maroc/index.html og:description 220 Claude Max au Maroc chez Said Digital : limites plus élevées, activation sur votre compte et garantie expliquée avant paiement sur WhatsApp.'utilisation bien plus grandes que Claude Pro, pour code, écriture et recherche.
+CLAUDE_BEFORE fr/produits/claude-max-5x-maroc/index.html description 127 Claude Max 5x au Maroc avec Said Digital : plus de capacité pour vos projets IA exigeants, avec activation guidée via WhatsApp.
+CLAUDE_BEFORE fr/produits/claude-max-5x-maroc/index.html og:description 127 Claude Max 5x au Maroc avec Said Digital : plus de capacité pour vos projets IA exigeants, avec activation guidée via WhatsApp.
 CLAUDE_LD_REPLACED fr/produits/claude-max-5x-maroc/index.html 1 newlen 127
-ORG_ADDED comment-payer/index.html
-ORG_ADDED faq/index.html
-ORG_ADDED garantie/index.html
-ORG_ADDED fr/comment-payer/index.html
-ORG_ADDED fr/faq/index.html
-ORG_ADDED fr/garantie/index.html
-ORG_ADDED en/contact/index.html
-ORG_ADDED en/faq/index.html
-ORG_ADDED en/guarantee/index.html
-ORG_ADDED en/how-to-pay/index.html
-HOME_AR_ORG_WEBSITE_ADDED; FR/EN already had both, untouched
-FAQ_ADDED en/blog/subscription-prices-developed-countries/index.html 3
-FAQ_ADDED fr/blog/prix-abonnements-pays-developpes/index.html 3
-AR_EXPAND blog/abonnements-digitaux-agadir/index.html before 222 after 417 links ['/contact/', '/produits/', '/garantie/', '/faq/']
-AR_EXPAND blog/abonnements-digitaux-marrakech/index.html before 222 after 415 links ['/contact/', '/produits/', '/garantie/', '/faq/']
-AR_EXPAND blog/abonnements-digitaux-rabat/index.html before 222 after 416 links ['/contact/', '/produits/', '/garantie/', '/faq/']
-AR_EXPAND blog/abonnements-digitaux-tanger/index.html before 222 after 418 links ['/contact/', '/produits/', '/garantie/', '/faq/']
-AR_EXPAND blog/abonnements-digitaux-casablanca/index.html before 225 after 421 links ['/contact/', '/produits/', '/garantie/', '/faq/']
-AR_EXPAND blog/abonnements-egypte/index.html before 222 after 423 links ['/contact/', '/produits/', '/garantie/', '/faq/']
-AR_EXPAND blog/abonnements-tunisie/index.html before 224 after 425 links ['/contact/', '/produits/', '/garantie/', '/faq/']
-AR_EXPAND blog/abonnements-digitaux/index.html before 220 after 403 links ['/blog/', '/contact/', '/produits/', '/garantie/']
-AR_EXPAND blog/compte-chatgpt-plus-prive-maroc/index.html before 220 after 406 links ['/produits/chatgpt-plus-maroc/', '/blog/', '/produits/', '/garantie/']
-AR_EXPAND blog/claude-travail-maroc/index.html before 225 after 413 links ['/produits/claude-pro-maroc/', '/blog/', '/produits/', '/garantie/']
-SITEMAP_OK 700 edited_urls_in_sitemap 25 edited_not_in_sitemap []
-DUP_TITLES 0
-BAD_INTERNAL [] 0
-EDITED_COUNT 25 ['blog/abonnements-digitaux-agadir/index.html', 'blog/abonnements-digitaux-casablanca/index.html', 'blog/abonnements-digitaux-marrakech/index.html', 'blog/abonnements-digitaux-rabat/index.html', 'blog/abonnements-digitaux-tanger/index.html', 'blog/abonnements-digitaux/index.html', 'blog/abonnements-egypte/index.html', 'blog/abonnements-tunisie/index.html', 'blog/claude-travail-maroc/index.html', 'blog/compte-chatgpt-plus-prive-maroc/index.html', 'comment-payer/index.html', 'en/blog/subscription-prices-developed-countries/index.html', 'en/contact/index.html', 'en/faq/index.html', 'en/guarantee/index.html', 'en/how-to-pay/index.html', 'faq/index.html', 'fr/blog/prix-abonnements-pays-developpes/index.html', 'fr/comment-payer/index.html', 'fr/faq/index.html', 'fr/garantie/index.html', 'fr/produits/claude-max-5x-maroc/index.html', 'fr/produits/claude-pro-maroc/index.html', 'garantie/index.html', 'index.html']
-SUCCESS
+FAILED Traceback (most recent call last):
+  File "/tmp/run33.py", line 40, in <module>
+    s=rd(f); assert '"Organization"' not in s,f
+                    ^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: comment-payer/index.html
