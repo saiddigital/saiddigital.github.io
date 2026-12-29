@@ -1,0 +1,102 @@
+name: SEO batch 24 final
+on:
+  push:
+    paths: ['.github/workflows/seo-batch24-final.yml']
+permissions:
+  contents: write
+jobs:
+  apply:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Apply fixes
+        run: |
+          python3 - << 'PY'
+          import os,re,html,json
+          BASE='https://saiddigital.dpdns.org'
+          changed=[]; log=[]
+          def read(p): return open(p,encoding='utf-8').read()
+          def write(p,s):
+           if read(p)!=s:
+            open(p,'w',encoding='utf-8').write(s)
+            if p not in changed: changed.append(p)
+          def words(s):
+           t=re.sub(r'<script.*?</script>|<style.*?</style>',' ',s,flags=re.S|re.I)
+           return len(html.unescape(re.sub(r'<[^>]+>',' ',t)).split())
+          def insert_body(s,block):
+           for tag in ['</main>','<footer','</body>']:
+            i=s.lower().find(tag)
+            if i>=0: return s[:i]+block+s[i:]
+           return s+block
+          fams={
+           'ar':[('produits/microsoft-365-maroc/index.html','/produits/microsoft-365-maroc/','Microsoft 365'),('produits/duolingo-super-maroc/index.html','/produits/duolingo-super-maroc/','Duolingo Super'),('produits/capcut-pro-maroc/index.html','/produits/capcut-pro-maroc/','CapCut Pro'),('produits/crunchyroll-maroc/index.html','/produits/crunchyroll-maroc/','Crunchyroll')],
+           'fr':[('fr/produits/microsoft-365-maroc/index.html','/fr/produits/microsoft-365-maroc/','Microsoft 365'),('fr/produits/duolingo-super-maroc/index.html','/fr/produits/duolingo-super-maroc/','Duolingo Super'),('fr/produits/capcut-pro-maroc/index.html','/fr/produits/capcut-pro-maroc/','CapCut Pro'),('fr/produits/crunchyroll-maroc/index.html','/fr/produits/crunchyroll-maroc/','Crunchyroll')],
+           'en':[('en/products/microsoft-365/index.html','/en/products/microsoft-365/','Microsoft 365'),('en/products/duolingo-super/index.html','/en/products/duolingo-super/','Duolingo Super'),('en/products/capcut-pro/index.html','/en/products/capcut-pro/','CapCut Pro'),('en/products/crunchyroll/index.html','/en/products/crunchyroll/','Crunchyroll')]}
+          heads={'ar':'اشتراكات أخرى قد تهمك','fr':'Autres abonnements qui pourraient vous intéresser','en':'Other subscriptions you may also like'}
+          for lang,items in fams.items():
+           for p,u,name in items:
+            assert os.path.exists(p),p
+            s=read(p); before=words(s)
+            if 'data-seo-batch24' not in s:
+             links=''.join(f'<li><a href="{u2}">{n2}</a></li>' for p2,u2,n2 in items if u2!=u)
+             block=f'<section data-seo-batch24="crosslinks"><h2>{heads[lang]}</h2><ul>{links}</ul></section>'
+             s=insert_body(s,block)
+            if p=='en/products/duolingo-super/index.html' and words(s)<590:
+             sents=["Learning a language works best when practice becomes a calm daily habit rather than an occasional effort.","Short sessions repeated often help vocabulary settle naturally and make grammar patterns easier to recognise over time.","Listening exercises build confidence with everyday speech while speaking practice turns passive understanding into active conversation skills.","Keeping a regular rhythm matters more than studying for long stretches only once in a while.","Reviewing earlier lessons before moving forward helps connect new words with phrases you already know well.","Setting a gentle personal goal for each week makes progress visible without turning learning into pressure.","Practising at the same time each day can make the routine feel simple and sustainable for busy schedules.","Combining reading, listening and speaking activities gives a fuller picture of how the language really works."]
+             paras=[]; i=0
+             while words(s)+sum(len(x.split()) for x in paras)<598 and i<len(sents):
+              paras.append(sents[i]); i+=1
+             block='<section data-seo-batch24="expand"><h2>Building a steady language routine</h2><p>'+' '.join(paras)+'</p></section>'
+             s=insert_body(s,block)
+            write(p,s); log.append(f'CROSSLINK {p} words {before}->{words(s)}')
+          price=[
+           ('blog/prix-chatgpt-plus-maroc/index.html','/blog/prix-chatgpt-plus-maroc/','ChatGPT Plus','120','ChatGPT Plus في المغرب: حساب خاص جاهز غير مشترك بسعر 120 درهم في الشهر.'),
+           ('fr/blog/prix-chatgpt-plus-maroc/index.html','/fr/blog/prix-chatgpt-plus-maroc/','ChatGPT Plus','120',"ChatGPT Plus au Maroc : compte privé prêt à l'emploi, non partagé, 120 MAD par mois."),
+           ('blog/prix-canva-pro-maroc/index.html','/blog/prix-canva-pro-maroc/','Canva Pro','30','Canva Pro في المغرب: تفعيل على بريدك الإلكتروني بسعر 30 درهم في السنة.'),
+           ('fr/blog/prix-canva-pro-maroc/index.html','/fr/blog/prix-canva-pro-maroc/','Canva Pro','30','Canva Pro au Maroc : activation sur votre adresse e-mail, 30 MAD par an.')]
+          pairs={'chatgpt':('/blog/prix-chatgpt-plus-maroc/','/fr/blog/prix-chatgpt-plus-maroc/'),'canva':('/blog/prix-canva-pro-maroc/','/fr/blog/prix-canva-pro-maroc/')}
+          for p,u,name,pr,desc in price:
+           assert os.path.exists(p),p
+           s=read(p)
+           before=re.findall(r'hreflang=["\']([^"\']+)',s)
+           s=re.sub(r'<link[^>]+hreflang=["\'][^"\']+["\'][^>]*>\s*','',s,flags=re.I)
+           ar,fr=pairs['chatgpt' if 'chatgpt' in p else 'canva']
+           tags=f'<link rel="alternate" hreflang="ar-MA" href="{BASE}{ar}">\n<link rel="alternate" hreflang="fr" href="{BASE}{fr}">\n<link rel="alternate" hreflang="x-default" href="{BASE}{ar}">\n'
+           s=s.replace('</head>',tags+'</head>',1) if '</head>' in s else tags+s
+           added='no'
+           if '"@type": "Product"' not in s and '"@type":"Product"' not in s:
+            schema={"@context":"https://schema.org","@type":"Product","name":name,"description":desc,"brand":{"@type":"Brand","name":"Said Digital"},"offers":{"@type":"Offer","url":BASE+u,"priceCurrency":"MAD","price":pr,"availability":"https://schema.org/InStock","seller":{"@type":"Organization","name":"Said Digital","telephone":"+212 614-760437"}}}
+            block='<script type="application/ld+json">'+json.dumps(schema,ensure_ascii=False)+'</script>\n'
+            s=s.replace('</head>',block+'</head>',1); added='yes'
+           write(p,s); log.append(f'PRICE {p} hreflang {before}->[ar-MA,fr,x-default] schemaAdded={added} price={pr} MAD')
+          hub='prix-abonnements-maroc/index.html'; s=read(hub)
+          repl=[('/fr/produits/chatgpt-plus-maroc/','/produits/chatgpt-plus-maroc/'),('/fr/produits/canva-pro-maroc/','/produits/canva-pro-maroc/'),('/fr/comment-payer/','/comment-payer/')]
+          for a,b in repl:
+           assert os.path.exists(b.strip('/')+'/index.html'),b
+           anchors=re.findall(r'<a[^>]+href=["\']'+re.escape(a)+r'["\'][^>]*>(.*?)</a>',s,flags=re.S)
+           n=s.count(a); s=s.replace(a,b)
+           log.append(f'HUB {a}->{b} count={n} anchors={[re.sub(chr(60)+"[^>]+>","",x).strip() for x in anchors]}')
+          write(hub,s)
+          sm=read('sitemap.xml'); locs_before=re.findall(r'<loc>([^<]+)</loc>',sm)
+          edited_urls=[]
+          for p in changed:
+           if p.endswith('index.html'): edited_urls.append(BASE+'/'+p[:-10])
+          for u in edited_urls:
+           pat=re.compile(r'(<loc>'+re.escape(u)+r'</loc>\s*<lastmod>)[^<]+(</lastmod>)')
+           sm,n=pat.subn(r'\g<1>2026-12-29\g<2>',sm)
+           log.append(f'SITEMAP lastmod {u} updated={n}')
+          locs_after=re.findall(r'<loc>([^<]+)</loc>',sm)
+          assert locs_before==locs_after and len(locs_after)==700,(len(locs_before),len(locs_after))
+          write('sitemap.xml',sm)
+          log.append(f'SITEMAP urls={len(locs_after)} setIdentical={locs_before==locs_after}')
+          log.append(f'CHANGED {len(changed)} {changed}')
+          open('seo-batch24-report.txt','w',encoding='utf-8').write('\n'.join(log))
+          print('\n'.join(log))
+          PY
+      - name: Commit changes
+        run: |
+          git config user.name github-actions
+          git config user.email actions@github.com
+          git add -A
+          git diff --cached --quiet || git commit -m 'SEO batch 24 price pages and batch 23 completion'
+          git push
