@@ -1,0 +1,116 @@
+SEO batch 23 report
+Families treated: CapCut Pro, Crunchyroll Premium, Disney+, Prime Video
+Substitution: Microsoft 365 and Duolingo Super were already family-treated in batch 13b (editorial inbound 3 in every language, no cross block needed again), so Disney+ and Prime Video (inbound 1, thin English pages) were substituted. Apple TV+ and Peacock untouched.
+Meta discrepancy verdict: team research was right. Repo source meta description lengths were Figma FR 243 and Grammarly FR 233 because a trailing fragment followed the first sentence; batch 22 audit regex stopped at the apostrophe and reported 143 and 141. Both shortened to the first sentence only, no new claims or prices.
+sitemap_urls 700 set_unchanged True
+
+META_FIXES
+/fr/produits/figma-maroc/ desc 243->143 old=Figma au Maroc sans carte internationale : plan, sièges éditeurs et type de compte confirmés sur WhatsApp avant tout paiement, en toute clarté.'interfaces et de sites en équipe — vos fichiers doivent rester dans votre propre espace de travail.
+/fr/produits/grammarly-maroc/ desc 233->150 old=Grammarly au Maroc sans carte internationale : plan Pro, type de compte et durée confirmés sur WhatsApp avant tout paiement, sans engagement.'anglais et amélioration du style pour e-mails, mémoires et travail — vos documents doivent.
+/fr/produits/capcut-pro-maroc/ desc 139->145 old=CapCut Pro au Maroc pour le montage et les Reels, paiement en dirhams sans carte internationale. Prix confirmé sur WhatsApp avant paiement.
+/fr/produits/crunchyroll-premium-maroc/ desc 221->141 old=Crunchyroll Premium au Maroc sans carte internationale : Fan ou Mega Fan, type de compte et catalogue confirmés sur WhatsApp avant tout paiement.'anime sans publicité et les nouveaux épisodes tôt, avec sous-titres arabes.
+
+AUDIT_BEFORE
+capcut ar /produits/capcut-pro-maroc/ words=614 h1=1 title_len=53 desc_len=154 contact=True guarantee=True payment=True whatsapp=True broken=[] prices=[] inbound_before=61
+capcut en /en/products/capcut-pro/ words=468 h1=1 title_len=57 desc_len=146 contact=True guarantee=True payment=True whatsapp=True broken=[] prices=['30 MAD', '9 USD'] inbound_before=21
+capcut fr /fr/produits/capcut-pro-maroc/ words=775 h1=1 title_len=47 desc_len=139 contact=True guarantee=True payment=True whatsapp=True broken=[] prices=['120 DH', '120 MAD', '30 DH', '30 MAD'] inbound_before=16
+crunchyroll ar /produits/crunchyroll-premium-maroc/ words=485 h1=1 title_len=47 desc_len=160 contact=True guarantee=True payment=True whatsapp=True broken=[] prices=[] inbound_before=2
+crunchyroll en /en/products/crunchyroll-premium/ words=505 h1=1 title_len=57 desc_len=154 contact=True guarantee=True payment=True whatsapp=True broken=[] prices=['120 MAD', '15 USD', '30 MAD', '9 USD'] inbound_before=2
+crunchyroll fr /fr/produits/crunchyroll-premium-maroc/ words=455 h1=1 title_len=56 desc_len=221 contact=True guarantee=True payment=True whatsapp=True broken=[] prices=['120 MAD', '30 MAD'] inbound_before=2
+disney ar /produits/disney-plus-maroc/ words=528 h1=1 title_len=50 desc_len=157 contact=True guarantee=True payment=True whatsapp=True broken=[] prices=[] inbound_before=1
+disney en /en/products/disney-plus/ words=392 h1=1 title_len=54 desc_len=156 contact=True guarantee=True payment=True whatsapp=True broken=[] prices=[] inbound_before=1
+disney fr /fr/produits/disney-plus-maroc/ words=522 h1=1 title_len=59 desc_len=159 contact=True guarantee=True payment=True whatsapp=True broken=[] prices=['120 MAD', '30 MAD'] inbound_before=1
+prime ar /produits/prime-video-maroc/ words=486 h1=1 title_len=54 desc_len=151 contact=True guarantee=True payment=True whatsapp=True broken=[] prices=[] inbound_before=1
+prime en /en/products/prime-video/ words=432 h1=1 title_len=58 desc_len=146 contact=True guarantee=True payment=True whatsapp=True broken=[] prices=['120 MAD', '15 USD', '30 MAD', '9 USD'] inbound_before=2
+prime fr /fr/produits/prime-video-maroc/ words=487 h1=1 title_len=48 desc_len=153 contact=True guarantee=True payment=True whatsapp=True broken=[] prices=['120 MAD', '30 MAD'] inbound_before=1
+
+EXPANSIONS
+capcut lang=en words 468->603 expanded
+crunchyroll lang=fr words 455->601 expanded
+disney lang=en words 392->598 expanded
+prime lang=en words 432->605 expanded
+
+WORDS_AND_INBOUND
+capcut ar words 614->676 inbound 61->64 cross={'crunchyroll': True, 'disney': True, 'prime': True} h1=1 desc_len=154
+capcut en words 468->603 inbound 21->24 cross={'crunchyroll': True, 'disney': True, 'prime': True} h1=1 desc_len=146
+capcut fr words 775->866 inbound 16->19 cross={'crunchyroll': True, 'disney': True, 'prime': True} h1=1 desc_len=145
+crunchyroll ar words 485->549 inbound 2->5 cross={'capcut': True, 'disney': True, 'prime': True} h1=1 desc_len=160
+crunchyroll en words 505->583 inbound 2->5 cross={'capcut': True, 'disney': True, 'prime': True} h1=1 desc_len=154
+crunchyroll fr words 455->601 inbound 2->5 cross={'capcut': True, 'disney': True, 'prime': True} h1=1 desc_len=141
+disney ar words 528->594 inbound 1->4 cross={'capcut': True, 'crunchyroll': True, 'prime': True} h1=1 desc_len=157
+disney en words 392->598 inbound 1->4 cross={'capcut': True, 'crunchyroll': True, 'prime': True} h1=1 desc_len=156
+disney fr words 522->612 inbound 1->4 cross={'capcut': True, 'crunchyroll': True, 'prime': True} h1=1 desc_len=159
+prime ar words 486->552 inbound 1->4 cross={'capcut': True, 'crunchyroll': True, 'disney': True} h1=1 desc_len=151
+prime en words 432->605 inbound 2->5 cross={'capcut': True, 'crunchyroll': True, 'disney': True} h1=1 desc_len=146
+prime fr words 487->578 inbound 1->4 cross={'capcut': True, 'crunchyroll': True, 'disney': True} h1=1 desc_len=153
+
+DONORS
+capcut ar ['/blog/netflix-profil-pin-vs-compte-prive-maroc/', '/blog/spotify-partage-vs-compte-maroc/', '/blog/abonnement-assurance-maroc/']
+capcut en ['/en/blog/spotify-shared-vs-own-account/', '/en/blog/subscription-architect-design-office/', '/en/blog/subscription-architecture-interior-design/']
+capcut fr ['/fr/blog/abonnement-magasin-meubles-maroc/', '/fr/blog/abonnement-optique-maroc/', '/fr/blog/netflix-profil-pin-vs-compte-prive-maroc/']
+crunchyroll ar ['/blog/abonnement-agence-bancaire-maroc/', '/blog/abonnement-agence-immobiliere-maroc/', '/blog/abonnement-agence-marketing-imprimerie-maroc/']
+crunchyroll en ['/en/blog/subscription-prices-developed-countries/', '/en/blog/subscription-music-instrument-shop/', '/en/blog/buy-in-one-country-use-in-another/']
+crunchyroll fr ['/fr/blog/prix-abonnements-pays-developpes/', '/fr/blog/abonnement-boulangerie-maroc/', '/fr/blog/abonnement-magasin-instruments-musique-maroc/']
+disney ar ['/blog/abonnement-agence-voyage-transport-maroc/', '/blog/abonnement-agriculture-maroc/', '/blog/abonnement-aluminium-vitrerie-maroc/']
+disney en ['/en/blog/family-plan-verification-subscription/', '/en/blog/youtube-premium-family-place-vs-individual/', '/en/blog/cheap-netflix-morocco/']
+disney fr ['/fr/blog/prix-netflix-maroc/', '/fr/blog/spotify-partage-vs-compte-maroc/', '/fr/blog/abonnement-traiteur-patisserie-maroc/']
+prime ar ['/blog/abonnement-architecte-bureau-etudes-maroc/', '/blog/abonnement-architecture-decoration-maroc/', '/blog/abonnement-association-ong-maroc/']
+prime en ['/en/blog/gift-subscription-chosen-date/', '/en/blog/netflix-profile-pin-vs-private-account/', '/en/blog/buy-without-sharing-password/']
+prime fr ['/fr/blog/abonnement-agence-marketing-imprimerie-maroc/', '/fr/blog/abonnement-magasin-lingerie-maroc/', '/fr/blog/abonnement-opticien-maroc/']
+
+CHANGED_FILES count=52
+blog/abonnement-agence-bancaire-maroc/index.html
+blog/abonnement-agence-immobiliere-maroc/index.html
+blog/abonnement-agence-marketing-imprimerie-maroc/index.html
+blog/abonnement-agence-voyage-transport-maroc/index.html
+blog/abonnement-agriculture-maroc/index.html
+blog/abonnement-aluminium-vitrerie-maroc/index.html
+blog/abonnement-architecte-bureau-etudes-maroc/index.html
+blog/abonnement-architecture-decoration-maroc/index.html
+blog/abonnement-association-ong-maroc/index.html
+blog/abonnement-assurance-maroc/index.html
+blog/netflix-profil-pin-vs-compte-prive-maroc/index.html
+blog/spotify-partage-vs-compte-maroc/index.html
+en/blog/buy-in-one-country-use-in-another/index.html
+en/blog/buy-without-sharing-password/index.html
+en/blog/cheap-netflix-morocco/index.html
+en/blog/family-plan-verification-subscription/index.html
+en/blog/gift-subscription-chosen-date/index.html
+en/blog/netflix-profile-pin-vs-private-account/index.html
+en/blog/spotify-shared-vs-own-account/index.html
+en/blog/subscription-architect-design-office/index.html
+en/blog/subscription-architecture-interior-design/index.html
+en/blog/subscription-music-instrument-shop/index.html
+en/blog/subscription-prices-developed-countries/index.html
+en/blog/youtube-premium-family-place-vs-individual/index.html
+en/products/capcut-pro/index.html
+en/products/crunchyroll-premium/index.html
+en/products/disney-plus/index.html
+en/products/prime-video/index.html
+fr/blog/abonnement-agence-marketing-imprimerie-maroc/index.html
+fr/blog/abonnement-boulangerie-maroc/index.html
+fr/blog/abonnement-magasin-instruments-musique-maroc/index.html
+fr/blog/abonnement-magasin-lingerie-maroc/index.html
+fr/blog/abonnement-magasin-meubles-maroc/index.html
+fr/blog/abonnement-opticien-maroc/index.html
+fr/blog/abonnement-optique-maroc/index.html
+fr/blog/abonnement-traiteur-patisserie-maroc/index.html
+fr/blog/netflix-profil-pin-vs-compte-prive-maroc/index.html
+fr/blog/prix-abonnements-pays-developpes/index.html
+fr/blog/prix-netflix-maroc/index.html
+fr/blog/spotify-partage-vs-compte-maroc/index.html
+fr/produits/capcut-pro-maroc/index.html
+fr/produits/crunchyroll-premium-maroc/index.html
+fr/produits/disney-plus-maroc/index.html
+fr/produits/figma-maroc/index.html
+fr/produits/grammarly-maroc/index.html
+fr/produits/prime-video-maroc/index.html
+produits/capcut-pro-maroc/index.html
+produits/crunchyroll-premium-maroc/index.html
+produits/disney-plus-maroc/index.html
+produits/prime-video-maroc/index.html
+sitemap.xml
+seo-batch23-report.txt
+
+NEXT_QUEUE
+Remaining untouched or thin families from census: Netflix (inbound 2/1/2), YouTube Premium (1/1/2, English thin), OpenArt (1/1/2, French desc long), Claude Pro (2/2/2, French desc long), Lovable and Perplexity (French/English inbound 2), Spotify (2/2/2). Bundles/packs: /produits/packs/ and /fr/produits/packs/ inbound 0, /en/products/bundles/ inbound 0, Arabic packs page thin; still pending owner check. Apple TV+ and Peacock excluded pending owner decision.
