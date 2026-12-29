@@ -1,0 +1,87 @@
+name: SEO Batch21 Audit
+on:
+  push:
+    paths: ['.github/workflows/seo-batch21-audit.yml']
+permissions:
+  contents: write
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Audit batch21 families
+        run: |
+          python3 - <<'PY'
+          import re, html, os, json, hashlib
+          FAMS={
+           'google-ai-plus':{'ar':'produits/google-ai-plus-maroc/index.html','fr':'fr/produits/google-ai-plus-maroc/index.html','en':'en/products/google-ai-plus/index.html'},
+           'leonardo-ai':{'ar':'produits/leonardo-ai-maroc/index.html','fr':'fr/produits/leonardo-ai-maroc/index.html','en':'en/products/leonardo-ai/index.html'},
+           'notion-plus':{'ar':'produits/notion-plus-maroc/index.html','fr':'fr/produits/notion-plus-maroc/index.html','en':'en/products/notion-plus/index.html'},
+           'osn-plus':{'ar':'produits/osn-plus-maroc/index.html','fr':'fr/produits/osn-plus-maroc/index.html','en':'en/products/osn-plus/index.html'}}
+          def url(p):
+              return '/'+p.replace('index.html','')
+          def text(s):
+              s=re.sub(r'<script.*?</script>',' ',s,flags=re.S|re.I)
+              s=re.sub(r'<style.*?</style>',' ',s,flags=re.S|re.I)
+              s=re.sub(r'<[^>]+>',' ',s)
+              return re.sub(r'\s+',' ',html.unescape(s)).strip()
+          def langof(p):
+              return 'fr' if p.startswith('fr/') else 'en' if p.startswith('en/') else 'ar'
+          allhtml=[]
+          for root,dirs,files in os.walk('.'):
+              if '/.git' in root: continue
+              for f in files:
+                  if f.endswith('.html'): allhtml.append(os.path.normpath(os.path.join(root,f)))
+          contents={}
+          for p in allhtml:
+              try: contents[p]=open(p,encoding='utf-8',errors='ignore').read()
+              except: pass
+          out=[]
+          sm=open('sitemap.xml',encoding='utf-8').read()
+          locs=re.findall(r'<loc>(.*?)</loc>',sm)
+          out.append(f"sitemap_count={len(locs)} unique={len(set(locs))} sha={hashlib.sha256(('\n'.join(sorted(locs))).encode()).hexdigest()[:16]}")
+          kw={'contact':['contact','تواصل','اتصل'],'guarantee':['garantie','guarantee','ضمان'],'payment':['paiement','payment','دفع','bank','cih','attijari'],'whatsapp':['whatsapp','wa.me']}
+          for fam,langs in FAMS.items():
+              for lang,path in langs.items():
+                  if not os.path.exists(path):
+                      out.append(f"MISSING {fam} {lang} {path}"); continue
+                  s=contents.get(path,'')
+                  t=text(s); low=(s+' '+t).lower()
+                  title=re.search(r'<title>(.*?)</title>',s,re.S|re.I)
+                  meta=re.search(r'<meta[^>]+name=["\']description["\'][^>]+content=["\'](.*?)["\']',s,re.S|re.I) or re.search(r'<meta[^>]+content=["\'](.*?)["\'][^>]+name=["\']description["\']',s,re.S|re.I)
+                  prices=re.findall(r'\d+[\d.,]*\s*(?:MAD|DH|dirham|درهم|USD|EUR|GBP|€|\$)',t,re.I)
+                  checks=' '.join(f"{k}={any(x in low for x in v)}" for k,v in kw.items())
+                  u=url(path)
+                  inbound=[p for p,c in contents.items() if p!=path and u in c and '/blog/' in '/'+p]
+                  inbound_lang=[p for p in inbound if langof(p)==lang]
+                  cross=[f for f,l2 in FAMS.items() if f!=fam and url(l2[lang]) in s]
+                  lm=re.search(re.escape('https://saiddigital.dpdns.org'+u)+r'</loc>\s*<lastmod>(.*?)</lastmod>',sm)
+                  out.append(f"{fam} {lang} path={path} url={u} words={len(t.split())} h1={len(re.findall(r'<h1[ >]',s,re.I))} title_len={len(title.group(1).strip()) if title else 0} meta_len={len(meta.group(1).strip()) if meta else 0} {checks} prices={prices[:8]} editorial_inbound={len(inbound_lang)} {inbound_lang} cross={cross} lastmod={lm.group(1) if lm else 'NOT_IN_SITEMAP'} title={title.group(1).strip() if title else ''}")
+          # donor candidates per language by relevance keywords in path/title/text
+          rel={
+           'google-ai-plus':['google','gemini','chatgpt','intelligence','artificielle','ai','ذكاء'],
+           'leonardo-ai':['leonardo','image','design','canva','midjourney','photo','visuel','صورة','تصميم'],
+           'notion-plus':['notion','productiv','organisation','workspace','notes','travail','إنتاجية','تنظيم'],
+           'osn-plus':['osn','streaming','netflix','film','serie','série','video','vidéo','مسلسل','فيلم']}
+          for lang in ['ar','fr','en']:
+              blogs=[p for p in contents if '/blog/' in '/'+p and langof(p)==lang and p.count('/')>=2]
+              out.append(f"BLOGS {lang} count={len(blogs)}")
+              for fam,keys in rel.items():
+                  scored=[]
+                  for p in blogs:
+                      hay=(p+' '+text(contents[p])[:2000]).lower()
+                      score=sum(hay.count(k) for k in keys)
+                      in_sm=('https://saiddigital.dpdns.org'+url(p)) in locs
+                      scored.append((score,p,in_sm))
+                  scored.sort(reverse=True)
+                  out.append(f"DONORS {fam} {lang}: "+' | '.join(f"{sc} {p} sm={sm_}" for sc,p,sm_ in scored[:8]))
+          open('seo-batch21-audit.txt','w',encoding='utf-8').write('\n'.join(out)+'\n')
+          print('\n'.join(out))
+          PY
+      - name: Commit audit report
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git add seo-batch21-audit.txt
+          git commit -m "SEO batch21 audit report" || echo "no changes"
+          git push
