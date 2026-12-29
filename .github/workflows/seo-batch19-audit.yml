@@ -1,0 +1,118 @@
+name: seo-batch19-audit
+on:
+  push:
+    paths: ['.github/workflows/seo-batch19-audit.yml']
+permissions:
+  contents: write
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Audit batch19 targets
+        shell: python
+        run: |
+          import os,re,html,collections,json
+          from pathlib import Path
+          out=[]
+          def words(s):
+              s=re.sub(r'<script.*?</script>|<style.*?</style>',' ',s,flags=re.S|re.I)
+              s=re.sub(r'<[^>]+>',' ',s); s=html.unescape(s)
+              return len([w for w in s.split() if any(c.isalnum() for c in w)])
+          def read(p):
+              p=Path(p); return p.read_text(errors='ignore') if p.exists() else None
+          def hrefs(s):
+              return re.findall(r'href=["\']([^"\']+)["\']',s)
+          def norm(h):
+              h=html.unescape(h).split('#')[0].split('?')[0]
+              h=re.sub(r'^https?://(saiddigital\.dpdns\.org|saiddigital\.github\.io)','',h)
+              if not h.startswith('/'): return None
+              if not h.endswith('/') and '.' not in h.rsplit('/',1)[-1]: h+='/'
+              return h
+          allhtml=sorted(str(p) for p in Path('.').rglob('*.html') if '.git' not in str(p))
+          out.append(f"html_files={len(allhtml)}")
+          out.append('top_dirs='+','.join(sorted({p.split('/')[0] for p in allhtml})))
+          for p in ['blog/compte-prive-vs-compte-partage-maroc/index.html','fr/blog/compte-prive-ou-compte-partage-maroc/index.html','fr/blog/compte-prive-vs-compte-partage-maroc/index.html']:
+              s=read(p)
+              if s is None: out.append(f"HREFLANG {p} MISSING"); continue
+              lang=re.search(r'<html[^>]+lang=["\']([^"\']+)',s)
+              alt=re.findall(r'<link[^>]+rel=["\']alternate["\'][^>]*>',s)
+              can=re.findall(r'<link[^>]+rel=["\']canonical["\'][^>]*>',s)
+              rob=re.findall(r'<meta[^>]+name=["\']robots["\'][^>]*>',s)
+              out.append(f"HREFLANG {p} lang={lang.group(1) if lang else ''} words={words(s)}")
+              for a in alt: out.append('  alt '+a)
+              for a in can: out.append('  can '+a)
+              for a in rob: out.append('  robots '+a)
+          sm=read('sitemap.xml') or ''
+          locs=re.findall(r'<loc>([^<]+)</loc>',sm)
+          out.append(f"sitemap_urls={len(locs)}")
+          for m in re.finditer(r'<url>(.*?)</url>',sm,re.S):
+              if 'compte-prive' in m.group(1) and 'partage' in m.group(1):
+                  out.append('SITEMAP_ENTRY '+re.sub(r'\s+',' ',m.group(1))[:1500])
+          inbound=collections.defaultdict(list)
+          for p in allhtml:
+              s=read(p) or ''
+              seen=set()
+              for h in hrefs(s):
+                  n=norm(h)
+                  if n and n not in seen:
+                      seen.add(n); inbound[n].append(p)
+          def classify(p):
+              if re.match(r'(fr/|en/)?blog/',p): return 'editorial'
+              if re.match(r'(fr/)?produits/|en/products/',p): return 'product'
+              return 'other'
+          fams=['peacock-tv','midjourney','claude-pro-max','google-ai-pro']
+          extra=['lovable-ai','spotify-premium']
+          def candidates(f):
+              return [p for p in allhtml if re.search(r'(^|/)(produits|products)/'+re.escape(f)+r'(-maroc)?/index\.html$',p)]
+          targets={}
+          for f in fams+extra:
+              cs=candidates(f); out.append(f"CANDIDATES {f}: {cs}")
+              for p in cs:
+                  lang='fr' if p.startswith('fr/') else 'en' if p.startswith('en/') else 'ar'
+                  if f in fams: targets[(f,lang)]=p
+          for (f,lang),p in sorted(targets.items()):
+              s=read(p) or ''
+              url='/'+p[:-len('index.html')]
+              src=[x for x in inbound.get(url,[]) if x!=p]
+              ed=[x for x in src if classify(x)=='editorial']
+              pr=[x for x in src if classify(x)=='product']
+              ot=[x for x in src if classify(x)=='other']
+              title=re.search(r'<title>(.*?)</title>',s,re.S)
+              meta=re.search(r'<meta[^>]+name=["\']description["\'][^>]+content=["\']([^"\']*)',s)
+              if not meta: meta=re.search(r'<meta[^>]+content=["\']([^"\']*)[^>]+name=["\']description',s)
+              hs=hrefs(s)
+              flags={k:any(k in h.lower() for h in hs) for k in ['contact','garantie','guarantee','paiement','payment','wa.me','whatsapp']}
+              prices=re.findall(r'\d+(?:[.,]\d+)?\s*(?:MAD|DH|dirhams?|USD|EUR|GBP|\$|€|£|درهم)',s,re.I)
+              out.append(f"PAGE {f} {lang} {p} url={url} words={words(s)} h1={len(re.findall(r'<h1[ >]',s))} titlelen={len(html.unescape(title.group(1)).strip()) if title else 0} title={html.unescape(title.group(1)).strip() if title else ''!r} metalen={len(html.unescape(meta.group(1))) if meta else 0} meta={html.unescape(meta.group(1)) if meta else ''!r} flags={flags} prices={prices[:12]} ed_in={len(ed)} prod_in={len(pr)} other_in={len(ot)}")
+              out.append('  ed_src='+','.join(ed))
+              out.append('  prod_src='+','.join(pr))
+          for f in extra+['claude-pro-max','google-ai-pro']:
+              for p in candidates(f):
+                  if not p.startswith(('fr/','en/')): out.append(f"AR_EXTRA {f} {p} words={words(read(p) or '')}")
+          kw=['eviter','arnaque','garantie','compte-prive','compte-partage','guarantee','scam','private-account','shared-account','paiement','payment','confiance','trust','choisir','choose','avis','review']
+          for p in allhtml:
+              if classify(p)=='editorial' and any(k in p for k in kw):
+                  lang='fr' if p.startswith('fr/') else 'en' if p.startswith('en/') else 'ar'
+                  s=read(p) or ''; ns={norm(h) for h in hrefs(s)}
+                  linked=[f for f in fams if (f,lang) in targets and '/'+targets[(f,lang)][:-10] in ns]
+                  out.append(f"DONOR {lang} {p} words={words(s)} linked={linked}")
+          fammap=collections.defaultdict(dict)
+          for p in allhtml:
+              m=re.match(r'((?:fr/)?produits|en/products)/(.+?)(-maroc)?/index\.html$',p)
+              if not m: continue
+              lang='fr' if p.startswith('fr/') else 'en' if p.startswith('en/') else 'ar'
+              url='/'+p[:-10]
+              ed=len([x for x in inbound.get(url,[]) if x!=p and classify(x)=='editorial'])
+              fammap[m.group(2)][lang]=(ed,words(read(p) or ''),p)
+          for fam in sorted(fammap):
+              out.append(f"FAMILY {fam} {dict(sorted(fammap[fam].items()))}")
+          Path('seo-batch19-audit.txt').write_text('\n'.join(out)+'\n')
+          print('\n'.join(out))
+      - name: Commit audit
+        run: |
+          git config user.name github-actions
+          git config user.email github-actions@github.com
+          git add seo-batch19-audit.txt
+          git diff --cached --quiet || git commit -m "SEO batch19 audit"
+          git push
