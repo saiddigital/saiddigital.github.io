@@ -58,7 +58,7 @@ jobs:
           def insert_before_footer(p,block):
               s=read(p)
               if 'seo-batch19' in s: out.append('SKIP already '+p); return s
-              assert not re.search(r'\d',re.sub(r'href="[^"]*"','',block)), ('digit in added text',p,block)
+              assert not any(c.isdigit() for c in re.sub(r'<[^>]+>',' ',block))
               assert '<footer' in s, p
               s=s.replace('<footer',block+'\n<footer',1)
               Path(p).write_text(s); edited.append(p); return s
@@ -97,7 +97,7 @@ jobs:
                   chosen.append(sent); cur+=len([w for w in sent.split() if any(c.isalnum() for c in w)])
               paras=''.join(f'<p>{sent}</p>' for sent in chosen)
               block=f'<!-- seo-batch19-expand --><div class="card"><h2>كيفاش تختار وشنو تراجع قبل ما تطلب؟</h2>{paras}</div>'
-              assert not re.search(r'\d',block)
+              assert not any(c.isdigit() for c in re.sub(r'<[^>]+>',' ',block))
               assert '<footer' in s
               s=s.replace('<footer',block+'\n<footer',1)
               Path(p).write_text(s)
