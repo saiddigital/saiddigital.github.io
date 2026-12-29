@@ -1,0 +1,11 @@
+BATCH30 FIX
+counts={('AR', 'indexable'): 215, ('AR', 'article-added'): 155, ('AR', 'breadcrumb-added'): 149, ('AR', 'wa-bare-to-tagged'): 294, ('AR', 'edited'): 155, ('AR', 'already-article'): 60, ('AR', 'breadcrumb-already'): 6, ('FR', 'indexable'): 166, ('FR', 'article-added'): 148, ('FR', 'breadcrumb-added'): 147, ('FR', 'wa-bare-to-tagged'): 292, ('FR', 'edited'): 148, ('FR', 'already-article'): 18, ('FR', 'breadcrumb-already'): 1, ('FR', 'noindex-skipped'): 2, ('EN', 'indexable'): 167, ('EN', 'article-added'): 147, ('EN', 'breadcrumb-added'): 147, ('EN', 'wa-bare-to-tagged'): 294, ('EN', 'edited'): 147, ('EN', 'already-article'): 20}
+dates={'2026-12-23': 7, '2026-12-24': 29, '2026-12-25': 171, '2026-12-26': 198, '2026-12-27': 45}
+home_name={'/': 'Said Digital', '/fr/': 'Said Digital', '/en/': 'Said Digital'}
+blog_label={'/blog/': 'المدونة', '/fr/blog/': 'Blog', '/en/blog/': 'Blog'}
+sitemap count=700 loc_sha_before=e10c58482cef2cb21a756b01561cad2cbe21ad69c52f6bc8c57847da46161a07 loc_sha_after=e10c58482cef2cb21a756b01561cad2cbe21ad69c52f6bc8c57847da46161a07
+sitemap lastmod changed=381 already2026-12-29=69
+samples:
+AR https://saiddigital.dpdns.org/blog/abonnement-agence-bancaire-maroc/ dateModified=2026-12-26 wa=2
+FR https://saiddigital.dpdns.org/fr/blog/abonnement-agence-bancaire-maroc/ dateModified=2026-12-26 wa=2
+EN https://saiddigital.dpdns.org/en/blog/buy-in-one-country-use-in-another/ dateModified=2026-12-25 wa=2
