@@ -1,0 +1,81 @@
+name: SEO batch 25 audit
+on:
+  push:
+    paths: ['.github/workflows/seo-batch25-audit.yml']
+permissions:
+  contents: write
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Audit
+        run: |
+          python3 - << 'PY'
+          import os,re,html,json,collections
+          base='https://saiddigital.dpdns.org'
+          cand=['comment-payer','garantie','contact','faq','prix-abonnements-maroc','a-propos','produits','fr/comment-payer','fr/garantie','fr/contact','fr/faq','fr/prix-abonnements-maroc','fr/a-propos','fr/produits','en/how-to-pay','en/guarantee','en/contact','en/faq','en/prices','en/about','en/products']
+          targets={'ar':['/prix-abonnements-maroc/','/garantie/','/faq/','/contact/'],'fr':['/fr/prix-abonnements-maroc/','/fr/garantie/','/fr/faq/','/fr/contact/'],'en':['/en/prices/','/en/guarantee/','/en/faq/','/en/contact/']}
+          def read(p): return open(p,encoding='utf-8',errors='ignore').read() if os.path.exists(p) else None
+          def clean(x): return re.sub(r'\s+',' ',html.unescape(re.sub(r'<[^>]+>',' ',x))).strip()
+          out=[]
+          sm=read('sitemap.xml') or ''
+          locs=re.findall(r'<loc>([^<]+)</loc>',sm)
+          out.append(f'SITEMAP count={len(locs)} unique={len(set(locs))}')
+          smap={}
+          for blk in re.findall(r'<url>(.*?)</url>',sm,re.S):
+              m=re.search(r'<loc>([^<]+)</loc>',blk)
+              if not m: continue
+              lm=re.search(r'<lastmod>([^<]+)</lastmod>',blk)
+              alt=re.findall(r'hreflang=["\']([^"\']+)["\'][^>]*href=["\']([^"\']+)["\']',blk)+[(b,a) for a,b in re.findall(r'href=["\']([^"\']+)["\'][^>]*hreflang=["\']([^"\']+)["\']',blk)]
+              smap[m.group(1)]=(lm.group(1) if lm else '-',alt)
+          for d in ['en','fr']:
+              subs=sorted([x for x in os.listdir(d) if os.path.isdir(os.path.join(d,x))]) if os.path.isdir(d) else []
+              out.append(f'DIRS {d}: {subs}')
+          titles=collections.defaultdict(list)
+          for c in cand:
+              p=c+'/index.html'; s=read(p); url=base+'/'+c+'/'
+              out.append(f'\n=== {c} exists={s is not None} sitemap={url in smap} sm_lastmod={smap.get(url,("-" ,))[0]} sm_alt={smap.get(url,("-" ,[]))[1]}')
+              if s is None: continue
+              lang='fr' if c.startswith('fr/') else 'en' if c.startswith('en/') else 'ar'
+              t=re.search(r'<title[^>]*>(.*?)</title>',s,re.S|re.I); title=clean(t.group(1)) if t else ''
+              titles[title].append(c); out.append(f'title={title!r}')
+              md=None
+              for tag in re.findall(r'<meta[^>]+>',s,re.I):
+                  if re.search(r'name=["\']description["\']',tag,re.I):
+                      mm=re.search(r'content=["\']([^"\']*)["\']',tag,re.I); md=html.unescape(mm.group(1)) if mm else ''
+              out.append(f'meta_len={len(md) if md is not None else -1} meta={md!r}')
+              can=[html.unescape(x) for x in re.findall(r'<link[^>]*rel=["\']canonical["\'][^>]*href=["\']([^"\']+)["\']',s,re.I)]+[html.unescape(x) for x in re.findall(r'<link[^>]*href=["\']([^"\']+)["\'][^>]*rel=["\']canonical["\']',s,re.I)]
+              out.append(f'canonical={can} self={can==[url]}')
+              hl=[]
+              for tag in re.findall(r'<link[^>]+>',s,re.I):
+                  if 'hreflang' in tag:
+                      a=re.search(r'hreflang=["\']([^"\']+)["\']',tag); b=re.search(r'href=["\']([^"\']+)["\']',tag)
+                      hl.append((a.group(1) if a else '?',html.unescape(b.group(1)) if b else '?'))
+              out.append(f'hreflang={hl}')
+              out.append(f"breadcrumb={'BreadcrumbList' in s} faqpage={'FAQPage' in s}")
+              wa=[html.unescape(x) for x in re.findall(r'href=["\']([^"\']*(?:wa\.me|whatsapp)[^"\']*)["\']',s,re.I)]
+              out.append(f'wa_count={len(wa)} wa={wa}')
+              body=re.sub(r'<header.*?</header>','',s,flags=re.S|re.I); body=re.sub(r'<nav.*?</nav>','',body,flags=re.S|re.I)
+              hrefs=[html.unescape(x).replace(base,'') for x in re.findall(r'href=["\']([^"\'#?]+)',body)]
+              out.append(f"body_links_to_targets={[x for x in targets[lang] if x in hrefs]} missing={[x for x in targets[lang] if x not in hrefs]}")
+              if c.endswith('faq'):
+                  out.append(f"details={len(re.findall(r'<details',s,re.I))} summaries={[clean(x) for x in re.findall(r'<summary[^>]*>(.*?)</summary>',s,re.S|re.I)]}")
+                  for blk in re.findall(r'<script[^>]*type=["\']application/ld\+json["\'][^>]*>(.*?)</script>',s,re.S|re.I):
+                      if 'FAQPage' in blk:
+                          out.append('FAQJSONLD '+re.sub(r'\s+',' ',blk)[:6000])
+                  vis=re.sub(r'<script.*?</script>|<style.*?</style>','',s,flags=re.S|re.I)
+                  out.append('VISIBLE '+clean(vis)[:6000])
+          out.append('\nDUP_TITLES '+str({k:v for k,v in titles.items() if len(v)>1}))
+          hs=read('index.html') or ''
+          out.append('HOME_WA '+str([html.unescape(x) for x in re.findall(r'href=["\']([^"\']*(?:wa\.me|whatsapp)[^"\']*)["\']',hs,re.I)][:8]))
+          open('seo-batch25-audit.txt','w',encoding='utf-8').write('\n'.join(out))
+          print('\n'.join(out))
+          PY
+      - name: Commit report
+        run: |
+          git config user.name github-actions
+          git config user.email actions@github.com
+          git add seo-batch25-audit.txt
+          git diff --cached --quiet || git commit -m 'SEO batch 25 audit report'
+          git push
