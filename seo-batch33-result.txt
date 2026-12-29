@@ -17,11 +17,18 @@ ORG_ADDED en/how-to-pay/index.html
 HOME_AR_ORG_WEBSITE_ADDED; FR/EN already had both, untouched
 FAQ_ADDED en/blog/subscription-prices-developed-countries/index.html 3
 FAQ_ADDED fr/blog/prix-abonnements-pays-developpes/index.html 3
-FAILED Traceback (most recent call last):
-  File "/tmp/run33.py", line 76, in <module>
-    cities={findpath('agadir'):('أكادير','سواء كنت في أكادير نفسها أو في المناطق المجاورة لها، فالطلب يتم عن بعد بالكامل دون الحاجة إلى التنقل أو زيارة أي محل.'),findpath('marrakech'):('مراكش','سواء كنت في مراكش أو في ضواحيها، فالطلب يتم عن بعد بالكامل دون الحاجة إلى التنقل أو زيارة أي محل تجاري.'),findpath('rabat'):('الرباط','سواء كنت في الرباط أو في سلا وتمارة المجاورتين، فالطلب يتم عن بعد بالكامل دون الحاجة إلى التنقل أو زيارة أي محل.'),findpath('tanger'):('طنجة','سواء كنت في طنجة أو في المناطق القريبة منها في الشمال، فالطلب يتم عن بعد بالكامل دون الحاجة إلى التنقل أو زيارة أي محل.'),findpath('casablanca'):('الدار البيضاء','سواء كنت في الدار البيضاء أو في المحمدية والمناطق المجاورة، فالطلب يتم عن بعد بالكامل دون الحاجة إلى التنقل أو زيارة أي محل.')}
-            ~~~~~~~~^^^^^^^^^^
-  File "/tmp/run33.py", line 18, in findpath
-    assert c,slug
-           ^
-AssertionError: agadir
+AR_EXPAND blog/abonnements-digitaux-agadir/index.html before 222 after 417 links ['/contact/', '/produits/', '/garantie/', '/faq/']
+AR_EXPAND blog/abonnements-digitaux-marrakech/index.html before 222 after 415 links ['/contact/', '/produits/', '/garantie/', '/faq/']
+AR_EXPAND blog/abonnements-digitaux-rabat/index.html before 222 after 416 links ['/contact/', '/produits/', '/garantie/', '/faq/']
+AR_EXPAND blog/abonnements-digitaux-tanger/index.html before 222 after 418 links ['/contact/', '/produits/', '/garantie/', '/faq/']
+AR_EXPAND blog/abonnements-digitaux-casablanca/index.html before 225 after 421 links ['/contact/', '/produits/', '/garantie/', '/faq/']
+AR_EXPAND blog/abonnements-egypte/index.html before 222 after 423 links ['/contact/', '/produits/', '/garantie/', '/faq/']
+AR_EXPAND blog/abonnements-tunisie/index.html before 224 after 425 links ['/contact/', '/produits/', '/garantie/', '/faq/']
+AR_EXPAND blog/abonnements-digitaux/index.html before 220 after 403 links ['/blog/', '/contact/', '/produits/', '/garantie/']
+AR_EXPAND blog/compte-chatgpt-plus-prive-maroc/index.html before 220 after 406 links ['/produits/chatgpt-plus-maroc/', '/blog/', '/produits/', '/garantie/']
+AR_EXPAND blog/claude-travail-maroc/index.html before 225 after 413 links ['/produits/claude-pro-maroc/', '/blog/', '/produits/', '/garantie/']
+SITEMAP_OK 700 edited_urls_in_sitemap 25 edited_not_in_sitemap []
+DUP_TITLES 0
+BAD_INTERNAL [] 0
+EDITED_COUNT 25 ['blog/abonnements-digitaux-agadir/index.html', 'blog/abonnements-digitaux-casablanca/index.html', 'blog/abonnements-digitaux-marrakech/index.html', 'blog/abonnements-digitaux-rabat/index.html', 'blog/abonnements-digitaux-tanger/index.html', 'blog/abonnements-digitaux/index.html', 'blog/abonnements-egypte/index.html', 'blog/abonnements-tunisie/index.html', 'blog/claude-travail-maroc/index.html', 'blog/compte-chatgpt-plus-prive-maroc/index.html', 'comment-payer/index.html', 'en/blog/subscription-prices-developed-countries/index.html', 'en/contact/index.html', 'en/faq/index.html', 'en/guarantee/index.html', 'en/how-to-pay/index.html', 'faq/index.html', 'fr/blog/prix-abonnements-pays-developpes/index.html', 'fr/comment-payer/index.html', 'fr/faq/index.html', 'fr/garantie/index.html', 'fr/produits/claude-max-5x-maroc/index.html', 'fr/produits/claude-pro-maroc/index.html', 'garantie/index.html', 'index.html']
+SUCCESS
