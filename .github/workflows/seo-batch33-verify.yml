@@ -1,4 +1,4 @@
-name: seo-batch34-verify
+name: seo-batch35-audit
 on:
   push:
     branches: [main]
@@ -10,51 +10,54 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - name: verify
+      - name: audit
         run: |
           python3 - <<'PY'
-          import os,re,hashlib,html,collections,json,urllib.request,urllib.parse
+          import re,hashlib,html,collections,json,urllib.parse,os
           out=[]
           def p(*a): out.append(' '.join(str(x) for x in a))
           def rd(f): return open(f,encoding='utf-8').read()
-          def words(s):
-           s=re.sub(r'<!--.*?-->|<script.*?</script>|<style.*?</style>',' ',s,flags=re.S); return len(html.unescape(re.sub(r'<[^>]+>',' ',s)).split())
-          def fetch(u):
-           req=urllib.request.Request(u+'?v=ac890a7',headers={'User-Agent':'Mozilla/5.0'})
-           with urllib.request.urlopen(req,timeout=30) as r: return r.status,r.read().decode('utf-8','ignore')
+          def txt(s):
+           s=re.sub(r'<!--.*?-->|<script.*?</script>|<style.*?</style>',' ',s,flags=re.S)
+           return html.unescape(re.sub(r'<[^>]+>',' ',s))
+          def words(s): return len(txt(s).split())
           sm=rd('sitemap.xml'); locs=re.findall(r'<loc>(.*?)</loc>',sm)
-          def url2file(u):
+          def u2f(u):
            x=urllib.parse.urlparse(u).path; return 'index.html' if x=='/' else x.strip('/')+'/index.html'
-          smfiles=[url2file(u) for u in locs]; frozen=[f for f in smfiles if re.search(r'apple-tv|peacock',f)]
-          orgpages=[f for f in smfiles if '"Product"' in rd(f) and '"Organization"' in rd(f) and f not in frozen]
-          utility=['abonnements-ia-maroc/index.html','fr/abonnements-ia-maroc/index.html','en/about/index.html']
-          expanded=['blog/hisab-canva-pro/index.html','blog/ichtirak-chatgpt-plus/index.html','blog/abonnements-golfe/index.html','blog/abonnements-digitaux-maroc/index.html','blog/abonnements-algerie/index.html','blog/chatgpt-claude-pack-maroc/index.html','blog/outils-createur-contenu-maroc/index.html','blog/limites-chatgpt-gratuit-maroc/index.html','blog/activer-canva-pro-email-maroc/index.html','blog/abonnements-maroc/index.html']
-          step4=['en/blog/subscription-prices-developed-countries/index.html','fr/blog/prix-abonnements-pays-developpes/index.html']
-          edited=list(dict.fromkeys(orgpages+utility+expanded+step4+['index.html']))
-          p('VERIFY_SET orgproduct',len(orgpages),'utility',len(utility),'expanded',len(expanded),'total_unique',len(edited))
-          bad=[]
-          for f in edited:
-           u='https://saiddigital.dpdns.org/' if f=='index.html' else 'https://saiddigital.dpdns.org/'+f[:-len('index.html')]
-           try:
-            st,s=fetch(u)
-            for m in re.finditer(r'<script type="application/ld\+json">(.*?)</script>',s,re.S): json.loads(m.group(1))
-            bare=len(re.findall(r'https://wa\.me/212726633456(?![?\w])',s))
-            if st!=200 or bare: bad.append((f,st,bare))
-            if f in orgpages+utility and '"Organization"' not in s: bad.append((f,'no-org'))
-            if f in expanded: p('LIVE_EXPAND',f,st,words(s))
-            if f=='index.html': p('LIVE_HOME',st,'/fr/produits/' in s,'/en/products/' in s)
-            if f in step4: p('LIVE_STEP4',f,st,'29 December 2026' in s,'24 December 2026' in s)
-           except Exception as e: bad.append((f,repr(e)))
-          p('BAD',bad)
-          st,lsm=fetch('https://saiddigital.dpdns.org/sitemap.xml'); llocs=re.findall(r'<loc>(.*?)</loc>',lsm)
-          p('LIVE_SITEMAP',st,len(llocs),llocs==locs,hashlib.sha256(chr(10).join(llocs).encode()).hexdigest(),collections.Counter(re.findall(r'<lastmod>(.*?)</lastmod>',lsm)))
+          files=[u2f(u) for u in locs]; frozen=[f for f in files if re.search(r'apple-tv|peacock',f)]
+          p('SITEMAP',len(locs),'hash',hashlib.sha256(chr(10).join(locs).encode()).hexdigest())
+          p('LASTMOD',collections.Counter(re.findall(r'<lastmod>(.*?)</lastmod>',sm)))
+          p('FROZEN',frozen)
+          allw=sorted((words(rd(f)),f) for f in files if f not in frozen and os.path.exists(f))
+          p('SHORTEST35')
+          for w,f in allw[:35]: p(w,f)
+          p('UNDER300',sum(1 for w,f in allw if w<300))
           titles=collections.Counter()
-          for f in smfiles:
+          for f in files:
            m=re.search(r'<title>(.*?)</title>',rd(f),re.S); titles[m.group(1).strip() if m else '']+=1
-          p('TITLE_DUPLICATES',[(t,c) for t,c in titles.items() if c>1])
-          p('FROZEN_UNTOUCHED_IN_SET',len(frozen),bool(set(frozen)&set(edited)))
-          open('seo-batch34-verify.txt','w',encoding='utf-8').write(chr(10).join(out)+chr(10))
+          p('TITLE_DUP',[(t,c) for t,c in titles.items() if c>1])
+          exp=['said-digital-mowthouq','chatgpt-kiwqef-f-nass-maroc','chatgpt-etudes-maroc','payer-abonnement-wafacash-maroc','tafil-youtube-premium-maroc','abonnements-enseignants-maroc','hisab-canva-pro-maroc','comparatif-prix-abonnements-maroc','payer-abonnement-cash-plus-maroc','ichtirak-chatgpt-maroc']
+          b34=['abonnements-maroc','abonnements-algerie','abonnements-golfe','abonnements-digitaux-maroc','activer-canva-pro-email-maroc','chatgpt-claude-pack-maroc','hisab-canva-pro','ichtirak-chatgpt-plus','limites-chatgpt-gratuit-maroc','outils-createur-contenu-maroc']
+          targets=['blog/'+x+'/index.html' for x in exp+b34]+['en/blog/index.html','fr/blog/prix-abonnements-pays-developpes/index.html']
+          KW=['\u0622\u062e\u0631 \u062a\u062d\u062f\u064a\u062b','Last updated','Derni\u00e8re mise','29 December 2026','24 December 2026','29 d\u00e9cembre 2026']
+          for f in targets:
+           s=rd(f); t=' '.join(txt(s).split())
+           dm=re.findall(r'"dateModified"\s*:\s*"([^"]+)"',s); dp=re.findall(r'"datePublished"\s*:\s*"([^"]+)"',s)
+           bare=len(re.findall(r'https://wa\.me/212726633456(?![?\w])',s)); wa=re.findall(r'https://wa\.me/[^"\' ]+',s)
+           hrefs=sorted(set(re.findall(r'href="(/[^"]*)"',s)))
+           jl='ok'
+           try:
+            for m in re.finditer(r'<script type="application/ld\+json">(.*?)</script>',s,re.S): json.loads(m.group(1))
+           except Exception as e: jl=repr(e)
+           p('PAGE',f,'words',words(s),'dm',dm,'dp',dp,'barewa',bare,'wa',wa,'jsonld',jl)
+           for k in KW:
+            if k in t:
+             i=t.find(k); p('  VIS',repr(k),t[max(0,i-20):i+90])
+           p('  H2',[re.sub(r'<[^>]+>','',x).strip() for x in re.findall(r'<h2[^>]*>(.*?)</h2>',s,re.S)])
+           p('  HREFS',hrefs)
+           p('  TAIL_TAGS',re.findall(r'</(main|article|section|footer|body)>',s))
+          open('seo-batch35-audit.txt','w',encoding='utf-8').write(chr(10).join(out)+chr(10))
           print(chr(10).join(out))
           PY
           git config user.name saiddigital; git config user.email actions@github.com
-          git add seo-batch34-verify.txt; git commit -m 'seo batch34 verify' || true; git push
+          git add seo-batch35-audit.txt; git commit -m 'seo batch35 audit' || true; git push
