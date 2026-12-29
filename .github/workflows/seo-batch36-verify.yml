@@ -1,0 +1,47 @@
+name: seo-batch36-verify
+on:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/seo-batch36-verify.yml']
+permissions:
+  contents: write
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: verify live
+        run: |
+          python3 - <<'PY'
+          import re,html,json,hashlib,collections,urllib.request,time
+          def vis(s):
+           s=re.sub(r'<!--.*?-->',' ',s,flags=re.S)
+           s=re.sub(r'<script.*?</script>|<style.*?</style>',' ',s,flags=re.S)
+           return re.sub(r'\s+',' ',html.unescape(re.sub(r'<[^>]+>',' ',s))).strip()
+          def get(u):
+           req=urllib.request.Request(u+'?b36='+str(int(time.time())),headers={'User-Agent':'Mozilla/5.0'})
+           with urllib.request.urlopen(req,timeout=30) as r: return r.status,r.read().decode('utf-8','replace')
+          targets=['/blog/acheter-canva-pro-maroc/','/blog/payer-abonnement-virement-maroc/','/blog/payer-abonnement-cih-maroc/','/blog/claude-vs-chatgpt-maroc/','/blog/prix-canva-pro-maroc/','/blog/garantie-abonnements-maroc/','/fr/blog/canva-pro-pas-cher-maroc/','/fr/blog/chatgpt-plus-pas-cher-maroc/','/blog/alternatives-chatgpt-gratuit/','/blog/canva-pro-design-maroc/']
+          out=[]
+          for x in targets:
+           st,s=get('https://saiddigital.dpdns.org'+x); w=len(vis(s).split())
+           bare=len(re.findall(r'https://wa\.me/212726634456(?![?\w])',s))
+           dm=re.findall(r'"dateModified"\s*:\s*"([^"]*)"',s)
+           for jm in re.finditer(r'<script type="application/ld\+json">(.*?)</script>',s,re.S): json.loads(jm.group(1))
+           ok=st==200 and 'seo-batch36' in s and w>350 and bare==0 and dm==['2026-12-29'] and ('29 دجنبر 2026' in s or '29 décembre 2026' in s)
+           out.append(x+' status '+str(st)+' words '+str(w)+' marker '+str('seo-batch36' in s)+' bare '+str(bare)+' dm '+str(dm)+' ok '+str(ok))
+           assert ok,out[-1]
+          st,sm=get('https://saiddigital.dpdns.org/sitemap.xml')
+          locs=re.findall(r'<loc>(.*?)</loc>',sm)
+          h=hashlib.sha256(chr(10).join(locs).encode()).hexdigest()
+          out.append('sitemap status '+str(st)+' count '+str(len(locs))+' hash '+h+' lastmod '+str(collections.Counter(re.findall(r'<lastmod>(.*?)</lastmod>',sm))))
+          assert st==200 and len(locs)==700 and h=='e10c58482cef2cb21a756b01561cad2cbe21ad69c52f6bc8c57847da46161a07'
+          for x in targets:
+           m=re.search(r'<loc>[^<]*'+re.escape(x)+r'</loc>\s*<lastmod>([^<]*)</lastmod>',sm)
+           out.append('lastmod '+x+' '+(m.group(1) if m else 'MISSING'))
+           assert m and m.group(1)=='2026-12-29'
+          open('seo-batch36-verify.txt','w',encoding='utf-8').write(chr(10).join(out)+chr(10))
+          print(chr(10).join(out))
+          PY
+          git config user.name saiddigital; git config user.email actions@github.com
+          git add seo-batch36-verify.txt; git commit -m 'seo batch36 live verify' || true; git push
