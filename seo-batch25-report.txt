@@ -1,0 +1,48 @@
+META comment-payer len=108
+comment-payer: breadcrumb
+META garantie len=122
+garantie: breadcrumb
+META contact len=111
+contact: link-block ['/faq/'], breadcrumb
+META faq len=147
+FAQ faq visible=11 jsonld=11 exact_match=True
+faq: breadcrumb
+META prix-abonnements-maroc len=158
+prix-abonnements-maroc: breadcrumb
+META a-propos len=143
+a-propos: breadcrumb
+META produits len=137
+produits: wa-tagged x2, breadcrumb
+META fr/comment-payer len=139
+fr/comment-payer: link-block ['/fr/contact/'], breadcrumb
+META fr/garantie len=130
+fr/garantie: breadcrumb
+META fr/contact len=141
+fr/contact: breadcrumb
+META fr/faq len=133
+FAQ fr/faq visible=11 jsonld=11 exact_match=True
+fr/faq: link-block ['/fr/prix-abonnements-maroc/', '/fr/garantie/', '/fr/contact/'], breadcrumb
+META fr/prix-abonnements-maroc len=126
+fr/prix-abonnements-maroc: link-block ['/fr/garantie/', '/fr/contact/'], breadcrumb
+META fr/a-propos len=145
+fr/a-propos: breadcrumb
+META fr/produits len=147
+fr/produits: wa-tagged x2, breadcrumb
+META en/how-to-pay len=157
+en/how-to-pay: wa-tagged x1, breadcrumb
+META en/guarantee len=155
+en/guarantee: wa-tagged x1, breadcrumb
+META en/contact len=151
+en/contact: breadcrumb
+META en/faq len=150
+FAQ en/faq visible=11 jsonld=11 exact_match=True
+en/faq: breadcrumb
+META en/prices len=160
+en/prices: wa-tagged x1, breadcrumb
+META en/about len=152
+en/about: wa-tagged x1, breadcrumb
+META en/products len=153
+en/products: wa-tagged x1, breadcrumb
+SITEMAP before=700 after=700 identical_set_and_order=True
+EDITED_FILES 21 pages + sitemap.xml: ['comment-payer', 'garantie', 'contact', 'faq', 'prix-abonnements-maroc', 'a-propos', 'produits', 'fr/comment-payer', 'fr/garantie', 'fr/contact', 'fr/faq', 'fr/prix-abonnements-maroc', 'fr/a-propos', 'fr/produits', 'en/how-to-pay', 'en/guarantee', 'en/contact', 'en/faq', 'en/prices', 'en/about', 'en/products']
+COUNTS {"breadcrumb_added": 21, "link_blocks_added": 4, "links_added": 7, "whatsapp_tagged": 9}
