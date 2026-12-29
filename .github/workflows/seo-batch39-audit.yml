@@ -1,0 +1,157 @@
+name: seo-batch39-audit
+on:
+  push:
+    paths: ['.github/workflows/seo-batch39-audit.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Audit 700 pages
+        run: |
+          python3 - <<'PY'
+          import re,json,os,html,urllib.parse,collections,itertools,struct
+          from pathlib import Path
+          root=Path('.')
+          sm=(root/'sitemap.xml').read_text(errors='ignore')
+          urls=re.findall(r'<loc>(.*?)</loc>',sm)
+          def fpath(u):
+              p=urllib.parse.urlparse(u).path
+              if p=='/' or p=='': return Path('index.html')
+              p=p.lstrip('/')
+              return Path(p+'index.html') if p.endswith('/') else Path(p)
+          def meta(s,attr,val):
+              m=re.search(r'<meta[^>]+'+attr+r'=[\"\']'+re.escape(val)+r'[\"\'][^>]*>',s,re.I)
+              if not m: return None
+              c=re.search(r'content=[\"\'](.*?)[\"\']',m.group(0),re.I|re.S)
+              return html.unescape(c.group(1)) if c else ''
+          def txt(s,tag):
+              m=re.search(r'<'+tag+r'[^>]*>(.*?)</'+tag+r'>',s,re.I|re.S)
+              return html.unescape(re.sub(r'<[^>]+>',' ',m.group(1))).strip() if m else ''
+          pages=[]; missing=[]
+          for u in urls:
+              f=fpath(u)
+              if not f.exists(): missing.append((u,str(f))); continue
+              s=f.read_text(errors='ignore')
+              path=urllib.parse.urlparse(u).path
+              lang='fr' if path.startswith('/fr/') else 'en' if path.startswith('/en/') else 'ar'
+              canon=None
+              m=re.search(r'<link[^>]+rel=[\"\']canonical[\"\'][^>]*>',s,re.I)
+              if m:
+                  h=re.search(r'href=[\"\'](.*?)[\"\']',m.group(0),re.I); canon=h.group(1) if h else None
+              imgs=re.findall(r'<img[^>]+src=[\"\']([^\"\']+)',s,re.I)
+              real=[i for i in imgs if 'favicon' not in i and 'apple-touch' not in i]
+              links=re.findall(r'<a[^>]+href=[\"\']([^\"\']+)',s,re.I)
+              ext=[]
+              for L in links:
+                  L=html.unescape(L)
+                  if L.startswith('http') and 'saiddigital.dpdns.org' not in L and 'saiddigital.github.io' not in L: ext.append(L)
+              official=[L for L in ext if 'wa.me' not in L and 'whatsapp' not in L]
+              wa=[html.unescape(L) for L in links if 'wa.me' in L or 'whatsapp' in L]
+              jld=re.findall(r'<script[^>]+application/ld\+json[^>]*>(.*?)</script>',s,re.I|re.S)
+              jbad=0; jimg=[]
+              for j in jld:
+                  try:
+                      d=json.loads(j)
+                      def walk(x):
+                          if isinstance(x,dict):
+                              if 'image' in x: jimg.append(str(x['image'])[:200])
+                              for v in x.values(): walk(v)
+                          elif isinstance(x,list):
+                              for v in x: walk(v)
+                      walk(d)
+                  except Exception: jbad+=1
+              section='blog' if '/blog/' in path else 'product' if ('/produits/' in path or '/products/' in path) else 'core'
+              slug=path.strip('/').split('/')[-1] if path.strip('/') else 'home'
+              pages.append(dict(url=u,file=str(f),path=path,lang=lang,section=section,slug=slug,title=txt(s,'title'),h1=txt(s,'h1'),desc=meta(s,'name','description'),canon=canon,ogurl=meta(s,'property','og:url'),ogimg=meta(s,'property','og:image'),ogw=meta(s,'property','og:image:width'),ogh=meta(s,'property','og:image:height'),twt=meta(s,'name','twitter:title'),twd=meta(s,'name','twitter:description'),twcard=meta(s,'name','twitter:card'),twimg=meta(s,'name','twitter:image'),imgs=real,ext=ext,official=official,wa=wa,jbad=jbad,jimg=jimg,frozen=('apple-tv' in path or 'peacock' in path),faq=('FAQPage' in s or 'faq' in s.lower()),raw=s))
+          out={}
+          out['sitemap_urls']=len(urls); out['missing_files']=missing[:10]; out['pages_parsed']=len(pages)
+          out['frozen']=[p['url'] for p in pages if p['frozen']]
+          for k,label in [('twt','twitter_title_missing'),('twd','twitter_description_missing'),('ogurl','og_url_missing'),('ogimg','og_image_missing'),('twcard','twitter_card_missing'),('twimg','twitter_image_missing'),('desc','meta_desc_missing'),('canon','canonical_missing')]:
+              out[label]=sum(1 for p in pages if not p[k])
+              out[label+'_nonfrozen']=sum(1 for p in pages if not p[k] and not p['frozen'])
+          out['og_url_not_self']=[p['url'] for p in pages if p['ogurl'] and p['ogurl'].rstrip('/')!=p['url'].rstrip('/')][:20]
+          out['og_url_not_self_count']=sum(1 for p in pages if p['ogurl'] and p['ogurl'].rstrip('/')!=p['url'].rstrip('/'))
+          out['canon_not_self_count']=sum(1 for p in pages if p['canon'] and p['canon'].rstrip('/')!=p['url'].rstrip('/'))
+          out['og_image_distribution']=collections.Counter(p['ogimg'] for p in pages).most_common(30)
+          out['og_image_distinct']=len(set(p['ogimg'] for p in pages))
+          out['twitter_image_distribution']=collections.Counter(p['twimg'] for p in pages).most_common(10)
+          out['og_dimensions']=collections.Counter((p['ogw'],p['ogh']) for p in pages).most_common(10)
+          out['titles_unique']=len(set(p['title'] for p in pages)); out['jsonld_invalid']=sum(p['jbad'] for p in pages)
+          # in-page images by section/lang and product cluster (slug base)
+          bysec={}
+          for p in pages:
+              k=p['section']+'/'+p['lang']; d=bysec.setdefault(k,[0,0]); d[0 if p['imgs'] else 1]+=1
+          out['inpage_image_by_section_lang']={k:{'with':v[0],'without':v[1]} for k,v in sorted(bysec.items())}
+          out['inpage_with']=sum(1 for p in pages if p['imgs']); out['inpage_without']=sum(1 for p in pages if not p['imgs'])
+          out['inpage_img_src_distribution']=collections.Counter(i for p in pages for i in p['imgs']).most_common(60)
+          # product cluster: known product slugs from product pages, matched in any slug
+          prod_slugs=sorted(set(re.sub(r'-(maroc|morocco)$','',p['slug']) for p in pages if p['section']=='product'),key=len,reverse=True)
+          cluster={}
+          for p in pages:
+              c='other'
+              for ps in prod_slugs:
+                  if ps and ps in p['slug']: c=ps; break
+              d=cluster.setdefault(c,[0,0]); d[0 if p['imgs'] else 1]+=1
+          out['inpage_by_cluster']={k:{'with':v[0],'without':v[1]} for k,v in sorted(cluster.items(),key=lambda x:-(x[1][0]+x[1][1]))}
+          # educational = blog
+          blog=[p for p in pages if p['section']=='blog']
+          out['blog_pages']=len(blog)
+          out['blog_no_official_external']=sum(1 for p in blog if not p['official'])
+          out['blog_no_official_list']=[p['url'] for p in blog if not p['official']][:80]
+          out['external_domains']=collections.Counter(urllib.parse.urlparse(L).netloc for p in pages for L in p['official']).most_common(50)
+          # repo images
+          imgfiles=[]
+          for f in root.rglob('*'):
+              if f.is_file() and f.suffix.lower() in ('.png','.jpg','.jpeg','.webp','.svg','.gif','.ico') and '.git' not in f.parts:
+                  imgfiles.append((str(f),f.stat().st_size))
+          out['repo_image_count']=len(imgfiles); out['repo_images']=sorted(imgfiles)[:250]
+          # cannibalisation: same lang title token jaccard
+          stop=set('maroc morocco marocain said digital prix price cheap pas cher gratuit gratuite free en au aux de des du la le les et a à pour sur dans with in the for and or 2026 درهم المغرب في من على إلى و'.split())
+          def toks(t):
+              t=re.sub(r'[^0-9a-z\u0600-\u06ff ]',' ',t.lower())
+              return set(w for w in t.split() if len(w)>1 and w not in stop)
+          for p in pages: p['tt']=toks(p['title']); p['ht']=toks(p['h1'])
+          parent=list(range(len(pages)))
+          def find(x):
+              while parent[x]!=x: parent[x]=parent[parent[x]]; x=parent[x]
+              return x
+          def union(a,b):
+              a,b=find(a),find(b)
+              if a!=b: parent[a]=b
+          pairs75=0; pairs60=0; examples=[]
+          bylang=collections.defaultdict(list)
+          for i,p in enumerate(pages): bylang[p['lang']].append(i)
+          for lang,idx in bylang.items():
+              for a,b in itertools.combinations(idx,2):
+                  A,B=pages[a]['tt'],pages[b]['tt']
+                  if not A or not B: continue
+                  j=len(A&B)/len(A|B)
+                  if j>=0.6:
+                      pairs60+=1; union(a,b)
+                      if j>=0.75:
+                          pairs75+=1
+                          if len(examples)<30: examples.append([round(j,2),pages[a]['url'],pages[a]['title'],pages[b]['url'],pages[b]['title']])
+          groups=collections.defaultdict(list)
+          for i,p in enumerate(pages): groups[find(i)].append(i)
+          real=[g for g in groups.values() if len(g)>1]
+          real.sort(key=len,reverse=True)
+          out['cannib_pairs_jaccard_ge_060']=pairs60; out['title_near_dup_pairs_ge_075']=pairs75
+          out['cannib_groups']=len(real); out['cannib_pages']=sum(len(g) for g in real)
+          out['cannib_top10']=[[pages[i]['url']+' | '+pages[i]['title'] for i in g[:12]] for g in real[:10]]
+          out['title_near_dup_examples']=examples
+          # money pages
+          money=[]
+          for p in pages:
+              if p['section']=='product' and ('chatgpt-plus' in p['slug'] or 'canva-pro' in p['slug']):
+                  raw=p['raw'].lower()
+                  money.append(dict(url=p['url'],title=p['title'],has120=('120' in p['raw']),has30=('30' in p['raw']),private_word=any(w in raw for w in ['privé','prive','private','خاص','ماشي مشترك','non partagé','not shared']),shared_word=('partagé' in raw or 'shared' in raw or 'مشترك' in raw),email_word=('email' in raw or 'e-mail' in raw or 'إيميل' in raw or 'ايميل' in raw),wa_count=len(p['wa']),wa_sample=p['wa'][:4],faq=p['faq'],imgs=p['imgs'][:5],ogimg=p['ogimg']))
+          out['money_pages']=money
+          out['wa_total_links']=sum(len(p['wa']) for p in pages)
+          out['wa_bare_no_text']=sum(1 for p in pages for L in p['wa'] if 'text=' not in L)
+          for p in pages: p.pop('raw',None)
+          print(json.dumps(out,ensure_ascii=False,indent=1))
+          PY
