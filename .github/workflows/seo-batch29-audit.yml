@@ -1,0 +1,115 @@
+name: seo-batch29-audit
+on:
+  push:
+    paths: ['.github/workflows/seo-batch29-audit.yml']
+permissions:
+  contents: write
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: audit
+        run: |
+          python3 - <<'PY'
+          import os,re,json,glob,collections,html
+          FAMS={'AR':'produits/*/index.html','FR':'fr/produits/*/index.html','EN':'en/products/*/index.html'}
+          # also discover any other product-like dirs
+          out=[]
+          def ldblocks(s):
+              return re.findall(r'<script[^>]*type=["\']application/ld\+json["\'][^>]*>(.*?)</script>',s,re.S|re.I)
+          def types(o):
+              t=[]
+              if isinstance(o,dict):
+                  if '@type' in o: t.append(o['@type'])
+                  for v in o.values(): t+=types(v)
+              elif isinstance(o,list):
+                  for v in o: t+=types(v)
+              return t
+          def offers(o,path=''):
+              r=[]
+              if isinstance(o,dict):
+                  if o.get('@type')=='Offer': r.append((str(o.get('price')),str(o.get('priceCurrency')),str(o.get('availability'))))
+                  for v in o.values(): r+=offers(v)
+              elif isinstance(o,list):
+                  for v in o: r+=offers(v)
+              return r
+          allprod=[]
+          for fam,pat in FAMS.items():
+              files=sorted(glob.glob(pat))
+              out.append(f"FAMILY {fam} pattern={pat} count={len(files)}")
+              for f in files: allprod.append((fam,f))
+          out.append(f"TOTAL product pages={len(allprod)}")
+          # other dirs check
+          for d in ['fr','en']:
+              out.append(f"DIRS {d}: {sorted(os.listdir(d)) if os.path.isdir(d) else 'missing'}")
+          out.append(f"INDEX exists produits={os.path.exists('produits/index.html')} fr/produits={os.path.exists('fr/produits/index.html')} en/products={os.path.exists('en/products/index.html')} fr/index={os.path.exists('fr/index.html')} en/index={os.path.exists('en/index.html')}")
+          stats=collections.Counter(); offerpages=[]; prodpages=[]; breadpages=[]; wa_bare=0; wa_tag=0; wa_examples=[]; badjson=[]; missing_meta=[]
+          for fam,f in allprod:
+              s=open(f,encoding='utf-8',errors='ignore').read()
+              stats[f'{fam}_total']+=1
+              hasP=hasO=hasB=False
+              for b in ldblocks(s):
+                  try: o=json.loads(b)
+                  except Exception as e: badjson.append((f,str(e)[:80])); continue
+                  tt=types(o)
+                  if 'Product' in tt: hasP=True
+                  if 'BreadcrumbList' in tt: hasB=True
+                  off=offers(o)
+                  if off: hasO=True; offerpages.append((f,off))
+              if hasP: stats[f'{fam}_Product']+=1; prodpages.append(f)
+              if hasO: stats[f'{fam}_Offer']+=1
+              if hasB: stats[f'{fam}_Breadcrumb']+=1; breadpages.append(f)
+              if not hasP and not hasO: stats[f'{fam}_noProdNoOffer']+=1
+              # meta/canonical/h1
+              can=re.search(r'rel=["\']canonical["\'][^>]*href=["\']([^"\']+)',s) or re.search(r'href=["\']([^"\']+)["\'][^>]*rel=["\']canonical',s)
+              desc=re.search(r'name=["\']description["\'][^>]*content=["\']([^"\']*)',s) or re.search(r'content=["\']([^"\']*)["\'][^>]*name=["\']description',s)
+              h1=re.search(r'<h1[^>]*>(.*?)</h1>',s,re.S|re.I)
+              title=re.search(r'<title>(.*?)</title>',s,re.S|re.I)
+              if not (can and desc and (h1 or title)): missing_meta.append((f,bool(can),bool(desc),bool(h1),bool(title)))
+              for m in re.finditer(r'https://wa\.me/[^"\'\s<>]+',s):
+                  u=html.unescape(m.group(0))
+                  if 'text=' in u: wa_tag+=1
+                  else: wa_bare+=1
+                  if len(wa_examples)<15 and u not in wa_examples: wa_examples.append(u[:220])
+          out.append('STATS '+json.dumps(dict(stats),sort_keys=True))
+          out.append(f"WA bare={wa_bare} tagged_text={wa_tag}")
+          out.append('WA_EXAMPLES:'); out+=wa_examples
+          out.append(f"BADJSON {len(badjson)} {badjson[:10]}")
+          out.append(f"MISSING_META {len(missing_meta)} {missing_meta[:20]}")
+          out.append('PRODUCT_PAGES:'); out+=prodpages
+          out.append('OFFER_PAGES:')
+          for f,off in offerpages: out.append(f'{f} {off}')
+          out.append('BREADCRUMB_PAGES:'); out+=breadpages
+          # sitewide breadcrumb count + example blocks from a product page with each
+          allhtml=glob.glob('**/index.html',recursive=True)+['index.html']
+          bc=0; exP=None; exB=None
+          for f in sorted(set(allhtml)):
+              s=open(f,encoding='utf-8',errors='ignore').read()
+              for b in ldblocks(s):
+                  try:o=json.loads(b)
+                  except: continue
+                  tt=types(o)
+                  if 'BreadcrumbList' in tt:
+                      bc+=1
+                      if exB is None and any(f==p for _,p in allprod): exB=(f,b.strip()[:1200])
+                  if 'Product' in tt and exP is None and any(f==p for _,p in allprod): exP=(f,b.strip()[:1500])
+          out.append(f"SITEWIDE html={len(set(allhtml))} breadcrumb_blocks={bc}")
+          out.append(f"EX_PRODUCT {exP}")
+          out.append(f"EX_BREADCRUMB {exB}")
+          sm=open('sitemap.xml',encoding='utf-8').read()
+          locs=re.findall(r'<loc>(.*?)</loc>',sm)
+          out.append(f"SITEMAP count={len(locs)} first={locs[:3]} last={locs[-3:]}")
+          out.append('CAPCUT_EN exists='+str(os.path.exists('en/products/capcut-pro/index.html')))
+          # apple/peacock product pages list
+          out.append('APPLE_PEACOCK '+str([f for _,f in allprod if 'apple' in f or 'peacock' in f]))
+          open('seo-batch29-audit.txt','w',encoding='utf-8').write('\n'.join(out)+'\n')
+          print('\n'.join(out))
+          PY
+      - name: commit
+        run: |
+          git config user.name saiddigital
+          git config user.email actions@github.com
+          git add seo-batch29-audit.txt
+          git commit -m "seo batch29 audit" || echo nothing
+          git push
