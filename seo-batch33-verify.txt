@@ -1,0 +1,31 @@
+200 /fr/produits/claude-pro-maroc/ words=745 ld=['FAQPage', 'Product', 'BreadcrumbList'] ld_ok=True bare_wa=0 org=False website=False faq=True
+ META description 135 Claude Pro au Maroc avec Said Digital : l'assistant IA d'Anthropic pour écrire, coder et analyser, avec activation guidée via WhatsApp.
+ META og:description 135 Claude Pro au Maroc avec Said Digital : l'assistant IA d'Anthropic pour écrire, coder et analyser, avec activation guidée via WhatsApp.
+200 /fr/produits/claude-max-5x-maroc/ words=586 ld=['FAQPage', 'Product', 'BreadcrumbList'] ld_ok=True bare_wa=0 org=False website=False faq=True
+ META description 127 Claude Max 5x au Maroc avec Said Digital : plus de capacité pour vos projets IA exigeants, avec activation guidée via WhatsApp.
+ META og:description 127 Claude Max 5x au Maroc avec Said Digital : plus de capacité pour vos projets IA exigeants, avec activation guidée via WhatsApp.
+200 /comment-payer/ words=856 ld=['FAQPage', 'BreadcrumbList', 'Organization'] ld_ok=True bare_wa=0 org=True website=False faq=True
+200 /faq/ words=503 ld=['FAQPage', 'BreadcrumbList', 'Organization'] ld_ok=True bare_wa=0 org=True website=False faq=True
+200 /garantie/ words=482 ld=['FAQPage', 'BreadcrumbList', 'Organization'] ld_ok=True bare_wa=0 org=True website=False faq=True
+200 /fr/comment-payer/ words=1087 ld=['FAQPage', 'BreadcrumbList', 'Organization'] ld_ok=True bare_wa=0 org=True website=False faq=True
+200 /fr/faq/ words=636 ld=['FAQPage', 'BreadcrumbList', 'Organization'] ld_ok=True bare_wa=0 org=True website=False faq=True
+200 /fr/garantie/ words=512 ld=['FAQPage', 'BreadcrumbList', 'Organization'] ld_ok=True bare_wa=0 org=True website=False faq=True
+200 /en/contact/ words=433 ld=['FAQPage', 'BreadcrumbList', 'Organization'] ld_ok=True bare_wa=0 org=True website=False faq=True
+200 /en/faq/ words=519 ld=['FAQPage', 'BreadcrumbList', 'Organization'] ld_ok=True bare_wa=0 org=True website=False faq=True
+200 /en/guarantee/ words=630 ld=['FAQPage', 'BreadcrumbList', 'Organization'] ld_ok=True bare_wa=0 org=True website=False faq=True
+200 /en/how-to-pay/ words=726 ld=['FAQPage', 'BreadcrumbList', 'Organization'] ld_ok=True bare_wa=0 org=True website=False faq=True
+200 / words=546 ld=['Store', 'ItemList', 'FAQPage', 'Organization', 'WebSite'] ld_ok=True bare_wa=0 org=True website=True faq=True
+200 /en/blog/subscription-prices-developed-countries/ words=1329 ld=['Article', 'BreadcrumbList', 'FAQPage'] ld_ok=True bare_wa=0 org=False website=False faq=True
+200 /fr/blog/prix-abonnements-pays-developpes/ words=1344 ld=['Article', 'BreadcrumbList', 'FAQPage'] ld_ok=True bare_wa=0 org=False website=False faq=True
+200 /blog/abonnements-digitaux/ words=403 ld=['Article', 'FAQPage', 'BreadcrumbList'] ld_ok=True bare_wa=0 org=False website=False faq=True
+200 /blog/compte-chatgpt-plus-prive-maroc/ words=406 ld=['Article', 'FAQPage', 'BreadcrumbList'] ld_ok=True bare_wa=0 org=False website=False faq=True
+200 /blog/abonnements-digitaux-agadir/ words=417 ld=['Article', 'FAQPage', 'BreadcrumbList'] ld_ok=True bare_wa=0 org=False website=False faq=True
+200 /blog/abonnements-digitaux-marrakech/ words=415 ld=['Article', 'FAQPage', 'BreadcrumbList'] ld_ok=True bare_wa=0 org=False website=False faq=True
+200 /blog/abonnements-digitaux-rabat/ words=416 ld=['Article', 'FAQPage', 'BreadcrumbList'] ld_ok=True bare_wa=0 org=False website=False faq=True
+200 /blog/abonnements-digitaux-tanger/ words=418 ld=['Article', 'FAQPage', 'BreadcrumbList'] ld_ok=True bare_wa=0 org=False website=False faq=True
+200 /blog/abonnements-egypte/ words=423 ld=['Article', 'FAQPage', 'BreadcrumbList'] ld_ok=True bare_wa=0 org=False website=False faq=True
+200 /blog/abonnements-tunisie/ words=425 ld=['Article', 'FAQPage', 'BreadcrumbList'] ld_ok=True bare_wa=0 org=False website=False faq=True
+200 /blog/abonnements-digitaux-casablanca/ words=421 ld=['Article', 'FAQPage', 'BreadcrumbList'] ld_ok=True bare_wa=0 org=False website=False faq=True
+200 /blog/claude-travail-maroc/ words=413 ld=['Article', 'FAQPage', 'BreadcrumbList'] ld_ok=True bare_wa=0 org=False website=False faq=True
+SITEMAP live_status=200 count=700 same_order_as_repo=True lastmod_2026-12-29_count=692 edited_bad_lastmod=[]
+DUP_TITLES_REPO 0
