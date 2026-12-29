@@ -1,0 +1,91 @@
+name: seo-batch30-audit2
+on:
+  push:
+    paths: ['.github/workflows/seo-batch30-audit2.yml']
+permissions:
+  contents: write
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: audit2
+        run: |
+          python3 - <<'PY'
+          import os,re,json,glob,collections,hashlib,html,urllib.parse
+          out=[]
+          def blocks(s): return re.findall(r'<script[^>]*type="application/ld\+json"[^>]*>(.*?)</script>',s,re.S|re.I)
+          def objs(s):
+           r=[]
+           for b in blocks(s):
+            try: r.append(json.loads(b))
+            except Exception: r.append({'BAD':1})
+           return r
+          def walk(o):
+           if isinstance(o,dict):
+            yield o
+            for v in o.values(): yield from walk(v)
+           elif isinstance(o,list):
+            for v in o: yield from walk(v)
+          def vis(s):
+           s=re.sub(r'<script.*?</script>',' ',s,flags=re.S|re.I); s=re.sub(r'<style.*?</style>',' ',s,flags=re.S|re.I); return html.unescape(re.sub(r'\s+',' ',re.sub(r'<[^>]+>',' ',s)))
+          pats={'AR':'blog/**/index.html','FR':'fr/blog/**/index.html','EN':'en/blog/**/index.html'}
+          cnt=collections.Counter(); dates=collections.Counter(); langs=collections.Counter(); wa=collections.Counter(); wasamp=[]; noindex=[]; canonbad=[]; compare=collections.Counter()
+          sm=open('sitemap.xml',encoding='utf-8').read(); locs=re.findall(r'<loc>(.*?)</loc>',sm); locset=set(locs)
+          for lang,pat in pats.items():
+           for f in sorted(glob.glob(pat,recursive=True)):
+            s=open(f,encoding='utf-8',errors='ignore').read(); oo=[o for b in objs(s) for o in walk(b)]; types=[o.get('@type') for o in oo]
+            hub=f in ('blog/index.html','fr/blog/index.html','en/blog/index.html'); ni='noindex' in s.lower(); hasA='Article' in types
+            cnt[(lang,'hub' if hub else 'page','noindex' if ni else 'index','article' if hasA else 'noarticle')]+=1
+            if ni: noindex.append(f+' article='+str(hasA))
+            m=re.search(r'<html[^>]+lang="([^"]+)"',s,re.I); langs[(lang,m.group(1) if m else 'NONE')]+=1
+            cm=re.search(r'<link[^>]+rel="canonical"[^>]+href="([^"]+)"',s,re.I) or re.search(r'<link[^>]+href="([^"]+)"[^>]+rel="canonical"',s,re.I)
+            can=cm.group(1) if cm else ''
+            exp='https://saiddigital.dpdns.org/'+f[:-len('index.html')]
+            if can!=exp: canonbad.append(f+' can='+can+' exp='+exp)
+            if not hub and not ni: cnt[(lang,'sitemap' if can in locset else 'NOTsitemap')]+=1
+            v=vis(s); d1=re.findall(r'(\d{1,2})\s+([^\s\d:;,.\u00b7|]+)\s+2026',v); d2=re.findall(r'([A-Za-z\u00c0-\u00ff]+)\s+(\d{1,2}),?\s+2026',v); diso=re.findall(r'2026-12-\d\d',v)
+            if not hasA and not hub: dates[(lang,'dmy',tuple(d1),'mdy',tuple(d2),'iso',tuple(diso))]+=1
+            if hasA:
+             dm=[o.get('dateModified') for o in oo if o.get('@type')=='Article']
+             compare[(lang,tuple(dm),tuple(d1),tuple(d2))]+=1
+            if not hasA and not hub:
+             for u in re.findall(r'href="(https://wa\.me/[^"]+)"',s):
+              if '?text=' not in u: wa[(lang,'bare')]+=1
+              elif '(from%20' in u or '(from ' in urllib.parse.unquote(u): wa[(lang,'tagged-from')]+=1
+              else: wa[(lang,'tagged-other')]+=1
+             if len([x for x in wasamp if x.startswith(lang)])<1:
+              wasamp.append(lang+' '+f+' '+str([urllib.parse.unquote(u)[:160] for u in re.findall(r'href="(https://wa\.me/[^"]+)"',s)]))
+          out.append('CNT '+str(dict(cnt)))
+          out.append('LANGS '+str(dict(langs)))
+          out.append('NOINDEX '+str(noindex))
+          out.append('CANONBAD '+str(canonbad[:20])+' total='+str(len(canonbad)))
+          out.append('DATES noarticle')
+          for k,c in sorted(dates.items(),key=lambda x:-x[1]): out.append(str(c)+' '+str(k))
+          out.append('COMPARE article dateModified vs visible')
+          for k,c in sorted(compare.items(),key=lambda x:-x[1])[:30]: out.append(str(c)+' '+str(k))
+          out.append('WA '+str(dict(wa))); out+=wasamp
+          names={}
+          for f in glob.glob('**/index.html',recursive=True):
+           s=open(f,encoding='utf-8',errors='ignore').read()
+           if 'BreadcrumbList' not in s: continue
+           for b in objs(s):
+            for o in walk(b):
+             if o.get('@type')=='BreadcrumbList':
+              for el in o.get('itemListElement',[]):
+               item=el.get('item','')
+               if isinstance(item,dict): item=item.get('@id','')
+               path=re.sub(r'^https://[^/]+','',str(item))
+               if path in ('/','/fr/','/en/','/blog/','/fr/blog/','/en/blog/') and el.get('name'): names.setdefault(path,collections.Counter())[el['name']]+=1
+          out.append('BCNAMES '+str({k:dict(v) for k,v in names.items()}))
+          out.append(f'SITEMAP count={len(locs)} sha={hashlib.sha256(chr(10).join(locs).encode()).hexdigest()}')
+          open('seo-batch30-audit2.txt','w',encoding='utf-8').write('\n'.join(out)+'\n')
+          print('\n'.join(out))
+          PY
+      - name: commit
+        run: |
+          git config user.name saiddigital
+          git config user.email actions@github.com
+          git add seo-batch30-audit2.txt
+          git commit -m "seo batch30 audit2" || echo nothing
+          git push
