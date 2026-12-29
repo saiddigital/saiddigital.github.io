@@ -1,0 +1,350 @@
+name: seo-batch40-fix
+on:
+  push:
+    paths: ['.github/workflows/seo-batch40-fix.yml']
+permissions:
+  contents: write
+jobs:
+  fix:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Apply batch40 edits
+        run: |
+          python3 - <<'PY'
+          import re,html,json,collections,hashlib,subprocess
+          from pathlib import Path
+          from urllib.parse import urlparse,unquote,quote
+          DATE='2026-12-29'
+          out=[]
+          def p(*a): out.append(' '.join(str(x) for x in a))
+          sm_path=Path('sitemap.xml'); sm0=sm_path.read_text(errors='ignore')
+          urls=re.findall(r'<loc>(.*?)</loc>',sm0)
+          pages={}
+          for u in urls:
+           path=unquote(urlparse(u).path); rel=path.strip('/')
+           f=Path(rel)/'index.html' if rel else Path('index.html')
+           s=f.read_text(errors='ignore') if f.exists() else ''
+           pages[path]=dict(url=u,f=f,s=s,orig=s)
+          frozen=[k for k in pages if 'apple-tv' in k or 'peacock' in k]
+          frozen_hash={k:hashlib.sha256(pages[k]['s'].encode()).hexdigest() for k in frozen}
+          edited=set(); counts=collections.Counter(); details=collections.defaultdict(list)
+          def mark(path,why):
+           edited.add(path); counts[why]+=1; details[why].append(path)
+          def lang_of(path,s):
+           m=re.search(r'<html[^>]*lang=[\"\']([^\"\']+)',s,re.I)
+           return (m.group(1)[:2] if m else 'ar')
+          # ---------- sector content: (fr slug, en slug, fr, en, ar) H2||para||b1|b2|b3 ----------
+          T=[
+          ("carrelage","tiling-contractor",
+           "Sur le chantier : ce qui aide vraiment un carreleur||Un carreleur passe ses journées entre devis, métrés et finitions. ChatGPT Plus sert à reformuler un devis clair pour un client qui hésite entre grès cérame et faïence, à préparer la liste des matériaux avant un chantier de salle de bain et à rédiger un message de relance poli quand un acompte tarde. Canva Pro aide à montrer des exemples de poses, des motifs de zellige ou des associations de couleurs dans une présentation simple à envoyer sur WhatsApp.||Devis et métrés reformulés sans fautes|Exemples visuels de poses et de motifs|Messages clients : relance, planning, fin de chantier",
+           "On site: what actually helps a tiling contractor||A tiler juggles quotes, measurements and finishing work. ChatGPT Plus helps rewrite a clear quote for a client choosing between porcelain stoneware and ceramic wall tiles, draft a materials list before a bathroom job and write a polite follow-up when a deposit is late. Canva Pro is handy for showing laying patterns, zellige motifs and colour combinations in a simple visual you can send on WhatsApp.||Clearer quotes and measurement notes|Visual examples of patterns and finishes|Client messages: follow-ups, scheduling, handover",
+           "في الورش: ما الذي ينفع الزلايجي فعلاً||الزلايجي يقضي يومه بين الدوفي والمقاسات والتشطيبات. ChatGPT Plus يساعد على صياغة دوفي واضح لزبون متردد بين السيراميك والزليج، وتحضير لائحة المواد قبل ورش الحمام، وكتابة رسالة تذكير مهذبة إذا تأخر التسبيق. أما Canva Pro فينفع لعرض أمثلة التركيب وأشكال الزليج وتناسق الألوان في تصميم بسيط يُرسل عبر واتساب.||دوفي ومقاسات بصياغة واضحة|أمثلة بصرية للتركيب والزخارف|رسائل للزبناء: التذكير، البرمجة، نهاية الورش"),
+          ("jardinage-paysagiste","landscaping-gardener",
+           "Au jardin : des usages concrets pour un paysagiste||Entre l'entretien de villas, la taille des oliviers et les devis d'arrosage goutte-à-goutte, un paysagiste doit aussi convaincre. ChatGPT Plus aide à décrire un projet de jardin méditerranéen, à lister les plantes adaptées à la sécheresse et à préparer des conseils d'entretien saisonniers pour les clients. Canva Pro permet de composer des planches d'ambiance avec palmiers, gazon et éclairage de jardin avant de commencer les travaux.||Descriptions de projets et choix de plantes|Conseils d'entretien par saison|Planches visuelles avant travaux",
+           "In the garden: practical uses for a landscaper||Between villa maintenance, pruning olive trees and drip-irrigation quotes, a landscaper also has to sell the vision. ChatGPT Plus helps describe a Mediterranean garden project, shortlist drought-tolerant plants and prepare seasonal care advice for clients. Canva Pro lets you build mood boards with palms, lawn and garden lighting before any work starts.||Project descriptions and plant shortlists|Seasonal maintenance advice for clients|Visual mood boards before work begins",
+           "في الحديقة: استعمالات عملية للبستاني||بين صيانة الفيلات وتقليم الزيتون ودوفي السقي بالتنقيط، يحتاج البستاني أيضاً إلى إقناع الزبون. ChatGPT Plus يساعد على وصف مشروع حديقة متوسطية، واختيار نباتات تتحمل الجفاف، وتحضير نصائح صيانة حسب الفصول. وCanva Pro يتيح تركيب لوحات بصرية بالنخيل والعشب وإضاءة الحديقة قبل بدء الأشغال.||وصف المشاريع واختيار النباتات|نصائح الصيانة حسب الفصل|لوحات بصرية قبل الأشغال"),
+          ("marbre-granit","marble-granite",
+           "À l'atelier : marbre, granit et demandes des clients||Plans de travail de cuisine, escaliers, seuils et revêtements de façade : chaque commande de marbre ou de granit commence par des mesures et des questions sur l'entretien. ChatGPT Plus aide à expliquer la différence entre marbre et granit à un client, à rédiger une fiche d'entretien et à répondre aux demandes de prix reçues par message. Canva Pro sert à présenter les échantillons de pierre et les finitions, polie ou bouchardée, dans un catalogue propre.||Explications marbre contre granit pour les clients|Fiches d'entretien et réponses aux demandes|Catalogue d'échantillons et de finitions",
+           "In the workshop: marble, granite and client questions||Kitchen worktops, stairs, thresholds and facade cladding: every marble or granite order starts with measurements and care questions. ChatGPT Plus helps explain marble versus granite to a client, write a care sheet and answer price enquiries that arrive by message. Canva Pro is useful for presenting stone samples and finishes, polished or bush-hammered, in a tidy catalogue.||Marble versus granite explained for clients|Care sheets and enquiry replies|Sample and finish catalogues",
+           "في الورشة: الرخام والغرانيت وأسئلة الزبناء||أسطح المطابخ والدرج والعتبات وواجهات البنايات: كل طلب رخام أو غرانيت يبدأ بالمقاسات وأسئلة الصيانة. ChatGPT Plus يساعد على شرح الفرق بين الرخام والغرانيت للزبون، وكتابة ورقة صيانة، والجواب على طلبات الثمن التي تصل بالرسائل. وCanva Pro ينفع لعرض عينات الحجر والتشطيبات، المصقولة أو الخشنة، في كتالوج مرتب.||شرح الفرق بين الرخام والغرانيت|أوراق الصيانة والجواب على الطلبات|كتالوج العينات والتشطيبات"),
+          ("salle-des-fetes","event-hall",
+           "Pour une salle des fêtes : remplir le calendrier||Mariages, baptêmes et soirées d'entreprise se réservent souvent par bouche-à-oreille, mais les demandes arrivent de plus en plus par message. ChatGPT Plus aide à rédiger des réponses aux questions fréquentes sur la capacité, la traiteur et les horaires, ainsi que des messages de confirmation de réservation. Canva Pro permet de créer des visuels de la salle décorée, des offres de saison et des affiches pour les réseaux sociaux du lieu.||Réponses types : capacité, traiteur, horaires|Confirmations de réservation claires|Visuels de la salle et offres de saison",
+           "For an event hall: keeping the calendar full||Weddings, family celebrations and company evenings still spread by word of mouth, but enquiries increasingly arrive by message. ChatGPT Plus helps draft answers to the usual questions about capacity, catering and timings, plus clear booking confirmations. Canva Pro makes it easy to create visuals of the decorated hall, seasonal offers and posters for the venue's social pages.||Standard answers: capacity, catering, timings|Clear booking confirmations|Hall visuals and seasonal offers",
+           "لقاعة الأفراح: ملء جدول الحجوزات||الأعراس والمناسبات العائلية وسهرات الشركات تنتشر بالكلام، لكن الطلبات تصل أكثر فأكثر بالرسائل. ChatGPT Plus يساعد على صياغة أجوبة عن الأسئلة المتكررة حول الطاقة الاستيعابية والتريتور والتوقيت، ورسائل تأكيد الحجز. وCanva Pro يتيح إنشاء صور للقاعة مزينة وعروض موسمية وملصقات لصفحات القاعة.||أجوبة جاهزة: الطاقة، التريتور، التوقيت|تأكيدات حجز واضحة|صور القاعة والعروض الموسمية"),
+          ("location-robes","dress-rental",
+           "Location de robes : répondre vite pendant la saison des mariages||Caflans, takchitas et robes de soirée : pendant la saison des mariages, les demandes de disponibilité et de tailles affluent. ChatGPT Plus aide à préparer des réponses courtes et polies, des conditions de location claires et des rappels de retour sans froisser la cliente. Canva Pro sert à mettre en valeur les nouvelles collections, les essayages et les promotions de fin de saison avec des visuels élégants.||Réponses disponibilité et tailles|Conditions de location et rappels de retour|Visuels collections et essayages",
+           "Dress rental: replying fast in wedding season||Caftans, takchitas and evening dresses: in wedding season, availability and size enquiries pile up. ChatGPT Plus helps prepare short, polite replies, clear rental terms and return reminders that do not upset the client. Canva Pro is made for showcasing new collections, fittings and end-of-season promotions with elegant visuals.||Availability and size replies|Rental terms and return reminders|Collection and fitting visuals",
+           "كراء الفساتين: الرد بسرعة في موسم الأعراس||القفطان والتكشيطة وفساتين السهرة: في موسم الأعراس تكثر طلبات التوفر والمقاسات. ChatGPT Plus يساعد على تحضير أجوبة قصيرة ومهذبة، وشروط كراء واضحة، وتذكيرات بالإرجاع دون إزعاج الزبونة. وCanva Pro ينفع لإبراز المجموعات الجديدة وجلسات القياس وعروض نهاية الموسم بصور أنيقة.||أجوبة التوفر والمقاسات|شروط الكراء وتذكيرات الإرجاع|صور المجموعات والقياس"),
+          ("aluminium-vitrerie","glazing-aluminium",
+           "Aluminium et vitrerie : des devis que le client comprend||Fenêtres coulissantes, vérandas, garde-corps et devantures de magasin : le client compare souvent des devis qu'il ne comprend pas. ChatGPT Plus aide à détailler un devis ligne par ligne, à expliquer simple vitrage contre double vitrage et à préparer un message de suivi après la prise de mesures. Canva Pro permet de montrer des réalisations et des profils de menuiserie dans une présentation nette.||Devis détaillés ligne par ligne|Simple ou double vitrage expliqué simplement|Photos de réalisations présentées proprement",
+           "Aluminium and glazing: quotes clients understand||Sliding windows, verandas, railings and shopfronts: clients often compare quotes they do not really understand. ChatGPT Plus helps break a quote down line by line, explain single versus double glazing and draft a follow-up after measuring up. Canva Pro lets you present completed jobs and profile options in a clean layout.||Line-by-line quote breakdowns|Single versus double glazing in plain words|Finished work presented neatly",
+           "الألمنيوم والزجاج: دوفي يفهمه الزبون||النوافذ المنزلقة والفيراندا والدرابزين وواجهات المحلات: الزبون يقارن غالباً دوفيات لا يفهمها. ChatGPT Plus يساعد على تفصيل الدوفي سطراً بسطر، وشرح الزجاج البسيط مقابل المزدوج، وتحضير رسالة متابعة بعد أخذ المقاسات. وCanva Pro يتيح عرض الإنجازات وأنواع البروفيلات في تقديم مرتب.||تفصيل الدوفي سطراً بسطر|شرح الزجاج البسيط والمزدوج|عرض الإنجازات بشكل مرتب"),
+          ("peinture-batiment","building-painting",
+           "Peinture bâtiment : rassurer avant le premier coup de rouleau||Ravalement de façade, peinture d'appartement ou enduit décoratif type tadelakt : le client veut savoir la préparation, les délais et le rendu. ChatGPT Plus aide à rédiger un descriptif de travaux, une liste des étapes de préparation des murs et des réponses sur le choix mat, satiné ou brillant. Canva Pro sert à présenter des nuanciers et des photos avant/après qui vendent le chantier suivant.||Descriptifs de travaux et étapes de préparation|Choix des finitions expliqué au client|Nuanciers et avant/après en images",
+           "Building painting: reassuring clients before the first roller||Facade repainting, flat interiors or decorative tadelakt-style plaster: clients want to know the preparation, the timeline and the finish. ChatGPT Plus helps write a scope of works, list wall-preparation steps and answer matt versus satin versus gloss questions. Canva Pro is ideal for colour charts and before-and-after photos that sell the next job.||Scopes of work and preparation steps|Finish choices explained to clients|Colour charts and before-and-after images",
+           "صباغة البنايات: طمأنة الزبون قبل أول ضربة رولو||صباغة الواجهات أو الشقق أو التادلاكت: الزبون يريد معرفة التحضير والآجال والنتيجة. ChatGPT Plus يساعد على كتابة وصف الأشغال ولائحة مراحل تحضير الجدران وأجوبة عن اختيار المات أو الساتان أو اللامع. وCanva Pro ينفع لعرض لوحات الألوان وصور قبل/بعد التي تجلب الورش الموالي.||وصف الأشغال ومراحل التحضير|شرح اختيار التشطيب للزبون|لوحات الألوان وصور قبل/بعد"),
+          ("photocopie","copy-shop",
+           "Photocopie et impression : gérer les pics de la rentrée||Mémoires d'étudiants, dossiers administratifs, affiches et cartes de visite : un service de photocopie vit des délais courts. ChatGPT Plus aide à rédiger une grille de services claire, des réponses aux demandes de reliure et de plastification, et des messages quand une commande est prête. Canva Pro permet de proposer des modèles de cartes, de flyers et de couvertures de mémoires aux clients qui arrivent sans fichier prêt.||Grille de services et réponses rapides|Messages de commande prête|Modèles de cartes et de couvertures",
+           "Copy and print shop: handling back-to-school peaks||Student dissertations, admin files, posters and business cards: a copy shop lives on short deadlines. ChatGPT Plus helps write a clear services list, replies about binding and laminating, and ready-for-collection messages. Canva Pro lets you offer card, flyer and dissertation-cover templates to clients who arrive without a finished file.||Clear services list and quick replies|Order-ready messages|Card and cover templates",
+           "الفوطوكوبي والطباعة: تدبير ضغط الدخول المدرسي||بحوث الطلبة والملفات الإدارية والملصقات وبطاقات الزيارة: محل الفوطوكوبي يعيش على الآجال القصيرة. ChatGPT Plus يساعد على كتابة لائحة خدمات واضحة وأجوبة عن التجليد والتغليف ورسائل جاهزية الطلب. وCanva Pro يتيح اقتراح نماذج بطاقات وفلايرات وأغلفة بحوث على الزبناء الذين يأتون دون ملف جاهز.||لائحة خدمات وأجوبة سريعة|رسائل جاهزية الطلب|نماذج البطاقات والأغلفة"),
+          ("cyber","internet-cafe",
+           "Cybercafé : plus que des postes connectés||Impression de documents, aide aux démarches en ligne, jeux et bureautique : un cybercafé rend des services variés. ChatGPT Plus aide le gérant à rédiger des affiches de services, des règles d'utilisation claires et des réponses aux questions des étudiants sur les CV et les lettres. Canva Pro sert à créer les affiches du local, les tarifs affichés et les annonces de nouveaux services.||Affiches de services et règles du local|Aide CV et lettres pour les étudiants|Annonces de nouveaux services",
+           "Internet cafe: more than connected computers||Document printing, help with online admin, gaming and office work: an internet cafe provides varied services. ChatGPT Plus helps the manager write service posters, clear house rules and answers for students asking about CVs and cover letters. Canva Pro is useful for in-store posters, displayed price lists and new-service announcements.||Service posters and house rules|CV and letter help for students|New-service announcements",
+           "السيبير: أكثر من حواسيب متصلة||طباعة الوثائق والمساعدة في الإجراءات عبر الإنترنت والألعاب والمكتبيات: السيبير يقدم خدمات متنوعة. ChatGPT Plus يساعد المسير على كتابة ملصقات الخدمات وقواعد استعمال واضحة وأجوبة للطلبة حول السيرة الذاتية والرسائل. وCanva Pro ينفع لملصقات المحل ولائحة الأثمنة المعروضة وإعلانات الخدمات الجديدة.||ملصقات الخدمات وقواعد المحل|مساعدة الطلبة في السيرة والرسائل|إعلانات الخدمات الجديدة"),
+          ("electromenager","appliance-shop",
+           "Électroménager : aider le client à choisir sans le noyer||Réfrigérateurs, machines à laver, climatiseurs et petit électroménager : le client hésite entre capacité, consommation et garantie. ChatGPT Plus aide à préparer des fiches comparatives simples, des réponses sur la livraison et l'installation, et des messages de suivi après-vente. Canva Pro permet de créer des affiches de magasin, des étiquettes de rayon et des visuels d'offres du moment.||Fiches comparatives capacité et consommation|Réponses livraison, installation, après-vente|Affiches et étiquettes de magasin",
+           "Appliance shop: helping clients choose without overload||Fridges, washing machines, air conditioners and small appliances: clients weigh capacity, energy use and warranty. ChatGPT Plus helps prepare simple comparison sheets, answers about delivery and installation, and after-sales follow-up messages. Canva Pro makes shop posters, shelf labels and current-offer visuals quick to produce.||Capacity and energy comparison sheets|Delivery, installation and after-sales answers|Shop posters and shelf labels",
+           "الأجهزة المنزلية: مساعدة الزبون على الاختيار دون إغراقه||الثلاجات وآلات الغسيل والمكيفات والأجهزة الصغيرة: الزبون يتردد بين السعة والاستهلاك والضمان. ChatGPT Plus يساعد على تحضير بطاقات مقارنة بسيطة وأجوبة عن التوصيل والتركيب ورسائل متابعة ما بعد البيع. وCanva Pro يتيح إنشاء ملصقات المحل وبطاقات الرفوف وصور العروض الحالية.||بطاقات مقارنة السعة والاستهلاك|أجوبة التوصيل والتركيب وما بعد البيع|ملصقات المحل وبطاقات الرفوف"),
+          ("climatisation","air-conditioning",
+           "Climatisation : du dimensionnement à l'entretien||Choisir la bonne puissance pour un salon, installer sans abîmer le mur, puis entretenir les filtres : les questions des clients reviennent chaque été. ChatGPT Plus aide à expliquer le dimensionnement en langage simple, à rédiger des conseils d'entretien et des rappels de révision avant la chaleur. Canva Pro sert à présenter les modèles, les services d'installation et les formules d'entretien dans des visuels clairs.||Dimensionnement expliqué simplement|Conseils filtres et rappels de révision|Présentation des modèles et services",
+           "Air conditioning: from sizing to maintenance||Choosing the right capacity for a living room, installing without damaging walls, then cleaning filters: the same client questions return every summer. ChatGPT Plus helps explain sizing in plain language, write maintenance advice and pre-summer service reminders. Canva Pro is handy for presenting models, installation services and maintenance plans in clear visuals.||Sizing explained in plain language|Filter advice and service reminders|Models and services presented clearly",
+           "التكييف: من اختيار القوة إلى الصيانة||اختيار القوة المناسبة للصالون والتركيب دون إتلاف الجدار ثم تنظيف الفلاتر: أسئلة الزبناء تعود كل صيف. ChatGPT Plus يساعد على شرح اختيار القوة بلغة بسيطة وكتابة نصائح الصيانة وتذكيرات المراجعة قبل الحر. وCanva Pro ينفع لعرض الموديلات وخدمات التركيب وصيغ الصيانة في صور واضحة.||شرح اختيار القوة بلغة بسيطة|نصائح الفلاتر وتذكيرات المراجعة|عرض الموديلات والخدمات"),
+          ("pieces-detachees-auto","auto-parts",
+           "Pièces détachées auto : la bonne référence, du premier coup||Plaquettes de frein, amortisseurs, batteries et filtres : l'erreur de référence coûte un retour et un client mécontent. ChatGPT Plus aide à rédiger des messages pour demander la carte grise ou le numéro de châssis, des réponses sur la disponibilité et des explications pièce d'origine contre adaptable. Canva Pro permet d'afficher les arrivages, les marques en stock et les services du magasin.||Demandes de référence sans erreur|Origine contre adaptable expliqué|Affiches d'arrivages et de marques",
+           "Auto parts: the right reference first time||Brake pads, shock absorbers, batteries and filters: a wrong reference means a return and an unhappy client. ChatGPT Plus helps write messages asking for the registration document or chassis number, availability replies and original-versus-aftermarket explanations. Canva Pro is useful for new-arrival posters, stocked brands and shop services.||Error-free reference requests|Original versus aftermarket explained|New-arrival and brand posters",
+           "قطع غيار السيارات: المرجع الصحيح من أول مرة||صفائح الفرامل والممتصات والبطاريات والفلاتر: خطأ المرجع يعني إرجاعاً وزبوناً غير راضٍ. ChatGPT Plus يساعد على كتابة رسائل لطلب البطاقة الرمادية أو رقم الهيكل وأجوبة التوفر وشرح الأصلي مقابل البديل. وCanva Pro ينفع لملصقات الوصولات الجديدة والعلامات المتوفرة وخدمات المحل.||طلب المرجع دون خطأ|شرح الأصلي مقابل البديل|ملصقات الوصولات والعلامات"),
+          ("boucherie","butcher",
+           "Boucherie : fidéliser au-delà du comptoir||Découpes pour les fêtes, commandes de mechoui, brochettes marinées : une boucherie gagne à annoncer ses préparations. ChatGPT Plus aide à rédiger des messages de commande, des conseils de conservation et des réponses sur les délais pendant l'Aïd. Canva Pro sert à créer des affiches de préparations du week-end et des étiquettes de vitrine appétissantes.||Messages de commande et délais de fête|Conseils de conservation pour les clients|Affiches de préparations du week-end",
+           "Butcher shop: loyalty beyond the counter||Cuts for celebrations, mechoui orders, marinated skewers: a butcher benefits from announcing preparations in advance. ChatGPT Plus helps draft order messages, storage advice and replies about lead times around Eid. Canva Pro makes weekend-preparation posters and appetising display labels.||Order messages and celebration lead times|Storage advice for clients|Weekend preparation posters",
+           "الجزارة: كسب وفاء الزبناء خارج المحل||تقطيعات المناسبات وطلبات المشوي والقطبان المتبلة: الجزار يستفيد من الإعلان عن تحضيراته. ChatGPT Plus يساعد على كتابة رسائل الطلب ونصائح الحفظ وأجوبة الآجال في فترة العيد. وCanva Pro ينفع لملصقات تحضيرات نهاية الأسبوع وبطاقات الواجهة الشهية.||رسائل الطلب وآجال المناسبات|نصائح الحفظ للزبناء|ملصقات تحضيرات نهاية الأسبوع"),
+          ("poissonnerie","fishmonger",
+           "Poissonnerie : annoncer l'arrivage du matin||Sardines, merlan, crevettes ou poisson noble selon la criée : l'arrivage change chaque jour. ChatGPT Plus aide à rédiger le message d'arrivage du matin, des conseils de cuisson simples et des réponses sur le nettoyage et le filetage. Canva Pro permet de créer une ardoise d'arrivage, des visuels de plateaux de fruits de mer et des affiches pour le vendredi.||Message d'arrivage du matin|Conseils de cuisson et de préparation|Ardoise et plateaux en images",
+           "Fishmonger: announcing the morning catch||Sardines, whiting, prawns or premium fish depending on the auction: the catch changes daily. ChatGPT Plus helps write the morning-arrival message, simple cooking tips and replies about cleaning and filleting. Canva Pro makes arrival boards, seafood-platter visuals and Friday posters.||Morning catch message|Cooking and preparation tips|Arrival boards and platter visuals",
+           "بيع السمك: الإعلان عن وصول الصباح||السردين والميرلا والقمرون أو السمك الرفيع حسب المزاد: الوصول يتغير كل يوم. ChatGPT Plus يساعد على كتابة رسالة وصول الصباح ونصائح طهي بسيطة وأجوبة عن التنظيف والتقطيع. وCanva Pro يتيح إنشاء لوحة الوصول وصور أطباق فواكه البحر وملصقات الجمعة.||رسالة وصول الصباح|نصائح الطهي والتحضير|لوحة الوصول وصور الأطباق"),
+          ("mercerie-couture","haberdashery",
+           "Mercerie et couture : inspirer les couturières du quartier||Fils, dentelles, boutons et tissus pour caftans : les clientes cherchent des idées autant que des fournitures. ChatGPT Plus aide à répondre aux questions de métrage, à décrire les nouveautés et à préparer des messages pour les ateliers de couture partenaires. Canva Pro sert à présenter des assortiments de couleurs, des modèles et des promotions de fin de rouleau.||Réponses métrage et fournitures|Nouveautés décrites aux clientes|Assortiments de couleurs en images",
+           "Haberdashery and sewing: inspiring local dressmakers||Threads, lace, buttons and caftan fabrics: clients look for ideas as much as supplies. ChatGPT Plus helps answer fabric-quantity questions, describe new arrivals and prepare messages for partner sewing workshops. Canva Pro presents colour assortments, patterns and end-of-roll promotions.||Fabric-quantity and supply answers|New arrivals described to clients|Colour assortments in images",
+           "الخياطة ولوازمها: إلهام خياطات الحي||الخيوط والدانتيل والأزرار وأقمشة القفطان: الزبونات يبحثن عن الأفكار بقدر اللوازم. ChatGPT Plus يساعد على الجواب عن أسئلة المقاسات ووصف الجديد وتحضير رسائل لورشات الخياطة الشريكة. وCanva Pro ينفع لعرض تناسق الألوان والموديلات وعروض نهاية اللفة.||أجوبة المقاسات واللوازم|وصف الجديد للزبونات|تناسق الألوان في صور"),
+          ("telephonie-accessoires","phone-shop",
+           "Téléphonie : accessoires, réparation et confiance||Coques, écrans de protection, chargeurs et réparations d'écran : le client veut un délai et un prix annoncés clairement, sans surprise. ChatGPT Plus aide à rédiger des réponses sur les délais de réparation, des messages de téléphone prêt et des explications sur les accessoires compatibles. Canva Pro permet d'afficher les nouveautés, les services de réparation et les offres d'accessoires en vitrine.||Délais de réparation annoncés clairement|Messages de téléphone prêt|Vitrine nouveautés et accessoires",
+           "Phone shop: accessories, repairs and trust||Cases, screen protectors, chargers and screen repairs: clients want a clear timeframe and price, with no surprises. ChatGPT Plus helps draft repair-time replies, phone-ready messages and compatible-accessory explanations. Canva Pro displays new arrivals, repair services and accessory offers in the window.||Repair times stated clearly|Phone-ready messages|Window displays for new arrivals",
+           "الهواتف: الإكسسوارات والإصلاح والثقة||الأغطية وواقيات الشاشة والشواحن وإصلاح الشاشات: الزبون يريد أجلاً وثمناً معلنين بوضوح دون مفاجآت. ChatGPT Plus يساعد على كتابة أجوبة آجال الإصلاح ورسائل جاهزية الهاتف وشرح الإكسسوارات المتوافقة. وCanva Pro يتيح عرض الجديد وخدمات الإصلاح وعروض الإكسسوارات في الواجهة.||آجال إصلاح معلنة بوضوح|رسائل جاهزية الهاتف|واجهة الجديد والإكسسوارات"),
+          ]
+          money={'ar':('/produits/chatgpt-plus-maroc/','/produits/canva-pro-maroc/'),'fr':('/fr/produits/chatgpt-plus-maroc/','/fr/produits/canva-pro-maroc/'),'en':('/en/products/chatgpt-plus/','/en/products/canva-pro/')}
+          anchors={'fr':["voir l'offre ChatGPT Plus au Maroc","la page ChatGPT Plus de Said Digital","commander ChatGPT Plus en dirhams"],'en':["see the ChatGPT Plus offer in Morocco","the Said Digital ChatGPT Plus page","order ChatGPT Plus in dirhams"],'ar':["شوف عرض ChatGPT Plus في المغرب","صفحة ChatGPT Plus عند Said Digital","اطلب ChatGPT Plus بالدرهم"]}
+          anchors2={'fr':["Canva Pro sur votre e-mail","la page Canva Pro au Maroc","activer Canva Pro simplement"],'en':["Canva Pro on your own email","the Canva Pro page for Morocco","activate Canva Pro the simple way"],'ar':["Canva Pro على إيميلك","صفحة Canva Pro في المغرب","فعّل Canva Pro ببساطة"]}
+          order_note={'fr':"Pour commander, écrivez-nous sur WhatsApp depuis le bouton de cette page : confirmez le produit, le moyen de paiement qui vous convient parmi ceux proposés et le délai avant de payer.",'en':"To order, message us on WhatsApp from the button on this page: confirm the product, the payment method that suits you among those offered, and the timing before you pay.",'ar':"للطلب، راسلنا على واتساب من زر هذه الصفحة: أكّد المنتج وطريقة الدفع المناسبة لك من الطرق المقترحة والأجل قبل الدفع."}
+          sector_done=[]; internal_links=0
+          for i,(frslug,enslug,fr,en,ar) in enumerate(T):
+           for lg,path,txt in [('fr',f'/fr/blog/abonnement-{frslug}-maroc/',fr),('en',f'/en/blog/subscription-{enslug}-morocco/',en),('ar',f'/blog/abonnement-{frslug}-maroc/',ar)]:
+            if path not in pages: p('SECTOR_MISSING',path); continue
+            s=pages[path]['s']
+            if 'batch40-sector' in s: continue
+            h2,para,bullets=txt.split('||')
+            lis=''.join(f'<li>{html.escape(b)}</li>' for b in bullets.split('|'))
+            m1,m2=money[lg]
+            sec=(f'<section class="batch40-sector" style="max-width:820px;margin:32px auto;padding:0 20px;line-height:1.7">'
+                 f'<h2>{html.escape(h2)}</h2><p>{html.escape(para)}</p><ul>{lis}</ul>'
+                 f'<p>{html.escape(order_note[lg])} '
+                 f'<a href="{m1}">{html.escape(anchors[lg][i%3])}</a> · <a href="{m2}">{html.escape(anchors2[lg][i%3])}</a></p></section>')
+            if '</main>' in s: s=s.replace('</main>',sec+'</main>',1)
+            elif '<footer' in s: s=re.sub(r'<footer',sec+'<footer',s,count=1)
+            else: s=s+sec
+            pages[path]['s']=s; sector_done.append(path); internal_links+=2; mark(path,'sector')
+          p('SECTOR_EDITED',len(sector_done),'INTERNAL_LINKS_FROM_SECTOR',internal_links)
+          # back-links from money pages to sector guides (same language, first 6 each)
+          back=0
+          for lg in ('ar','fr','en'):
+           mp=money[lg][0]
+           if mp not in pages: p('MONEY_MISSING',mp); continue
+           links=[x for x in sector_done if (lg=='ar' and x.startswith('/blog/')) or x.startswith(f'/{lg}/')][:6]
+           if not links or 'batch40-guides' in pages[mp]['s']: continue
+           head={'fr':'Guides par métier','en':'Guides by trade','ar':'أدلة حسب المهنة'}[lg]
+           lis=''.join(f'<li><a href="{x}">{html.escape(x.strip(chr(47)).split(chr(47))[-1].replace(chr(45),chr(32)))}</a></li>' for x in links)
+           sec=f'<section class="batch40-guides" style="max-width:820px;margin:32px auto;padding:0 20px;line-height:1.7"><h2>{head}</h2><ul>{lis}</ul></section>'
+           s=pages[mp]['s']
+           s=s.replace('</main>',sec+'</main>',1) if '</main>' in s else re.sub(r'<footer',sec+'<footer',s,count=1)
+           pages[mp]['s']=s; back+=len(links); mark(mp,'backlink')
+          p('BACK_LINKS_ADDED',back)
+          # ---------- official external links on educational-like pages ----------
+          OFFICIAL={
+          'chatgpt':('OpenAI Help Center','https://help.openai.com/en/articles/6959408-what-is-chatgpt-plus'),
+          'canva':('Canva Help Center','https://www.canva.com/help/'),
+          'netflix':('Netflix Help Center','https://help.netflix.com/'),
+          'spotify':('Spotify Support','https://support.spotify.com/'),
+          'youtube':('YouTube Help','https://support.google.com/youtube/'),
+          'disney':('Disney+ Help Centre','https://help.disneyplus.com/'),
+          'prime-video':('Prime Video','https://www.primevideo.com/'),
+          'microsoft-365':('Microsoft 365','https://www.microsoft.com/en-us/microsoft-365'),
+          'office':('Microsoft Office','https://www.microsoft.com/en-us/microsoft-365'),
+          'windows':('Microsoft Windows','https://www.microsoft.com/en-us/windows'),
+          'gemini':('Google Gemini','https://gemini.google.com/'),
+          'google-ai':('Google AI','https://ai.google/'),
+          'apple-music':('Apple Music','https://www.apple.com/apple-music/'),
+          'icloud':('Apple iCloud','https://www.apple.com/icloud/'),
+          'adobe':('Adobe Help Center','https://helpx.adobe.com/'),
+          'notion':('Notion Help Center','https://www.notion.com/help'),
+          'grammarly':('Grammarly','https://www.grammarly.com/'),
+          'duolingo':('Duolingo','https://www.duolingo.com/'),
+          'linkedin':('LinkedIn Help','https://www.linkedin.com/help/linkedin'),
+          'coursera':('Coursera','https://www.coursera.org/'),
+          'udemy':('Udemy','https://www.udemy.com/'),
+          'nordvpn':('NordVPN','https://nordvpn.com/'),
+          'surfshark':('Surfshark','https://surfshark.com/'),
+          'capcut':('CapCut','https://www.capcut.com/'),
+          'midjourney':('Midjourney','https://www.midjourney.com/'),
+          'perplexity':('Perplexity','https://www.perplexity.ai/'),
+          'claude':('Claude by Anthropic','https://www.anthropic.com/claude'),
+          'grok':('Grok by xAI','https://x.ai/grok'),
+          'crunchyroll':('Crunchyroll Help','https://help.crunchyroll.com/'),
+          'shahid':('Shahid','https://shahid.mbc.net/'),
+          'osn':('OSN+','https://www.osnplus.com/'),
+          'tod':('TOD','https://www.tod.tv/'),
+          'edx':('edX','https://www.edx.org/'),
+          'bitdefender':('Bitdefender','https://www.bitdefender.com/'),
+          'malwarebytes':('Malwarebytes','https://www.malwarebytes.com/'),
+          'leonardo':('Leonardo AI','https://leonardo.ai/'),
+          'figma':('Figma','https://www.figma.com/'),
+          'hbo':('Max','https://www.max.com/'),
+          'paramount':('Paramount+','https://www.paramountplus.com/'),
+          'hulu':('Hulu','https://www.hulu.com/'),
+          'deezer':('Deezer','https://www.deezer.com/'),
+          'anghami':('Anghami','https://www.anghami.com/'),
+          'playstation':('PlayStation','https://www.playstation.com/'),
+          'xbox':('Xbox','https://www.xbox.com/'),
+          'steam':('Steam','https://store.steampowered.com/'),
+          }
+          live={}
+          for k,(label,url) in OFFICIAL.items():
+           try:
+            r=subprocess.run(['curl','-s','-o','/dev/null','-w','%{http_code}','-L','--max-time','20','-A','Mozilla/5.0',url],capture_output=True,text=True,timeout=30)
+            code=r.stdout.strip(); live[k]=(code,url)
+           except Exception as e: live[k]=('ERR',url)
+          p('OFFICIAL_LIVE_CHECK',live)
+          edu_kw=('comment-','how-','difference','-vs-','gratuit','-free','guide','pourquoi','why-','avis','review','c-est-quoi','what-is','kifach','fonctionne','utiliser','choisir','meilleur','best-','alternative','partager','sharing','annuler','cancel','activer','activate','installer','install','الفرق','كيف')
+          edu_fixed=[]; edu_skipped=[]
+          for path,pg in pages.items():
+           if path in frozen: continue
+           slug=path.lower()
+           if not any(k in slug for k in edu_kw): continue
+           s=pg['s']
+           hrefs=re.findall(r'<a[^>]+href=[\"\']([^\"\']+)',s,re.I)
+           ext=[h for h in hrefs if h.startswith('http') and 'saiddigital' not in h and 'wa.me' not in h and 'whatsapp' not in h]
+           if ext: continue
+           hits=[k for k in OFFICIAL if k in slug]
+           hits.sort(key=len,reverse=True)
+           if not hits: edu_skipped.append((path,'no official product match')); continue
+           k=hits[0]; label,url=OFFICIAL[k]; code=live[k][0]
+           if not (code.isdigit() and 200<=int(code)<400): edu_skipped.append((path,f'official url not live {code} {url}')); continue
+           if 'batch40-source' in s: continue
+           lg=lang_of(path,s)
+           intro={'fr':'Source officielle :','en':'Official source:','ar':'المصدر الرسمي:'}.get(lg,'Official source:')
+           sec=f'<section class="batch40-source" style="max-width:820px;margin:24px auto;padding:0 20px;line-height:1.7"><p>{intro} <a href="{url}" rel="noopener" target="_blank">{html.escape(label)}</a></p></section>'
+           s=s.replace('</main>',sec+'</main>',1) if '</main>' in s else re.sub(r'<footer',sec+'<footer',s,count=1)
+           pg['s']=s; edu_fixed.append((path,k,url,code)); mark(path,'edu_official')
+          p('EDU_FIXED',len(edu_fixed),edu_fixed)
+          p('EDU_SKIPPED',len(edu_skipped),edu_skipped)
+          # ---------- og:image differentiation ----------
+          LOGO_TOKENS=[('apple-music','applemusic'),('microsoft-365','microsoft365'),('microsoft365','microsoft365'),('google-ai','google-ai'),('prime-video','prime'),('chatgpt','chatgpt'),('canva','canva'),('netflix','netflix'),('spotify','spotify'),('youtube','youtube'),('disney','disney'),('gemini','gemini'),('adobe','adobe'),('capcut','capcut'),('claude','claude'),('crunchyroll','crunchyroll'),('duolingo','duolingo'),('edx','edx'),('grok','grok'),('iptv','iptv'),('leonardo','leonardo'),('midjourney','midjourney'),('nordvpn','nordvpn'),('notion','notion'),('perplexity','perplexity'),('shahid','shahid'),('surfshark','surfshark'),('bitdefender','bitdefender'),('malwarebytes','malwarebytes'),('windows','windows'),('office','office'),('osn','osn'),('tod','tod')]
+          og_changed=[]; og_multi=0; og_none=0
+          for path,pg in pages.items():
+           if path in frozen: continue
+           s=pg['s']
+           if 'og-said-digital' not in s: continue
+           slug=path.lower()
+           found=[]
+           for tok,logo in LOGO_TOKENS:
+            if tok in ('tod','osn','edx'):
+             if re.search(r'(^|[-/])'+tok+r'([- /]|$)',slug) and logo not in found: found.append(logo)
+            elif tok in slug and logo not in found: found.append(logo)
+           if len(found)!=1:
+            if len(found)>1: og_multi+=1
+            else: og_none+=1
+            continue
+           logo=found[0]
+           if not Path(f'assets/logos/{logo}.webp').exists(): continue
+           new=f'https://saiddigital.dpdns.org/assets/logos/{logo}.webp'
+           s2=re.sub(r'https://saiddigital\.dpdns\.org/assets/og-said-digital\.jpg',new,s)
+           s2=re.sub(r'(?<![\w/.-])/assets/og-said-digital\.jpg','/assets/logos/'+logo+'.webp',s2)
+           if s2!=s:
+            pg['s']=s2; og_changed.append((path,logo)); mark(path,'og')
+          p('OG_CHANGED',len(og_changed),collections.Counter(x[1] for x in og_changed).most_common())
+          p('OG_GENERIC_SKIPPED_MULTI',og_multi,'NONE',og_none)
+          # ---------- in-page image on product pages ----------
+          img_added=[]
+          for path,pg in pages.items():
+           if path in frozen: continue
+           if not re.match(r'^/(fr/|en/)?(produits|products)/[^/]+/$',path): continue
+           s=pg['s']
+           if re.search(r'<img[^>]+>',s,re.I): continue
+           m=re.search(r'property=[\"\']og:image[\"\'][^>]*content=[\"\']([^\"\']*assets/logos/[^\"\']+)',s,re.I)
+           if not m: continue
+           src=m.group(1)
+           t=re.search(r'<title[^>]*>(.*?)</title>',s,re.I|re.S)
+           name=html.unescape(re.sub('<[^>]+>','',t.group(1))).split('|')[0].strip() if t else 'Product'
+           alt=html.escape(name+' — logo',quote=True)
+           img=f'<p style="text-align:center;margin:16px auto"><img src="{src}" alt="{alt}" loading="lazy" width="96" height="96" style="max-width:96px;height:auto"></p>'
+           if '</h1>' in s: s=s.replace('</h1>','</h1>'+img,1)
+           else: continue
+           pg['s']=s; img_added.append(path); mark(path,'inpage_img')
+          p('INPAGE_IMG_ADDED',len(img_added))
+          # ---------- dates on every edited page ----------
+          date_missing=[]
+          for path in sorted(edited):
+           pg=pages[path]; s=pg['s']; lg=lang_of(path,s)
+           s=re.sub(r'("dateModified"\s*:\s*")[0-9]{4}-[0-9]{2}-[0-9]{2}',r'\g<1>'+DATE,s)
+           s=re.sub(r'(dateModified[^0-9]{0,20})[0-9]{4}-[0-9]{2}-[0-9]{2}',r'\g<1>'+DATE,s)
+           pat=re.compile(r'((?:Dernière mise à jour|Last updated|آخر تحديث)\s*[:：]\s*)[^<\n]{0,40}',re.I)
+           if pat.search(s): s=pat.sub(lambda m:m.group(1)+DATE,s,count=1)
+           else:
+            label={'fr':'Dernière mise à jour','en':'Last updated','ar':'آخر تحديث'}.get(lg,'Last updated')
+            line=f'<p style="text-align:center;font-size:14px;opacity:.75">{label}: {DATE}</p>'
+            s=re.sub(r'<footer',line+'<footer',s,count=1) if '<footer' in s else s+line
+            date_missing.append(path)
+           pg['s']=s
+          p('DATE_VISIBLE_ADDED',len(date_missing))
+          # ---------- write files ----------
+          for path in sorted(edited):
+           pg=pages[path]
+           if pg['s']!=pg['orig']: pg['f'].write_text(pg['s'],encoding='utf-8')
+          # sitemap lastmod only for edited
+          sm=sm0
+          def repl_entry(m):
+           block=m.group(0); loc=re.search(r'<loc>(.*?)</loc>',block).group(1)
+           path=unquote(urlparse(loc).path)
+           if path in edited and '<lastmod>' in block:
+            block=re.sub(r'<lastmod>[^<]*</lastmod>',f'<lastmod>{DATE}</lastmod>',block)
+           return block
+          sm=re.sub(r'<url>.*?</url>',repl_entry,sm,flags=re.S)
+          assert re.findall(r'<loc>(.*?)</loc>',sm)==urls, 'sitemap urls changed'
+          sm_path.write_text(sm,encoding='utf-8')
+          # ---------- verification (repo level) ----------
+          titles=[]; generic_after=0; img_pages_after=0; jsonld_bad=[]; wa_tagged=0; wa_total=0
+          for path,pg in pages.items():
+           s=pg['s']
+           t=re.search(r'<title[^>]*>(.*?)</title>',s,re.I|re.S); titles.append(html.unescape(re.sub('<[^>]+>','',t.group(1))).strip() if t else '')
+           if 'og-said-digital' in s: generic_after+=1
+           if re.search(r'<img[^>]+>',s,re.I): img_pages_after+=1
+           if path in edited:
+            for block in re.findall(r'<script[^>]+application/ld\+json[^>]*>(.*?)</script>',s,re.I|re.S):
+             try: json.loads(block)
+             except Exception as e: jsonld_bad.append((path,str(e)[:80]))
+           if path in sector_done:
+            for w in re.findall(r'https://wa\.me/[^\"\' ]+',s):
+             wa_total+=1
+             if 'text=' in w: wa_tagged+=1
+          p('VERIFY_SITEMAP_URLS',len(urls),'identical_order',re.findall(r'<loc>(.*?)</loc>',sm)==urls)
+          p('VERIFY_FROZEN_UNCHANGED',all(hashlib.sha256(pages[k]['s'].encode()).hexdigest()==frozen_hash[k] for k in frozen),frozen)
+          p('VERIFY_TITLES_UNIQUE',len(set(titles)),'of',len(titles))
+          p('VERIFY_GENERIC_OG_AFTER',generic_after,'INPAGE_IMG_PAGES_AFTER',img_pages_after)
+          p('VERIFY_JSONLD_BAD_EDITED',len(jsonld_bad),jsonld_bad[:10])
+          p('VERIFY_WA_SECTOR',wa_tagged,'of',wa_total,'with text param')
+          p('EDITED_TOTAL',len(edited),'COUNTS',dict(counts))
+          p('HOME_EDITED','/' in edited)
+          # cannibalisation proposals (computed core groups + baseline)
+          stop={'maroc','morocco','prix','price','acheter','buy','abonnement','subscription','pas','cher','cheap','en','ligne','online','au','in','the','de','du','des','pour','for','et','and','avec','with','sans','without','carte','card','bancaire','bank','paiement','payment','pay','comment','how','guide','avis','review','gratuit','free','meilleur','best','officiel','official','2026','2025','fr','blog','produits','products'}
+          groups=collections.defaultdict(list)
+          for path,pg in pages.items():
+           slug=path.strip('/').split('/')[-1] if path!='/' else 'home'
+           core=tuple(sorted(t for t in slug.split('-') if t and t not in stop))
+           lg=lang_of(path,pg['s'])
+           if core: groups[(lg,core)].append(path)
+          cann=sorted([(k,v) for k,v in groups.items() if len(v)>1],key=lambda kv:-len(kv[1]))
+          md=[]
+          md.append('# Cannibalisation proposals — batch 40 (proposals only, nothing merged or deleted)')
+          md.append('')
+          md.append('Baseline from batch 39 / Instinct: 15 same-language same-product same-intent groups / 46 pages; 13 same-slug intent pairs; 326 sector pages; 80 pages in pairs with Jaccard >= 0.70.')
+          md.append(f"Recomputed slug-core approximation this batch: {len(cann)} groups / {sum(len(v) for k,v in cann)} pages (method differs from Instinct, so counts are not directly comparable).")
+          md.append('')
+          md.append('## Recommendation pattern (for Said to decide)')
+          md.append('- Keep one money page per product/language as the canonical target for buy/price intent; retarget blog duplicates to informational intent (how-to, comparison, sector use cases) instead of deleting them.')
+          md.append('- Sector pages: differentiate with trade-specific content (batch 40 started this) rather than merging, because each trade is a distinct long-tail query.')
+          md.append('- Same-slug intent pairs: keep the product page for transactional intent, rewrite the blog twin title/H1 toward guide intent and link it to the money page.')
+          md.append('- Any actual merge/redirect needs Said approval first; none was done in batch 40.')
+          md.append('')
+          md.append('## Largest slug-core groups found')
+          for k,v in cann[:25]:
+           md.append(f"- {k[0]} {'-'.join(k[1])}: {len(v)} pages — {', '.join(v)}")
+          Path('seo-batch40-cannibalisation.md').write_text('\n'.join(md)+'\n',encoding='utf-8')
+          p('CANNIBAL_CORE_GROUPS',len(cann),'PAGES',sum(len(v) for k,v in cann))
+          Path('seo-batch40-report.txt').write_text('\n'.join(out)+'\n',encoding='utf-8')
+          print('\n'.join(out))
+          PY
+      - name: Commit edits
+        run: |
+          git config user.name saiddigital
+          git config user.email saiddigital@users.noreply.github.com
+          git add -A
+          git commit -m 'seo batch40 sector differentiation og images official links' || echo 'no changes'
+          git push
