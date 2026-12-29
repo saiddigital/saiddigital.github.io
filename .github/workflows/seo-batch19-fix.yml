@@ -1,0 +1,35 @@
+name: seo-batch19-fix
+on:
+  push:
+    paths: ['.github/workflows/seo-batch19-fix.yml']
+permissions:
+  contents: write
+jobs:
+  fix:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Patch digit assert to visible text only
+        shell: python
+        run: |
+          from pathlib import Path
+          p=Path('.github/workflows/seo-batch19-final.yml')
+          lines=p.read_text().splitlines()
+          out=[]; n=0
+          for line in lines:
+              if 'digit in added text' in line or ("assert not re.search" in line and line.strip().endswith(',block)')):
+                  indent=line[:len(line)-len(line.lstrip())]
+                  out.append(indent+"assert not re.search(r'\\d',re.sub(r'<[^>]+>',' ',block)), ('digit in added visible text',p if 'p' in dir() else '')")
+                  n+=1
+              else:
+                  out.append(line)
+          assert n==2,n
+          p.write_text('\n'.join(out)+'\n')
+          print('patched',n)
+      - name: Commit patch
+        run: |
+          git config user.name github-actions
+          git config user.email github-actions@github.com
+          git add .github/workflows/seo-batch19-final.yml
+          git diff --cached --quiet || git commit -m "SEO batch19 fix digit assert"
+          git push
