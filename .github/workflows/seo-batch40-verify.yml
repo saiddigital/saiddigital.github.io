@@ -1,0 +1,65 @@
+name: seo-batch40-verify
+on:
+  push:
+    paths: ['.github/workflows/seo-batch40-verify.yml']
+permissions:
+  contents: write
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          python3 - <<'PY'
+          import re,json,hashlib,subprocess,collections
+          from pathlib import Path
+          from urllib.parse import urlparse,unquote,quote
+          out=[]
+          def p(*a): out.append(' '.join(str(x) for x in a))
+          def fetch(url):
+           r=subprocess.run(['curl','-s','-w','\n%{http_code}','-L','--max-time','30','-A','Mozilla/5.0',url],capture_output=True,text=True,timeout=40)
+           body,code=r.stdout.rsplit('\n',1); return code.strip(),body
+          repo_urls=re.findall(r'<loc>(.*?)</loc>',Path('sitemap.xml').read_text(errors='ignore'))
+          code,sm=fetch('https://saiddigital.dpdns.org/sitemap.xml')
+          live_urls=re.findall(r'<loc>(.*?)</loc>',sm)
+          p('LIVE_SITEMAP',code,len(live_urls),'identical_set_order',live_urls==repo_urls)
+          samples=['/fr/blog/abonnement-carrelage-maroc/','/blog/abonnement-carrelage-maroc/','/en/blog/subscription-tiling-contractor-morocco/','/en/blog/subscription-phone-shop/','/fr/blog/abonnement-pieces-detachees-maroc/','/blog/canva-pro-gratuit-maroc/','/produits/chatgpt-plus-maroc/','/en/products/chatgpt-plus-morocco/','/']
+          for path in samples:
+           code,body=fetch('https://saiddigital.dpdns.org'+quote(path))
+           p('SAMPLE',path,code,'sector','batch40-sector' in body,'source','batch40-source' in body,'img',bool(re.search(r'<img[^>]+>',body,re.I)),'og_generic','og-said-digital' in body,'date20261229','2026-12-29' in body,'wa_text','wa.me' in body and 'text=' in body)
+          code,home=fetch('https://saiddigital.dpdns.org/')
+          p('HOME',code,'has120','120' in home,'has30','30' in home,'og_chatgpt','assets/logos/chatgpt.webp' in home)
+          # frozen live vs repo
+          frozen=[u for u in repo_urls if 'apple-tv' in u or 'peacock' in u]
+          for u in frozen:
+           path=unquote(urlparse(u).path); rel=path.strip('/')
+           repo=(Path(rel)/'index.html').read_text(errors='ignore')
+           code,body=fetch(u)
+           p('FROZEN_LIVE',path,code,'matches_repo',hashlib.sha256(body.encode()).hexdigest()==hashlib.sha256(repo.encode()).hexdigest())
+          # repo totals
+          pages={}
+          for u in repo_urls:
+           path=unquote(urlparse(u).path); rel=path.strip('/')
+           f=Path(rel)/'index.html' if rel else Path('index.html')
+           pages[path]=f.read_text(errors='ignore') if f.exists() else ''
+          titles=[re.search(r'<title[^>]*>(.*?)</title>',s,re.I|re.S).group(1).strip() if re.search(r'<title[^>]*>(.*?)</title>',s,re.I|re.S) else '' for s in pages.values()]
+          p('REPO_TITLES_UNIQUE',len(set(titles)),'of',len(titles))
+          p('REPO_SECTOR_PAGES',sum(1 for s in pages.values() if 'batch40-sector' in s))
+          p('REPO_SOURCE_PAGES',sum(1 for s in pages.values() if 'batch40-source' in s))
+          p('REPO_GENERIC_FILENAME_PAGES',sum(1 for s in pages.values() if 'og-said-digital' in s))
+          p('REPO_IMG_PAGES',sum(1 for s in pages.values() if re.search(r'<img[^>]+>',s,re.I)))
+          bad=0
+          for s in pages.values():
+           for block in re.findall(r'<script[^>]+application/ld\+json[^>]*>(.*?)</script>',s,re.I|re.S):
+            try: json.loads(block)
+            except Exception: bad+=1
+          p('REPO_JSONLD_BAD_BLOCKS_ALL',bad)
+          Path('seo-batch40-verify.txt').write_text('\n'.join(out)+'\n',encoding='utf-8')
+          print('\n'.join(out))
+          PY
+      - run: |
+          git config user.name saiddigital
+          git config user.email saiddigital@users.noreply.github.com
+          git add seo-batch40-verify.txt
+          git commit -m 'seo batch40 live verify' || echo 'no changes'
+          git push
