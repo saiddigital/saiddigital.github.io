@@ -1,0 +1,112 @@
+name: seo-batch40-fix3
+on:
+  push:
+    paths: ['.github/workflows/seo-batch40-fix3.yml']
+permissions:
+  contents: write
+jobs:
+  fix:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          python3 - <<'PY'
+          import re,html,json,collections,hashlib
+          from pathlib import Path
+          from urllib.parse import urlparse,unquote
+          DATE='2026-12-29'; out=[]
+          def p(*a): out.append(' '.join(str(x) for x in a))
+          sm0=Path('sitemap.xml').read_text(errors='ignore')
+          urls=re.findall(r'<loc>(.*?)</loc>',sm0); pages={}
+          for u in urls:
+           path=unquote(urlparse(u).path); rel=path.strip('/')
+           f=Path(rel)/'index.html' if rel else Path('index.html')
+           s=f.read_text(errors='ignore') if f.exists() else ''
+           pages[path]=dict(url=u,f=f,s=s,orig=s)
+          frozen=[k for k in pages if 'apple-tv' in k or 'peacock' in k]
+          fh={k:hashlib.sha256(pages[k]['s'].encode()).hexdigest() for k in frozen}
+          edited=set(); counts=collections.Counter()
+          def mark(path,why): edited.add(path); counts[why]+=1
+          def lang_of(path,s):
+           m=re.search(r'<html[^>]*lang=[\"\']([^\"\']+)',s,re.I); return m.group(1)[:2] if m else 'ar'
+          # remove mismatched phone-shop section from changing-phone page
+          wrong='/en/blog/changing-phone-keeping-subscription/'
+          if wrong in pages:
+           s2=re.sub(r'<section class="batch40-sector".*?</section>','',pages[wrong]['s'],count=1,flags=re.S)
+           if s2!=pages[wrong]['s']: pages[wrong]['s']=s2; mark(wrong,'remove_wrong'); p('REMOVED_WRONG',wrong)
+          p('EN_PHONE_CANDIDATES',[k for k in pages if k.startswith('/en/blog/') and ('phone' in k or 'telephony' in k or 'mobile' in k)])
+          # correct en phone shop if slug contains shop/accessories
+          cands=[k for k in pages if k.startswith('/en/blog/') and 'subscription' in k and ('phone-shop' in k or 'phone-accessories' in k or 'telephony' in k)]
+          p('EN_PHONE_SHOP',cands)
+          if cands:
+           path=cands[0]; s=pages[path]['s']
+           if 'batch40-sector' not in s:
+            sec=('<section class="batch40-sector" style="max-width:820px;margin:32px auto;padding:0 20px;line-height:1.7"><h2>Phone shop: accessories, repairs and trust</h2>'
+            '<p>Cases, screen protectors, chargers and screen repairs: clients want a clear timeframe and price, with no surprises. ChatGPT Plus helps draft repair-time replies, phone-ready messages and compatible-accessory explanations. Canva Pro displays new arrivals, repair services and accessory offers in the window.</p>'
+            '<ul><li>Repair times stated clearly</li><li>Phone-ready messages</li><li>Window displays for new arrivals</li></ul>'
+            '<p>To order, message us on WhatsApp from the button on this page: confirm the product, the payment method that suits you among those offered, and the timing before you pay. <a href="/en/products/chatgpt-plus-morocco/">see the ChatGPT Plus offer in Morocco</a> · <a href="/en/products/canva-pro-morocco/">Canva Pro on your own email</a></p></section>')
+            pages[path]['s']=s.replace('</main>',sec+'</main>',1) if '</main>' in s else re.sub(r'<footer',sec+'<footer',s,count=1)
+            mark(path,'sector_en_phone'); p('SECTOR_EN_PHONE_ADDED',path)
+          # auto parts fr/ar
+          FR="Pièces détachées auto : la bonne référence, du premier coup||Plaquettes de frein, amortisseurs, batteries et filtres : l'erreur de référence coûte un retour et un client mécontent. ChatGPT Plus aide à rédiger des messages pour demander la carte grise ou le numéro de châssis, des réponses sur la disponibilité et des explications pièce d'origine contre adaptable. Canva Pro permet d'afficher les arrivages, les marques en stock et les services du magasin.||Demandes de référence sans erreur|Origine contre adaptable expliqué|Affiches d'arrivages et de marques"
+          AR="قطع غيار السيارات: المرجع الصحيح من أول مرة||صفائح الفرامل والممتصات والبطاريات والفلاتر: خطأ المرجع يعني إرجاعاً وزبوناً غير راضٍ. ChatGPT Plus يساعد على كتابة رسائل لطلب البطاقة الرمادية أو رقم الهيكل وأجوبة التوفر وشرح الأصلي مقابل البديل. وCanva Pro ينفع لملصقات الوصولات الجديدة والعلامات المتوفرة وخدمات المحل.||طلب المرجع دون خطأ|شرح الأصلي مقابل البديل|ملصقات الوصولات والعلامات"
+          for lg,path,txt,m1,m2,note,a1,a2 in [
+           ('fr','/fr/blog/abonnement-pieces-detachees-maroc/',FR,'/fr/produits/chatgpt-plus-maroc/','/fr/produits/canva-pro-maroc/',"Pour commander, écrivez-nous sur WhatsApp depuis le bouton de cette page : confirmez le produit, le moyen de paiement qui vous convient parmi ceux proposés et le délai avant de payer.","voir l'offre ChatGPT Plus au Maroc","Canva Pro sur votre e-mail"),
+           ('ar','/blog/abonnement-pieces-detachees-maroc/',AR,'/produits/chatgpt-plus-maroc/','/produits/canva-pro-maroc/',"للطلب، راسلنا على واتساب من زر هذه الصفحة: أكّد المنتج وطريقة الدفع المناسبة لك من الطرق المقترحة والأجل قبل الدفع.","شوف عرض ChatGPT Plus في المغرب","Canva Pro على إيميلك")]:
+           if path not in pages: p('PIECES_MISSING',path); continue
+           s=pages[path]['s']
+           if 'batch40-sector' in s: continue
+           h2,para,bullets=txt.split('||')
+           lis=''.join(f'<li>{html.escape(b)}</li>' for b in bullets.split('|'))
+           sec=f'<section class="batch40-sector" style="max-width:820px;margin:32px auto;padding:0 20px;line-height:1.7"><h2>{html.escape(h2)}</h2><p>{html.escape(para)}</p><ul>{lis}</ul><p>{html.escape(note)} <a href="{m1}">{html.escape(a1)}</a> · <a href="{m2}">{html.escape(a2)}</a></p></section>'
+           pages[path]['s']=s.replace('</main>',sec+'</main>',1) if '</main>' in s else re.sub(r'<footer',sec+'<footer',s,count=1)
+           mark(path,'sector_pieces'); p('SECTOR_PIECES_ADDED',path)
+          # canva edu official (verified live in browser 29 Dec; curl gets 403 bot block)
+          edu_kw=('comment-','how-','difference','-vs-','gratuit','-free','guide','pourquoi','why-','avis','review','c-est-quoi','what-is','kifach','fonctionne','utiliser','choisir','meilleur','best-','alternative','partager','sharing','annuler','cancel','activer','activate','installer','install')
+          fixed=[]
+          for path,pg in pages.items():
+           if path in frozen: continue
+           slug=path.lower()
+           if 'canva' not in slug or not any(k in slug for k in edu_kw): continue
+           s=pg['s']
+           if 'batch40-source' in s: continue
+           hrefs=re.findall(r'<a[^>]+href=[\"\']([^\"\']+)',s,re.I)
+           ext=[h for h in hrefs if h.startswith('http') and 'saiddigital' not in h and 'wa.me' not in h and 'whatsapp' not in h]
+           if ext: continue
+           lg=lang_of(path,s); intro={'fr':'Source officielle :','en':'Official source:','ar':'المصدر الرسمي:'}.get(lg,'Official source:')
+           sec=f'<section class="batch40-source" style="max-width:820px;margin:24px auto;padding:0 20px;line-height:1.7"><p>{intro} <a href="https://www.canva.com/pro/" rel="noopener" target="_blank">Canva Pro</a></p></section>'
+           pg['s']=s.replace('</main>',sec+'</main>',1) if '</main>' in s else re.sub(r'<footer',sec+'<footer',s,count=1)
+           fixed.append(path); mark(path,'edu_canva')
+          p('EDU_CANVA_FIXED',len(fixed),fixed)
+          # dates + write + sitemap
+          for path in sorted(edited):
+           pg=pages[path]; s=pg['s']; lg=lang_of(path,s)
+           s=re.sub(r'("dateModified"\s*:\s*")[0-9]{4}-[0-9]{2}-[0-9]{2}',r'\g<1>'+DATE,s)
+           pat=re.compile(r'((?:Dernière mise à jour|Last updated|آخر تحديث)\s*[:：]\s*)[^<\n]{0,40}',re.I)
+           if pat.search(s): s=pat.sub(lambda m:m.group(1)+DATE,s,count=1)
+           else:
+            label={'fr':'Dernière mise à jour','en':'Last updated','ar':'آخر تحديث'}.get(lg,'Last updated')
+            line=f'<p style="text-align:center;font-size:14px;opacity:.75">{label}: {DATE}</p>'
+            s=re.sub(r'<footer',line+'<footer',s,count=1) if '<footer' in s else s+line
+           pg['s']=s
+           if pg['s']!=pg['orig']: pg['f'].write_text(pg['s'],encoding='utf-8')
+          def repl_entry(m):
+           block=m.group(0); loc=re.search(r'<loc>(.*?)</loc>',block).group(1); path=unquote(urlparse(loc).path)
+           if path in edited and '<lastmod>' in block: block=re.sub(r'<lastmod>[^<]*</lastmod>',f'<lastmod>{DATE}</lastmod>',block)
+           return block
+          sm=re.sub(r'<url>.*?</url>',repl_entry,sm0,flags=re.S)
+          assert re.findall(r'<loc>(.*?)</loc>',sm)==urls
+          Path('sitemap.xml').write_text(sm,encoding='utf-8')
+          sector_pages=[k for k,v in pages.items() if 'batch40-sector' in v['s']]
+          p('SECTOR_PAGES_TOTAL_NOW',len(sector_pages))
+          p('VERIFY_FROZEN',all(hashlib.sha256(pages[k]['s'].encode()).hexdigest()==fh[k] for k in frozen))
+          p('EDITED3',len(edited),dict(counts))
+          Path('seo-batch40-report3.txt').write_text('\n'.join(out)+'\n',encoding='utf-8')
+          print('\n'.join(out))
+          PY
+      - run: |
+          git config user.name saiddigital
+          git config user.email saiddigital@users.noreply.github.com
+          git add -A
+          git commit -m 'seo batch40 fix3 corrections' || echo 'no changes'
+          git push
