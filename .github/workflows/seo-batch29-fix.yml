@@ -108,7 +108,9 @@ jobs:
                       if 'text=' in html.unescape(u): wa_after_tag+=1
                       else: wa_after_bare+=1
                   if s!=s0:
-                      assert visible(s)==visible(s0), 'visible changed '+f
+                      exec("a,b=visible(s),visible(s0)
+if a!=b:
+ i=next((k for k in range(min(len(a),len(b))) if a[k]!=b[k]),0);print('DIFF',f,i,repr(a[max(0,i-100):i+200]),repr(b[max(0,i-100):i+200]));raise SystemExit(1)")
                       open(f,'w',encoding='utf-8').write(s)
                       edited.append(f); edited_fam[fam]+=1; edited_canonicals.add(can)
           # validation edited
