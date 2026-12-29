@@ -1,0 +1,58 @@
+name: seo-batch28-verify
+on:
+  push:
+    paths: ['.github/workflows/seo-batch28-verify.yml']
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Verify batch28 live
+        run: |
+          python3 - <<'PY'
+          import re,json,collections,urllib.request,time
+          URLS=['https://saiddigital.dpdns.org/en/products/','https://saiddigital.dpdns.org/prix-abonnements-maroc/','https://saiddigital.dpdns.org/fr/prix-abonnements-maroc/','https://saiddigital.dpdns.org/en/prices/']
+          out=[]
+          for u in URLS:
+              req=urllib.request.Request(u+'?cb28='+str(int(time.time())),headers={'User-Agent':'Mozilla/5.0','Cache-Control':'no-cache'})
+              s=urllib.request.urlopen(req,timeout=30).read().decode('utf-8','ignore')
+              types=collections.Counter(); offers=[]; items=0
+              for blk in re.findall(r'<script[^>]*type="application/ld\+json"[^>]*>(.*?)</script>',s,re.S):
+                  d=json.loads(blk); stack=[d]
+                  while stack:
+                      x=stack.pop()
+                      if isinstance(x,dict):
+                          if '@type' in x: types[str(x['@type'])]+=1
+                          if x.get('@type')=='ItemList': items=len(x.get('itemListElement',[]))
+                          if x.get('@type')=='Product':
+                              o=x.get('offers'); o=o if isinstance(o,list) else [o] if o else []
+                              offers.append((x.get('name'),[(q.get('price'),q.get('priceCurrency'),q.get('availability')) for q in o]))
+                          stack.extend(x.values())
+                      elif isinstance(x,list): stack.extend(x)
+              wa=re.findall(r'href="(https://wa\.me/[^"]*)"',s)
+              out.append('LIVE %s itemlist_items=%d breadcrumb=%d faq=%d wa_total=%d wa_bare=%d products=%s'%(u,items,types.get('BreadcrumbList',0),types.get('FAQPage',0),len(wa),sum(1 for w in wa if '?' not in w),repr(offers)))
+              if u.endswith('/en/products/'):
+                  ctx=[s[max(0,m.start()-90):m.start()+40].replace('\n',' ') for m in re.finditer(r'href="/en/prices/"',s)]
+                  out.append('en_products_prices_link_count=%d ctx=%s'%(len(ctx),repr(ctx)))
+                  for href in ['/en/prices/','/en/guarantee/','/en/faq/','/en/contact/']:
+                      out.append('link %s count=%d'%(href,s.count('href="'+href+'"')))
+          req=urllib.request.Request('https://saiddigital.dpdns.org/sitemap.xml?cb28='+str(int(time.time())),headers={'User-Agent':'Mozilla/5.0','Cache-Control':'no-cache'})
+          sm=urllib.request.urlopen(req,timeout=30).read().decode('utf-8','ignore')
+          locs=re.findall(r'<loc>(.*?)</loc>',sm)
+          repo=open('sitemap.xml',encoding='utf-8').read(); rlocs=re.findall(r'<loc>(.*?)</loc>',repo)
+          out.append('LIVE sitemap_count=%d unique=%d identical_to_repo_order=%s'%(len(locs),len(set(locs)),locs==rlocs))
+          for u in URLS:
+              m=re.search(r'<url>\s*<loc>'+re.escape(u)+r'</loc>(.*?)</url>',sm,re.S)
+              lm=re.search(r'<lastmod>([^<]*)</lastmod>',m.group(1)) if m else None
+              out.append('sitemap_lastmod %s %s'%(u,lm.group(1) if lm else 'MISSING'))
+          open('seo-batch28-verify.txt','w',encoding='utf-8').write('\n'.join(out)+'\n')
+          print('\n'.join(out))
+          PY
+          git config user.name saiddigital
+          git config user.email saiddigital@users.noreply.github.com
+          git add seo-batch28-verify.txt
+          git commit -m "SEO batch28 live verification" || echo nochange
+          git push
