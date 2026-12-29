@@ -1,0 +1,105 @@
+html_files=704
+top_dirs=404.html,a-propos,abonnements-ia-maroc,blog,comment-payer,contact,en,faq,fr,garantie,google527535e283e3cf63.html,index.html,prix-abonnements-maroc,produits
+HREFLANG blog/compte-prive-vs-compte-partage-maroc/index.html lang=fr-MA words=651
+  alt <link rel="alternate" hreflang="ar-MA" href="https://saiddigital.dpdns.org/blog/hisab-khas-ou-moshtarak-maroc/" />
+  alt <link rel="alternate" hreflang="fr-MA" href="https://saiddigital.dpdns.org/blog/compte-prive-vs-compte-partage-maroc/" />
+  alt <link rel="alternate" hreflang="x-default" href="https://saiddigital.dpdns.org/blog/hisab-khas-ou-moshtarak-maroc/" />
+  can <link rel="canonical" href="https://saiddigital.dpdns.org/blog/compte-prive-vs-compte-partage-maroc/" />
+HREFLANG fr/blog/compte-prive-ou-compte-partage-maroc/index.html lang=fr words=83
+  can <link rel="canonical" href="https://saiddigital.dpdns.org/blog/compte-prive-vs-compte-partage-maroc/" />
+  robots <meta name="robots" content="noindex" />
+HREFLANG fr/blog/compte-prive-vs-compte-partage-maroc/index.html lang=fr words=20
+  can <link rel="canonical" href="https://saiddigital.dpdns.org/blog/compte-prive-vs-compte-partage-maroc/" />
+  robots <meta name="robots" content="noindex" />
+sitemap_urls=700
+SITEMAP_ENTRY <loc>https://saiddigital.dpdns.org/blog/compte-prive-vs-compte-partage-maroc/</loc><lastmod>2026-12-28</lastmod>
+SITEMAP_ENTRY <loc>https://saiddigital.dpdns.org/blog/chatgpt-plus-compte-prive-vs-partage-maroc/</loc><lastmod>2026-12-28</lastmod><xhtml:link rel="alternate" hreflang="ar-MA" href="https://saiddigital.dpdns.org/blog/chatgpt-plus-compte-prive-vs-partage-maroc/"/><xhtml:link rel="alternate" hreflang="fr" href="https://saiddigital.dpdns.org/fr/blog/chatgpt-plus-compte-prive-vs-partage-maroc/"/><xhtml:link rel="alternate" hreflang="en" href="https://saiddigital.dpdns.org/en/blog/chatgpt-plus-private-vs-shared-account/"/><xhtml:link rel="alternate" hreflang="x-default" href="https://saiddigital.dpdns.org/blog/chatgpt-plus-compte-prive-vs-partage-maroc/"/>
+SITEMAP_ENTRY <loc>https://saiddigital.dpdns.org/fr/blog/chatgpt-plus-compte-prive-vs-partage-maroc/</loc><lastmod>2026-12-28</lastmod><xhtml:link rel="alternate" hreflang="ar-MA" href="https://saiddigital.dpdns.org/blog/chatgpt-plus-compte-prive-vs-partage-maroc/"/><xhtml:link rel="alternate" hreflang="fr" href="https://saiddigital.dpdns.org/fr/blog/chatgpt-plus-compte-prive-vs-partage-maroc/"/><xhtml:link rel="alternate" hreflang="en" href="https://saiddigital.dpdns.org/en/blog/chatgpt-plus-private-vs-shared-account/"/><xhtml:link rel="alternate" hreflang="x-default" href="https://saiddigital.dpdns.org/blog/chatgpt-plus-compte-prive-vs-partage-maroc/"/>
+SITEMAP_ENTRY <loc>https://saiddigital.dpdns.org/en/blog/chatgpt-plus-private-vs-shared-account/</loc><lastmod>2026-12-28</lastmod><xhtml:link rel="alternate" hreflang="ar-MA" href="https://saiddigital.dpdns.org/blog/chatgpt-plus-compte-prive-vs-partage-maroc/"/><xhtml:link rel="alternate" hreflang="fr" href="https://saiddigital.dpdns.org/fr/blog/chatgpt-plus-compte-prive-vs-partage-maroc/"/><xhtml:link rel="alternate" hreflang="en" href="https://saiddigital.dpdns.org/en/blog/chatgpt-plus-private-vs-shared-account/"/><xhtml:link rel="alternate" hreflang="x-default" href="https://saiddigital.dpdns.org/blog/chatgpt-plus-compte-prive-vs-partage-maroc/"/>
+CANDIDATES peacock-tv: []
+CANDIDATES midjourney: ['en/products/midjourney/index.html', 'fr/produits/midjourney-maroc/index.html', 'produits/midjourney-maroc/index.html']
+CANDIDATES claude-pro-max: []
+CANDIDATES google-ai-pro: ['en/products/google-ai-pro/index.html', 'fr/produits/google-ai-pro-maroc/index.html', 'produits/google-ai-pro-maroc/index.html']
+CANDIDATES lovable-ai: []
+CANDIDATES spotify-premium: ['en/products/spotify-premium/index.html', 'fr/produits/spotify-premium-maroc/index.html', 'produits/spotify-premium-maroc/index.html']
+PAGE google-ai-pro ar produits/google-ai-pro-maroc/index.html url=/produits/google-ai-pro-maroc/ words=451 h1=1 titlelen=56 title='Google AI Pro في المغرب — بلا بطاقة دولية | Said Digital' metalen=152 meta='اشتراك Google AI Pro في المغرب (Google AI Pro Maroc prix): Gemini متقدم للبحث والوثائق الطويلة والبرمجة، مع تخزين Google One كبير لـDrive وGmail والصور.' flags={'contact': True, 'garantie': True, 'guarantee': False, 'paiement': False, 'payment': False, 'wa.me': True, 'whatsapp': False} prices=['120 درهم', '120 درهم', '30 درهم'] ed_in=0 prod_in=3 other_in=0
+  ed_src=
+  prod_src=en/products/google-ai-pro/index.html,fr/produits/google-ai-pro-maroc/index.html,produits/index.html
+PAGE google-ai-pro en en/products/google-ai-pro/index.html url=/en/products/google-ai-pro/ words=587 h1=1 titlelen=51 title='Cheap Google AI Pro subscription — price by country' metalen=155 meta='Google AI Pro subscription: advanced Gemini for research, long documents and coding, with Google One storage for Drive, Gmail and Photos. Price by country.' flags={'contact': True, 'garantie': False, 'guarantee': True, 'paiement': False, 'payment': False, 'wa.me': True, 'whatsapp': False} prices=['120 MAD', '30 MAD', '15 USD', '9 USD', '15 USD', '120 MAD', '9 USD', '30 MAD'] ed_in=0 prod_in=3 other_in=0
+  ed_src=
+  prod_src=en/products/index.html,fr/produits/google-ai-pro-maroc/index.html,produits/google-ai-pro-maroc/index.html
+PAGE google-ai-pro fr fr/produits/google-ai-pro-maroc/index.html url=/fr/produits/google-ai-pro-maroc/ words=557 h1=1 titlelen=50 title='Google AI Pro au Maroc — sans carte internationale' metalen=152 meta='Abonnement Google AI Pro au Maroc (prix Google AI Pro Maroc) : Gemini avancé pour recherche, longs documents et code, avec un grand stockage Google One.' flags={'contact': True, 'garantie': True, 'guarantee': False, 'paiement': False, 'payment': False, 'wa.me': True, 'whatsapp': False} prices=['120 dirhams', '120 MAD', '30 MAD'] ed_in=0 prod_in=3 other_in=0
+  ed_src=
+  prod_src=en/products/google-ai-pro/index.html,fr/produits/index.html,produits/google-ai-pro-maroc/index.html
+PAGE midjourney ar produits/midjourney-maroc/index.html url=/produits/midjourney-maroc/ words=421 h1=1 titlelen=53 title='Midjourney في المغرب — بلا بطاقة دولية | Said Digital' metalen=156 meta='اشتراك Midjourney في المغرب (Midjourney Maroc prix): توليد صور احترافية بالذكاء الاصطناعي من وصف نصي، للمصممين وصناع المحتوى. خلاص بالدرهم بلا بطاقة دولية،.' flags={'contact': True, 'garantie': True, 'guarantee': False, 'paiement': False, 'payment': False, 'wa.me': True, 'whatsapp': False} prices=['120 درهم', '30 درهم'] ed_in=0 prod_in=3 other_in=0
+  ed_src=
+  prod_src=en/products/midjourney/index.html,fr/produits/midjourney-maroc/index.html,produits/index.html
+PAGE midjourney en en/products/midjourney/index.html url=/en/products/midjourney/ words=555 h1=1 titlelen=48 title='Cheap Midjourney subscription — price by country' metalen=154 meta='Midjourney subscription: generating professional AI images from a text description, for designers and content creators. Price by country and account type.' flags={'contact': True, 'garantie': False, 'guarantee': True, 'paiement': False, 'payment': False, 'wa.me': True, 'whatsapp': False} prices=['120 MAD', '30 MAD', '15 USD', '9 USD', '15 USD', '120 MAD', '9 USD', '30 MAD'] ed_in=0 prod_in=3 other_in=0
+  ed_src=
+  prod_src=en/products/index.html,fr/produits/midjourney-maroc/index.html,produits/midjourney-maroc/index.html
+PAGE midjourney fr fr/produits/midjourney-maroc/index.html url=/fr/produits/midjourney-maroc/ words=530 h1=1 titlelen=47 title='Midjourney au Maroc — sans carte internationale' metalen=99 meta='Abonnement Midjourney au Maroc (prix Midjourney Maroc) : générer des images professionnelles avec l' flags={'contact': True, 'garantie': True, 'guarantee': False, 'paiement': False, 'payment': False, 'wa.me': True, 'whatsapp': False} prices=['120 MAD', '30 MAD'] ed_in=0 prod_in=3 other_in=0
+  ed_src=
+  prod_src=en/products/midjourney/index.html,fr/produits/index.html,produits/midjourney-maroc/index.html
+AR_EXTRA spotify-premium produits/spotify-premium-maroc/index.html words=421
+AR_EXTRA google-ai-pro produits/google-ai-pro-maroc/index.html words=451
+DONOR ar blog/capture-preuve-paiement-securite-maroc/index.html words=538 linked=[]
+DONOR ar blog/chatgpt-plus-compte-prive-vs-partage-maroc/index.html words=448 linked=[]
+DONOR ar blog/compte-prive-abonnement-maroc/index.html words=185 linked=[]
+DONOR ar blog/compte-prive-vs-compte-partage-maroc/index.html words=651 linked=[]
+DONOR ar blog/eviter-arnaque-abonnement-maroc/index.html words=641 linked=[]
+DONOR ar blog/garantie-abonnements-maroc/index.html words=264 linked=[]
+DONOR ar blog/netflix-profil-pin-vs-compte-prive-maroc/index.html words=519 linked=[]
+DONOR ar blog/paiement-en-plusieurs-fois-maroc/index.html words=508 linked=[]
+DONOR en en/blog/chatgpt-plus-private-vs-shared-account/index.html words=600 linked=[]
+DONOR en en/blog/netflix-profile-pin-vs-private-account/index.html words=598 linked=[]
+DONOR en en/blog/payment-proof-screenshot-safety/index.html words=727 linked=[]
+DONOR fr fr/blog/capture-preuve-paiement-securite-maroc/index.html words=674 linked=[]
+DONOR fr fr/blog/chatgpt-plus-compte-prive-vs-partage-maroc/index.html words=545 linked=[]
+DONOR fr fr/blog/compte-prive-chatgpt-plus/index.html words=512 linked=[]
+DONOR fr fr/blog/compte-prive-ou-compte-partage-maroc/index.html words=83 linked=[]
+DONOR fr fr/blog/compte-prive-vs-compte-partage-maroc/index.html words=20 linked=[]
+DONOR fr fr/blog/eviter-arnaque-abonnement-maroc/index.html words=801 linked=[]
+DONOR fr fr/blog/netflix-profil-pin-vs-compte-prive-maroc/index.html words=614 linked=[]
+DONOR fr fr/blog/paiement-en-plusieurs-fois-maroc/index.html words=602 linked=[]
+FAMILY adobe-creative-cloud {'ar': (0, 594, 'produits/adobe-creative-cloud-maroc/index.html'), 'en': (0, 541, 'en/products/adobe-creative-cloud/index.html'), 'fr': (0, 494, 'fr/produits/adobe-creative-cloud-maroc/index.html')}
+FAMILY apple-music {'ar': (1, 533, 'produits/apple-music-maroc/index.html'), 'en': (2, 513, 'en/products/apple-music/index.html'), 'fr': (2, 475, 'fr/produits/apple-music-maroc/index.html')}
+FAMILY apple-tv-plus {'ar': (0, 435, 'produits/apple-tv-plus-maroc/index.html'), 'en': (0, 564, 'en/products/apple-tv-plus/index.html'), 'fr': (0, 525, 'fr/produits/apple-tv-plus-maroc/index.html')}
+FAMILY bitdefender {'ar': (3, 611, 'produits/bitdefender-maroc/index.html'), 'en': (3, 623, 'en/products/bitdefender/index.html'), 'fr': (3, 611, 'fr/produits/bitdefender-maroc/index.html')}
+FAMILY canva-pro {'ar': (73, 560, 'produits/canva-pro-maroc/index.html'), 'en': (26, 420, 'en/products/canva-pro/index.html'), 'fr': (26, 628, 'fr/produits/canva-pro-maroc/index.html')}
+FAMILY capcut-pro {'ar': (61, 623, 'produits/capcut-pro-maroc/index.html'), 'en': (21, 468, 'en/products/capcut-pro/index.html'), 'fr': (16, 748, 'fr/produits/capcut-pro-maroc/index.html')}
+FAMILY chatgpt-plus {'ar': (72, 758, 'produits/chatgpt-plus-maroc/index.html'), 'en': (24, 480, 'en/products/chatgpt-plus/index.html'), 'fr': (24, 695, 'fr/produits/chatgpt-plus-maroc/index.html')}
+FAMILY chatgpt-pro {'ar': (3, 478, 'produits/chatgpt-pro-maroc/index.html'), 'en': (3, 603, 'en/products/chatgpt-pro/index.html'), 'fr': (3, 573, 'fr/produits/chatgpt-pro-maroc/index.html')}
+FAMILY claude-max-5x {'ar': (0, 441, 'produits/claude-max-5x-maroc/index.html'), 'en': (0, 558, 'en/products/claude-max-5x/index.html'), 'fr': (0, 518, 'fr/produits/claude-max-5x-maroc/index.html')}
+FAMILY claude-pro {'ar': (2, 644, 'produits/claude-pro-maroc/index.html'), 'en': (2, 684, 'en/products/claude-pro/index.html'), 'fr': (2, 718, 'fr/produits/claude-pro-maroc/index.html')}
+FAMILY coursera {'ar': (3, 485, 'produits/coursera-maroc/index.html'), 'en': (3, 651, 'en/products/coursera/index.html'), 'fr': (3, 615, 'fr/produits/coursera-maroc/index.html')}
+FAMILY crunchyroll-premium {'ar': (2, 490, 'produits/crunchyroll-premium-maroc/index.html'), 'en': (2, 501, 'en/products/crunchyroll-premium/index.html'), 'fr': (2, 445, 'fr/produits/crunchyroll-premium-maroc/index.html')}
+FAMILY cursor-pro {'ar': (3, 589, 'produits/cursor-pro-maroc/index.html'), 'en': (3, 578, 'en/products/cursor-pro/index.html'), 'fr': (3, 537, 'fr/produits/cursor-pro-maroc/index.html')}
+FAMILY disney-plus {'ar': (1, 532, 'produits/disney-plus-maroc/index.html'), 'en': (1, 393, 'en/products/disney-plus/index.html'), 'fr': (1, 509, 'fr/produits/disney-plus-maroc/index.html')}
+FAMILY duolingo-super {'ar': (3, 510, 'produits/duolingo-super-maroc/index.html'), 'en': (3, 448, 'en/products/duolingo-super/index.html'), 'fr': (3, 482, 'fr/produits/duolingo-super-maroc/index.html')}
+FAMILY edx {'ar': (3, 485, 'produits/edx-maroc/index.html'), 'en': (3, 657, 'en/products/edx/index.html'), 'fr': (3, 618, 'fr/produits/edx-maroc/index.html')}
+FAMILY figma {'ar': (2, 467, 'produits/figma-maroc/index.html'), 'en': (2, 549, 'en/products/figma/index.html'), 'fr': (2, 513, 'fr/produits/figma-maroc/index.html')}
+FAMILY gemini {'ar': (3, 584, 'produits/gemini-maroc/index.html'), 'en': (3, 425, 'en/products/gemini/index.html'), 'fr': (3, 497, 'fr/produits/gemini-maroc/index.html')}
+FAMILY google-ai-plus {'ar': (0, 447, 'produits/google-ai-plus-maroc/index.html'), 'en': (0, 568, 'en/products/google-ai-plus/index.html'), 'fr': (0, 542, 'fr/produits/google-ai-plus-maroc/index.html')}
+FAMILY google-ai-pro {'ar': (0, 451, 'produits/google-ai-pro-maroc/index.html'), 'en': (0, 587, 'en/products/google-ai-pro/index.html'), 'fr': (0, 557, 'fr/produits/google-ai-pro-maroc/index.html')}
+FAMILY grammarly {'ar': (2, 471, 'produits/grammarly-maroc/index.html'), 'en': (2, 538, 'en/products/grammarly/index.html'), 'fr': (2, 504, 'fr/produits/grammarly-maroc/index.html')}
+FAMILY grok {'ar': (3, 583, 'produits/grok-maroc/index.html'), 'en': (3, 555, 'en/products/grok/index.html'), 'fr': (3, 499, 'fr/produits/grok-maroc/index.html')}
+FAMILY leonardo-ai {'ar': (0, 591, 'produits/leonardo-ai-maroc/index.html'), 'en': (0, 544, 'en/products/leonardo-ai/index.html'), 'fr': (0, 513, 'fr/produits/leonardo-ai-maroc/index.html')}
+FAMILY lovable-pro {'ar': (5, 403, 'produits/lovable-pro-maroc/index.html'), 'en': (2, 540, 'en/products/lovable-pro/index.html'), 'fr': (2, 499, 'fr/produits/lovable-pro-maroc/index.html')}
+FAMILY malwarebytes {'ar': (3, 601, 'produits/malwarebytes-maroc/index.html'), 'en': (3, 615, 'en/products/malwarebytes/index.html'), 'fr': (3, 594, 'fr/produits/malwarebytes-maroc/index.html')}
+FAMILY microsoft-365 {'ar': (3, 575, 'produits/microsoft-365-maroc/index.html'), 'en': (3, 559, 'en/products/microsoft-365/index.html'), 'fr': (3, 532, 'fr/produits/microsoft-365-maroc/index.html')}
+FAMILY midjourney {'ar': (0, 421, 'produits/midjourney-maroc/index.html'), 'en': (0, 555, 'en/products/midjourney/index.html'), 'fr': (0, 530, 'fr/produits/midjourney-maroc/index.html')}
+FAMILY netflix {'ar': (2, 472, 'produits/netflix-maroc/index.html'), 'en': (2, 544, 'en/products/netflix/index.html'), 'fr': (1, 553, 'fr/produits/netflix-maroc/index.html')}
+FAMILY nordvpn {'ar': (3, 612, 'produits/nordvpn-maroc/index.html'), 'en': (3, 617, 'en/products/nordvpn/index.html'), 'fr': (3, 591, 'fr/produits/nordvpn-maroc/index.html')}
+FAMILY notion-plus {'ar': (0, 450, 'produits/notion-plus-maroc/index.html'), 'en': (0, 587, 'en/products/notion-plus/index.html'), 'fr': (0, 566, 'fr/produits/notion-plus-maroc/index.html')}
+FAMILY openart-ai {'ar': (2, 521, 'produits/openart-ai-maroc/index.html'), 'en': (2, 539, 'en/products/openart-ai/index.html'), 'fr': (2, 503, 'fr/produits/openart-ai-maroc/index.html')}
+FAMILY osn-plus {'ar': (0, 584, 'produits/osn-plus-maroc/index.html'), 'en': (0, 659, 'en/products/osn-plus/index.html'), 'fr': (0, 441, 'fr/produits/osn-plus-maroc/index.html')}
+FAMILY packs-abonnements {'ar': (0, 443, 'produits/packs-abonnements-maroc/index.html'), 'fr': (0, 551, 'fr/produits/packs-abonnements-maroc/index.html')}
+FAMILY peacock {'ar': (0, 419, 'produits/peacock-maroc/index.html'), 'en': (0, 578, 'en/products/peacock/index.html'), 'fr': (0, 536, 'fr/produits/peacock-maroc/index.html')}
+FAMILY perplexity-pro {'ar': (5, 567, 'produits/perplexity-pro-maroc/index.html'), 'en': (2, 446, 'en/products/perplexity-pro/index.html'), 'fr': (2, 463, 'fr/produits/perplexity-pro-maroc/index.html')}
+FAMILY prime-video {'ar': (1, 491, 'produits/prime-video-maroc/index.html'), 'en': (2, 427, 'en/products/prime-video/index.html'), 'fr': (1, 476, 'fr/produits/prime-video-maroc/index.html')}
+FAMILY shahid-vip {'ar': (3, 589, 'produits/shahid-vip-maroc/index.html'), 'en': (3, 415, 'en/products/shahid-vip/index.html'), 'fr': (3, 506, 'fr/produits/shahid-vip-maroc/index.html')}
+FAMILY spotify-premium {'ar': (2, 421, 'produits/spotify-premium-maroc/index.html'), 'en': (2, 538, 'en/products/spotify-premium/index.html'), 'fr': (2, 475, 'fr/produits/spotify-premium-maroc/index.html')}
+FAMILY subscription-bundles {'en': (0, 609, 'en/products/subscription-bundles/index.html')}
+FAMILY surfshark-vpn {'ar': (3, 583, 'produits/surfshark-vpn-maroc/index.html'), 'en': (3, 530, 'en/products/surfshark-vpn/index.html'), 'fr': (3, 563, 'fr/produits/surfshark-vpn-maroc/index.html')}
+FAMILY tod {'ar': (3, 648, 'produits/tod-maroc/index.html'), 'en': (3, 593, 'en/products/tod/index.html'), 'fr': (3, 553, 'fr/produits/tod-maroc/index.html')}
+FAMILY youtube-premium {'ar': (1, 510, 'produits/youtube-premium-maroc/index.html'), 'en': (2, 377, 'en/products/youtube-premium/index.html'), 'fr': (1, 463, 'fr/produits/youtube-premium-maroc/index.html')}
