@@ -17,7 +17,7 @@ jobs:
           p='prix-abonnements-maroc/index.html'; s=open(p,encoding='utf-8').read()
           def anch(m):
            log.append('ANCHOR before='+m.group(2)); return m.group(1)+'كيفية الدفع'+m.group(3)
-          s,n=re.subn(r'(<a[^>]+href=["\']/comment-payer/["\'][^>]*>)([^<]*Comment[^<]*)(</a>)',anch,s)
+          s,n=re.subn(r'(<a[^>]+href=["\']/[Cc]omment-payer/["\'][^>]*>)([^<]*[Cc]omment[^<]*)(</a>)',anch,s)
           log.append(f'ANCHOR replaced={n}')
           open(p,'w',encoding='utf-8').write(s)
           sm=open('sitemap.xml',encoding='utf-8').read(); before=re.findall(r'<loc>([^<]+)</loc>',sm)
