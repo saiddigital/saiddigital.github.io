@@ -1,0 +1,101 @@
+name: seo-batch27-audit
+on:
+  push:
+    paths: ['.github/workflows/seo-batch27-audit.yml']
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Audit batch27 pages
+        run: |
+          python3 - <<'PY'
+          import os,re,json,glob,collections
+          PAGES=['/fr/abonnements-ia-maroc/','/fr/blog/chatgpt-gratuit-ou-plus-maroc/','/fr/blog/canva-gratuit-ou-pro-maroc/','/fr/blog/eviter-arnaque-abonnement-maroc/','/fr/blog/abonnements-etudiants-maroc/','/fr/blog/abonnements-freelances-maroc/','/fr/blog/abonnements-createur-contenu-maroc/','/fr/blog/abonnements-boutiques-vente-en-ligne-maroc/','/abonnements-ia-maroc/','/blog/chatgpt-gratuit-ou-plus-maroc/','/blog/canva-gratuit-ou-pro-maroc/','/blog/eviter-arnaque-abonnement-maroc/','/blog/abonnements-etudiants-maroc/','/blog/abonnements-freelances-maroc/','/blog/abonnements-createur-contenu-maroc/','/blog/abonnements-boutiques-vente-en-ligne-maroc/','/blog/compte-prive-vs-compte-partage-maroc/','/blog/hisab-khas-ou-moshtarak-maroc/']
+          TGT={'ar':['/prix-abonnements-maroc/','/garantie/','/faq/','/contact/'],'fr':['/fr/prix-abonnements-maroc/','/fr/garantie/','/fr/faq/','/fr/contact/']}
+          def strip(s): return re.sub(r'\s+',' ',re.sub(r'<[^>]+>',' ',s)).strip()
+          out=[]
+          sm=open('sitemap.xml',encoding='utf-8',errors='ignore').read()
+          locs=re.findall(r'<loc>([^<]+)</loc>',sm)
+          out.append('SITEMAP urls=%d fr-MA_total=%d'%(len(locs),sm.count('fr-MA')))
+          entries=re.findall(r'<url>.*?</url>',sm,re.S)
+          out.append('SITEMAP entries=%d'%len(entries))
+          for p in PAGES:
+              for e in entries:
+                  m=re.search(r'<loc>([^<]+)</loc>',e)
+                  if m and m.group(1).rstrip('/').endswith(p.rstrip('/')) and ('saiddigital' in m.group(1)):
+                      # ensure exact path match
+                      path=re.sub(r'^https?://[^/]+','',m.group(1))
+                      if path==p:
+                          out.append('SM %s :: %s'%(p,re.sub(r'\s+',' ',e)[:900]))
+          # repo-wide fr-MA files + samples
+          frma=[]; bc_sample=''; seo_ar=''; seo_fr=''; wa_sample=''; labels=collections.defaultdict(collections.Counter)
+          for f in glob.glob('**/*.html',recursive=True):
+              try: s=open(f,encoding='utf-8',errors='ignore').read()
+              except: continue
+              if 'hreflang="fr-MA"' in s or "hreflang='fr-MA'" in s: frma.append(f)
+              if not bc_sample and 'BreadcrumbList' in s:
+                  m=re.search(r'<script type="application/ld\+json">[^<]*BreadcrumbList.*?</script>',s,re.S)
+                  if m: bc_sample=f+' :: '+re.sub(r'\s+',' ',m.group(0))[:800]
+              m=re.search(r'<p class="seo-links">.*?</p>',s,re.S)
+              if m:
+                  if f.startswith('fr/') and not seo_fr: seo_fr=f+' :: '+m.group(0)[:600]
+                  if not f.startswith('fr/') and not seo_ar: seo_ar=f+' :: '+m.group(0)[:600]
+              if not wa_sample:
+                  m=re.search(r'href="(https://wa\.me/[^"]*\(from[^"]*)"',s)
+                  if m: wa_sample=f+' :: '+m.group(1)
+              for lang,ts in TGT.items():
+                  for t in ts:
+                      for href,txt in re.findall(r'<a[^>]+href="('+re.escape(t)+r')"[^>]*>(.*?)</a>',s,re.S):
+                          labels[t][strip(txt)]+=1
+          out.append('REPO fr-MA html files=%d %s'%(len(frma),frma))
+          out.append('BC_SAMPLE '+bc_sample)
+          out.append('SEO_AR '+seo_ar)
+          out.append('SEO_FR '+seo_fr)
+          out.append('WA_SAMPLE '+wa_sample)
+          for t in sorted(labels): out.append('LABEL %s %s'%(t,labels[t].most_common(3)))
+          for p in PAGES:
+              f=p.strip('/')+'/index.html'
+              lang='fr' if p.startswith('/fr/') else 'ar'
+              if not os.path.exists(f):
+                  out.append('PAGE %s MISSING %s'%(p,f)); continue
+              s=open(f,encoding='utf-8',errors='ignore').read()
+              hl=re.findall(r'hreflang="([^"]+)"[^>]*href="([^"]+)"',s)+[(b,a) for a,b in re.findall(r'href="([^"]+)"[^>]*hreflang="([^"]+)"',s)]
+              can=re.search(r'rel="canonical"[^>]*href="([^"]+)"',s) or re.search(r'href="([^"]+)"[^>]*rel="canonical"',s)
+              title=re.search(r'<title>(.*?)</title>',s,re.S)
+              h1=re.search(r'<h1[^>]*>(.*?)</h1>',s,re.S)
+              md=re.search(r'<meta[^>]+name="description"[^>]*content="([^"]*)"',s) or re.search(r'<meta[^>]+content="([^"]*)"[^>]*name="description"',s)
+              wa=re.findall(r'href="(https://wa\.me/[^"]*)"',s)
+              body=s.split('</header>',1)[-1]
+              missing=[t for t in TGT[lang] if ('href="'+t+'"') not in body and ('href="https://saiddigital.dpdns.org'+t+'"') not in body]
+              faqq=[]
+              for blk in re.findall(r'<script type="application/ld\+json">(.*?)</script>',s,re.S):
+                  try: d=json.loads(blk)
+                  except: continue
+                  items=d if isinstance(d,list) else [d]
+                  for it in items:
+                      if isinstance(it,dict) and it.get('@type')=='FAQPage':
+                          for q in it.get('mainEntity',[]): faqq.append(q.get('name',''))
+              vis=[strip(x) for x in re.findall(r'<summary[^>]*>(.*?)</summary>',s,re.S)]
+              vis2=[strip(x) for x in re.findall(r'<h[23][^>]*>(.*?)</h[23]>',s,re.S) if '?' in strip(x) or chr(0x61f) in strip(x)]
+              out.append('PAGE %s lang=%s hreflang=%s canonical=%s'%(p,lang,hl,can.group(1) if can else None))
+              out.append('  title=%r h1=%r'%(strip(title.group(1)) if title else None,strip(h1.group(1)) if h1 else None))
+              out.append('  meta_len=%s meta=%r'%(len(md.group(1)) if md else None,md.group(1) if md else None))
+              out.append('  wa=%s bare=%d seo_links=%s breadcrumb=%s faq_json=%d'%(wa,wa.count('https://wa.me/212726634456'),'seo-links' in s,'BreadcrumbList' in s,len(faqq)))
+              out.append('  missing_links=%s'%(missing,))
+              out.append('  faq_q=%r'%(faqq,))
+              out.append('  vis_summary=%r'%(vis,))
+              out.append('  vis_h=%r'%(vis2,))
+          open('seo-batch27-audit.txt','w',encoding='utf-8').write('\n'.join(out)+'\n')
+          print('\n'.join(out))
+          PY
+      - name: Commit report
+        run: |
+          git config user.name github-actions
+          git config user.email github-actions@github.com
+          git add seo-batch27-audit.txt
+          git diff --cached --quiet || git commit -m 'seo batch27 audit report'
+          git push
