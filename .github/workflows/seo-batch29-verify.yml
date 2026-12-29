@@ -1,0 +1,49 @@
+name: seo-batch29-verify
+on:
+  push:
+    paths: ['.github/workflows/seo-batch29-verify.yml']
+permissions:
+  contents: write
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: verify live
+        run: |
+          python3 - <<'PY'
+          import urllib.request,re,json,time
+          urls=['https://saiddigital.dpdns.org/produits/adobe-creative-cloud-maroc/','https://saiddigital.dpdns.org/fr/produits/netflix-maroc/','https://saiddigital.dpdns.org/en/products/capcut-pro/','https://saiddigital.dpdns.org/en/products/chatgpt-plus/','https://saiddigital.dpdns.org/produits/packs-abonnements-maroc/']
+          out=[]
+          for u in urls:
+              req=urllib.request.Request(u+'?b29='+str(int(time.time())),headers={'User-Agent':'Mozilla/5.0'})
+              s=urllib.request.urlopen(req,timeout=30).read().decode('utf-8','ignore')
+              blocks=re.findall(r'<script[^>]*type=["\']application/ld\+json["\'][^>]*>(.*?)</script>',s,re.S|re.I)
+              types=[]; offers=[]
+              for b in blocks:
+                  try:o=json.loads(b)
+                  except Exception as e: types.append('BADJSON'); continue
+                  def walk(o):
+                      if isinstance(o,dict):
+                          if '@type' in o: types.append(o['@type'])
+                          if o.get('@type')=='Offer': offers.append((o.get('price'),o.get('priceCurrency')))
+                          for v in o.values(): walk(v)
+                      elif isinstance(o,list):
+                          for v in o: walk(v)
+                  walk(o)
+              wa=re.findall(r'https://wa\.me/[^"\'\s<>]+',s)
+              bare=[x for x in wa if 'text=' not in x]
+              out.append(f"LIVE {u} types={types} offers={offers} wa_total={len(wa)} wa_bare={len(bare)}")
+          sm=urllib.request.urlopen('https://saiddigital.dpdns.org/sitemap.xml?b29='+str(int(time.time())),timeout=30).read().decode('utf-8','ignore')
+          locs=re.findall(r'<loc>(.*?)</loc>',sm)
+          out.append(f"LIVE_SITEMAP count={len(locs)} compte_matches={[x for x in locs if 'compte-prive' in x]} lastmod_2026_12_29={sm.count('<lastmod>2026-12-29</lastmod>')}")
+          open('seo-batch29-verify.txt','w').write('\n'.join(out)+'\n')
+          print('\n'.join(out))
+          PY
+      - name: commit
+        run: |
+          git config user.name saiddigital
+          git config user.email actions@github.com
+          git add seo-batch29-verify.txt
+          git commit -m "seo batch29 live verify" || echo nothing
+          git push
