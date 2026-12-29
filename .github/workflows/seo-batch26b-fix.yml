@@ -1,0 +1,85 @@
+name: seo-batch26b-fix
+on:
+  push:
+    paths: ['.github/workflows/seo-batch26b-fix.yml']
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  fix:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          python3 - <<'PY'
+          import re, pathlib, urllib.request
+          BASE='https://saiddigital.dpdns.org'
+          AR=BASE+'/produits/packs-abonnements-maroc/'
+          TARGETS={AR,BASE+'/fr/produits/packs-abonnements-maroc/',BASE+'/en/products/subscription-bundles/'}
+          report=[]
+          orig=urllib.request.urlopen('https://raw.githubusercontent.com/saiddigital/saiddigital.github.io/d0a7ee6/sitemap.xml').read().decode('utf-8')
+          cur=pathlib.Path('sitemap.xml').read_text(encoding='utf-8')
+          locs_orig=re.findall(r'<loc>([^<]+)</loc>',orig)
+          locs_cur=re.findall(r'<loc>([^<]+)</loc>',cur)
+          report.append('restored-from=d0a7ee6 locs_orig=%d locs_current_before_repair=%d identical=%s'%(len(locs_orig),len(locs_cur),locs_orig==locs_cur))
+          assert len(locs_orig)==700
+          blocks=re.findall(r'<url>.*?</url>',orig,re.S)
+          report.append('url blocks=%d'%len(blocks))
+          assert len(blocks)==700
+          out=orig; changed=0; hreflang_fixes=0; lastmod=0; found=[]
+          for blk in blocks:
+              m=re.search(r'<loc>([^<]+)</loc>',blk)
+              if not m or m.group(1) not in TARGETS: continue
+              loc=m.group(1); found.append(loc)
+              before=re.findall(r'hreflang="([^"]+)"',blk)
+              lm_before=re.search(r'<lastmod>([^<]+)</lastmod>',blk)
+              report.append('sitemap %s hreflang_before=%s lastmod_before=%s'%(loc,before,lm_before.group(1) if lm_before else None))
+              new=blk
+              cnt=new.count('hreflang="ar"')
+              new=new.replace('hreflang="ar"','hreflang="ar-MA"')
+              hreflang_fixes+=cnt
+              if before and 'x-default' not in new:
+                  link=re.search(r'[^\n]*<xhtml:link[^>]*hreflang="ar-MA"[^>]*/>',new)
+                  if link:
+                      clone=link.group(0).replace('hreflang="ar-MA"','hreflang="x-default"')
+                      clone=re.sub(r'href="[^"]+"','href="%s"'%AR,clone)
+                      new=new.replace(link.group(0),link.group(0)+'\n'+clone,1)
+                      hreflang_fixes+=1
+              new2,n=re.subn(r'<lastmod>[^<]+</lastmod>','<lastmod>2026-12-29</lastmod>',new,count=1)
+              if n: new=new2; lastmod+=1
+              report.append('sitemap %s hreflang_after=%s'%(loc,re.findall(r'hreflang="([^"]+)"',new)))
+              if new!=blk:
+                  assert out.count(blk)==1, loc
+                  out=out.replace(blk,new,1); changed+=1
+          locs_after=re.findall(r'<loc>([^<]+)</loc>',out)
+          report.append('sitemap found=%d blocks_changed=%d hreflang_fixes=%d lastmod_updated=%d locs_after=%d identical_set_order=%s'%(len(found),changed,hreflang_fixes,lastmod,len(locs_after),locs_after==locs_orig))
+          assert len(found)==3 and len(locs_after)==700 and locs_after==locs_orig
+          pathlib.Path('sitemap.xml').write_text(out,encoding='utf-8')
+          # meta descriptions, flexible attribute order / self-closing
+          def attr(tag,name):
+              m=re.search(name+r'="([^"]*)"',tag)
+              return m.group(1) if m else None
+          for urlpath in ['/produits/packs-abonnements-maroc/','/fr/produits/packs-abonnements-maroc/','/en/products/subscription-bundles/']:
+              p=pathlib.Path(urlpath.strip('/')+'/index.html')
+              s=p.read_text(encoding='utf-8')
+              desc=None; tag_found=None
+              for tag in re.findall(r'<meta[^>]*>',s):
+                  if attr(tag,'name')=='description':
+                      desc=attr(tag,'content'); tag_found=tag; break
+              report.append('%s meta_present=%s meta_len=%s'%(urlpath,desc is not None,len(desc) if desc is not None else None))
+              if desc is not None and len(desc)>170:
+                  cut=desc[:157].rsplit(' ',1)[0].rstrip(' ,;:.-')
+                  s=s.replace('content="%s"'%desc,'content="%s"'%cut,1)
+                  p.write_text(s,encoding='utf-8')
+                  report.append('%s meta fix=trimmed %d->%d'%(urlpath,len(desc),len(cut)))
+              else:
+                  report.append('%s meta fix=0'%urlpath)
+          pathlib.Path('seo-batch26b-report.txt').write_text('\n'.join(report)+'\n',encoding='utf-8')
+          print('\n'.join(report))
+          PY
+      - run: |
+          git config user.name github-actions
+          git config user.email github-actions@github.com
+          git add -A
+          git diff --cached --quiet || git commit -m "SEO batch 26b: restore sitemap, packs entries only, meta check"
+          git push
