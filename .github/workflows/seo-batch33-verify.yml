@@ -1,4 +1,4 @@
-name: seo-batch35-audit
+name: seo-batch35
 on:
   push:
     branches: [main]
@@ -10,54 +10,74 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - name: audit
+      - name: batch35
         run: |
           python3 - <<'PY'
-          import re,hashlib,html,collections,json,urllib.parse,os
-          out=[]
-          def p(*a): out.append(' '.join(str(x) for x in a))
+          import re,html,json,os,hashlib,collections
           def rd(f): return open(f,encoding='utf-8').read()
-          def txt(s):
+          def words(s):
            s=re.sub(r'<!--.*?-->|<script.*?</script>|<style.*?</style>',' ',s,flags=re.S)
-           return html.unescape(re.sub(r'<[^>]+>',' ',s))
-          def words(s): return len(txt(s).split())
-          sm=rd('sitemap.xml'); locs=re.findall(r'<loc>(.*?)</loc>',sm)
-          def u2f(u):
-           x=urllib.parse.urlparse(u).path; return 'index.html' if x=='/' else x.strip('/')+'/index.html'
-          files=[u2f(u) for u in locs]; frozen=[f for f in files if re.search(r'apple-tv|peacock',f)]
-          p('SITEMAP',len(locs),'hash',hashlib.sha256(chr(10).join(locs).encode()).hexdigest())
-          p('LASTMOD',collections.Counter(re.findall(r'<lastmod>(.*?)</lastmod>',sm)))
-          p('FROZEN',frozen)
-          allw=sorted((words(rd(f)),f) for f in files if f not in frozen and os.path.exists(f))
-          p('SHORTEST35')
-          for w,f in allw[:35]: p(w,f)
-          p('UNDER300',sum(1 for w,f in allw if w<300))
-          titles=collections.Counter()
-          for f in files:
-           m=re.search(r'<title>(.*?)</title>',rd(f),re.S); titles[m.group(1).strip() if m else '']+=1
-          p('TITLE_DUP',[(t,c) for t,c in titles.items() if c>1])
-          exp=['said-digital-mowthouq','chatgpt-kiwqef-f-nass-maroc','chatgpt-etudes-maroc','payer-abonnement-wafacash-maroc','tafil-youtube-premium-maroc','abonnements-enseignants-maroc','hisab-canva-pro-maroc','comparatif-prix-abonnements-maroc','payer-abonnement-cash-plus-maroc','ichtirak-chatgpt-maroc']
+           return len(html.unescape(re.sub(r'<[^>]+>',' ',s)).split())
+          C={}
+          C['said-digital-mowthouq']="<h2>كيفاش تتحقق قبل ما تخلص؟</h2><p>قبل ما تصيفط أي مبلغ، تأكد من الاشتراك اللي باغي بالضبط: الاسم، المدة، وطريقة التفعيل، وخلي هاد المعلومات مكتوبة في المحادثة باش ترجع ليها إلا وقع أي لبس. سول على الإيميل اللي غادي يتفعل عليه الحساب، وعلى الخطوات اللي خاصك تديرها من جهتك، وما تشاركش كلمة السر ديالك مع أي واحد. إلا تبدل عليك شي تفصيل بين الصفحة والمحادثة، وقف وسول قبل الأداء، حيت التوضيح قبل الخلاص أسهل بزاف من التصحيح من بعد.</p><p>احتفظ بوصل الأداء وبالمحادثة حتى يكمل التفعيل وتتأكد أن الخدمة خدامة عندك. قارن أيضا بين <a href='/blog/abonnements-maroc/'>الاشتراكات المتوفرة في المغرب</a> و<a href='/comment-payer/'>طرق الأداء</a>، وراجع <a href='/garantie/'>صفحة الضمان</a> و<a href='/faq/'>الأسئلة الشائعة</a> باش تعرف شنو كيوقع إلا تأخر التفعيل أو احتجتي مساعدة. هاد الخطوات البسيطة كتخليك تطلب وانت فاهم، وكتنقص بزاف من سوء التفاهم.</p>"
+          C['chatgpt-kiwqef-f-nass-maroc']="<h2>شنو تدير إلا وقف ليك ChatGPT فجأة؟</h2><p>أول حاجة جرب اتصال آخر أو عاود تشغيل الراوتر، حيت بزاف ديال الأعطاب كتكون غير من الشبكة. من بعد سجل الخروج وعاود الدخول بنفس الإيميل، وجرب متصفح آخر أو نافذة خاصة باش تعرف واش المشكل من الكاش أو من الحساب نفسه. إلا كان التطبيق هو اللي واقف، حدثو من المتجر الرسمي وعاود تشغيل الهاتف، وما تحمل حتى نسخة من مواقع مجهولة حيت تقدر تعرض حسابك للخطر.</p><p>إلا بقى المشكل، لاحظ الرسالة اللي كتظهر ليك بالضبط وصيفط لقطة شاشة في واتساب، حيت نوع الرسالة كيفرق بين حد الاستعمال ومشكل في الاشتراك. شوف أيضا <a href='/blog/limites-chatgpt-gratuit-maroc/'>حدود النسخة المجانية</a> و<a href='/blog/ichtirak-chatgpt-plus/'>تفاصيل اشتراك Plus</a> و<a href='/blog/prix-chatgpt-plus-maroc/'>ثمن ChatGPT Plus في المغرب</a>، وإلا شكيت أن الاشتراك ما بقاش مفعل راجع <a href='/faq/'>الأسئلة الشائعة</a> قبل ما تعاود تخلص.</p>"
+          C['chatgpt-etudes-maroc']="<h2>طريقة عملية للدراسة بلا ما تعتمد عليه كليا</h2><p>استعمل ChatGPT باش يشرح ليك درس صعيب بأمثلة قريبة من مستواك، من بعد طلب منو أسئلة تدريبية وصحح الأجوبة ديالك وحدة بوحدة. تقدر أيضا تلخص بيه محاضرة طويلة في نقاط، وتحول النقاط لخطة مراجعة على أيام، ولكن ديما قارن المعلومات مع الكتاب أو الأستاذ، حيت الأداة تقدر تغلط في التواريخ والقوانين والتعاريف الدقيقة، خصوصا في المواد اللي فيها حسابات أو نصوص قانونية.</p><p>أحسن استعمال هو أنك تكتب المحاولة ديالك أولا، ومن بعد تطلب ملاحظات على الأخطاء، ماشي تنسخ جواب جاهز ما فهمتيهش. شوف <a href='/blog/meilleurs-outils-ia-maroc/'>أدوات الذكاء الاصطناعي المفيدة</a> وقارن في <a href='/blog/claude-vs-chatgpt-maroc/'>Claude ضد ChatGPT</a>، وإلا كنت أستاذ أو طالب كيوجد الدروس راجع <a href='/blog/abonnements-enseignants-maroc/'>اشتراكات الأساتذة</a> و<a href='/blog/acheter-chatgpt-plus-maroc/'>شراء ChatGPT Plus من المغرب</a>.</p>"
+          C['payer-abonnement-wafacash-maroc']="<h2>خطوات الأداء عبر Wafacash بلا أخطاء</h2><p>قبل ما تمشي للوكالة، أكد في واتساب الاشتراك والمبلغ ومعلومات المستفيد كما هي مكتوبة، وخد لقطة شاشة للمعلومات باش ما تغلطش في رقم أو اسم. في الوكالة راجع الوصل قبل ما تخرج: الاسم، المبلغ، والمرجع خاصهم يكونوا واضحين، وصور الوصل مباشرة حيت الورق كيضيع أو كيتمسح. من بعد صيفط صورة الوصل والمرجع في نفس المحادثة اللي طلبت منها، وذكر الإيميل اللي باغي التفعيل عليه.</p><p>ما تصيفطش الفلوس لأي رقم وصلّك من حساب آخر بلا تأكيد، وما تعاودش الأداء إلا طلب منك ذلك بعد مراجعة الوصل. إلا بغيت تقارن مع بدائل أخرى شوف <a href='/blog/payer-abonnement-cash-plus-maroc/'>الأداء عبر Cash Plus</a> و<a href='/blog/payer-abonnement-virement-maroc/'>الأداء بالتحويل البنكي</a> و<a href='/comment-payer/'>جميع طرق الأداء</a>، وراجع <a href='/faq/'>الأسئلة الشائعة</a> لمعرفة ما يلزم بعد إرسال الوصل.</p>"
+          C['tafil-youtube-premium-maroc']="<h2>بعد التفعيل: تأكد أن Premium خدام فعلا</h2><p>من بعد ما يوصلك تأكيد التفعيل، دخل بنفس الإيميل اللي عطيتيه في الطلب، حيت بزاف ديال الناس كيكون عندهم حسابان في الهاتف وكيظنوا أن التفعيل ما وصلش. سكر التطبيق وعاود فتحو، وجرب تشغيل فيديو والتحميل والتشغيل في الخلفية، وشوف واش شعار Premium ظاهر في الحساب. إلا كنت كتستعمل التلفاز أو الحاسوب، سجل الدخول بنفس الحساب في كل جهاز باش ما يوقعش الخلط.</p><p>إلا جاتك دعوة أو رابط قبول، أكد القبول بالإيميل الصحيح وما تبدلش الإيميل في آخر لحظة بلا ما تخبرنا. لمعرفة الاشتراكات الأخرى شوف <a href='/blog/abonnements-maroc/'>الاشتراكات في المغرب</a> و<a href='/blog/abonnements-digitaux-maroc/'>الاشتراكات الرقمية</a>، وراجع <a href='/comment-payer/'>طرق الأداء</a> و<a href='/faq/'>الأسئلة الشائعة</a> إلا احتجتي توضيح قبل الطلب أو من بعد التفعيل.</p>"
+          C['abonnements-enseignants-maroc']="<h2>كيفاش يستافد الأستاذ من هاد الأدوات في القسم؟</h2><p>الأستاذ يقدر يحضر عرضا تقديميا بسرعة في Canva بقوالب جاهزة، ويبدل الألوان والصور حسب المادة والمستوى، ويحفظ نسخة للطباعة ونسخة للعرض. وبـChatGPT يقدر يصيغ تمارين بمستويات مختلفة، ويبسط شرحا صعبا، ويوجد أسئلة للمراجعة، ولكن خاصو يراجع كل محتوى قبل ما يعطيه للتلاميذ، حيت الدقة التربوية مسؤولية الأستاذ ماشي الأداة، وخاص احترام قواعد المؤسسة في استعمال الذكاء الاصطناعي.</p><p>نظم ملفاتك حسب القسم والوحدة باش ما تضيعش الوقت في البحث كل مرة، واحتفظ بنسخ احتياطية من الدروس المهمة. شوف <a href='/blog/canva-pro-design-maroc/'>Canva Pro للتصميم</a> و<a href='/blog/acheter-canva-pro-maroc/'>شراء Canva Pro</a> و<a href='/blog/chatgpt-etudes-maroc/'>ChatGPT للدراسة</a> و<a href='/blog/meilleurs-outils-ia-maroc/'>أفضل أدوات الذكاء الاصطناعي</a> باش تختار اللي يناسب طريقة خدمتك.</p>"
+          C['hisab-canva-pro-maroc']="<h2>حافظ على حسابك وتصاميمك في Canva Pro</h2><p>أهم خطوة هي التأكد من الإيميل قبل التفعيل، حيت الدعوة أو التفعيل كيمشي للحساب اللي عطيتيه، وتبديل الإيميل من بعد كياخد وقت. من بعد الدخول، تأكد أن مزايا Pro ظاهرة، وجرب قالبا مدفوعا واحفظ تصميما تجريبيا. نظم تصاميمك في مجلدات حسب المشروع، وسمي كل ملف باسم واضح، واحتفظ بنسخ من الملفات المهمة خارج الحساب، خصوصا ملفات الخدمة أو الدراسة اللي ما تقدرش تعاودها بسهولة.</p><p>ثمن Canva Pro عندنا هو 30 MAD في السنة، كما هو مذكور في الموقع. إلا واجهتي مشكلا في قبول الدعوة شوف <a href='/blog/activer-canva-pro-email-maroc/'>تفعيل Canva Pro بالإيميل</a>، وقارن في <a href='/blog/prix-canva-pro-maroc/'>ثمن Canva Pro في المغرب</a> و<a href='/blog/alternatives-canva-pro/'>بدائل Canva Pro</a>، وراجع <a href='/blog/acheter-canva-pro-maroc/'>طريقة شراء Canva Pro</a> قبل الطلب.</p>"
+          C['comparatif-prix-abonnements-maroc']="<h2>كيفاش تقارن الأثمنة بلا ما تطيح في الفخ؟</h2><p>المقارنة الصحيحة ما كتوقفش عند الرقم: خاصك تشوف المدة، واش الثمن شهري أو سنوي، وشنو داخل في الاشتراك، وواش كاين تجديد تلقائي أو لا. اشتراك رخيص لمدة قصيرة يقدر يكلفك أكثر على المدى الطويل، والعكس صحيح. سول أيضا على طريقة الأداء المتوفرة في المغرب وعلى الإيميل اللي غادي يتفعل عليه الحساب، وخلي كلشي مكتوبا قبل ما تخلص.</p><p>الأثمنة المؤكدة عندنا: ChatGPT Plus بـ120 MAD في الشهر، وCanva Pro بـ30 MAD في السنة. للتفاصيل شوف <a href='/blog/prix-chatgpt-plus-maroc/'>ثمن ChatGPT Plus</a> و<a href='/blog/prix-canva-pro-maroc/'>ثمن Canva Pro</a> و<a href='/blog/abonnement-pas-cher-maroc/'>اشتراكات بأثمنة مناسبة</a> و<a href='/blog/abonnements-maroc/'>قائمة الاشتراكات في المغرب</a>، وقارن المدة والمزايا قبل ما تقرر.</p>"
+          C['payer-abonnement-cash-plus-maroc']="<h2>أداء Cash Plus: شنو خاصك تراجع في الوصل؟</h2><p>أكد أولا في واتساب معلومات المستفيد والمبلغ والاشتراك المطلوب، وما تعتمدش على معلومات قديمة من طلب سابق. في وكالة Cash Plus، عطي المعلومات كما هي مكتوبة، ومن بعد ما تستلم الوصل راجع الاسم والمبلغ ورقم العملية وانت مازال في الوكالة، حيت تصحيح الخطأ في نفس الوقت أسهل. صور الوصل بوضوح وصيفطو في المحادثة مع الإيميل المطلوب للتفعيل واسم الاشتراك.</p><p>احتفظ بالوصل الورقي حتى يكمل التفعيل وتتأكد من الخدمة، وما تصيفطش نفس الوصل لطلب آخر. إلا بغيت بدائل، قارن مع <a href='/blog/payer-abonnement-wafacash-maroc/'>الأداء عبر Wafacash</a> و<a href='/blog/payer-abonnement-virement-maroc/'>التحويل البنكي</a> و<a href='/blog/payer-abonnement-cih-maroc/'>الأداء عبر CIH</a>، وشوف <a href='/comment-payer/'>صفحة طرق الأداء</a> للاختيار الأنسب ليك.</p>"
+          C['ichtirak-chatgpt-maroc']="<h2>قبل الاشتراك: حضر الإيميل وطريقة الأداء</h2><p>باش يكون التفعيل سريعا، حضر الإيميل اللي كتستعملو فعلا في ChatGPT وتأكد أنك تقدر تدخل ليه، حيت أي خطأ في حرف واحد كيأخر الطلب. ثمن ChatGPT Plus عندنا هو 120 MAD في الشهر. أكد في واتساب المدة وطريقة الأداء قبل الخلاص، واحتفظ بوصل الأداء، وما تشاركش كلمة السر ديالك مع أي واحد، فالتفعيل ما كيحتاجش تعطي كلمة السر.</p><p>من بعد التفعيل، جرب تسجيل الدخول وتأكد أن Plus ظاهر في حسابك، واحتفظ بالمحادثة والوصل. للتفاصيل شوف <a href='/blog/acheter-chatgpt-plus-maroc/'>شراء ChatGPT Plus من المغرب</a> و<a href='/blog/prix-chatgpt-plus-maroc/'>ثمن ChatGPT Plus</a> و<a href='/blog/limites-chatgpt-gratuit-maroc/'>حدود النسخة المجانية</a> وقارن في <a href='/blog/claude-vs-chatgpt-maroc/'>Claude ضد ChatGPT</a> إلا كنت متردد بين الأداتين.</p>"
+          exp=list(C.keys())
           b34=['abonnements-maroc','abonnements-algerie','abonnements-golfe','abonnements-digitaux-maroc','activer-canva-pro-email-maroc','chatgpt-claude-pack-maroc','hisab-canva-pro','ichtirak-chatgpt-plus','limites-chatgpt-gratuit-maroc','outils-createur-contenu-maroc']
-          targets=['blog/'+x+'/index.html' for x in exp+b34]+['en/blog/index.html','fr/blog/prix-abonnements-pays-developpes/index.html']
-          KW=['\u0622\u062e\u0631 \u062a\u062d\u062f\u064a\u062b','Last updated','Derni\u00e8re mise','29 December 2026','24 December 2026','29 d\u00e9cembre 2026']
-          for f in targets:
-           s=rd(f); t=' '.join(txt(s).split())
-           dm=re.findall(r'"dateModified"\s*:\s*"([^"]+)"',s); dp=re.findall(r'"datePublished"\s*:\s*"([^"]+)"',s)
-           bare=len(re.findall(r'https://wa\.me/212726633456(?![?\w])',s)); wa=re.findall(r'https://wa\.me/[^"\' ]+',s)
-           hrefs=sorted(set(re.findall(r'href="(/[^"]*)"',s)))
-           jl='ok'
-           try:
-            for m in re.finditer(r'<script type="application/ld\+json">(.*?)</script>',s,re.S): json.loads(m.group(1))
-           except Exception as e: jl=repr(e)
-           p('PAGE',f,'words',words(s),'dm',dm,'dp',dp,'barewa',bare,'wa',wa,'jsonld',jl)
-           for k in KW:
-            if k in t:
-             i=t.find(k); p('  VIS',repr(k),t[max(0,i-20):i+90])
-           p('  H2',[re.sub(r'<[^>]+>','',x).strip() for x in re.findall(r'<h2[^>]*>(.*?)</h2>',s,re.S)])
-           p('  HREFS',hrefs)
-           p('  TAIL_TAGS',re.findall(r'</(main|article|section|footer|body)>',s))
-          open('seo-batch35-audit.txt','w',encoding='utf-8').write(chr(10).join(out)+chr(10))
-          print(chr(10).join(out))
+          edits={}; report=[]
+          def load(f):
+           assert f not in edits, f; return rd(f)
+          for slug,body in C.items():
+           f='blog/'+slug+'/index.html'; s=load(f); before=words(s)
+           assert 'batch35' not in s and '24 December 2026' in s, slug
+           for href in re.findall(r"href='(/[^']*)'",body):
+            tf=href.strip('/')+'/index.html'; assert os.path.exists(tf), (slug,href)
+           wa="<p><a href='https://wa.me/212726633456?text=Salam%2C%20bghit%20infos%20(source%3A%20%2Fblog%2F"+slug+"%2F)'>تواصل معنا في واتساب بخصوص هاد الصفحة</a></p>"
+           sec='<!-- batch35 --><section>'+body+wa+'</section>'
+           assert '<footer' in s, slug; s=s.replace('<footer',sec+'<footer',1)
+           s=s.replace('24 December 2026','29 December 2026')
+           s2,n=re.subn(r'("dateModified"\s*:\s*")2026-12-24(")',r'\g<1>2026-12-29\g<2>',s); assert n>=1,slug; s=s2
+           edits[f]=s; report.append(slug+' words '+str(before)+' -> '+str(words(s)))
+          for slug in b34:
+           f='blog/'+slug+'/index.html'; s=load(f); assert '24 December 2026' in s, slug
+           assert '"dateModified": "2026-12-29"' in s or '2026-12-29' in s, slug
+           edits[f]=s.replace('24 December 2026','29 December 2026'); report.append(slug+' visible-date synced')
+          f='en/blog/index.html'; s=load(f); assert 'Last updated' not in s
+          s2,n=re.subn(r'("dateModified"\s*:\s*")2026-12-24(")',r'\g<1>2026-12-29\g<2>',s); assert n>=1; s=s2
+          assert '<footer' in s; s=s.replace('<footer',"<p>Last updated: 29 December 2026</p><footer",1)
+          edits[f]=s; report.append('en/blog visible date added, dateModified 2026-12-29')
+          f='fr/blog/prix-abonnements-pays-developpes/index.html'; s=load(f)
+          assert 'Last updated: 29 December 2026' in s
+          edits[f]=s.replace('Last updated: 29 December 2026','Dernière mise à jour : 29 décembre 2026')
+          report.append('fr prix page label localised')
+          sm=rd('sitemap.xml'); locs_before=re.findall(r'<loc>(.*?)</loc>',sm)
+          urls=['https://saiddigital.dpdns.org/blog/'+x+'/' for x in exp+b34]+['https://saiddigital.dpdns.org/en/blog/','https://saiddigital.dpdns.org/fr/blog/prix-abonnements-pays-developpes/']
+          for u in urls:
+           pat=r'(<loc>'+re.escape(u)+r'</loc>\s*<lastmod>)[^<]+(</lastmod>)'
+           sm,n=re.subn(pat,r'\g<1>2026-12-29\g<2>',sm); assert n==1,u
+          locs_after=re.findall(r'<loc>(.*?)</loc>',sm); assert locs_before==locs_after and len(locs_after)==700
+          assert not any(re.search(r'apple-tv|peacock',f) for f in edits)
+          for f,s in edits.items():
+           assert not re.search(r'https://wa\.me/212726633456(?![?\w])',s),f
+           for m in re.finditer(r'<script type="application/ld\+json">(.*?)</script>',s,re.S): json.loads(m.group(1))
+          for slug in exp: assert words(edits['blog/'+slug+'/index.html'])>350,slug
+          for f,s in edits.items(): open(f,'w',encoding='utf-8').write(s)
+          open('sitemap.xml','w',encoding='utf-8').write(sm)
+          report.append('edited pages '+str(len(edits))+' + sitemap')
+          report.append('sitemap 700 hash '+hashlib.sha256(chr(10).join(locs_after).encode()).hexdigest())
+          report.append('lastmod '+str(collections.Counter(re.findall(r'<lastmod>(.*?)</lastmod>',sm))))
+          open('seo-batch35-result.txt','w',encoding='utf-8').write(chr(10).join(report)+chr(10))
+          print(chr(10).join(report))
           PY
           git config user.name saiddigital; git config user.email actions@github.com
-          git add seo-batch35-audit.txt; git commit -m 'seo batch35 audit' || true; git push
+          git add blog en fr sitemap.xml seo-batch35-result.txt
+          git diff --cached --stat
+          git commit -m 'seo batch 35 expand 10 pages and sync visible dates'
+          git push
