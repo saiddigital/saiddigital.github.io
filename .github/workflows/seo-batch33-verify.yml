@@ -1,56 +1,61 @@
 name: seo-batch34-audit
-on: {push: {paths: ['.github/workflows/seo-batch33-verify.yml']}}
-permissions: {contents: write}
+on:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/seo-batch33-verify.yml']
+permissions:
+  contents: write
 jobs:
- a:
-  runs-on: ubuntu-latest
-  steps:
-  - uses: actions/checkout@v4
-  - run: |
-   python3 - <<'PY'
-   import os,re,hashlib,html,collections,json
-   out=[]
-   def p(*a): out.append(' '.join(str(x) for x in a))
-   def rd(f): return open(f,encoding='utf-8',errors='ignore').read()
-   def words(s):
-    s=re.sub(r'<!--.*?-->|<script.*?</script>|<style.*?</style>',' ',s,flags=re.S); return len(html.unescape(re.sub(r'<[^>]+>',' ',s)).split())
-   sm=rd('sitemap.xml'); locs=re.findall(r'<loc>(.*?)</loc>',sm)
-   p('SITEMAP',len(locs),hashlib.sha256(chr(10).join(locs).encode()).hexdigest(),collections.Counter(re.findall(r'<lastmod>(.*?)</lastmod>',sm)))
-   files=sorted(os.path.join(r,f)[2:] for r,d,fs in os.walk('.') if '.git' not in r for f in fs if f.endswith('index.html'))
-   p('INDEXHTML',len(files))
-   frozen=[f for f in files if re.search(r'apple-tv|peacock',f,re.I)]; p('FROZEN',len(frozen),frozen)
-   rows=sorted((words(rd(f)),f) for f in files if f not in frozen)
-   p('SHORTEST')
-   for a,f in rows[:40]: p(a,f)
-   targets=['blog/hisab-canva-pro/index.html','blog/ichtirak-chatgpt-plus/index.html','blog/abonnements-golfe/index.html','blog/abonnements-digitaux-maroc/index.html','blog/abonnements-algerie/index.html','blog/chatgpt-claude-pack-maroc/index.html','blog/outils-createur-contenu-maroc/index.html','blog/limites-chatgpt-gratuit-maroc/index.html','blog/activer-canva-pro-email-maroc/index.html','blog/abonnements-maroc/index.html']
-   for f in targets:
-    s=rd(f) if os.path.exists(f) else ''
-    p('TARGET',f,words(s),re.search(r'<html[^>]*lang="([^"]*)"',s).group(1) if s else '?',re.search(r'<title>(.*?)</title>',s,re.S).group(1) if s else '?')
-    p(' LINKS',sorted(set(re.findall(r'href="(/[^"]*)"',s))))
-    p(' WA',re.findall(r'href="(https://wa\.me[^"]*)"',s),'DATES',re.findall(r'dateModified[^,]{0,40}',s))
-    p(' HEADINGS',re.findall(r'<h[123][^>]*>(.*?)</h[123]>',s,re.S))
-    p(' TAIL',re.sub(r'\s+',' ',s[-900:]))
-   def org(s): return '"Organization"' in s
-   prod=[f for f in files if '"Product"' in rd(f)]
-   lack=[f for f in prod if not org(rd(f)) and f not in frozen]
-   p('PRODUCT_SCHEMA',len(prod),'LACK_ORG_NONFROZEN',len(lack))
-   for f in lack: p(' PRODLACK',f)
-   for pat in [r'^(fr/)?produits/[^/]+/index\.html$',r'^en/products/[^/]+/index\.html$']:
-    sel=[f for f in files if re.search(pat,f)]; p('PATTERN',pat,len(sel),len([f for f in sel if not org(rd(f)) and f not in frozen]))
-   for f in ['abonnements-ia-maroc/index.html','fr/abonnements-ia-maroc/index.html','en/about/index.html']:
-    s=rd(f) if os.path.exists(f) else ''; p('UTILITY',f,bool(s),org(s),'"Product"' in s)
-   shown=0
-   for f in files:
-    for m in re.finditer(r'<script type="application/ld\+json">(.*?)</script>',rd(f),re.S):
-     if '"Organization"' in m.group(1) and shown<4: p('ORG_EX',f,m.group(1)[:900].replace(chr(10),' ')); shown+=1
-   s=rd('index.html'); p('HOME_LINKS','/fr/produits/' in s,'/en/products/' in s,'ORG',org(s))
-   p('HOME_TAIL',re.sub(r'\s+',' ',s[-3500:]))
-   for f in ['en/blog/subscription-prices-developed-countries/index.html','fr/blog/prix-abonnements-pays-developpes/index.html']:
-    s=rd(f); v=html.unescape(re.sub(r'<[^>]+>',' ',re.sub(r'<script.*?</script>|<style.*?</style>',' ',s,flags=re.S)))
-    p('STEP4',f,re.findall(r'dateModified[^,]{0,40}',s),[x.strip() for x in re.findall(r'[^.]{0,80}(?:24|29)[^.]{0,80}',v)][:8])
-   p('TOPDIRS',collections.Counter(f.split('/')[0] for f in files))
-   open('seo-batch34-audit.txt','w',encoding='utf-8').write(chr(10).join(out))
-   print('lines',len(out))
-   PY
-   git config user.name saiddigital; git config user.email actions@github.com
-   git add seo-batch34-audit.txt; git commit -m 'seo batch34 audit' || true; git push
+  run:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: audit
+        run: |
+          python3 - <<'PY'
+          import os,re,hashlib,html,collections
+          out=[]
+          def p(*a): out.append(' '.join(str(x) for x in a))
+          def rd(f): return open(f,encoding='utf-8',errors='ignore').read()
+          def words(s):
+           s=re.sub(r'<!--.*?-->|<script.*?</script>|<style.*?</style>',' ',s,flags=re.S); return len(html.unescape(re.sub(r'<[^>]+>',' ',s)).split())
+          sm=rd('sitemap.xml'); locs=re.findall(r'<loc>(.*?)</loc>',sm)
+          p('SITEMAP',len(locs),hashlib.sha256(chr(10).join(locs).encode()).hexdigest(),collections.Counter(re.findall(r'<lastmod>(.*?)</lastmod>',sm)))
+          files=sorted(os.path.join(r,f)[2:] for r,d,fs in os.walk('.') if '.git' not in r for f in fs if f.endswith('index.html'))
+          p('INDEXHTML',len(files))
+          frozen=[f for f in files if re.search(r'apple-tv|peacock',f,re.I)]; p('FROZEN',len(frozen),frozen)
+          rows=sorted((words(rd(f)),f) for f in files if f not in frozen)
+          p('SHORTEST')
+          for a,f in rows[:40]: p(a,f)
+          targets=['blog/hisab-canva-pro/index.html','blog/ichtirak-chatgpt-plus/index.html','blog/abonnements-golfe/index.html','blog/abonnements-digitaux-maroc/index.html','blog/abonnements-algerie/index.html','blog/chatgpt-claude-pack-maroc/index.html','blog/outils-createur-contenu-maroc/index.html','blog/limites-chatgpt-gratuit-maroc/index.html','blog/activer-canva-pro-email-maroc/index.html','blog/abonnements-maroc/index.html']
+          for f in targets:
+           s=rd(f) if os.path.exists(f) else ''
+           p('TARGET',f,words(s),re.search(r'<html[^>]*lang="([^"]*)"',s).group(1) if s else '?',re.search(r'<title>(.*?)</title>',s,re.S).group(1) if s else '?')
+           p(' LINKS',sorted(set(re.findall(r'href="(/[^"]*)"',s))))
+           p(' WA',re.findall(r'href="(https://wa\.me[^"]*)"',s),'DATES',re.findall(r'dateModified[^,]{0,40}',s))
+           p(' HEADINGS',re.findall(r'<h[123][^>]*>(.*?)</h[123]>',s,re.S))
+           p(' TAIL',re.sub(r'\s+',' ',s[-900:]))
+          def org(s): return '"Organization"' in s
+          prod=[f for f in files if '"Product"' in rd(f)]
+          lack=[f for f in prod if not org(rd(f)) and f not in frozen]
+          p('PRODUCT_SCHEMA',len(prod),'LACK_ORG_NONFROZEN',len(lack))
+          for f in lack: p(' PRODLACK',f)
+          for pat in [r'^(fr/)?produits/[^/]+/index\.html$',r'^en/products/[^/]+/index\.html$']:
+           sel=[f for f in files if re.search(pat,f)]; p('PATTERN',pat,len(sel),len([f for f in sel if not org(rd(f)) and f not in frozen]))
+          for f in ['abonnements-ia-maroc/index.html','fr/abonnements-ia-maroc/index.html','en/about/index.html']:
+           s=rd(f) if os.path.exists(f) else ''; p('UTILITY',f,bool(s),org(s),'"Product"' in s)
+          shown=0
+          for f in files:
+           for m in re.finditer(r'<script type="application/ld\+json">(.*?)</script>',rd(f),re.S):
+            if '"Organization"' in m.group(1) and shown<4: p('ORG_EX',f,m.group(1)[:900].replace(chr(10),' ')); shown+=1
+          s=rd('index.html'); p('HOME_LINKS','/fr/produits/' in s,'/en/products/' in s,'ORG',org(s))
+          p('HOME_TAIL',re.sub(r'\s+',' ',s[-3500:]))
+          for f in ['en/blog/subscription-prices-developed-countries/index.html','fr/blog/prix-abonnements-pays-developpes/index.html']:
+           s=rd(f); v=html.unescape(re.sub(r'<[^>]+>',' ',re.sub(r'<script.*?</script>|<style.*?</style>',' ',s,flags=re.S)))
+           p('STEP4',f,re.findall(r'dateModified[^,]{0,40}',s),[x.strip() for x in re.findall(r'[^.]{0,80}(?:24|29)[^.]{0,80}',v)][:8])
+          p('TOPDIRS',collections.Counter(f.split('/')[0] for f in files))
+          open('seo-batch34-audit.txt','w',encoding='utf-8').write(chr(10).join(out))
+          print('lines',len(out))
+          PY
+          git config user.name saiddigital; git config user.email actions@github.com
+          git add seo-batch34-audit.txt; git commit -m 'seo batch34 audit' || true; git push
