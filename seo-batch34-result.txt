@@ -1,0 +1,23 @@
+SITEMAP_BEFORE 700 e10c58482cef2cb21a756b01561cad2cbe21ad69c52f6bc8c57847da46161a07
+FROZEN 6 ['produits/apple-tv-plus-maroc/index.html', 'fr/produits/apple-tv-plus-maroc/index.html', 'en/products/apple-tv-plus/index.html', 'produits/peacock-maroc/index.html', 'fr/produits/peacock-maroc/index.html', 'en/products/peacock/index.html']
+SHORTEST_SITEMAP [(225, 'blog/hisab-canva-pro/index.html'), (225, 'blog/ichtirak-chatgpt-plus/index.html'), (226, 'blog/abonnements-golfe/index.html'), (233, 'blog/abonnements-digitaux-maroc/index.html'), (236, 'blog/abonnements-algerie/index.html'), (238, 'blog/chatgpt-claude-pack-maroc/index.html'), (243, 'blog/outils-createur-contenu-maroc/index.html'), (245, 'blog/limites-chatgpt-gratuit-maroc/index.html'), (249, 'blog/activer-canva-pro-email-maroc/index.html'), (250, 'blog/abonnements-maroc/index.html'), (254, 'blog/said-digital-mowthouq/index.html'), (258, 'blog/chatgpt-kiwqef-f-nass-maroc/index.html')]
+EXPAND blog/hisab-canva-pro/index.html 225 400 dateModified_subs 1
+EXPAND blog/ichtirak-chatgpt-plus/index.html 225 384 dateModified_subs 1
+EXPAND blog/abonnements-golfe/index.html 226 440 dateModified_subs 1
+EXPAND blog/abonnements-digitaux-maroc/index.html 233 437 dateModified_subs 1
+EXPAND blog/abonnements-algerie/index.html 236 430 dateModified_subs 1
+EXPAND blog/chatgpt-claude-pack-maroc/index.html 238 449 dateModified_subs 1
+EXPAND blog/outils-createur-contenu-maroc/index.html 243 442 dateModified_subs 1
+EXPAND blog/limites-chatgpt-gratuit-maroc/index.html 245 439 dateModified_subs 1
+EXPAND blog/activer-canva-pro-email-maroc/index.html 249 446 dateModified_subs 1
+EXPAND blog/abonnements-maroc/index.html 250 442 dateModified_subs 1
+ORG_BLOCK_CANDIDATES 1 [(11, 'comment-payer/index.html')]
+ORG_BLOCK <script type="application/ld+json">{"@context": "https://schema.org", "@type": "Organization", "@id": "https://saiddigital.dpdns.org/#organization", "name": "Said Digital", "url": "https://saiddigital.dpdns.org/", "logo": "https://saiddigital.dpdns.org/og-said-digital.jpg"}</script>
+ORG_PRODUCT_COUNT 113
+ORG_UTILITY ['abonnements-ia-maroc/index.html', 'fr/abonnements-ia-maroc/index.html', 'en/about/index.html']
+HOME_LINKS_ADDED
+STEP4 en/blog/subscription-prices-developed-countries/index.html 1
+STEP4 fr/blog/prix-abonnements-pays-developpes/index.html 1
+TITLE_DUPLICATES []
+SITEMAP_AFTER 700 e10c58482cef2cb21a756b01561cad2cbe21ad69c52f6bc8c57847da46161a07 Counter({'2026-12-29': 692, '2026-12-28': 8})
+EDITED_TOTAL 129 EXPANDED 10 ORG_PRODUCT 113 ORG_UTILITY 3 HOME 1 STEP4 2
