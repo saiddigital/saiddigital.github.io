@@ -1,0 +1,130 @@
+name: seo-batch30-fix
+on:
+  push:
+    paths: ['.github/workflows/seo-batch30-fix.yml']
+permissions:
+  contents: write
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: fix
+        run: |
+          python3 - <<'PY'
+          import os,re,json,glob,collections,hashlib,html
+          DOM='https://saiddigital.dpdns.org'
+          def blocks(s): return re.findall(r'<script[^>]*type="application/ld\+json"[^>]*>(.*?)</script>',s,re.S|re.I)
+          def objs(s): return [json.loads(b) for b in blocks(s)]
+          def walk(o):
+           if isinstance(o,dict):
+            yield o
+            for v in o.values(): yield from walk(v)
+           elif isinstance(o,list):
+            for v in o: yield from walk(v)
+          def clean(x): return html.unescape(re.sub(r'\s+',' ',re.sub(r'<[^>]+>',' ',x or ''))).strip()
+          def vis(s):
+           s=re.sub(r'<script.*?</script>',' ',s,flags=re.S|re.I); s=re.sub(r'<style.*?</style>',' ',s,flags=re.S|re.I); return html.unescape(re.sub(r'\s+',' ',re.sub(r'<[^>]+>',' ',s)))
+          names={}; labels={}
+          for f in glob.glob('**/index.html',recursive=True):
+           s=open(f,encoding='utf-8',errors='ignore').read()
+           for p in ('/blog/','/fr/blog/','/en/blog/'):
+            for m in re.finditer(r'<a[^>]+href="'+re.escape(p)+r'"[^>]*>(.*?)</a>',s,re.S|re.I):
+             t=clean(m.group(1))
+             if t and len(t)<40: labels.setdefault(p,collections.Counter())[t]+=1
+           if 'BreadcrumbList' in s:
+            for b in objs(s):
+             for o in walk(b):
+              if o.get('@type')=='BreadcrumbList':
+               for el in o.get('itemListElement',[]):
+                item=el.get('item','')
+                if isinstance(item,dict): item=item.get('@id','')
+                path=re.sub(r'^https://[^/]+','',str(item))
+                if path in ('/','/fr/','/en/') and el.get('name'): names.setdefault(path,collections.Counter())[el['name']]+=1
+          home_name={p:names[p].most_common(1)[0][0] for p in names}
+          blog_label={p:(labels[p].most_common(1)[0][0] if p in labels else 'Blog') for p in ('/blog/','/fr/blog/','/en/blog/')}
+          pats={'AR':('blog/**/index.html','/','/blog/'),'FR':('fr/blog/**/index.html','/fr/','/fr/blog/'),'EN':('en/blog/**/index.html','/en/','/en/blog/')}
+          hubs={'blog/index.html','fr/blog/index.html','en/blog/index.html'}
+          cnt=collections.Counter(); dates=collections.Counter(); edits={}; edited_urls=set(); samples=[]
+          for lang,(pat,home,blogp) in pats.items():
+           for f in sorted(glob.glob(pat,recursive=True)):
+            if f in hubs: continue
+            s=open(f,encoding='utf-8',errors='ignore').read()
+            if 'noindex' in s.lower(): cnt[(lang,'noindex-skipped')]+=1; continue
+            oo=[o for b in objs(s) for o in walk(b)]; types=[o.get('@type') for o in oo]
+            cnt[(lang,'indexable')]+=1
+            if 'Article' in types:
+             cnt[(lang,'already-article')]+=1; continue
+            h1m=re.search(r'<h1[^>]*>(.*?)</h1>',s,re.S|re.I); h1=clean(h1m.group(1)) if h1m else ''
+            dm=re.search(r'<meta[^>]+name="description"[^>]+content="([^"]*)"',s,re.I) or re.search(r'<meta[^>]+content="([^"]*)"[^>]+name="description"',s,re.I)
+            desc=html.unescape(dm.group(1)).strip() if dm else ''
+            cm=re.search(r'<link[^>]+rel="canonical"[^>]+href="([^"]+)"',s,re.I) or re.search(r'<link[^>]+href="([^"]+)"[^>]+rel="canonical"',s,re.I)
+            can=cm.group(1) if cm else ''; exp=DOM+'/'+f[:-len('index.html')]
+            lm=re.search(r'<html[^>]+lang="([^"]+)"',s,re.I); hlang=lm.group(1) if lm else ''
+            v=vis(s); d1=re.findall(r'(\d{1,2})\s+([^\s\d:;,.\u00b7|]+)\s+2026',v)
+            assert h1 and desc and can==exp and hlang, (f,h1,desc,can,exp,hlang)
+            assert len(d1)==1, (f,d1)
+            day=int(d1[0][0]); tok=d1[0][1]
+            ok=(lang=='EN' and tok=='December') or (lang=='FR' and 'cembre' in tok) or (lang=='AR' and any(ord(c)>127 for c in tok))
+            assert ok and 1<=day<=31, (f,d1)
+            datemod=f'2026-12-{day:02d}'; dates[datemod]+=1
+            art={'@context':'https://schema.org','@type':'Article','headline':h1,'description':desc,'url':can,'mainEntityOfPage':can,'inLanguage':hlang,'dateModified':datemod,'author':{'@type':'Organization','name':'Said Digital'},'publisher':{'@type':'Organization','name':'Said Digital'}}
+            ins='<script type="application/ld+json">'+json.dumps(art,ensure_ascii=False)+'</script>'
+            cnt[(lang,'article-added')]+=1
+            if 'BreadcrumbList' in types:
+             cnt[(lang,'breadcrumb-already')]+=1
+            else:
+             bc={'@context':'https://schema.org','@type':'BreadcrumbList','itemListElement':[{'@type':'ListItem','position':1,'name':home_name.get(home,'Said Digital'),'item':DOM+home},{'@type':'ListItem','position':2,'name':blog_label[blogp],'item':DOM+blogp},{'@type':'ListItem','position':3,'name':h1,'item':can}]}
+             ins+='<script type="application/ld+json">'+json.dumps(bc,ensure_ascii=False)+'</script>'
+             cnt[(lang,'breadcrumb-added')]+=1
+            idx=s.lower().find('</head>'); assert idx>0, f
+            ns=s[:idx]+ins+s[idx:]
+            path='/'+f[:-len('index.html')]
+            tagged=re.findall(r'href="(https://wa\.me/212726634456\?text=[^"]*\(from%20[^"]*)"',ns)
+            repl=tagged[0] if tagged else 'https://wa.me/212726634456?text=Hello%20Said%20Digital%20(from%20'+path+')'
+            bare='href="https://wa.me/212726634456"'; nbare=ns.count(bare)
+            ns=ns.replace(bare,'href="'+repl+'"')
+            cnt[(lang,'wa-bare-to-tagged')]+=nbare; cnt[(lang,'edited')]+=1
+            assert vis(ns)==v, f
+            no=[o for b in objs(ns) for o in walk(b)]; nt=[o.get('@type') for o in no]
+            assert nt.count('Article')==1 and nt.count('BreadcrumbList')==1, (f,nt)
+            na=[o for o in no if o.get('@type')=='Article'][0]
+            assert na['dateModified']==datemod and 'datePublished' not in na and na['url']==can, f
+            assert 'href="https://wa.me/212726634456"' not in ns, f
+            for p in (home,blogp):
+             assert os.path.exists(p.lstrip('/')+'index.html'), p
+            edits[f]=ns; edited_urls.add(can)
+            if len([x for x in samples if x.startswith(lang)])<1: samples.append(lang+' '+can+' dateModified='+datemod+' wa='+str(nbare))
+          total_indexable=sum(v for (l,k),v in cnt.items() if k=='indexable')
+          total_article=sum(v for (l,k),v in cnt.items() if k=='already-article')
+          assert (total_indexable,total_article,len(edits))==(548,98,450), (total_indexable,total_article,len(edits),dict(cnt))
+          sm=open('sitemap.xml',encoding='utf-8').read(); locs=re.findall(r'<loc>(.*?)</loc>',sm)
+          sha_before=hashlib.sha256(chr(10).join(locs).encode()).hexdigest()
+          assert len(locs)==700 and edited_urls.issubset(set(locs)), (len(locs),len(edited_urls-set(locs)))
+          changed=[0]; already=[0]
+          def fixblock(m):
+           b=m.group(0); loc=re.search(r'<loc>(.*?)</loc>',b).group(1)
+           if loc not in edited_urls: return b
+           old=re.search(r'<lastmod>(.*?)</lastmod>',b)
+           if old and old.group(1)=='2026-12-29': already[0]+=1; return b
+           changed[0]+=1
+           if old: return re.sub(r'<lastmod>.*?</lastmod>','<lastmod>2026-12-29</lastmod>',b,count=1)
+           return b.replace('</loc>','</loc><lastmod>2026-12-29</lastmod>',1)
+          nsm=re.sub(r'<url>.*?</url>',fixblock,sm,flags=re.S)
+          nlocs=re.findall(r'<loc>(.*?)</loc>',nsm)
+          assert nlocs==locs and len(nlocs)==700
+          assert changed[0]+already[0]==450, (changed,already)
+          for f,ns in edits.items(): open(f,'w',encoding='utf-8').write(ns)
+          open('sitemap.xml','w',encoding='utf-8').write(nsm)
+          out=['BATCH30 FIX','counts='+str(dict(cnt)),'dates='+str(dict(sorted(dates.items()))),'home_name='+str(home_name),'blog_label='+str(blog_label),'sitemap count=700 loc_sha_before='+sha_before+' loc_sha_after='+hashlib.sha256(chr(10).join(nlocs).encode()).hexdigest(),f'sitemap lastmod changed={changed[0]} already2026-12-29={already[0]}','samples:']+samples
+          open('seo-batch30-report.txt','w',encoding='utf-8').write('\n'.join(out)+'\n')
+          print('\n'.join(out))
+          PY
+      - name: commit
+        run: |
+          git config user.name saiddigital
+          git config user.email actions@github.com
+          git add blog fr/blog en/blog sitemap.xml seo-batch30-report.txt
+          git status --short | head -20
+          git commit -m "seo batch30: Article and BreadcrumbList schema for 450 blog pages" || echo nothing
+          git push
