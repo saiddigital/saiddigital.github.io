@@ -1,0 +1,19 @@
+OG_SAMPLE / https://saiddigital.dpdns.org/og-said-digital.jpg
+EN_PRODUCTS_CHATGPT ['/en/products/chatgpt-plus/', '/en/products/chatgpt-pro/']
+EN_PRODUCTS_CANVA ['/en/products/canva-pro/']
+PIECES_PATHS ['/blog/abonnement-pieces-detachees-maroc/', '/fr/blog/abonnement-pieces-detachees-maroc/', '/en/blog/subscription-auto-parts-shop/']
+OG_CHANGED 42 [('google-ai', 6), ('chatgpt', 4), ('office', 4), ('prime', 3), ('applemusic', 3), ('grok', 3), ('microsoft365', 3), ('bitdefender', 3), ('malwarebytes', 3), ('tod', 3), ('edx', 3), ('capcut', 2), ('canva', 2)]
+OG_SKIPPED_MULTI 0 NONE 513
+INPAGE_IMG_ADDED2 30
+SECTOR_EN_EDITED 16 ['/en/blog/subscription-tiling-company/', '/en/blog/subscription-landscaping-gardening-company/', '/en/blog/subscription-marble-granite-workshop/', '/en/blog/subscription-event-hall/', '/en/blog/subscription-dress-rental/', '/en/blog/subscription-aluminium-glazing-workshop/', '/en/blog/subscription-building-painting-company/', '/en/blog/subscription-copy-shop/', '/en/blog/subscription-internet-cafe/', '/en/blog/subscription-appliance-shop/', '/en/blog/subscription-air-conditioning-company/', '/en/blog/subscription-auto-parts-shop/', '/en/blog/subscription-butcher/', '/en/blog/subscription-fishmonger/', '/en/blog/subscription-haberdashery/', '/en/blog/changing-phone-keeping-subscription/'] LINKS 32
+BACK_LINKS_EN 6
+ALT_LIVE chatgpt https://openai.com/chatgpt/ 200
+ALT_LIVE canva https://www.canva.com/pro/ 403
+EDU_ALT_NOT_LIVE /blog/canva-pro-gratuit-maroc/ 403
+EDU_ALT_NOT_LIVE /blog/alternatives-canva-pro/ 403
+EDU_ALT_NOT_LIVE /blog/canva-pro-email-vs-invitation-equipe-maroc/ 403
+EDU_FIXED2 3 [('/blog/chatgpt-plus-gratuit-maroc/', 'chatgpt', 'https://openai.com/chatgpt/'), ('/blog/claude-vs-chatgpt-maroc/', 'chatgpt', 'https://openai.com/chatgpt/'), ('/blog/alternatives-chatgpt-gratuit/', 'chatgpt', 'https://openai.com/chatgpt/')]
+VERIFY_SITEMAP 700 True
+VERIFY_FROZEN True
+VERIFY_TITLES_UNIQUE 700 GENERIC_AFTER 519 IMG_PAGES 106 JSONLD_BAD 0 []
+EDITED2_TOTAL 62 COUNTS {'og': 42, 'inpage_img': 30, 'sector_en': 16, 'backlink_en': 1, 'edu_official2': 3}
