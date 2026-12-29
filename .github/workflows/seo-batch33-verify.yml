@@ -1,4 +1,4 @@
-name: seo-batch34-audit
+name: seo-batch34
 on:
   push:
     branches: [main]
@@ -10,52 +10,100 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - name: audit
+      - name: batch34
         run: |
           python3 - <<'PY'
-          import os,re,hashlib,html,collections
+          import os,re,hashlib,html,collections,json,urllib.parse
           out=[]
           def p(*a): out.append(' '.join(str(x) for x in a))
-          def rd(f): return open(f,encoding='utf-8',errors='ignore').read()
+          def rd(f): return open(f,encoding='utf-8').read()
           def words(s):
            s=re.sub(r'<!--.*?-->|<script.*?</script>|<style.*?</style>',' ',s,flags=re.S); return len(html.unescape(re.sub(r'<[^>]+>',' ',s)).split())
+          WA='https://wa.me/212726633456?text='
+          EXP={
+          'blog/hisab-canva-pro/index.html': '''<h2>علاش الحساب ديالك بوحدك مهم؟</h2><p>ملي كيتفعّل Canva Pro على الإيميل ديالك نتا، التصاميم والملفات والصور اللي كترفع كيبقاو مرتبطين بالحساب ديالك، وما كتحتاجش تبدّل الإيميل ولا تعاود تنقل الخدمة من بعد. الثمن المؤكد في المغرب هو 30 درهم في العام على إيميل الزبون. قبل ما تصيفط الإيميل، تأكد من الإملاء ديالو حرف بحرف، واستعمل نفس الإيميل اللي كتدخل بيه عادة لكانفا، باش ما توصلش الدعوة لحساب آخر ما كتستعملوش.</p><p>من بعد التفعيل، دخول لكانفا بنفس الإيميل وشوف واش بان ليك Pro في الحساب، وجرّب تفتح قالب مدفوع أو تحيّد الخلفية من صورة. إلا ما بانش التفعيل مباشرة، سجّل الخروج وعاود الدخول، وشوف حتى مجلد الرسائل غير المرغوب فيها إلا كانت الدعوة بالإيميل. احتفظ بتاريخ بداية الاشتراك باش تعرف وقت التجديد، وما تشاركش كلمة السر ديالك مع حتى واحد، حيث التفعيل على الإيميل ما كيحتاجش الباسورد.</p><p>باش تكمل: شوف <a href="/produits/canva-pro-maroc/">صفحة Canva Pro في المغرب</a>، وقرأ <a href="/blog/activer-canva-pro-email-maroc/">كيفاش تفعّل Canva Pro بالإيميل</a>، وقارن مع <a href="/prix-abonnements-maroc/">أثمنة الاشتراكات في المغرب</a> و<a href="/faq/">الأسئلة الشائعة</a>. للطلب أو الاستفسار، صيفط لينا في <a href="https://wa.me/212726633456?text=Salam%20Said%20Digital%2C%20je%20viens%20de%20la%20page%20hisab-canva-pro">واتساب</a> وغادي نأكدو ليك التفاصيل قبل الدفع.</p>''',
+          'blog/ichtirak-chatgpt-plus/index.html': '''<h2>شنو كيفرّق الحساب الخاص على المشترك؟</h2><p>الحساب الخاص ديال ChatGPT Plus كيكون ديالك بوحدك: المحادثات ديالك، الإعدادات، والملفات اللي كترفع ما كيتشاركوش مع ناس آخرين، وما كتلقاش راسك مسدود حيت شي واحد آخر بدّل كلمة السر. الثمن المؤكد في المغرب هو 120 درهم في الشهر لحساب خاص. هاد الصيغة مناسبة إلا كنتي كتستعمل ChatGPT كل نهار في الخدمة أو الدراسة أو صناعة المحتوى، وكتحتاج استقرار في الدخول بلا انقطاعات متكررة.</p><p>باش تستافد مزيان، نظّم المحادثات حسب المشروع، واكتب الطلبات بوضوح مع السياق والمثال اللي بغيتي، وراجع دائماً المعلومات المهمة قبل ما تستعملها في خدمة رسمية. الاشتراك شهري، يعني تقدر تجدّد غير ملي تكون محتاجو، ومن الأحسن تسجّل تاريخ البداية باش ما يتقطعش عليك في وسط مشروع. ما تشاركش بيانات الدخول، وفعّل الحماية ديال الإيميل المرتبط بالحساب.</p><p>شوف أيضاً <a href="/produits/chatgpt-plus-maroc/">صفحة ChatGPT Plus في المغرب</a>، و<a href="/blog/limites-chatgpt-gratuit-maroc/">حدود النسخة المجانية</a>، و<a href="/comment-payer/">طريقة الدفع</a>، و<a href="/prix-abonnements-maroc/">لائحة الأثمنة</a>. للطلب، تواصل معانا في <a href="https://wa.me/212726633456?text=Salam%20Said%20Digital%2C%20je%20viens%20de%20la%20page%20ichtirak-chatgpt-plus">واتساب</a> وغادي نأكدو ليك التوفر والتفاصيل قبل الدفع.</p>''',
+          'blog/abonnements-golfe/index.html': '''<h2>Bien préparer votre demande depuis un pays du Golfe</h2><p>Si vous résidez dans un pays du Golfe et que vous cherchez un abonnement digital, le point le plus important est de confirmer, avant tout paiement, trois éléments sur WhatsApp : la disponibilité du service pour votre pays de résidence, le type de compte proposé (compte privé ou activation sur votre propre e-mail, selon le produit), et le moyen de paiement accepté dans votre situation. Le prix applicable à votre pays vous sera confirmé sur WhatsApp avant de payer, car il peut dépendre du produit choisi et de la durée souhaitée.</p><p>Pour gagner du temps, préparez votre message avec le nom exact du service, la durée envisagée, votre pays de résidence et l'adresse e-mail à utiliser si le produit s'active sur votre compte. Vérifiez aussi la langue de l'interface que vous préférez et gardez l'accès à votre boîte e-mail pendant l'activation, car certaines confirmations arrivent par courriel. Ne partagez jamais votre mot de passe : une activation correcte n'en a pas besoin.</p><p>Vous pouvez consulter le <a href="/fr/produits/">catalogue des produits en français</a>, la page <a href="/blog/subscriptions-international/">des abonnements à l'international</a>, la <a href="/faq/">foire aux questions</a> et la page <a href="/contact/">contact</a>. Ensuite, écrivez-nous sur <a href="https://wa.me/212726633456?text=Bonjour%20Said%20Digital%2C%20je%20viens%20de%20la%20page%20abonnements-golfe">WhatsApp</a> pour confirmer le prix et les conditions de votre pays avant tout paiement.</p>''',
+          'blog/abonnements-digitaux-maroc/index.html': '''<h2>Choisir le bon abonnement selon votre usage au Maroc</h2><p>Avant de commander un abonnement digital au Maroc, partez de votre usage réel plutôt que du nom du produit. Pour écrire, analyser des documents et travailler au quotidien, un assistant IA comme ChatGPT Plus est souvent le premier choix : le compte privé est à 120 MAD par mois. Pour le design, les présentations et les réseaux sociaux, Canva Pro activé sur votre propre e-mail coûte 30 MAD par an. Ces deux prix confirmés permettent déjà de couvrir la majorité des besoins des étudiants, freelances et petites entreprises.</p><p>Vérifiez ensuite la durée : mensuelle pour un besoin ponctuel ou un test, annuelle quand l'outil fait partie de votre routine. Préparez l'adresse e-mail exacte à utiliser, gardez l'accès à votre boîte de réception pendant l'activation, et notez la date de début pour anticiper le renouvellement. Si vous hésitez entre deux outils, décrivez votre tâche principale sur WhatsApp et demandez lequel correspond le mieux avant de payer.</p><p>Consultez la page <a href="/produits/chatgpt-plus-maroc/">ChatGPT Plus au Maroc</a>, la page <a href="/produits/canva-pro-maroc/">Canva Pro au Maroc</a>, la <a href="/prix-abonnements-maroc/">liste des prix confirmés</a> et <a href="/comment-payer/">comment payer</a>. Pour commander, écrivez-nous sur <a href="https://wa.me/212726633456?text=Bonjour%20Said%20Digital%2C%20je%20viens%20de%20la%20page%20abonnements-digitaux-maroc">WhatsApp</a> : nous confirmons la disponibilité et les détails avant le paiement.</p>''',
+          'blog/abonnements-algerie/index.html': '''<h2>Ce qu'il faut confirmer depuis l'Algérie avant de commander</h2><p>Si vous êtes en Algérie et que vous souhaitez un abonnement digital, commencez par confirmer sur WhatsApp la disponibilité du service pour votre pays, le type de compte proposé et le moyen de paiement possible dans votre cas. Le prix applicable pour l'Algérie vous sera confirmé sur WhatsApp avant tout paiement, en fonction du produit et de la durée choisis. Cette confirmation préalable évite les malentendus, car les conditions peuvent varier selon le service demandé.</p><p>Préparez un message clair : nom du produit, durée souhaitée, pays de résidence, et adresse e-mail exacte si l'activation se fait sur votre compte. Vérifiez l'orthographe de l'e-mail, gardez l'accès à votre boîte de réception pendant l'activation et regardez aussi le dossier des courriers indésirables si une invitation est envoyée. Ne communiquez jamais votre mot de passe : il n'est pas nécessaire pour activer un abonnement sur votre e-mail.</p><p>Parcourez le <a href="/fr/produits/">catalogue en français</a>, la page <a href="/blog/subscriptions-international/">des abonnements à l'international</a>, la <a href="/faq/">foire aux questions</a> et la page <a href="/contact/">contact</a>. Puis écrivez-nous sur <a href="https://wa.me/212726633456?text=Bonjour%20Said%20Digital%2C%20je%20viens%20de%20la%20page%20abonnements-algerie">WhatsApp</a> pour recevoir le prix confirmé pour l'Algérie et la marche à suivre avant de payer.</p>''',
+          'blog/chatgpt-claude-pack-maroc/index.html': '''<h2>Pourquoi combiner ChatGPT et Claude dans un même flux de travail</h2><p>ChatGPT et Claude ne servent pas exactement aux mêmes tâches. Beaucoup d'utilisateurs au Maroc utilisent l'un pour la recherche d'idées, la rédaction rapide et l'analyse de fichiers, et l'autre pour relire, restructurer ou nuancer un texte long. Avoir les deux permet de comparer deux réponses sur un sujet important, de garder un outil de secours quand l'autre atteint une limite d'utilisation, et d'adapter le ton selon le document : e-mail professionnel, article, script vidéo ou résumé de réunion.</p><p>Chaque service reste un compte distinct, avec ses propres conversations et réglages : pensez à organiser vos projets des deux côtés et à noter les dates de renouvellement. Le prix du pack vous sera confirmé sur WhatsApp avant tout paiement, selon la durée choisie pour chaque service. Décrivez votre usage principal dans votre message afin de vérifier que la combinaison correspond bien à votre besoin, plutôt que de payer pour un outil que vous n'ouvrirez pas.</p><p>Découvrez la page <a href="/produits/chatgpt-plus-maroc/">ChatGPT Plus au Maroc</a>, la page <a href="/produits/claude-pro-maroc/">Claude Pro au Maroc</a>, nos <a href="/blog/outils-createur-contenu-maroc/">outils pour créateurs de contenu</a> et la <a href="/faq/">foire aux questions</a>. Pour le pack, écrivez-nous sur <a href="https://wa.me/212726633456?text=Bonjour%20Said%20Digital%2C%20je%20viens%20de%20la%20page%20chatgpt-claude-pack-maroc">WhatsApp</a> : le prix confirmé et les conditions vous seront communiqués avant le paiement.</p>''',
+          'blog/outils-createur-contenu-maroc/index.html': '''<h2>Un flux de production simple pour créateurs au Maroc</h2><p>Un créateur de contenu gagne surtout du temps en enchaînant bien les étapes : idée et angle, script ou plan, visuel, montage, puis publication et réponses aux commentaires. Un assistant IA aide à trouver des angles, transformer une idée en script court et préparer les légendes. Canva Pro, activé sur votre e-mail à 30 MAD par an, sert pour les miniatures, les carrousels et les présentations. ChatGPT Plus en compte privé, à 120 MAD par mois, couvre l'écriture et l'analyse au quotidien.</p><p>Pour rester régulier, préparez vos contenus par lots : une session pour les idées de la semaine, une pour les visuels, une pour les textes. Gardez une charte simple (couleurs, polices, format) afin que chaque publication soit reconnaissable, et notez ce qui fonctionne pour répéter les formats efficaces. Vérifiez toujours les informations sensibles avant publication et adaptez le ton à votre audience marocaine plutôt que de copier un modèle générique.</p><p>Voyez la page <a href="/produits/canva-pro-maroc/">Canva Pro au Maroc</a>, la page <a href="/produits/chatgpt-plus-maroc/">ChatGPT Plus au Maroc</a>, la <a href="/prix-abonnements-maroc/">liste des prix</a> et <a href="/comment-payer/">comment payer</a>. Pour choisir vos outils, écrivez-nous sur <a href="https://wa.me/212726633456?text=Bonjour%20Said%20Digital%2C%20je%20viens%20de%20la%20page%20outils-createur-contenu-maroc">WhatsApp</a> : nous confirmons les détails avant le paiement.</p>''',
+          'blog/limites-chatgpt-gratuit-maroc/index.html': '''<h2>Quand la version gratuite commence à vous ralentir</h2><p>La version gratuite de ChatGPT suffit pour des questions occasionnelles, mais ses limites apparaissent vite dans un usage professionnel : nombre de messages restreint sur les modèles avancés, accès réduit aux heures de pointe, envoi de fichiers et d'images limité, et fonctions d'analyse moins disponibles. Si vous devez attendre pour continuer un document, refaire vos demandes en plusieurs fois ou renoncer à joindre un fichier, le temps perdu dépasse souvent le coût d'un abonnement.</p><p>Au Maroc, le compte privé ChatGPT Plus est à 120 MAD par mois. Il convient si vous écrivez, traduisez, analysez ou programmez chaque semaine et si vous voulez garder vos conversations dans un compte qui n'appartient qu'à vous. Avant de passer au payant, listez vos trois tâches les plus fréquentes et vérifiez qu'elles sont bien celles que la version gratuite bloque : c'est le test le plus simple pour décider sans regret.</p><p>Comparez avec la page <a href="/produits/chatgpt-plus-maroc/">ChatGPT Plus au Maroc</a>, l'article <a href="/blog/ichtirak-chatgpt-plus/">sur l'abonnement ChatGPT Plus</a>, la <a href="/prix-abonnements-maroc/">liste des prix confirmés</a> et <a href="/comment-payer/">comment payer</a>. Pour passer au compte privé, écrivez-nous sur <a href="https://wa.me/212726633456?text=Bonjour%20Said%20Digital%2C%20je%20viens%20de%20la%20page%20limites-chatgpt-gratuit-maroc">WhatsApp</a> : nous confirmons la disponibilité avant le paiement.</p>''',
+          'blog/activer-canva-pro-email-maroc/index.html': '''<h2>Les vérifications à faire avant et après l'activation</h2><p>L'activation de Canva Pro sur votre e-mail repose sur une adresse exacte : une seule lettre différente et l'invitation part vers un autre compte. Au Maroc, le prix confirmé est de 30 MAD par an sur l'e-mail du client. Avant de commander, connectez-vous à Canva avec l'adresse que vous comptez utiliser, vérifiez que vos designs actuels s'y trouvent, puis envoyez cette adresse sans faute de frappe. Gardez aussi l'accès à la boîte de réception pendant toute la procédure.</p><p>Après l'activation, déconnectez-vous puis reconnectez-vous avec la même adresse, et contrôlez que le badge Pro apparaît sur votre compte. Testez une fonction payante, par exemple un modèle premium ou la suppression d'arrière-plan. Si rien ne change, vérifiez le dossier des courriers indésirables, assurez-vous de ne pas être connecté avec un autre compte Google ou Facebook, et attendez quelques minutes avant de réessayer. Notez la date d'activation pour préparer le renouvellement annuel.</p><p>Consultez la page <a href="/produits/canva-pro-maroc/">Canva Pro au Maroc</a>, l'article <a href="/blog/hisab-canva-pro/">sur le compte Canva Pro</a>, la <a href="/prix-abonnements-maroc/">liste des prix</a> et la <a href="/faq/">foire aux questions</a>. Pour activer votre e-mail, écrivez-nous sur <a href="https://wa.me/212726633456?text=Bonjour%20Said%20Digital%2C%20je%20viens%20de%20la%20page%20activer-canva-pro-email-maroc">WhatsApp</a> : nous confirmons les détails avant le paiement.</p>''',
+          'blog/abonnements-maroc/index.html': '''<h2>Comment choisir et commander un abonnement au Maroc</h2><p>Le catalogue Said Digital regroupe les abonnements les plus demandés au Maroc : assistants IA, design, vidéo, musique et outils de productivité. Deux prix confirmés reviennent souvent : ChatGPT Plus en compte privé à 120 MAD par mois, et Canva Pro activé sur votre e-mail à 30 MAD par an. Pour les autres services, le prix affiché sur la page du produit ou confirmé sur WhatsApp avant le paiement fait foi, selon la durée choisie.</p><p>Pour commander sans erreur, suivez trois étapes : choisissez le produit et la durée, préparez l'adresse e-mail exacte si l'activation se fait sur votre compte, puis confirmez la disponibilité et le moyen de paiement sur WhatsApp avant de payer. Après l'activation, testez immédiatement une fonction payante du service et notez la date de début pour le renouvellement. Ne partagez jamais votre mot de passe : il n'est pas nécessaire pour une activation sur votre e-mail.</p><p>Parcourez le <a href="/produits/">catalogue des produits</a>, la <a href="/prix-abonnements-maroc/">liste des prix confirmés</a>, la page <a href="/comment-payer/">comment payer</a> et la page <a href="/garantie/">garantie</a>. Pour commander, écrivez-nous sur <a href="https://wa.me/212726633456?text=Bonjour%20Said%20Digital%2C%20je%20viens%20de%20la%20page%20abonnements-maroc">WhatsApp</a> : nous confirmons chaque détail avant le paiement.</p>'''}
           sm=rd('sitemap.xml'); locs=re.findall(r'<loc>(.*?)</loc>',sm)
-          p('SITEMAP',len(locs),hashlib.sha256(chr(10).join(locs).encode()).hexdigest(),collections.Counter(re.findall(r'<lastmod>(.*?)</lastmod>',sm)))
-          files=sorted(os.path.join(r,f)[2:] for r,d,fs in os.walk('.') if '.git' not in r for f in fs if f.endswith('index.html'))
-          p('INDEXHTML',len(files))
-          frozen=[f for f in files if re.search(r'apple-tv|peacock',f,re.I)]; p('FROZEN',len(frozen),frozen)
-          rows=sorted((words(rd(f)),f) for f in files if f not in frozen)
-          p('SHORTEST')
-          for a,f in rows[:40]: p(a,f)
-          targets=['blog/hisab-canva-pro/index.html','blog/ichtirak-chatgpt-plus/index.html','blog/abonnements-golfe/index.html','blog/abonnements-digitaux-maroc/index.html','blog/abonnements-algerie/index.html','blog/chatgpt-claude-pack-maroc/index.html','blog/outils-createur-contenu-maroc/index.html','blog/limites-chatgpt-gratuit-maroc/index.html','blog/activer-canva-pro-email-maroc/index.html','blog/abonnements-maroc/index.html']
-          for f in targets:
-           s=rd(f) if os.path.exists(f) else ''
-           p('TARGET',f,words(s),re.search(r'<html[^>]*lang="([^"]*)"',s).group(1) if s else '?',re.search(r'<title>(.*?)</title>',s,re.S).group(1) if s else '?')
-           p(' LINKS',sorted(set(re.findall(r'href="(/[^"]*)"',s))))
-           p(' WA',re.findall(r'href="(https://wa\.me[^"]*)"',s),'DATES',re.findall(r'dateModified[^,]{0,40}',s))
-           p(' HEADINGS',re.findall(r'<h[123][^>]*>(.*?)</h[123]>',s,re.S))
-           p(' TAIL',re.sub(r'\s+',' ',s[-900:]))
-          def org(s): return '"Organization"' in s
-          prod=[f for f in files if '"Product"' in rd(f)]
-          lack=[f for f in prod if not org(rd(f)) and f not in frozen]
-          p('PRODUCT_SCHEMA',len(prod),'LACK_ORG_NONFROZEN',len(lack))
-          for f in lack: p(' PRODLACK',f)
-          for pat in [r'^(fr/)?produits/[^/]+/index\.html$',r'^en/products/[^/]+/index\.html$']:
-           sel=[f for f in files if re.search(pat,f)]; p('PATTERN',pat,len(sel),len([f for f in sel if not org(rd(f)) and f not in frozen]))
-          for f in ['abonnements-ia-maroc/index.html','fr/abonnements-ia-maroc/index.html','en/about/index.html']:
-           s=rd(f) if os.path.exists(f) else ''; p('UTILITY',f,bool(s),org(s),'"Product"' in s)
-          shown=0
-          for f in files:
+          assert len(locs)==700, len(locs)
+          lochash=hashlib.sha256(chr(10).join(locs).encode()).hexdigest(); p('SITEMAP_BEFORE',len(locs),lochash)
+          def url2file(u):
+           x=urllib.parse.urlparse(u).path; return 'index.html' if x=='/' else x.strip('/')+'/index.html'
+          def file2url(f): return 'https://saiddigital.dpdns.org/' if f=='index.html' else 'https://saiddigital.dpdns.org/'+f[:-len('index.html')]
+          smfiles=[url2file(u) for u in locs]
+          frozen=[f for f in smfiles if re.search(r'apple-tv|peacock',f)]
+          p('FROZEN',len(frozen),frozen); assert len(frozen)==6
+          rows=sorted((words(rd(f)),f) for f in smfiles if f not in frozen)
+          p('SHORTEST_SITEMAP',rows[:12])
+          assert [f for a,f in rows[:10]]==list(EXP.keys()), rows[:10]
+          edits={}
+          def load(f): return edits.get(f,rd(f))
+          for f,add in EXP.items():
+           s=rd(f); before=words(s)
+           for href in re.findall(r'href="(/[^"]*)"',add):
+            tf='index.html' if href=='/' else href.strip('/')+'/index.html'; assert os.path.exists(tf), (f,href)
+           assert len(set(re.findall(r'href="(/[^"]*)"',add)))>=4
+           if '</article>' in s: s=s.replace('</article>',add+'</article>',1)
+           elif '<footer' in s: s=s.replace('<footer',add+'<footer',1)
+           else: s=s.replace('</body>',add+'</body>',1)
+           s,n=re.subn(r'("dateModified"\s*:\s*")[^"]+(")',r'\g<1>2026-12-29\2',s); assert n>=1,(f,n)
+           edits[f]=s; p('EXPAND',f,before,words(s),'dateModified_subs',n); assert words(s)>350
+          # Organization block copied from existing standalone block with og logo
+          blocks=collections.Counter(); src={}
+          allfiles=sorted(os.path.join(r,f)[2:] for r,d,fs in os.walk('.') if '.git' not in r for f in fs if f.endswith('index.html'))
+          for f in allfiles:
            for m in re.finditer(r'<script type="application/ld\+json">(.*?)</script>',rd(f),re.S):
-            if '"Organization"' in m.group(1) and shown<4: p('ORG_EX',f,m.group(1)[:900].replace(chr(10),' ')); shown+=1
-          s=rd('index.html'); p('HOME_LINKS','/fr/produits/' in s,'/en/products/' in s,'ORG',org(s))
-          p('HOME_TAIL',re.sub(r'\s+',' ',s[-3500:]))
-          for f in ['en/blog/subscription-prices-developed-countries/index.html','fr/blog/prix-abonnements-pays-developpes/index.html']:
-           s=rd(f); v=html.unescape(re.sub(r'<[^>]+>',' ',re.sub(r'<script.*?</script>|<style.*?</style>',' ',s,flags=re.S)))
-           p('STEP4',f,re.findall(r'dateModified[^,]{0,40}',s),[x.strip() for x in re.findall(r'[^.]{0,80}(?:24|29)[^.]{0,80}',v)][:8])
-          p('TOPDIRS',collections.Counter(f.split('/')[0] for f in files))
-          open('seo-batch34-audit.txt','w',encoding='utf-8').write(chr(10).join(out))
-          print('lines',len(out))
+            try: data=json.loads(m.group(1))
+            except Exception: continue
+            if isinstance(data,dict) and data.get('@type')=='Organization' and 'og-said-digital.jpg' in str(data.get('logo','')):
+             blocks[m.group(0)]+=1; src.setdefault(m.group(0),f)
+          p('ORG_BLOCK_CANDIDATES',len(blocks),[(c,src[b]) for b,c in blocks.most_common(3)])
+          if blocks: orgblock=blocks.most_common(1)[0][0]
+          else: orgblock='<script type="application/ld+json">{"@context":"https://schema.org","@type":"Organization","name":"Said Digital","url":"https://saiddigital.dpdns.org/","logo":"https://saiddigital.dpdns.org/og-said-digital.jpg"}</script>'; p('ORG_FALLBACK_USED')
+          p('ORG_BLOCK',orgblock[:500])
+          prodlack=[f for f in smfiles if '"Product"' in rd(f) and '"Organization"' not in rd(f) and f not in frozen]
+          utility=['abonnements-ia-maroc/index.html','fr/abonnements-ia-maroc/index.html','en/about/index.html']
+          for f in utility: assert os.path.exists(f) and '"Organization"' not in rd(f), f
+          p('ORG_PRODUCT_COUNT',len(prodlack)); p('ORG_UTILITY',utility)
+          for f in prodlack+utility:
+           s=load(f); assert '"Organization"' not in s, f; assert '</head>' in s, f
+           edits[f]=s.replace('</head>',orgblock+'</head>',1)
+          # homepage footer links
+          s=load('index.html'); assert '/fr/produits/' not in s and '/en/products/' not in s; assert '</footer>' in s
+          links='<p><a href="/fr/produits/">Produits (FR)</a> · <a href="/en/products/">Products (EN)</a></p>'
+          edits['index.html']=s.replace('</footer>',links+'</footer>',1); p('HOME_LINKS_ADDED')
+          # step4 visible dates
+          for f,pat,repl in [('en/blog/subscription-prices-developed-countries/index.html',r'24 December 2026','29 December 2026'),('fr/blog/prix-abonnements-pays-developpes/index.html',r'24 décembre 2026','29 décembre 2026')]:
+           s=load(f); s2,n=re.subn(pat,repl,s); p('STEP4',f,n); assert n>=1,f; edits[f]=s2
+          assert not (set(edits)&set(frozen))
+          # validate edited in memory
+          for f,s in edits.items():
+           for m in re.finditer(r'<script type="application/ld\+json">(.*?)</script>',s,re.S): json.loads(m.group(1))
+           assert not re.search(r'https://wa\.me/212726633456(?![?\w])',s), f
+          for f in prodlack+utility: assert '"Organization"' in edits[f]
+          titles=collections.Counter()
+          for f in smfiles:
+           m=re.search(r'<title>(.*?)</title>',load(f),re.S); titles[m.group(1).strip() if m else '']+=1
+          p('TITLE_DUPLICATES',[(t,c) for t,c in titles.items() if c>1][:10])
+          # sitemap lastmod only edited
+          edited_urls=[file2url(f) for f in edits]
+          for u in edited_urls:
+           pat=re.compile(r'(<loc>'+re.escape(u)+r'</loc>\s*(?:<[^>]+>\s*)*?<lastmod>)[^<]+(</lastmod>)')
+           sm,n=pat.subn(r'\g<1>2026-12-29\2',sm,count=1); assert n==1,u
+          locs2=re.findall(r'<loc>(.*?)</loc>',sm); assert locs2==locs and len(locs2)==700
+          p('SITEMAP_AFTER',len(locs2),hashlib.sha256(chr(10).join(locs2).encode()).hexdigest(),collections.Counter(re.findall(r'<lastmod>(.*?)</lastmod>',sm)))
+          p('EDITED_TOTAL',len(edits),'EXPANDED',len(EXP),'ORG_PRODUCT',len(prodlack),'ORG_UTILITY',len(utility),'HOME',1,'STEP4',2)
+          for f,s in edits.items(): open(f,'w',encoding='utf-8').write(s)
+          open('sitemap.xml','w',encoding='utf-8').write(sm)
+          open('seo-batch34-result.txt','w',encoding='utf-8').write(chr(10).join(out)+chr(10))
+          print(chr(10).join(out))
           PY
           git config user.name saiddigital; git config user.email actions@github.com
-          git add seo-batch34-audit.txt; git commit -m 'seo batch34 audit' || true; git push
+          git add -A; git commit -m 'seo batch34' || true; git push
