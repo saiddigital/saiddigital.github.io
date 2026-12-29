@@ -1,0 +1,23 @@
+LIVE_SITEMAP 200 700 identical_set_order True
+SAMPLE /fr/blog/abonnement-carrelage-maroc/ 200 sector True source False img False og_generic True date20261229 True wa_text True
+SAMPLE /blog/abonnement-carrelage-maroc/ 200 sector True source False img False og_generic True date20261229 True wa_text True
+SAMPLE /en/blog/subscription-tiling-contractor-morocco/ 404 sector False source False img False og_generic True date20261229 False wa_text False
+SAMPLE /en/blog/subscription-phone-shop/ 200 sector True source False img False og_generic True date20261229 True wa_text True
+SAMPLE /fr/blog/abonnement-pieces-detachees-maroc/ 200 sector True source False img False og_generic True date20261229 True wa_text True
+SAMPLE /blog/canva-pro-gratuit-maroc/ 200 sector False source True img False og_generic False date20261229 True wa_text True
+SAMPLE /produits/chatgpt-plus-maroc/ 200 sector False source False img True og_generic False date20261229 True wa_text True
+SAMPLE /en/products/chatgpt-plus-morocco/ 404 sector False source False img False og_generic True date20261229 False wa_text False
+SAMPLE / 200 sector False source False img True og_generic False date20261229 True wa_text True
+HOME 200 has120 True has30 True og_chatgpt True
+FROZEN_LIVE /produits/apple-tv-plus-maroc/ 200 matches_repo True
+FROZEN_LIVE /fr/produits/apple-tv-plus-maroc/ 200 matches_repo True
+FROZEN_LIVE /en/products/apple-tv-plus/ 200 matches_repo True
+FROZEN_LIVE /produits/peacock-maroc/ 200 matches_repo True
+FROZEN_LIVE /fr/produits/peacock-maroc/ 200 matches_repo True
+FROZEN_LIVE /en/products/peacock/ 200 matches_repo True
+REPO_TITLES_UNIQUE 700 of 700
+REPO_SECTOR_PAGES 48
+REPO_SOURCE_PAGES 16
+REPO_GENERIC_FILENAME_PAGES 519
+REPO_IMG_PAGES 106
+REPO_JSONLD_BAD_BLOCKS_ALL 0
