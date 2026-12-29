@@ -1,0 +1,108 @@
+name: seo-batch39-fix2
+on:
+  push:
+    paths: ['.github/workflows/seo-batch39-fix2.yml']
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  fix:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Og images and official links
+        run: |
+          python3 - <<'PY'
+          import re,json,html,urllib.parse,urllib.request,collections,hashlib
+          from pathlib import Path
+          root=Path('.')
+          urls=re.findall(r'<loc>(.*?)</loc>',(root/'sitemap.xml').read_text(errors='ignore'))
+          assert len(urls)==700
+          def fpath(u):
+              p=urllib.parse.urlparse(u).path.lstrip('/')
+              return Path('index.html') if not p else Path(p+'index.html') if p.endswith('/') else Path(p)
+          def meta(s,a,v):
+              m=re.search(r'<meta[^>]+'+a+r'=[\"\']'+re.escape(v)+r'[\"\'][^>]*>',s,re.I)
+              if not m: return None
+              c=re.search(r'content=[\"\'](.*?)[\"\']',m.group(0),re.I|re.S); return html.unescape(c.group(1)) if c else ''
+          MAP=[('chatgpt','chatgpt'),('canva','canva'),('netflix','netflix'),('spotify','spotify'),('youtube','youtube'),('disney','disney'),('hbo-max','hbo-max'),('prime-video','prime-video'),('amazon-prime','prime-video'),('paramount','paramount'),('crunchyroll','crunchyroll'),('deezer','deezer'),('tidal','tidal'),('twitch','twitch'),('capcut','capcut'),('grammarly','grammarly'),('notion','notion'),('microsoft-365','microsoft-365'),('office-365','microsoft-365'),('windows','windows'),('adobe','adobe'),('nordvpn','nordvpn'),('expressvpn','expressvpn'),('surfshark','surfshark'),('proton','proton'),('icloud','icloud'),('google-one','google-one'),('duolingo','duolingo'),('linkedin','linkedin'),('coursera','coursera'),('udemy','udemy'),('shahid','shahid'),('osn','osn'),('anghami','anghami'),('apple-music','apple-music'),('gemini','gemini'),('claude','claude'),('perplexity','perplexity'),('midjourney','midjourney'),('leonardo','leonardo'),('elevenlabs','elevenlabs'),('quillbot','quillbot'),('figma','figma'),('zoom','zoom'),('dropbox','dropbox')]
+          logo={kw:stem for kw,stem in MAP if (root/'assets'/'logos'/(stem+'.webp')).exists()}
+          GENERIC='https://saiddigital.dpdns.org/og-said-digital.jpg'
+          stats=collections.Counter(); dist=collections.Counter(); frozen={}
+          OFFICIAL={
+           'https://saiddigital.dpdns.org/fr/blog/claude-vs-chatgpt-comparatif-2026/':('https://www.anthropic.com/claude','Claude — Anthropic'),
+           'https://saiddigital.dpdns.org/fr/blog/netflix-vs-disney-plus-maroc/':('https://www.netflix.com/','Netflix'),
+           'https://saiddigital.dpdns.org/fr/blog/spotify-vs-deezer-maroc/':('https://www.spotify.com/','Spotify'),
+           'https://saiddigital.dpdns.org/fr/blog/capcut-vs-premiere-pro-maroc/':('https://www.capcut.com/','CapCut'),
+           'https://saiddigital.dpdns.org/fr/blog/canva-vs-photoshop-debutant/':('https://www.canva.com/','Canva'),
+           'https://saiddigital.dpdns.org/fr/blog/youtube-premium-vs-spotify-premium/':('https://www.youtube.com/premium','YouTube Premium'),
+           'https://saiddigital.dpdns.org/fr/blog/chatgpt-vs-gemini-comparatif-2026/':('https://openai.com/chatgpt/','ChatGPT — OpenAI'),
+           'https://saiddigital.dpdns.org/fr/blog/canva-gratuit-vs-canva-pro-difference/':('https://www.canva.com/','Canva'),
+           'https://saiddigital.dpdns.org/en/blog/chatgpt-vs-gemini-comparison-2026/':('https://openai.com/chatgpt/','ChatGPT — OpenAI'),
+           'https://saiddigital.dpdns.org/en/blog/claude-vs-chatgpt-comparison-2026/':('https://www.anthropic.com/claude','Claude — Anthropic'),
+           'https://saiddigital.dpdns.org/en/blog/canva-free-vs-canva-pro-difference/':('https://www.canva.com/','Canva'),
+           'https://saiddigital.dpdns.org/blog/chatgpt-vs-gemini-comparatif-2026/':('https://openai.com/chatgpt/','ChatGPT — OpenAI'),
+           'https://saiddigital.dpdns.org/blog/claude-vs-chatgpt-comparatif-2026/':('https://www.anthropic.com/claude','Claude — Anthropic'),
+           'https://saiddigital.dpdns.org/blog/canva-gratuit-vs-canva-pro-difference/':('https://www.canva.com/','Canva')}
+          live={}
+          for target,_ in set(OFFICIAL.values()):
+              try:
+                  req=urllib.request.Request(target,headers={'User-Agent':'Mozilla/5.0'})
+                  with urllib.request.urlopen(req,timeout=15) as r: live[target]=r.status
+              except Exception as e: live[target]=str(getattr(e,'code',e))
+          print('official live check',live)
+          for u in urls:
+              f=fpath(u); s=f.read_text(errors='ignore'); orig=s; path=urllib.parse.urlparse(u).path
+              slug=path.strip('/').split('/')[-1] if path.strip('/') else 'home'
+              if 'apple-tv' in path or 'peacock' in path:
+                  frozen[str(f)]=hashlib.sha256(s.encode()).hexdigest(); dist[meta(s,'property','og:image')]+=1; continue
+              cand=[(slug.find(kw),kw) for kw in logo if kw in slug]
+              if cand and meta(s,'property','og:image')==GENERIC:
+                  stem=logo[sorted(cand)[0][1]]; newurl='https://saiddigital.dpdns.org/assets/logos/'+stem+'.webp'
+                  s=re.sub(r'(<meta[^>]+property=[\"\']og:image[\"\'][^>]+content=[\"\'])'+re.escape(GENERIC)+r'([\"\'])',r'\g<1>'+newurl+r'\g<2>',s,count=1)
+                  s=re.sub(r'(<meta[^>]+name=[\"\']twitter:image[\"\'][^>]+content=[\"\'])'+re.escape(GENERIC)+r'([\"\'])',r'\g<1>'+newurl+r'\g<2>',s,count=1)
+                  if meta(s,'property','og:image:width'):
+                      s=re.sub(r'(<meta[^>]+property=[\"\']og:image:width[\"\'][^>]+content=[\"\'])[^\"\']*([\"\'])',r'\g<1>192\g<2>',s,count=1)
+                      s=re.sub(r'(<meta[^>]+property=[\"\']og:image:height[\"\'][^>]+content=[\"\'])[^\"\']*([\"\'])',r'\g<1>192\g<2>',s,count=1)
+                  else:
+                      m=re.search(r'<meta[^>]+property=[\"\']og:image[\"\'][^>]*>',s,re.I)
+                      s=s[:m.end()]+'\n<meta property="og:image:width" content="192">\n<meta property="og:image:height" content="192">'+s[m.end():]
+                  def fixj(m): return m.group(0).replace(GENERIC,newurl)
+                  s2=re.sub(r'<script[^>]+application/ld\+json[^>]*>.*?</script>',fixj,s,flags=re.I|re.S)
+                  if s2!=s: stats['schema_image_updated']+=1; s=s2
+                  stats['og_differentiated']+=1; stats['og_'+stem]+=1
+              if u in OFFICIAL:
+                  target,label=OFFICIAL[u]
+                  if live.get(target) in (200,301,302,303,307,308) and target not in s:
+                      lang='fr' if path.startswith('/fr/') else 'en' if path.startswith('/en/') else 'ar'
+                      pre={'fr':'Source officielle : ','en':'Official source: ','ar':'المصدر الرسمي: '}[lang]
+                      para='<p>'+pre+'<a href="'+target+'" rel="noopener" target="_blank">'+label+'</a></p>\n'
+                      # visible date sync check
+                      lab=re.search(r'(Mis à jour|Dernière mise à jour|Last updated|آخر تحديث|تم التحديث)',s)
+                      ok=True
+                      if lab:
+                          seg=s[lab.end():lab.end()+120]
+                          dm=re.search(r'(20\d\d-\d\d-\d\d|\d{1,2}[/.]\d{1,2}[/.]20\d\d|\d{1,2} [A-Za-zÀ-ÿ]+ 20\d\d)',seg)
+                          if dm:
+                              s=s[:lab.end()+dm.start()]+'2026-12-29'+s[lab.end()+dm.end():]
+                          else: ok=False; stats['official_skipped_date_unparsed']+=1
+                      if ok:
+                          s=re.sub(r'("dateModified"\s*:\s*")20\d\d-\d\d-\d\d',r'\g<1>2026-12-29',s)
+                          if '</main>' in s: s=s.replace('</main>',para+'</main>',1)
+                          elif '<footer' in s: s=s.replace('<footer',para+'<footer',1)
+                          else: s=s.replace('</body>',para+'</body>',1)
+                          stats['official_links_added']+=1
+                  else: stats['official_skipped_not_live_or_present']+=1
+              dist[meta(s,'property','og:image')]+=1
+              if s!=orig: f.write_text(s); stats['pages_edited']+=1
+          for u in urls:
+              f=fpath(u)
+              if str(f) in frozen: assert hashlib.sha256(f.read_text(errors='ignore').encode()).hexdigest()==frozen[str(f)]
+          print(json.dumps({'stats':dict(stats),'og_distinct':len(dist),'generic_left':dist.get(GENERIC,0),'og_distribution':dist.most_common(50),'frozen':sorted(frozen)},ensure_ascii=False,indent=1))
+          PY
+      - name: Commit fix
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A -- '*.html'
+          if git diff --cached --quiet; then echo "no changes"; else git commit -m "seo batch39 fix2: per-product og images and official links"; git push; fi
