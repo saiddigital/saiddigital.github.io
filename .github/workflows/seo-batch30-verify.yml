@@ -1,0 +1,75 @@
+name: seo-batch30-verify
+on:
+  push:
+    paths: ['.github/workflows/seo-batch30-verify.yml']
+permissions:
+  contents: write
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: verify-live
+        run: |
+          python3 - <<'PY'
+          import re,json,glob,collections,hashlib,html,urllib.request,concurrent.futures
+          DOM='https://saiddigital.dpdns.org'
+          def blocks(s): return re.findall(r'<script[^>]*type="application/ld\+json"[^>]*>(.*?)</script>',s,re.S|re.I)
+          def objs(s): return [json.loads(b) for b in blocks(s)]
+          def walk(o):
+           if isinstance(o,dict):
+            yield o
+            for v in o.values(): yield from walk(v)
+           elif isinstance(o,list):
+            for v in o: yield from walk(v)
+          def vis(s):
+           s=re.sub(r'<script.*?</script>',' ',s,flags=re.S|re.I); s=re.sub(r'<style.*?</style>',' ',s,flags=re.S|re.I); return html.unescape(re.sub(r'\s+',' ',re.sub(r'<[^>]+>',' ',s)))
+          hubs={'blog/index.html','fr/blog/index.html','en/blog/index.html'}; edited=[]; cnt=collections.Counter()
+          for lang,pat in {'AR':'blog/**/index.html','FR':'fr/blog/**/index.html','EN':'en/blog/**/index.html'}.items():
+           for f in sorted(glob.glob(pat,recursive=True)):
+            if f in hubs: continue
+            s=open(f,encoding='utf-8',errors='ignore').read()
+            if 'noindex' in s.lower(): continue
+            oo=[o for b in objs(s) for o in walk(b)]; arts=[o for o in oo if o.get('@type')=='Article']
+            cnt[(lang,'indexable')]+=1; cnt[(lang,'with-article')]+=1 if len(arts)==1 else 0
+            if arts and 'url' in arts[0]: edited.append((lang,arts[0]['url'],arts[0]['dateModified']))
+          cnt[('ALL','edited-url-key')]=len(edited)
+          def fetch(u):
+           for i in range(3):
+            try:
+             req=urllib.request.Request(u,headers={'User-Agent':'Mozilla/5.0'})
+             with urllib.request.urlopen(req,timeout=30) as r: return r.status,r.read().decode('utf-8','ignore')
+            except Exception as e:
+             if i==2: return 0,str(e)
+          def check(item):
+           lang,u,dm=item; st,s=fetch(u)
+           if st!=200: return (u,'status '+str(st))
+           try: oo=[o for b in objs(s) for o in walk(b)]
+           except Exception as e: return (u,'badjson '+str(e))
+           types=[o.get('@type') for o in oo]; arts=[o for o in oo if o.get('@type')=='Article']
+           if types.count('Article')!=1 or types.count('BreadcrumbList')!=1: return (u,'types '+str(types))
+           a=arts[0]
+           if a.get('dateModified')!=dm or 'datePublished' in a or a.get('url')!=u: return (u,'article mismatch '+str(a)[:200])
+           d1=re.findall(r'(\d{1,2})\s+([^\s\d:;,.\u00b7|]+)\s+2026',vis(s))
+           if len(d1)!=1 or int(d1[0][0])!=int(dm[-2:]): return (u,'visible date '+str(d1)+' vs '+dm)
+           if 'href="https://wa.me/212726634456"' in s: return (u,'bare WA remains')
+           return None
+          with concurrent.futures.ThreadPoolExecutor(max_workers=20) as ex: bad=[r for r in ex.map(check,edited) if r]
+          st,sm=fetch(DOM+'/sitemap.xml'); locs=re.findall(r'<loc>(.*?)</loc>',sm)
+          sha=hashlib.sha256(chr(10).join(locs).encode()).hexdigest()
+          lm={}
+          for b in re.findall(r'<url>.*?</url>',sm,re.S):
+           loc=re.search(r'<loc>(.*?)</loc>',b).group(1); m=re.search(r'<lastmod>(.*?)</lastmod>',b); lm[loc]=m.group(1) if m else ''
+          edited_lm=collections.Counter(lm.get(u,'MISSING') for _,u,_ in edited)
+          out=['BATCH30 LIVE VERIFY','source counts='+str(dict(cnt)),f'live edited checked={len(edited)} bad={len(bad)}']+[str(x) for x in bad[:20]]+[f'live sitemap status={st} count={len(locs)} loc_sha={sha}',f'edited sitemap lastmod={dict(edited_lm)}',f'all sitemap lastmod 2026-12-29={sum(1 for v in lm.values() if v=="2026-12-29")}']
+          open('seo-batch30-verify.txt','w',encoding='utf-8').write('\n'.join(out)+'\n')
+          print('\n'.join(out))
+          assert len(edited)==450 and not bad and len(locs)==700 and sha=='e10c58482cef2cb21a756b01561cad2cbe21ad69c52f6bc8c57847da46161a07' and edited_lm=={'2026-12-29':450}
+          PY
+      - name: commit
+        run: |
+          git config user.name saiddigital
+          git config user.email actions@github.com
+          git add seo-batch30-verify.txt
+          git commit -m "seo batch30 live verify" || echo nothing
+          git push
