@@ -1,0 +1,78 @@
+name: seo-batch38-audit
+on:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/seo-batch38-audit.yml']
+permissions:
+  contents: write
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: audit
+        run: |
+          python3 - <<'PY'
+          import os,re,html,json,hashlib,collections
+          out=[]
+          def add(*a): out.append(' '.join(str(x) for x in a))
+          files=[]
+          for r,d,fs in os.walk('.'):
+           if '/.git' in r or r.startswith('./.github'): continue
+           for f in fs:
+            p=os.path.join(r,f)[2:]
+            if p.endswith('.html'): files.append(p)
+          files.sort()
+          sm=open('sitemap.xml',encoding='utf-8').read()
+          locs=re.findall(r'<loc>(.*?)</loc>',sm)
+          add('HEAD sitemap count',len(locs),'loc-hash',hashlib.sha256(chr(10).join(locs).encode()).hexdigest())
+          add('lastmod counter',collections.Counter(re.findall(r'<lastmod>(.*?)</lastmod>',sm)))
+          add('html files',len(files))
+          add('root files',sorted([f for f in os.listdir('.') if os.path.isfile(f)]))
+          add('manifest/icon files',[os.path.join(r,f)[2:] for r,d,fs in os.walk('.') if '/.git' not in r for f in fs if re.search(r'manifest|favicon|apple-touch|icon.*\.(png|ico|svg)$',f,re.I)][:80])
+          data={p:open(p,encoding='utf-8',errors='replace').read() for p in files}
+          for label,pat in [('theme-color',r'name=["\']theme-color'),('manifest-link',r'rel=["\']manifest'),('favicon',r'rel=["\'][^"\']*icon'),('apple-touch',r'apple-touch-icon')]:
+           have=[p for p,s in data.items() if re.search(pat,s,re.I)]
+           add(label,len(have),'missing sample',[p for p in files if p not in have][:20])
+          def meta_desc(s):
+           for m in re.finditer(r'<meta\b[^>]*>',s,re.I):
+            t=m.group(0)
+            if re.search(r'name\s*=\s*["\']description["\']',t,re.I):
+             c=re.search(r'content\s*=\s*"([^"]*)"',t,re.I) or re.search(r"content\s*=\s*'([^']*)'",t,re.I)
+             return html.unescape(c.group(1)).strip() if c else ''
+           return None
+          descs={p:meta_desc(s) for p,s in data.items()}
+          add('desc missing',[p for p,v in descs.items() if not v])
+          groups=collections.defaultdict(list)
+          for p,v in descs.items():
+           if v: groups[re.sub(r'\s+',' ',v)].append(p)
+          dups={k:v for k,v in groups.items() if len(v)>1}
+          add('desc dup groups exact-normalised',len(dups))
+          for k,v in dups.items(): add(' DUP',v,repr(k[:200]))
+          under=[(p,len(v),v) for p,v in descs.items() if v and len(v)<70]
+          add('desc under70 chars',len(under))
+          for p,n,v in under: add(' UNDER',n,p,repr(v))
+          titles={}
+          for p,s in data.items():
+           m=re.search(r'<title>(.*?)</title>',s,re.S|re.I); titles[p]=html.unescape(re.sub(r'\s+',' ',m.group(1)).strip()) if m else ''
+          tg=collections.defaultdict(list)
+          for p,v in titles.items(): tg[v].append(p)
+          add('title dup groups',sum(1 for v in tg.values() if len(v)>1),[v for v in tg.values() if len(v)>1][:10])
+          add('frozen candidates',[p for p in files if 'apple' in p.lower() or 'peacock' in p.lower()])
+          kw=['chatgpt','canva']
+          cand=[p for p in files if any(k in p.lower() for k in kw)]
+          add('cluster candidate count',len(cand))
+          for p in cand:
+           s=data[p]
+           hrefs=sorted(set(re.findall(r'href=["\']([^"\']+)',s)))
+           internal=[h for h in hrefs if ('chatgpt' in h or 'canva' in h) and 'wa.me' not in h]
+           faq='FAQPage' in s; dm=re.findall(r'"dateModified"\s*:\s*"([^"]+)"',s)
+           imgs=re.findall(r'<img\b[^>]*>',s,re.I); noalt=[i[:120] for i in imgs if not re.search(r'alt\s*=\s*["\'][^"\']+',i,re.I)]
+           ext=[h for h in hrefs if 'help.openai.com' in h or 'canva.com/pricing' in h]
+           add('PAGE',p,'|',titles[p][:110],'| faq',faq,'dm',dm,'imgs',len(imgs),'noalt',len(noalt),'official',ext)
+           add(' LINKS',internal)
+          open('seo-batch38-audit.txt','w',encoding='utf-8').write(chr(10).join(out)+chr(10))
+          print(chr(10).join(out[:60]))
+          PY
+          git config user.name saiddigital; git config user.email actions@github.com
+          git add seo-batch38-audit.txt; git commit -m 'seo batch38 audit' || true; git push
