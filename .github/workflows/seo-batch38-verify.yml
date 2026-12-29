@@ -1,0 +1,51 @@
+name: seo-batch38-verify
+on:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/seo-batch38-verify.yml']
+permissions:
+  contents: write
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: verify live
+        run: |
+          python3 - <<'PY'
+          import re,json,collections,urllib.request,subprocess,os
+          out=[]
+          def get(u):
+           req=urllib.request.Request(u,headers={'User-Agent':'Mozilla/5.0','Cache-Control':'no-cache'})
+           with urllib.request.urlopen(req,timeout=30) as r: return r.status,r.read().decode('utf-8','replace')
+          repo=open('sitemap.xml',encoding='utf-8').read(); rlocs=re.findall(r'<loc>(.*?)</loc>',repo)
+          st,live=get('https://saiddigital.dpdns.org/sitemap.xml?b38=1'); llocs=re.findall(r'<loc>(.*?)</loc>',live)
+          out.append('live sitemap status '+str(st)+' count '+str(len(llocs))+' identical set/order to repo '+str(llocs==rlocs))
+          out.append('live lastmod '+str(collections.Counter(re.findall(r'<lastmod>(.*?)</lastmod>',live))))
+          samples=['https://saiddigital.dpdns.org/','https://saiddigital.dpdns.org/produits/chatgpt-plus-maroc/','https://saiddigital.dpdns.org/fr/produits/chatgpt-plus-maroc/','https://saiddigital.dpdns.org/produits/canva-pro-maroc/','https://saiddigital.dpdns.org/fr/produits/canva-pro-maroc/','https://saiddigital.dpdns.org/en/products/chatgpt-plus/','https://saiddigital.dpdns.org/en/products/canva-pro/','https://saiddigital.dpdns.org/blog/prix-chatgpt-plus-maroc/','https://saiddigital.dpdns.org/fr/blog/prix-canva-pro-maroc/','https://saiddigital.dpdns.org/site.webmanifest']
+          for u in samples:
+           try:
+            st,s=get(u+'?b38=1'); blocks=re.findall(r'<script type="application/ld\+json">(.*?)</script>',s,re.S)
+            for b in blocks: json.loads(b)
+            out.append(u+' '+str(st)+' theme '+str('theme-color' in s)+' manifest '+str('site.webmanifest' in s)+' batch38 '+str('data-batch38' in s)+' jsonld '+str(len(blocks))+' ok')
+           except Exception as e: out.append(u+' ERROR '+str(e))
+          titles=[]; cov=collections.Counter()
+          for u in rlocs:
+           p=u.replace('https://saiddigital.dpdns.org','').lstrip('/')
+           f=p+'index.html' if p.endswith('/') or p=='' else p
+           if not os.path.exists(f): continue
+           s=open(f,encoding='utf-8').read(); m=re.search(r'<title>(.*?)</title>',s,re.S|re.I); titles.append(m.group(1).strip() if m else '')
+           for k,pat in [('theme',r'theme-color'),('manifest',r'rel="manifest"'),('favicon',r'rel="[^"]*icon'),('apple',r'apple-touch-icon')]:
+            if re.search(pat,s): cov[k]+=1
+          out.append('repo titles '+str(len(titles))+' unique '+str(len(set(titles)))+' coverage '+str(dict(cov)))
+          diff=subprocess.check_output(['git','diff','--name-only','64f3751a','HEAD'],text=True).splitlines()
+          out.append('changed files vs batch37 '+str(len(diff)))
+          out.append('frozen changed '+str([d for d in diff if 'apple-tv' in d or 'peacock' in d]))
+          out.append('head '+subprocess.check_output(['git','rev-parse','HEAD'],text=True).strip())
+          out.append('commits total '+subprocess.check_output(['git','rev-list','--count','HEAD'],text=True).strip())
+          open('seo-batch38-verify.txt','w').write(chr(10).join(out)+chr(10)); print(chr(10).join(out))
+          PY
+          git config user.name saiddigital; git config user.email actions@github.com
+          git add seo-batch38-verify.txt; git commit -m 'seo batch38 live verify'; git push
