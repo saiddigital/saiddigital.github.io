@@ -1,0 +1,6 @@
+BATCH30 LIVE VERIFY
+source counts={('AR', 'indexable'): 215, ('AR', 'with-article'): 215, ('FR', 'indexable'): 166, ('FR', 'with-article'): 166, ('EN', 'indexable'): 167, ('EN', 'with-article'): 167, ('ALL', 'edited-url-key'): 450}
+live edited checked=450 bad=0
+live sitemap status=200 count=700 loc_sha=e10c58482cef2cb21a756b01561cad2cbe21ad69c52f6bc8c57847da46161a07
+edited sitemap lastmod={'2026-12-29': 450}
+all sitemap lastmod 2026-12-29=623
