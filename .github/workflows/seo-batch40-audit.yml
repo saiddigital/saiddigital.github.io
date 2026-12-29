@@ -1,0 +1,134 @@
+name: seo-batch40-audit
+on:
+  push:
+    paths: ['.github/workflows/seo-batch40-audit.yml']
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Audit repo
+        run: |
+          python3 - <<'PY'
+          import re,json,html,collections,itertools,hashlib
+          from pathlib import Path
+          from urllib.parse import urlparse,unquote
+          out=[]
+          def p(*a): out.append(' '.join(str(x) for x in a))
+          sm=Path('sitemap.xml').read_text(errors='ignore')
+          urls=re.findall(r'<loc>(.*?)</loc>',sm)
+          p('SITEMAP',len(urls),'sha256urls',hashlib.sha256(('\n'.join(urls)).encode()).hexdigest())
+          logos=sorted(str(x) for x in Path('assets/logos').glob('*') if x.is_file()) if Path('assets/logos').exists() else []
+          p('LOGOS',len(logos),logos)
+          images=sorted(str(x) for x in Path('.').rglob('*') if x.is_file() and x.suffix.lower() in ('.webp','.png','.jpg','.jpeg','.svg') and '.git' not in x.parts)
+          p('IMAGES',len(images))
+          for x in images: p('IMGFILE',x)
+          pages=[]
+          for u in urls:
+           path=unquote(urlparse(u).path)
+           rel=path.strip('/')
+           f=Path(rel)/'index.html' if rel else Path('index.html')
+           if not f.exists() and rel.endswith('.html'): f=Path(rel)
+           s=f.read_text(errors='ignore') if f.exists() else ''
+           title=re.search(r'<title[^>]*>(.*?)</title>',s,re.I|re.S)
+           title=html.unescape(re.sub('<[^>]+>','',title.group(1))).strip() if title else ''
+           lang=re.search(r'<html[^>]*lang=[\"\']([^\"\']+)',s,re.I)
+           og=re.search(r'<meta[^>]+property=[\"\']og:image[\"\'][^>]*>',s,re.I)
+           ogc=''
+           if og:
+            m=re.search(r'content=[\"\']([^\"\']*)',og.group(0),re.I); ogc=m.group(1) if m else ''
+           hrefs=re.findall(r'<a[^>]+href=[\"\']([^\"\']+)',s,re.I)
+           ext=[h for h in hrefs if h.startswith('http') and 'saiddigital.dpdns.org' not in h and 'wa.me' not in h and 'whatsapp' not in h]
+           imgs=re.findall(r'<img[^>]+>',s,re.I)
+           body=re.sub(r'<script.*?</script>|<style.*?</style>',' ',s,flags=re.I|re.S)
+           text=html.unescape(re.sub('<[^>]+>',' ',body))
+           words=set(re.findall(r'[^\W_]+',text.lower(),flags=re.UNICODE))
+           pages.append(dict(u=u,path=path,f=str(f),s=s,title=title,lang=lang.group(1) if lang else '',og=ogc,ext=ext,imgs=imgs,words=words,textlen=len(text.split())))
+          p('MISSING_FILES',sum(1 for x in pages if not x['s']))
+          p('FROZEN',[x['path'] for x in pages if 'apple-tv' in x['path'] or 'peacock' in x['path']])
+          p('LANGS',collections.Counter(x['lang'] for x in pages))
+          p('OG_COUNTER',collections.Counter(x['og'] for x in pages).most_common())
+          p('INPAGE_IMG_PAGES',sum(1 for x in pages if x['imgs']),'total_imgs',sum(len(x['imgs']) for x in pages))
+          p('TITLES_UNIQUE',len(set(x['title'] for x in pages)),'empty',sum(1 for x in pages if not x['title']))
+          # path classification
+          pref=collections.Counter('/'.join(x['path'].strip('/').split('/')[:2]) for x in pages)
+          p('PREFIX2',pref.most_common(80))
+          toks=collections.Counter()
+          for x in pages:
+           for t in set(re.split(r'[-_/]',x['path'].lower())):
+            if len(t)>2: toks[t]+=1
+          p('PATH_TOKENS',toks.most_common(120))
+          # generic og mapping by logo stem appearing in path/title slug
+          generic=[x for x in pages if 'og-said-digital' in x['og'] or not x['og']]
+          p('GENERIC_OG',len(generic))
+          stemmap={}
+          for lg in logos:
+           stem=Path(lg).stem.lower(); stemmap[stem]=lg
+          mapped=[]; unmapped=[]
+          for x in generic:
+           hay=(x['path']+' '+x['title'].lower().replace(' ','-'))
+           hits=[stem for stem in stemmap if stem and stem in hay]
+           # longest stem wins
+           hits.sort(key=len,reverse=True)
+           if hits: mapped.append((x['path'],hits[0],stemmap[hits[0]]))
+           else: unmapped.append(x['path'])
+          p('GENERIC_MAPPED_BY_STEM',len(mapped),'UNMAPPED',len(unmapped))
+          p('MAPPED_BY_LOGO',collections.Counter(m[1] for m in mapped).most_common())
+          for m in mapped[:20]: p('MAPSAMPLE',m)
+          for m in unmapped[:60]: p('UNMAPPED_SAMPLE',m)
+          # educational-like: blog/guide/how etc, no external
+          edu_kw=('blog','guide','comment','how','pourquoi','difference','vs','avis','tutorial','tutoriel','apprendre','learn','explained','qu-est','c-est-quoi','what-is','definition')
+          edu=[x for x in pages if any(k in x['path'].lower() for k in edu_kw)]
+          edu_no=[x for x in edu if not x['ext']]
+          p('EDU_LIKE',len(edu),'EDU_NO_EXT',len(edu_no))
+          for x in edu_no: p('EDU_NO_EXT_PAGE',x['path'],'|',x['title'])
+          # all no-ext count by prefix
+          p('NO_EXT_ALL',sum(1 for x in pages if not x['ext']))
+          # sector candidates: heuristic tokens
+          sector_kw=('pour-les','pour','for-','secteur','metier','profession','entreprise','business','freelance','agence','restaurant','hotel','clinique','cabinet','ecole','universite','avocat','comptable','immobilier','ecommerce','boutique','salon','gym','pharmacie','architecte','photographe','youtubeur','createur','etudiant','enseignant','medecin','dentiste','coach','consultant','startup','pme','tpe','artisan','commercant')
+          sector=[x for x in pages if any(k in x['path'].lower() for k in sector_kw)]
+          p('SECTOR_HEURISTIC',len(sector))
+          for x in sector[:80]: p('SECTOR_SAMPLE',x['path'],'|',x['title'],'|words',x['textlen'])
+          # Jaccard among sector heuristic, same lang
+          pairs=[]; involved=set()
+          for a,b in itertools.combinations(sector,2):
+           if a['lang']!=b['lang']: continue
+           inter=len(a['words']&b['words']); union=len(a['words']|b['words'])
+           j=inter/union if union else 0
+           if j>=0.70:
+            pairs.append((round(j,3),a['path'],b['path'])); involved.add(a['path']); involved.add(b['path'])
+          pairs.sort(reverse=True)
+          p('SECTOR_JACCARD_GE070_PAIRS',len(pairs),'PAGES_INVOLVED',len(involved))
+          for pr in pairs[:120]: p('JPAIR',pr)
+          for x in sector:
+           if x['path'] in involved: p('JINVOLVED',x['path'],'|',x['title'],'|lang',x['lang'],'|words',x['textlen'],'|og',x['og'],'|imgs',len(x['imgs']))
+          # money/product pages lacking img
+          money=[x for x in pages if re.search(r'/(produits|products|fr/produits|en/products)/',x['path']) or x['path'].count('/')<=2]
+          p('MONEY_HEURISTIC',len(money),'NO_IMG',sum(1 for x in money if not x['imgs']))
+          for x in money:
+           if not x['imgs']: p('MONEY_NO_IMG',x['path'],'|',x['title'],'|og',x['og'])
+          # sample structures: first sector, first edu_no, one money
+          def sample(label,x):
+           if not x: return
+           p('SAMPLE',label,x['path'],x['f'])
+           p('SAMPLE_HEADINGS',re.findall(r'<h[123][^>]*>(.*?)</h[123]>',x['s'],re.I|re.S)[:20])
+           p('SAMPLE_TAIL_MARKERS', [m for m in ('</main>','</article>','<footer','dateModified','last updated','Dernière','آخر تحديث','Updated') if m.lower() in x['s'].lower()])
+           p('SAMPLE_EXT',x['ext'][:10])
+           p('SAMPLE_WA',re.findall(r'https://wa\.me/[^\"\' ]+',x['s'])[:5])
+          if sector: sample('sector',sector[0])
+          if edu_no: sample('edu_no',edu_no[0])
+          if money: sample('money',money[0])
+          # cannibalisation approx: same lang + normalized title core
+          Path('seo-batch40-audit.txt').write_text('\n'.join(out)+'\n',encoding='utf-8')
+          print('\n'.join(out[:40]))
+          PY
+      - name: Commit audit
+        run: |
+          git config user.name saiddigital
+          git config user.email saiddigital@users.noreply.github.com
+          git add seo-batch40-audit.txt
+          git commit -m 'seo batch40 audit' || echo 'no changes'
+          git push
