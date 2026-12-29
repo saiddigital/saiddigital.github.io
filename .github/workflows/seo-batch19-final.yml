@@ -120,7 +120,7 @@ jobs:
            'ar':['blog/eviter-arnaque-abonnements-maroc/index.html','blog/hisab-khas-ou-moshtarak-maroc/index.html','blog/garantie-abonnements-maroc/index.html'],
            'fr':['fr/blog/eviter-arnaque-abonnement-maroc/index.html','fr/blog/compte-prive-ou-compte-partage-chatgpt-maroc/index.html','fr/blog/garantie-abonnements-maroc/index.html'],
            'en':['en/blog/avoid-subscription-scams-morocco/index.html','en/blog/private-vs-shared-account-morocco/index.html','en/blog/subscription-guarantee-morocco/index.html']}
-          KW={'ar':['eviter','garantie','hisab','arnaque'],'fr':['eviter','garantie','compte-prive','renouvellement','acheter'],'en':['avoid','guarantee','private','payment','buy-without','scam']}
+          KW={'ar':['eviter','garantie','hisab','arnaque','daman','khalas','paiement','mohtarak','khas','aman','thiqah','salam','chatgpt','canva','abonnement'],'fr':['eviter','garantie','compte-prive','renouvellement','acheter','paiement','confiance','sans-partager','mot-de-passe','abonnement'],'en':['avoid','guarantee','private','payment','buy-without','scam','trust','safe','password','renew','subscription']}
           LANGPREFIX={'ar':'ar','fr':'fr','en':'en'}
           donors={}
           for lang in ['ar','fr','en']:
