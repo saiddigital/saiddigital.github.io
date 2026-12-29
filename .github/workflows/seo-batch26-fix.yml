@@ -1,0 +1,163 @@
+name: seo-batch26-fix
+on:
+  push:
+    paths: ['.github/workflows/seo-batch26-fix.yml']
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  fix:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          python3 - <<'PY'
+          import re, json, html, pathlib
+          BASE='https://saiddigital.dpdns.org'
+          AR='/produits/packs-abonnements-maroc/'
+          FR='/fr/produits/packs-abonnements-maroc/'
+          EN='/en/products/subscription-bundles/'
+          EXPECTED=[('ar-MA',BASE+AR),('fr',BASE+FR),('en',BASE+EN),('x-default',BASE+AR)]
+          PAGES=[('ar',AR),('fr',FR),('en',EN)]
+          TARGETS={'ar':['/prix-abonnements-maroc/','/garantie/','/faq/','/contact/'],'fr':['/fr/prix-abonnements-maroc/','/fr/garantie/','/fr/faq/','/fr/contact/'],'en':['/en/prices/','/en/guarantee/','/en/faq/','/en/contact/']}
+          LABELS={'ar':['أثمنة الاشتراكات','الضمان والاستبدال','الأسئلة الشائعة','تواصل معانا'],'fr':['Prix des abonnements','Garantie','FAQ','Contact'],'en':['Prices','Guarantee','FAQ','Contact']}
+          HOME={'ar':'/','fr':'/fr/','en':'/en/'}
+          def plain_ar():
+              out=[]
+              for p in sorted(pathlib.Path('.').rglob('*.html')):
+                  if 'hreflang="ar"' in p.read_text(encoding='utf-8',errors='ignore'):
+                      out.append(str(p))
+              return out
+          report=[]
+          before_plain=plain_ar()
+          report.append('plain-ar before (%d): %s'%(len(before_plain),before_plain))
+          sm_path=pathlib.Path('sitemap.xml')
+          sm_before=sm_path.read_text(encoding='utf-8')
+          locs_before=re.findall(r'<loc>([^<]+)</loc>',sm_before)
+          report.append('sitemap locs before=%d'%len(locs_before))
+          assert len(locs_before)==700, len(locs_before)
+          edited=[]
+          for lang,urlpath in PAGES:
+              p=pathlib.Path(urlpath.strip('/')+'/index.html')
+              s=p.read_text(encoding='utf-8'); orig=s
+              alts_before=re.findall(r'<link rel="alternate" hreflang="([^"]+)" href="([^"]+)">',s)
+              canon=re.findall(r'<link rel="canonical" href="([^"]+)">',s)
+              report.append('%s hreflang before=%s canonical=%s'%(urlpath,alts_before,canon))
+              assert canon==[BASE+urlpath], canon
+              # hreflang: replace whole alternate block with reciprocal set
+              block='\n'.join('<link rel="alternate" hreflang="%s" href="%s">'%(h,u) for h,u in EXPECTED)
+              s2,n=re.subn(r'(?:<link rel="alternate" hreflang="[^"]+" href="[^"]+">\s*)+',block+'\n',s,count=1)
+              assert n==1, urlpath
+              s=s2
+              alts_after=re.findall(r'<link rel="alternate" hreflang="([^"]+)" href="([^"]+)">',s)
+              assert alts_after==EXPECTED, alts_after
+              report.append('%s hreflang after=%s'%(urlpath,alts_after))
+              # meta description
+              m=re.search(r'<meta name="description" content="([^"]*)">',s)
+              if not m:
+                  og=re.search(r'<meta property="og:description" content="([^"]*)">',s)
+                  report.append('%s meta MISSING og=%s'%(urlpath,bool(og)))
+                  if og:
+                      s=s.replace('</title>','</title>\n<meta name="description" content="%s">'%og.group(1),1)
+                      report.append('%s meta fix=added-from-og'%urlpath)
+              else:
+                  d=m.group(1); report.append('%s meta len=%d'%(urlpath,len(d)))
+                  if len(d)>170:
+                      cut=d[:157].rsplit(' ',1)[0].rstrip(' ,;:.-')
+                      s=s.replace('content="%s"'%d,'content="%s"'%cut,1)
+                      report.append('%s meta fix=trimmed %d->%d'%(urlpath,len(d),len(cut)))
+              # FAQ JSON-LD sync from visible details
+              details=re.findall(r'<details><summary>(.*?)</summary><p>(.*?)</p></details>',s,re.S)
+              faq_fix=0
+              if details and 'FAQPage' in s:
+                  clean=lambda x: html.unescape(re.sub(r'<[^>]+>','',x)).strip()
+                  visible=[(clean(q),clean(a)) for q,a in details]
+                  for mm in re.finditer(r'<script type="application/ld\+json">(.*?)</script>',s,re.S):
+                      try: data=json.loads(mm.group(1))
+                      except Exception: continue
+                      if isinstance(data,dict) and data.get('@type')=='FAQPage':
+                          cur=[(e.get('name',''),e.get('acceptedAnswer',{}).get('text','')) for e in data.get('mainEntity',[])]
+                          report.append('%s faq visible=%d jsonld=%d match=%s'%(urlpath,len(visible),len(cur),cur==visible))
+                          if cur!=visible:
+                              data['mainEntity']=[{'@type':'Question','name':q,'acceptedAnswer':{'@type':'Answer','text':a}} for q,a in visible]
+                              new='<script type="application/ld+json">'+json.dumps(data,ensure_ascii=False,separators=(',',':'))+'</script>'
+                              s=s[:mm.start()]+new+s[mm.end():]; faq_fix=1
+                          break
+              else:
+                  report.append('%s faq visible=%d jsonld=%s'%(urlpath,len(details),'FAQPage' in s))
+              report.append('%s faq fix=%d'%(urlpath,faq_fix))
+              # BreadcrumbList
+              bc=0
+              if 'BreadcrumbList' not in s:
+                  title=html.unescape(re.search(r'<title>(.*?)</title>',s,re.S).group(1)).strip()
+                  name=title.split('|')[0].strip()
+                  data={'@context':'https://schema.org','@type':'BreadcrumbList','itemListElement':[{'@type':'ListItem','position':1,'name':'Said Digital','item':BASE+HOME[lang]},{'@type':'ListItem','position':2,'name':name,'item':BASE+urlpath}]}
+                  tag='<script type="application/ld+json">'+json.dumps(data,ensure_ascii=False,separators=(',',':'))+'</script>\n'
+                  assert '</head>' in s
+                  s=s.replace('</head>',tag+'</head>',1); bc=1
+              report.append('%s breadcrumb added=%d'%(urlpath,bc))
+              # WhatsApp source tags on bare links
+              bare='href="https://wa.me/212726634456"'
+              tagged='href="https://wa.me/212726634456?text=Hello%%20Said%%20Digital%%20(from%%20%s)"'%urlpath.lstrip('/')
+              wa_before=len(re.findall(r'wa\.me/212726634456',s))
+              wa_tagged_before=s.count('from%20')
+              wa_added=s.count(bare)
+              s=s.replace(bare,tagged)
+              report.append('%s whatsapp total=%d tagged_before=%d tags_added=%d bare_after=%d'%(urlpath,wa_before,wa_tagged_before,wa_added,s.count(bare)))
+              # same-language internal links in body/footer (outside header/nav)
+              body=s.split('</header>',1)[-1]
+              body=re.sub(r'<nav\b.*?</nav>','',body,flags=re.S)
+              missing=[(t,l) for t,l in zip(TARGETS[lang],LABELS[lang]) if ('href="%s"'%t) not in body]
+              report.append('%s internal missing=%s'%(urlpath,[t for t,l in missing]))
+              if missing:
+                  links=' · '.join('<a href="%s">%s</a>'%(t,l) for t,l in missing)
+                  block2='<p class="seo-links">%s</p>\n'%links
+                  assert '</main>' in s
+                  s=s.replace('</main>',block2+'</main>',1)
+              report.append('%s link_block=%d links_added=%d'%(urlpath,1 if missing else 0,len(missing)))
+              if s!=orig:
+                  p.write_text(s,encoding='utf-8'); edited.append(urlpath)
+          report.append('pages edited=%d %s'%(len(edited),edited))
+          # sitemap: lastmod + hreflang entries for edited pages only
+          sm=sm_before; sm_hreflang_fixes=0; sm_lastmod=0; sm_alt_present=0
+          for lang,urlpath in PAGES:
+              loc=BASE+urlpath
+              pat=re.compile(r'<url>.*?<loc>'+re.escape(loc)+r'</loc>.*?</url>',re.S)
+              mm=pat.search(sm)
+              report.append('sitemap entry %s found=%s'%(urlpath,bool(mm)))
+              if not mm: continue
+              blk=mm.group(0); orig_blk=blk
+              alts=re.findall(r'hreflang="([^"]+)"',blk)
+              report.append('sitemap %s hreflang before=%s'%(urlpath,alts))
+              if alts: sm_alt_present+=1
+              cnt=blk.count('hreflang="ar"')
+              blk=blk.replace('hreflang="ar"','hreflang="ar-MA"')
+              sm_hreflang_fixes+=cnt
+              if alts and 'x-default' not in blk:
+                  link=re.search(r'[^\n]*<xhtml:link[^>]*hreflang="ar-MA"[^>]*/>',blk)
+                  if link:
+                      clone=link.group(0).replace('hreflang="ar-MA"','hreflang="x-default"')
+                      # ensure clone href is Arabic packs URL
+                      clone=re.sub(r'href="[^"]+"','href="%s"'%(BASE+AR),clone)
+                      blk=blk.replace(link.group(0),link.group(0)+'\n'+clone,1)
+                      sm_hreflang_fixes+=1
+              blk2,n=re.subn(r'<lastmod>[^<]+</lastmod>','<lastmod>2026-12-29</lastmod>',blk,count=1)
+              if n: blk=blk2; sm_lastmod+=1
+              report.append('sitemap %s hreflang after=%s'%(urlpath,re.findall(r'hreflang="([^"]+)"',blk)))
+              if blk!=orig_blk:
+                  sm=sm[:mm.start()]+blk+sm[mm.end():]
+          locs_after=re.findall(r'<loc>([^<]+)</loc>',sm)
+          report.append('sitemap locs after=%d identical_set_order=%s alt_entries=%d hreflang_fixes=%d lastmod_updated=%d'%(len(locs_after),locs_after==locs_before,sm_alt_present,sm_hreflang_fixes,sm_lastmod))
+          assert len(locs_after)==700 and locs_after==locs_before
+          if sm!=sm_before: sm_path.write_text(sm,encoding='utf-8')
+          after_plain=plain_ar()
+          report.append('plain-ar after (%d): %s'%(len(after_plain),after_plain))
+          pathlib.Path('seo-batch26-report.txt').write_text('\n'.join(report)+'\n',encoding='utf-8')
+          print('\n'.join(report))
+          PY
+      - run: |
+          git config user.name github-actions
+          git config user.email github-actions@github.com
+          git add -A
+          git diff --cached --quiet || git commit -m "SEO batch 26: packs hreflang ar-MA + x-default, breadcrumb, WhatsApp tags"
+          git push
