@@ -1,0 +1,6 @@
+en/products: ItemList added, 3 ListItems, 2 Offers (15 USD, 9 USD), CapCut Pro name/url only
+prix-abonnements-maroc: 2 Product+Offer blocks added (120 MAD, 30 MAD)
+fr/prix-abonnements-maroc: 2 Product+Offer blocks added (120 MAD, 30 MAD)
+en/prices: 2 Product+Offer blocks added (15 USD, 9 USD)
+SITEMAP before=700 after=700 identical_set_and_order=True
+EDITED ['en/products', 'prix-abonnements-maroc', 'fr/prix-abonnements-maroc', 'en/prices'] + sitemap.xml
