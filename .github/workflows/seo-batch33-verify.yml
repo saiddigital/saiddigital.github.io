@@ -1,0 +1,50 @@
+name: seo-batch33-verify
+on: {push: {paths: ['.github/workflows/seo-batch33-verify.yml']}}
+permissions: {contents: write}
+jobs:
+  a:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          python3 - <<'PY'
+          import urllib.request,re,html,json,collections,os
+          edited=['fr/produits/claude-pro-maroc/','fr/produits/claude-max-5x-maroc/','comment-payer/','faq/','garantie/','fr/comment-payer/','fr/faq/','fr/garantie/','en/contact/','en/faq/','en/guarantee/','en/how-to-pay/','','en/blog/subscription-prices-developed-countries/','fr/blog/prix-abonnements-pays-developpes/','blog/abonnements-digitaux/','blog/compte-chatgpt-plus-prive-maroc/','blog/abonnements-digitaux-agadir/','blog/abonnements-digitaux-marrakech/','blog/abonnements-digitaux-rabat/','blog/abonnements-digitaux-tanger/','blog/abonnements-egypte/','blog/abonnements-tunisie/','blog/abonnements-digitaux-casablanca/','blog/claude-travail-maroc/']
+          out=[]
+          def fetch(u):
+           req=urllib.request.Request(u,headers={'User-Agent':'Mozilla/5.0'})
+           with urllib.request.urlopen(req,timeout=30) as r: return r.status,r.read().decode('utf-8','ignore')
+          def words(s):
+           s=re.sub(r'<!--.*?-->|<script.*?</script>|<style.*?</style>',' ',s,flags=re.S); return len(html.unescape(re.sub(r'<[^>]+>',' ',s)).split())
+          for path in edited:
+           u='https://saiddigital.dpdns.org/'+path; st,s=fetch(u)
+           ld=[]; ok=True
+           for b in re.findall(r'<script type="application/ld\+json">(.*?)</script>',s,re.S):
+            try: ld.append(json.loads(b).get('@type'))
+            except Exception: ok=False
+           bare=[h for h in re.findall(r'href="(https://wa\.me[^"]*)"',s) if '?' not in h]
+           out.append(f"{st} /{path} words={words(s)} ld={ld} ld_ok={ok} bare_wa={len(bare)} org={'Organization' in ld} website={'WebSite' in ld} faq={'FAQPage' in ld}")
+           if 'claude-' in path and path.startswith('fr/'):
+            for attr,val in [('name','description'),('property','og:description')]:
+             m=re.search(r'<meta[^>]*'+attr+r'="'+val+r'"[^>]*content="([^"]*)"',s); out.append(' META '+val+' '+str(len(html.unescape(m.group(1))))+' '+m.group(1))
+          st,sm=fetch('https://saiddigital.dpdns.org/sitemap.xml'); locs=re.findall(r'<loc>(.*?)</loc>',sm)
+          repo=open('sitemap.xml').read(); rlocs=re.findall(r'<loc>(.*?)</loc>',repo)
+          lm=re.findall(r'<url>.*?</url>',sm,re.S); edited_urls={'https://saiddigital.dpdns.org/'+p for p in edited}
+          bad=[]; cnt29=0
+          for block in lm:
+           loc=re.search(r'<loc>(.*?)</loc>',block).group(1); m=re.search(r'<lastmod>([^<]*)</lastmod>',block); d=m.group(1) if m else None
+           if d=='2026-12-29': cnt29+=1
+           if loc in edited_urls and d!='2026-12-29': bad.append((loc,d))
+          out.append(f'SITEMAP live_status={st} count={len(locs)} same_order_as_repo={locs==rlocs} lastmod_2026-12-29_count={cnt29} edited_bad_lastmod={bad}')
+          titles=collections.Counter()
+          for r,d,fs in os.walk('.'):
+           if '.git' in r: continue
+           for fn in fs:
+            if fn=='index.html':
+             s=open(os.path.join(r,fn),encoding='utf-8',errors='ignore').read(); m=re.search(r'<title>(.*?)</title>',s,re.S)
+             if m: titles[html.unescape(m.group(1).strip())]+=1
+          out.append('DUP_TITLES_REPO '+str(sum(1 for v in titles.values() if v>1)))
+          open('seo-batch33-verify.txt','w').write(chr(10).join(out))
+          PY
+          git config user.name saiddigital; git config user.email actions@github.com
+          git add seo-batch33-verify.txt; git commit -m 'seo batch33 verify' || true; git push
