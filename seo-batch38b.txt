@@ -1,0 +1,11 @@
+cluster ar chatgpt 7
+cluster fr chatgpt 6
+cluster en chatgpt 4
+cluster ar canva 6
+cluster fr canva 5
+cluster en canva 4
+desc check fr/blog/compte-prive-vs-compte-partage-maroc/index.html exists True
+desc added fr/blog/compte-prive-vs-compte-partage-maroc/index.html
+desc check fr/blog/compte-prive-ou-compte-partage-maroc/index.html exists True
+desc added fr/blog/compte-prive-ou-compte-partage-maroc/index.html
+links added {'chatgpt': 53, 'canva': 35} official 17 alt 0 pages edited 30
