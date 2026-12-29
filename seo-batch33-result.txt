@@ -1,0 +1,24 @@
+CLAUDE_BEFORE fr/produits/claude-pro-maroc/index.html description 241 Claude Pro au Maroc chez Said Digital : abonnement sur votre compte, activation accompagnée et garantie expliquée avant paiement sur WhatsApp.'écriture, l'analyse et le code, payé en dirhams sans carte internationale. Prix et type de compte.
+CLAUDE_BEFORE fr/produits/claude-pro-maroc/index.html og:description 241 Claude Pro au Maroc chez Said Digital : abonnement sur votre compte, activation accompagnée et garantie expliquée avant paiement sur WhatsApp.'écriture, l'analyse et le code, payé en dirhams sans carte internationale. Prix et type de compte.
+CLAUDE_LD_REPLACED fr/produits/claude-pro-maroc/index.html 1 newlen 135
+CLAUDE_BEFORE fr/produits/claude-max-5x-maroc/index.html description 220 Claude Max au Maroc chez Said Digital : limites plus élevées, activation sur votre compte et garantie expliquée avant paiement sur WhatsApp.'utilisation bien plus grandes que Claude Pro, pour code, écriture et recherche.
+CLAUDE_BEFORE fr/produits/claude-max-5x-maroc/index.html og:description 220 Claude Max au Maroc chez Said Digital : limites plus élevées, activation sur votre compte et garantie expliquée avant paiement sur WhatsApp.'utilisation bien plus grandes que Claude Pro, pour code, écriture et recherche.
+CLAUDE_LD_REPLACED fr/produits/claude-max-5x-maroc/index.html 1 newlen 127
+ORG_ADDED comment-payer/index.html
+ORG_ADDED faq/index.html
+ORG_ADDED garantie/index.html
+ORG_ADDED fr/comment-payer/index.html
+ORG_ADDED fr/faq/index.html
+ORG_ADDED fr/garantie/index.html
+ORG_ADDED en/contact/index.html
+ORG_ADDED en/faq/index.html
+ORG_ADDED en/guarantee/index.html
+ORG_ADDED en/how-to-pay/index.html
+HOME_AR_ORG_WEBSITE_ADDED; FR/EN already had both, untouched
+FAQ_ADDED en/blog/subscription-prices-developed-countries/index.html 3
+FAQ_ADDED fr/blog/prix-abonnements-pays-developpes/index.html 3
+FAILED Traceback (most recent call last):
+  File "<stdin>", line 74, in <module>
+  File "<stdin>", line 57, in section
+  File "<stdin>", line 4, in rd
+FileNotFoundError: [Errno 2] No such file or directory: 'agadir/index.html'
