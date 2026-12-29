@@ -1,0 +1,64 @@
+name: SEO batch 25b audit
+on:
+  push:
+    paths: ['.github/workflows/seo-batch25b-audit.yml']
+permissions:
+  contents: write
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Audit
+        run: |
+          python3 - << 'PY'
+          import os,re,html,json,glob
+          def clean(x): return re.sub(r'\s+',' ',html.unescape(re.sub(r'<[^>]+>',' ',x))).strip()
+          def blocks(s):
+              out=[]
+              for b in re.findall(r'<script[^>]*type="application/ld\+json"[^>]*>(.*?)</script>',s,re.S|re.I):
+                  try: out.append(json.loads(b))
+                  except Exception as e: out.append({'PARSE_ERROR':str(e),'raw':b[:300]})
+              return out
+          def walk(x,path=''):
+              rows=[]
+              if isinstance(x,dict):
+                  if '@type' in x: rows.append((path,x.get('@type'),x.get('name'),x.get('url') or x.get('item'),x.get('price'),x.get('priceCurrency'),x.get('position')))
+                  for k,v in x.items(): rows+=walk(v,path+'/'+k)
+              elif isinstance(x,list):
+                  for i,v in enumerate(x): rows+=walk(v,path+f'[{i}]')
+              return rows
+          out=[]
+          out.append('BATCH24_FILES '+str(sorted(glob.glob('seo-batch24*'))))
+          for f in sorted(glob.glob('seo-batch24*.txt')):
+              out.append(f'--- {f} ---'); out.append(open(f,encoding='utf-8',errors='ignore').read()[:3000])
+          pages=['produits','fr/produits','en/products','prix-abonnements-maroc','fr/prix-abonnements-maroc','en/prices']
+          for d in ['', 'fr/','en/']:
+              root=d.rstrip('/') or '.'
+              if os.path.isdir(root):
+                  for x in sorted(os.listdir(root)):
+                      if os.path.isdir(os.path.join(root,x)) and ('chatgpt' in x or 'canva' in x): pages.append(d+x)
+          for c in dict.fromkeys(pages):
+              p=c+'/index.html'
+              if not os.path.exists(p): out.append(f'\n=== {c} MISSING'); continue
+              s=open(p,encoding='utf-8').read(); out.append(f'\n=== {c}')
+              for b in blocks(s):
+                  for r in walk(b): out.append(str(r))
+              if 'produits' in c or c=='en/products':
+                  links=[]
+                  for href,txt in re.findall(r'<a[^>]*href="([^"]+)"[^>]*>(.*?)</a>',s,re.S|re.I):
+                      t=clean(txt)
+                      if href.startswith('/') and len(href)>2 and t and href not in [x[0] for x in links]: links.append((href,t[:80]))
+                  out.append('LINKS '+str(links[:60]))
+          sm=open('sitemap.xml',encoding='utf-8').read()
+          out.append(f"SITEMAP count={len(re.findall(r'<loc>',sm))}")
+          open('seo-batch25b-audit.txt','w',encoding='utf-8').write('\n'.join(out))
+          print('\n'.join(out))
+          PY
+      - name: Commit report
+        run: |
+          git config user.name github-actions
+          git config user.email actions@github.com
+          git add seo-batch25b-audit.txt
+          git diff --cached --quiet || git commit -m 'SEO batch 25b schema audit report'
+          git push
