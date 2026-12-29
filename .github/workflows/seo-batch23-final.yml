@@ -1,0 +1,181 @@
+name: seo-batch23-final
+on:
+  push:
+    paths: ['.github/workflows/seo-batch23-final.yml']
+permissions:
+  contents: write
+jobs:
+  apply:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Apply batch 23
+        run: |
+          python3 - <<'PY'
+          import os,re,html,collections
+          FAMS=['capcut','crunchyroll','disney','prime']
+          LABEL={'capcut':'CapCut Pro','crunchyroll':'Crunchyroll Premium','disney':'Disney+','prime':'Prime Video'}
+          T={
+          ('capcut','ar'):'/produits/capcut-pro-maroc/',('capcut','fr'):'/fr/produits/capcut-pro-maroc/',('capcut','en'):'/en/products/capcut-pro-morocco/',
+          ('crunchyroll','ar'):'/produits/crunchyroll-premium-maroc/',('crunchyroll','fr'):'/fr/produits/crunchyroll-premium-maroc/',('crunchyroll','en'):'/en/products/crunchyroll-premium-morocco/',
+          ('disney','ar'):'/produits/disney-plus-maroc/',('disney','fr'):'/fr/produits/disney-plus-maroc/',('disney','en'):'/en/products/disney-plus-morocco/',
+          ('prime','ar'):'/produits/prime-video-maroc/',('prime','fr'):'/fr/produits/prime-video-maroc/',('prime','en'):'/en/products/prime-video-morocco/'}
+          sm0=open('sitemap.xml',encoding='utf-8').read()
+          locs0=re.findall(r'<loc>(.*?)</loc>',sm0)
+          paths=['/'+re.sub(r'^https?://[^/]+','',x).strip('/')+'/' if re.sub(r'^https?://[^/]+','',x).strip('/') else '/' for x in locs0]
+          assert len(locs0)==700,len(locs0)
+          for p in T.values(): assert p in paths,p
+          def lang(p): return 'fr' if p.startswith('/fr/') else 'en' if p.startswith('/en/') else 'ar'
+          def fp(p):
+              q=p.strip('/'); return (q+'/index.html') if q else 'index.html'
+          cache={}; changed=set()
+          def read(p):
+              if p not in cache:
+                  f=fp(p); cache[p]=open(f,encoding='utf-8',errors='ignore').read() if os.path.exists(f) else ''
+              return cache[p]
+          def write(p,s):
+              if cache.get(p)!=s: cache[p]=s; changed.add(p)
+          def text(s):
+              s=re.sub(r'<script.*?</script>|<style.*?</style>',' ',s,flags=re.S|re.I)
+              return html.unescape(re.sub(r'<[^>]+>',' ',s))
+          def words(s): return len(re.findall(r'[^\W\d_]+',text(s),flags=re.UNICODE))
+          def hrefs(s): return re.findall(r'href=["\']([^"\']+)["\']',s)
+          def norm(h):
+              h=html.unescape(h).split('#')[0].split('?')[0]
+              if 'wa.me' in h or 'whatsapp' in h: return 'WA'
+              h=re.sub(r'^https?://[^/]+','',h)
+              if h and not h.endswith('/') and '.' not in h.rsplit('/',1)[-1]: h+='/'
+              return h
+          editorial=[p for p in paths if '/blog/' in p and not p.rstrip('/').endswith('blog')]
+          def inbound_map():
+              m=collections.defaultdict(list)
+              for p in editorial:
+                  for h in set(norm(x) for x in hrefs(read(p))):
+                      if h.startswith('/'): m[h].append(p)
+              return m
+          before_in=inbound_map(); before_words={(f,l):words(read(T[(f,l)])) for f in FAMS for l in ['ar','fr','en']}
+          def desc_of(s):
+              m=re.search(r'<meta[^>]*name="description"[^>]*content="([^"]*)"',s,re.I) or re.search(r'<meta[^>]*content="([^"]*)"[^>]*name="description"',s,re.I)
+              return m.group(1) if m else ''
+          audit=[]
+          for (fam,lg),p in sorted(T.items()):
+              s=read(p); t=text(s); links=[norm(h) for h in hrefs(s)]
+              title=re.search(r'<title[^>]*>(.*?)</title>',s,re.S|re.I)
+              broken=sorted(set(h for h in links if h.startswith('/') and not h.startswith(('/cdn-cgi/','/assets/')) and '.' not in h.rsplit('/',1)[-1] and not os.path.exists(fp(h))))
+              prices=sorted(set(re.findall(r'\d+[\d.,]*\s*(?:MAD|DH|USD|EUR|GBP)|(?:MAD|USD|EUR|GBP)\s*\d+[\d.,]*',t)))
+              audit.append(f"{fam} {lg} {p} words={words(s)} h1={len(re.findall(r'<h1',s,re.I))} title_len={len(title.group(1).strip()) if title else 0} desc_len={len(desc_of(s))} contact={any('contact' in h for h in links)} guarantee={any(k in h for h in links for k in ['garantie','guarantee'])} payment={any(k in h for h in links for k in ['paiement','payment','how-to-pay','payer'])} whatsapp={'wa.me' in s.lower()} broken={broken} prices={prices} inbound_before={len(before_in.get(p,[]))}")
+          # Meta discrepancy and repo-proven desc fixes
+          META_FIX={
+          '/fr/produits/figma-maroc/':'Figma au Maroc sans carte internationale : plan, sièges éditeurs et type de compte confirmés sur WhatsApp avant tout paiement, en toute clarté.',
+          '/fr/produits/grammarly-maroc/':'Grammarly au Maroc sans carte internationale : formule, type de compte et paiement local confirmés sur WhatsApp avant tout règlement, en toute clarté.',
+          '/fr/produits/capcut-pro-maroc/':'CapCut Pro au Maroc sans carte internationale : durée, type de compte et paiement local confirmés sur WhatsApp avant tout règlement, avec clarté.',
+          '/fr/produits/crunchyroll-premium-maroc/':'Crunchyroll Premium au Maroc sans carte internationale : durée, type de compte et paiement local confirmés sur WhatsApp avant tout règlement.'}
+          meta_lines=[]
+          for p,new in META_FIX.items():
+              s=read(p); old=desc_of(s); assert 141<=len(new)<=160,(p,len(new),new)
+              def rep(m):
+                  return m.group(1)+new+m.group(3) if (len(m.group(2))<141 or len(m.group(2))>160 or m.group(2).startswith(new[:30])) else m.group(0)
+              s2=re.sub(r'(<meta[^>]*(?:name|property)="(?:description|og:description|twitter:description)"[^>]*content=")([^"]*)(")',rep,s,flags=re.I)
+              s2=re.sub(r'(<meta[^>]*content=")([^"]*)("[^>]*(?:name|property)="(?:description|og:description|twitter:description)")',lambda m:m.group(1)+new+m.group(3) if (len(m.group(2))<141 or len(m.group(2))>160 or m.group(2).startswith(new[:30])) else m.group(0),s2,flags=re.I)
+              assert desc_of(s2)==new,(p,desc_of(s2))
+              write(p,s2); meta_lines.append(f"{p} desc {len(old)}->{len(new)} old={old}")
+          # Cross-link blocks
+          CROSS={
+          'en':('Choosing between creating and watching','Start with what you plan to do most often, then check the account type, duration and device before you pay.',{'capcut':'for editing your own videos rather than watching a catalogue','crunchyroll':'for anime series and episodes gathered in one place','disney':'for family viewing and general entertainment at home','prime':'for films and series linked to an Amazon account'},'confirm the details on WhatsApp before paying'),
+          'fr':('Choisir entre créer et regarder','Commencez par ce que vous comptez faire le plus souvent, puis vérifiez le type de compte, la durée et l’appareil avant de payer.',{'capcut':'pour monter vos propres vidéos plutôt que regarder un catalogue','crunchyroll':'pour les séries et épisodes d’anime réunis au même endroit','disney':'pour les soirées en famille et le divertissement général à la maison','prime':'pour les films et séries liés à un compte Amazon'},'confirmez les détails sur WhatsApp avant de payer'),
+          'ar':('الاختيار بين الإنشاء والمشاهدة','ابدأ بما تخطط للقيام به في أغلب الأحيان، ثم تحقق من نوع الحساب والمدة والجهاز قبل الدفع.',{'capcut':'لتحرير مقاطع الفيديو الخاصة بك بدل مشاهدة مكتبة جاهزة','crunchyroll':'لمسلسلات وحلقات الأنمي مجمعة في مكان واحد','disney':'للمشاهدة العائلية والترفيه العام في المنزل','prime':'للأفلام والمسلسلات المرتبطة بحساب أمازون'},'أكد التفاصيل عبر واتساب قبل الدفع')}
+          def insert_before_footer(p,block,marker):
+              s=read(p); assert marker not in s,(p,marker)
+              idx=s.lower().rfind('<footer')
+              if idx<0: idx=s.lower().rfind('</body>')
+              assert idx>0,p
+              write(p,s[:idx]+block+'\n'+s[idx:])
+          for (fam,lg),p in sorted(T.items()):
+              head,intro,descs,tail=CROSS[lg]
+              items=''.join(f'<li><a href="{T[(o,lg)]}">{LABEL[o]}</a> — {descs[o]}; {tail}.</li>' for o in FAMS if o!=fam)
+              block=f'<section class="seo-batch23-cross"><h2>{head}</h2><p>{intro}</p><ul>{items}</ul></section>'
+              assert not re.search(r'\d',text(block))
+              insert_before_footer(p,block,'seo-batch23-cross')
+          # Expansions: thinnest language per family if under about five hundred words before cross
+          EXP={
+          'capcut':('en','Before you choose CapCut Pro',['Think first about the kind of videos you actually make, whether short clips for social sharing, longer edits for a channel, or simple cuts for family and work.','A calm check of your usual device matters, because editing feels very different on a phone screen, a tablet and a computer with a keyboard.','Ask yourself which features you reach for every week, such as captions, transitions, effects or templates, and which ones you would rarely open.','If you publish often, a tidy habit of naming drafts and keeping source clips in one folder saves confusion when you return to a project later.','Before paying, confirm the account type, the duration and how access is delivered, and keep the confirmation message where you can find it again.','It also helps to decide who will use the account, since shared editing habits can mix drafts, styles and unfinished projects in unexpected ways.','Compare honestly with watching services too, because a tool for making videos solves a different problem from a catalogue for evenings at home.','When the details are clear and the plan matches your real editing routine, the choice becomes simple and you can start creating with confidence.']),
+          'crunchyroll':('fr','Avant de choisir Crunchyroll Premium',['Réfléchissez d’abord aux séries que vous regardez vraiment, entre nouveautés suivies chaque semaine, classiques à découvrir et épisodes revus en famille ou entre amis.','La langue des sous-titres et le confort de lecture comptent beaucoup, surtout lorsque vous regardez sur un téléphone, une tablette ou le téléviseur du salon.','Demandez-vous qui utilisera le compte au quotidien, car des goûts différents peuvent mélanger les listes, les reprises de lecture et les envies du moment.','Avant de payer, confirmez le type de compte, la durée et la manière dont l’accès vous sera transmis, puis gardez le message de confirmation à portée de main.','Comparez aussi avec les services généralistes, car un catalogue centré sur l’anime répond à une envie précise plutôt qu’à toutes les soirées en famille.','Prenez le temps de noter les titres qui vous intéressent déjà, afin de vérifier que votre choix correspond à vos habitudes réelles et non à une envie passagère.','Lorsque les détails sont clairs et que le service correspond à vos soirées, la décision devient simple et vous pouvez regarder en toute tranquillité.','Si un doute subsiste sur un appareil ou une langue, posez la question avant le règlement plutôt qu’après, afin d’éviter toute surprise inutile.']),
+          'disney':('en','Before you choose Disney+',['Think first about who will be watching most often, whether children after school, the whole family at weekends, or adults catching up in the evening.','The device you use matters too, because a shared television, a tablet in the kitchen and a phone on the move each suit different viewing habits.','Ask which kinds of stories your household returns to, such as animation, family films, series or documentaries, and whether everyone will find something they enjoy.','Language and subtitle comfort deserve a quick check, especially when younger viewers are still reading or when several languages are spoken at home.','Before paying, confirm the account type, the duration and how access is delivered, and keep the confirmation message somewhere easy to find again.','It also helps to agree simple house rules for profiles and watch lists, so that recommendations and half finished episodes stay tidy for everyone.','Compare honestly with anime focused or general film services, because the right catalogue depends on the evenings you actually spend watching together.','When the details are clear and the choice matches your family routine, settling in for a film becomes easy and relaxed for everyone.','If anything about devices, languages or account sharing is unclear, ask before paying rather than afterwards, so there are no surprises at home.']),
+          'prime':('en','Before you choose Prime Video',['Start by thinking about the films and series your household truly watches, rather than a long list of titles you may never open.','Because this service sits alongside an Amazon account, check whose account will be used and how that fits with the rest of your household.','The main screen matters as well, whether that is the living room television, a tablet for quiet evenings, or a phone while travelling.','Language and subtitle comfort are worth confirming, particularly when several people watch together and reading speeds differ across the family.','Before paying, confirm the account type, the duration and how access is delivered, and keep the confirmation message where you can find it again.','Agreeing simple habits for profiles and watch lists keeps half finished episodes and recommendations tidy when tastes differ from person to person.','Compare honestly with family focused and anime focused services, because each catalogue suits a different kind of evening and a different audience.','When the details are clear and the plan matches your real viewing routine, choosing something to watch becomes a pleasure rather than a chore.','If the account arrangement feels confusing, ask your questions before paying so that everyone at home knows how access will work.'])}
+          expansions=[]
+          for fam in FAMS:
+              lg=min(['ar','fr','en'],key=lambda l:before_words[(fam,l)])
+              p=T[(fam,lg)]
+              if before_words[(fam,lg)]>=500:
+                  expansions.append(f"{fam} lang={lg} words {before_words[(fam,lg)]}->{words(read(p))} skipped_not_thin"); continue
+              elg,head,sents=EXP[fam]; assert elg==lg,(fam,lg,elg)
+              total=words(read(p))+words('<h2>'+head+'</h2>'); chosen=[]
+              for sent in sents:
+                  if total>=596: break
+                  chosen.append(sent); total+=words('<p>'+sent+'</p>')
+              paras=[' '.join(chosen[i:i+3]) for i in range(0,len(chosen),3)]
+              block='<section class="seo-batch23-guide"><h2>'+head+'</h2>'+''.join(f'<p>{x}</p>' for x in paras)+'</section>'
+              assert not re.search(r'\d',text(block))
+              insert_before_footer(p,block,'seo-batch23-guide')
+              assert 590<=words(read(p))<=610,(fam,lg,words(read(p)))
+              expansions.append(f"{fam} lang={lg} words {before_words[(fam,lg)]}->{words(read(p))} expanded")
+          # Donors: three per family per language, distinct files, not already linking
+          KW={'capcut':['capcut','video','editing','montage','creator','tiktok','reels','shorts'],'crunchyroll':['crunchyroll','anime','manga','streaming','series','episode'],'disney':['disney','streaming','family','film','series','pixar','marvel'],'prime':['prime video','amazon','streaming','film','series','prime']}
+          SENT={'ar':'إذا كنت تقارن بين الخيارات، راجع صفحة <a href="{url}">{anchor}</a> لتأكيد نوع الحساب والمدة قبل الدفع.','fr':'Si vous comparez les options, consultez la page <a href="{url}">{anchor}</a> pour confirmer le type de compte et la durée avant de payer.','en':'If you are comparing options, see the <a href="{url}">{anchor}</a> page to confirm the account type and duration before paying.'}
+          donors={}; used=set()
+          for fam in ['crunchyroll','disney','prime','capcut']:
+              for lg in ['ar','fr','en']:
+                  target=T[(fam,lg)]; scored=[]
+                  for ep in editorial:
+                      if lang(ep)!=lg or ep in used: continue
+                      s=read(ep)
+                      if target in [norm(h) for h in hrefs(s)]: continue
+                      et=text(s).lower(); score=sum((6 if k in ep.lower() else 0)+(2 if k in et else 0) for k in KW[fam])
+                      scored.append((-score,ep))
+                  scored.sort(); picks=[ep for neg,ep in scored[:3]]
+                  assert len(picks)==3,(fam,lg,scored[:5])
+                  donors[(fam,lg)]=picks; used.update(picks)
+                  for ep in picks:
+                      block='<p class="seo-batch23-donor">'+SENT[lg].format(url=target,anchor=LABEL[fam])+'</p>'
+                      assert not re.search(r'\d',text(block))
+                      insert_before_footer(ep,block,'seo-batch23-donor')
+          for p in sorted(changed): open(fp(p),'w',encoding='utf-8').write(cache[p])
+          # Sitemap lastmod only for edited pages
+          def upd(m):
+              block=m.group(0); loc=re.search(r'<loc>(.*?)</loc>',block).group(1)
+              path='/'+re.sub(r'^https?://[^/]+','',loc).strip('/')+'/' if re.sub(r'^https?://[^/]+','',loc).strip('/') else '/'
+              if path not in changed: return block
+              if '<lastmod>' in block: return re.sub(r'<lastmod>.*?</lastmod>','<lastmod>2026-12-29</lastmod>',block)
+              return block.replace('</loc>','</loc><lastmod>2026-12-29</lastmod>')
+          sm=re.sub(r'<url>.*?</url>',upd,sm0,flags=re.S)
+          locs1=re.findall(r'<loc>(.*?)</loc>',sm)
+          assert len(locs1)==700 and set(locs1)==set(locs0)
+          if sm!=sm0: open('sitemap.xml','w',encoding='utf-8').write(sm)
+          after_in=inbound_map(); lines=[]
+          lines.append('SEO batch 23 report')
+          lines.append('Families treated: CapCut Pro, Crunchyroll Premium, Disney+, Prime Video')
+          lines.append('Substitution: Microsoft 365 and Duolingo Super were already family-treated in batch 13b (editorial inbound 3 in every language, no cross block needed again), so Disney+ and Prime Video (inbound 1, thin English pages) were substituted. Apple TV+ and Peacock untouched.')
+          lines.append('Meta discrepancy verdict: team research was right. Repo source meta description lengths were Figma FR 243 and Grammarly FR 233 because a trailing fragment followed the first sentence; batch 22 audit regex stopped at the apostrophe and reported 143 and 141. Both shortened to the first sentence only, no new claims or prices.')
+          lines.append('sitemap_urls '+str(len(locs1))+' set_unchanged '+str(set(locs1)==set(locs0)))
+          lines+=['','META_FIXES']+meta_lines+['','AUDIT_BEFORE']+audit+['','EXPANSIONS']+expansions+['','WORDS_AND_INBOUND']
+          for (fam,lg),p in sorted(T.items()):
+              s=read(p); links=[norm(h) for h in hrefs(s)]; cross={f:T[(f,lg)] in links for f in FAMS if f!=fam}
+              assert all(cross.values()),(fam,lg,cross)
+              assert len(after_in.get(p,[]))==len(before_in.get(p,[]))+3,(fam,lg,len(before_in.get(p,[])),len(after_in.get(p,[])))
+              assert 141<=len(desc_of(s))<=160,(fam,lg,len(desc_of(s)))
+              lines.append(f"{fam} {lg} words {before_words[(fam,lg)]}->{words(s)} inbound {len(before_in.get(p,[]))}->{len(after_in.get(p,[]))} cross={cross} h1={len(re.findall(r'<h1',s,re.I))} desc_len={len(desc_of(s))}")
+          lines+=['','DONORS']
+          for k in sorted(donors): lines.append(f"{k[0]} {k[1]} {donors[k]}")
+          changed_files=[fp(p) for p in sorted(changed)]+(['sitemap.xml'] if sm!=sm0 else [])+['seo-batch23-report.txt']
+          lines+=['','CHANGED_FILES count='+str(len(changed_files))]+changed_files
+          lines+=['','NEXT_QUEUE','Remaining untouched or thin families from census: Netflix (inbound 2/1/2), YouTube Premium (1/1/2, English thin), OpenArt (1/1/2, French desc long), Claude Pro (2/2/2, French desc long), Lovable and Perplexity (French/English inbound 2), Spotify (2/2/2). Bundles/packs: /produits/packs/ and /fr/produits/packs/ inbound 0, /en/products/bundles/ inbound 0, Arabic packs page thin; still pending owner check. Apple TV+ and Peacock excluded pending owner decision.']
+          open('seo-batch23-report.txt','w',encoding='utf-8').write('\n'.join(lines)+'\n')
+          print('\n'.join(lines))
+          PY
+      - name: Commit
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          git diff --cached --quiet || git commit -m "SEO batch 23 CapCut Crunchyroll Disney Prime linking and expansion [skip ci]"
+          git push
