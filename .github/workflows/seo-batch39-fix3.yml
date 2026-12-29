@@ -1,0 +1,86 @@
+name: seo-batch39-fix3
+on:
+  push:
+    paths: ['.github/workflows/seo-batch39-fix3.yml']
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  fix:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Official links educational
+        run: |
+          python3 - <<'PY'
+          import re,json,html,urllib.parse,urllib.request,collections,hashlib,itertools
+          from pathlib import Path
+          root=Path('.')
+          urls=re.findall(r'<loc>(.*?)</loc>',(root/'sitemap.xml').read_text(errors='ignore'))
+          assert len(urls)==700
+          def fpath(u):
+              p=urllib.parse.urlparse(u).path.lstrip('/')
+              return Path('index.html') if not p else Path(p+'index.html') if p.endswith('/') else Path(p)
+          OFF={'claude':('https://www.anthropic.com/claude','Claude — Anthropic'),'chatgpt':('https://openai.com/chatgpt/','ChatGPT — OpenAI'),'gemini':('https://gemini.google.com/','Google Gemini'),'canva':('https://www.canva.com/','Canva'),'netflix':('https://www.netflix.com/','Netflix'),'spotify':('https://www.spotify.com/','Spotify'),'deezer':('https://www.deezer.com/','Deezer'),'disney':('https://www.disneyplus.com/','Disney+'),'capcut':('https://www.capcut.com/','CapCut'),'youtube':('https://www.youtube.com/premium','YouTube Premium'),'notion':('https://www.notion.com/','Notion'),'grammarly':('https://www.grammarly.com/','Grammarly'),'duolingo':('https://www.duolingo.com/','Duolingo'),'nordvpn':('https://nordvpn.com/','NordVPN'),'expressvpn':('https://www.expressvpn.com/','ExpressVPN'),'surfshark':('https://surfshark.com/','Surfshark'),'perplexity':('https://www.perplexity.ai/','Perplexity'),'midjourney':('https://www.midjourney.com/','Midjourney'),'crunchyroll':('https://www.crunchyroll.com/','Crunchyroll'),'paramount':('https://www.paramountplus.com/','Paramount+'),'twitch':('https://www.twitch.tv/','Twitch'),'tidal':('https://tidal.com/','Tidal'),'adobe':('https://www.adobe.com/','Adobe'),'microsoft':('https://www.microsoft.com/','Microsoft'),'windows':('https://www.microsoft.com/windows','Windows — Microsoft'),'icloud':('https://www.icloud.com/','iCloud'),'linkedin':('https://www.linkedin.com/','LinkedIn'),'coursera':('https://www.coursera.org/','Coursera'),'udemy':('https://www.udemy.com/','Udemy'),'shahid':('https://shahid.mbc.net/','Shahid'),'anghami':('https://www.anghami.com/','Anghami'),'apple-music':('https://music.apple.com/','Apple Music')}
+          live={}
+          for target,_ in OFF.values():
+              try:
+                  req=urllib.request.Request(target,headers={'User-Agent':'Mozilla/5.0'})
+                  with urllib.request.urlopen(req,timeout=12) as r: live[target]=r.status
+              except Exception as e: live[target]=getattr(e,'code',str(e))
+          print('official live',live)
+          edu_words=['comment','how-to','how','guide','tutoriel','tutorial','c-est-quoi','what-is','explique','difference','-vs-','كيف','شرح','الفرق','ما-هو']
+          stats=collections.Counter(); added=[]; skipped=[]
+          for u in urls:
+              path=urllib.parse.urlparse(u).path
+              if '/blog/' not in path or 'apple-tv' in path or 'peacock' in path: continue
+              slug=path.strip('/').split('/')[-1]
+              if not any(w in slug for w in edu_words): continue
+              f=fpath(u); s=f.read_text(errors='ignore')
+              links=re.findall(r'<a[^>]+href=[\"\'](https?://[^\"\']+)',s,re.I)
+              off=[L for L in links if 'saiddigital' not in L and 'wa.me' not in L and 'whatsapp' not in L]
+              if off: continue
+              cand=[(slug.find(k),k) for k in OFF if k in slug]
+              if not cand: skipped.append([u,'no_product']); continue
+              kw=sorted(cand)[0][1]; target,label=OFF[kw]
+              if live.get(target) not in (200,301,302,303,307,308): skipped.append([u,'not_live',target,live.get(target)]); continue
+              if target in s: skipped.append([u,'already']); continue
+              lab=re.search(r'(Mis à jour|Dernière mise à jour|Last updated|آخر تحديث|تم التحديث)',s); ok=True
+              if lab:
+                  seg=s[lab.end():lab.end()+140]
+                  dm=re.search(r'(20\d\d-\d\d-\d\d|\d{1,2}[/.]\d{1,2}[/.]20\d\d|\d{1,2} [A-Za-zÀ-ÿ]+ 20\d\d)',seg)
+                  if dm: s=s[:lab.end()+dm.start()]+'2026-12-29'+s[lab.end()+dm.end():]
+                  else: ok=False; skipped.append([u,'date_unparsed',seg[:80]])
+              if not ok: continue
+              lang='fr' if path.startswith('/fr/') else 'en' if path.startswith('/en/') else 'ar'
+              pre={'fr':'Source officielle : ','en':'Official source: ','ar':'المصدر الرسمي: '}[lang]
+              para='<p>'+pre+'<a href="'+target+'" rel="noopener" target="_blank">'+label+'</a></p>\n'
+              s=re.sub(r'("dateModified"\s*:\s*")20\d\d-\d\d-\d\d',r'\g<1>2026-12-29',s)
+              if '</main>' in s: s=s.replace('</main>',para+'</main>',1)
+              elif '<footer' in s: s=s.replace('<footer',para+'<footer',1)
+              else: s=s.replace('</body>',para+'</body>',1)
+              f.write_text(s); stats['official_added']+=1; added.append([u,target])
+          print(json.dumps({'stats':dict(stats),'added':added,'skipped':skipped},ensure_ascii=False,indent=1))
+          # cannibalisation top groups compact
+          PROD=['chatgpt','canva','netflix','spotify','youtube','disney','hbo-max','prime-video','paramount','crunchyroll','deezer','tidal','twitch','capcut','grammarly','notion','microsoft-365','windows','adobe','nordvpn','expressvpn','surfshark','proton','icloud','google-one','duolingo','linkedin','coursera','udemy','shahid','osn','anghami','apple-music','gemini','claude','perplexity','midjourney','apple-tv','peacock','xbox','playstation','steam','vpn','antivirus']
+          GEN=set('maroc morocco marocain pas cher cheap prix price abonnement subscription compte account acheter buy sans carte bancaire internationale international en au aux de des du la le les et a pour sur dans with in the for and or 2025 2026 officiel official premium pro plus mensuel annuel monthly yearly mois an year month dh mad eur usd offre promo code reduction discount livraison instantanee rapide garantie support whatsapp said digital'.split())
+          def prod_of(slug):
+              c=[(slug.find(k),-len(k),k) for k in PROD if k in slug]; return sorted(c)[0][2] if c else None
+          groups=collections.defaultdict(list)
+          for u in urls:
+              path=urllib.parse.urlparse(u).path; slug=path.strip('/').split('/')[-1] if path.strip('/') else 'home'
+              lang='fr' if path.startswith('/fr/') else 'en' if path.startswith('/en/') else 'ar'
+              pr=prod_of(slug)
+              if not pr: continue
+              it=tuple(sorted(w for w in slug.replace(pr,' ').split('-') if w and w not in GEN and not w.isdigit()))
+              groups[(lang,pr,it)].append(u)
+          real=[g for g in groups.values() if len(g)>1]; real.sort(key=lambda g:(-len(g),g[0]))
+          print('CANNIB groups',len(real),'pages',sum(len(g) for g in real))
+          for i,g in enumerate(real[:10],1): print('GROUP',i,len(g),' || '.join(g))
+          PY
+      - name: Commit fix
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A -- '*.html'
+          if git diff --cached --quiet; then echo "no changes"; else git commit -m "seo batch39 fix3: official links on educational articles"; git push; fi
