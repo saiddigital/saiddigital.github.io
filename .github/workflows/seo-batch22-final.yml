@@ -1,0 +1,174 @@
+name: seo-batch22-final
+on:
+  push:
+    paths: ['.github/workflows/seo-batch22-final.yml']
+permissions:
+  contents: write
+jobs:
+  apply:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Apply batch
+        run: |
+          python3 - <<'PY'
+          import os,re,html,collections
+          FAMS=['grammarly','figma','coursera','edx']
+          T={
+          ('grammarly','ar'):'/produits/grammarly-maroc/',('grammarly','fr'):'/fr/produits/grammarly-maroc/',('grammarly','en'):'/en/products/grammarly/',
+          ('figma','ar'):'/produits/figma-maroc/',('figma','fr'):'/fr/produits/figma-maroc/',('figma','en'):'/en/products/figma/',
+          ('coursera','ar'):'/produits/coursera-maroc/',('coursera','fr'):'/fr/produits/coursera-maroc/',('coursera','en'):'/en/products/coursera/',
+          ('edx','ar'):'/produits/edx-maroc/',('edx','fr'):'/fr/produits/edx-maroc/',('edx','en'):'/en/products/edx/'}
+          LABEL={'grammarly':'Grammarly','figma':'Figma','coursera':'Coursera','edx':'edX'}
+          ANCHOR={('ar',f):'اشتراك '+LABEL[f]+' في المغرب' for f in FAMS}
+          ANCHOR.update({('fr',f):LABEL[f]+' au Maroc' for f in FAMS})
+          ANCHOR.update({('en',f):LABEL[f]+' subscription' for f in FAMS})
+          KW={'grammarly':['grammarly','writing','grammar','english','redaction','anglais','orthographe','كتابة','إنجليزية','تصحيح','قواعد'],'figma':['figma','design','ui-ux','ux','interface','conception','graphique','تصميم','واجهة'],'coursera':['coursera','course','learning','formation','cours','apprentissage','certificat','دورات','تعلم','شهادة','تعليم'],'edx':['edx','course','learning','formation','cours','apprentissage','certificat','دورات','تعلم','شهادة','تعليم']}
+          sm0=open('sitemap.xml',encoding='utf-8').read()
+          locs0=re.findall(r'<loc>(.*?)</loc>',sm0)
+          paths=[re.sub(r'^https?://[^/]+','',u.strip()) or '/' for u in locs0]
+          assert len(locs0)==700, len(locs0)
+          for p in T.values(): assert p in paths, p
+          def lang(p): return 'fr' if p.startswith('/fr/') else 'en' if p.startswith('/en/') else 'ar'
+          def fp(p):
+              q=p.strip('/')
+              return (q+'/index.html') if q else 'index.html'
+          cache={}
+          def read(p):
+              if p not in cache: cache[p]=open(fp(p),encoding='utf-8',errors='ignore').read()
+              return cache[p]
+          changed=set()
+          def write(p,s):
+              if cache.get(p)!=s:
+                  cache[p]=s; changed.add(p)
+          def text(s):
+              s=re.sub(r'<script.*?</script>|<style.*?</style>',' ',s,flags=re.S|re.I)
+              return html.unescape(re.sub(r'<[^>]+>',' ',s))
+          def words(s): return len(re.findall(r"[^\W\d_]+",text(s),flags=re.UNICODE))
+          def hrefs(s): return re.findall(r'href=["\']([^"\']+)["\']',s)
+          def norm(h):
+              h=html.unescape(h).split('#')[0].split('?')[0]
+              if h.startswith('http') and 'saiddigital.dpdns.org' not in h: return h
+              h=re.sub(r'^https?://[^/]+','',h)
+              if h and not h.endswith('/') and '.' not in h.rsplit('/',1)[-1]: h+='/'
+              return h
+          editorial=[p for p in paths if '/blog/' in p and not p.rstrip('/').endswith('blog')]
+          def inbound_map():
+              m=collections.defaultdict(list)
+              for p in editorial:
+                  for h in set(norm(x) for x in hrefs(read(p))):
+                      if h.startswith('/'): m[h].append(p)
+              return m
+          before_in=inbound_map()
+          before_words={k:words(read(p)) for k,p in T.items()}
+          audit=[]
+          for (fam,lg),p in sorted(T.items()):
+              s=read(p); low=s.lower()
+              title=re.search(r'<title>(.*?)</title>',s,re.S|re.I)
+              desc=re.search(r'name=["\']description["\'][^>]*content=["\']([^"\']*)',s,re.I) or re.search(r'content=["\']([^"\']*)["\'][^>]*name=["\']description',s,re.I)
+              audit.append(f"{fam} {lg} {p} words={before_words[(fam,lg)]} h1={len(re.findall(r'<h1',s,re.I))} title_len={len(title.group(1).strip()) if title else 0} desc_len={len(desc.group(1)) if desc else 0} contact={bool(re.search(r'contact|تواصل',low))} guarantee={bool(re.search(r'garantie|guarantee|ضمان',low))} payment={bool(re.search(r'paiement|payment|دفع|cih|attijari',low))} whatsapp={'wa.me' in low or 'whatsapp' in low} inbound_before={len(before_in.get(p,[]))}")
+          # donor selection from original state
+          donors={}
+          for (fam,lg),p in T.items():
+              scored=[]
+              for ep in editorial:
+                  if lang(ep)!=lg: continue
+                  es=read(ep)
+                  if p in [norm(h) for h in hrefs(es)]: continue
+                  et=text(es).lower()
+                  score=sum((5 if k in ep.lower() else 0)+(2 if k in et else 0) for k in KW[fam])
+                  if score>0: scored.append((-score,ep))
+              donors[(fam,lg)]=[ep for _,ep in sorted(scored)[:3]]
+              assert len(donors[(fam,lg)])==3,(fam,lg,donors[(fam,lg)])
+          def insert(p,block,marker):
+              s=read(p)
+              if marker in s: return
+              idx=s.lower().rfind('<footer')
+              if idx<0: idx=s.lower().rfind('</body>')
+              assert idx>0,p
+              write(p,s[:idx]+block+'\n'+s[idx:])
+          HEAD={'ar':'خدمات أخرى قد تهمك','fr':'Autres services qui peuvent vous intéresser','en':'Other services you may find useful'}
+          cross_added={}
+          for (fam,lg),p in T.items():
+              links=[norm(h) for h in hrefs(read(p))]
+              missing=[f for f in FAMS if f!=fam and T[(f,lg)] not in links]
+              cross_added[(fam,lg)]=missing
+              if missing:
+                  items=''.join(f'<li><a href="{T[(f,lg)]}">{ANCHOR[(lg,f)]}</a></li>' for f in missing)
+                  insert(p,f'<section class="seo-cross"><h2>{HEAD[lg]}</h2><ul>{items}</ul></section>','seo-cross')
+          EXP={
+          'grammarly':['قبل الاشتراك حدد هل تحتاج تصحيح الأخطاء فقط أم تحسين الأسلوب أيضا','جرّب الكتابة اليومية ولاحظ نوع الاقتراحات التي تفيدك فعلا في عملك','إذا كنت تكتب رسائل رسمية فالدقة والوضوح أهم من الزخرفة اللغوية','راجع لغة النصوص التي تكتبها غالبا وتأكد من دعم الأداة لها','انتبه إلى خصوصية المستندات الحساسة ولا تشارك بيانات لا تحتاج مشاركتها','اسأل عن نوع الحساب وهل سيبقى بريدك ومستنداتك تحت سيطرتك الكاملة','تأكد من مدة الاشتراك وطريقة التجديد حتى لا تفاجأ بانقطاع الخدمة','قارن بين الاستعمال الشخصي واستعمال الفريق لأن الاحتياجات تختلف كثيرا بينهما','لا تعتمد على الاقتراحات دون قراءة لأن السياق قد يغير المعنى','احتفظ بنسخ من نصوصك المهمة خارج أي خدمة تحرير سحابية دائما','اختر الخطة التي تناسب حجم كتابتك الحقيقي لا طموحك المؤقت فقط','اطلب تأكيد كل التفاصيل كتابة قبل الدفع حتى يكون اختيارك واضحا','راجع إعدادات اللهجة والأسلوب حتى تناسب جمهورك وطبيعة النصوص التي تنشرها','تدرّب على مراجعة الاقتراحات بنفسك حتى تطور كتابتك مع مرور الوقت'],
+          'figma':['قبل الاشتراك حدد هل تعمل وحدك أم مع فريق تصميم كامل','راجع عدد المشاريع التي تديرها وطريقة تنظيم الملفات والمجلدات داخلها','تأكد ممن يستطيع التحرير ومن يستطيع المشاهدة والتعليق فقط على التصاميم','اسأل عن ملكية الملفات وإمكانية نقلها إذا غيرت خطة العمل لاحقا','انتبه إلى خصوصية تصاميم العملاء ولا تمنح صلاحيات أوسع من الحاجة','جرّب التعاون المباشر والتعليقات لأنها جوهر العمل الجماعي في هذه الأداة','قارن حاجتك إلى مكتبات المكونات المشتركة مع حجم فريقك الحالي فعلا','احتفظ بنسخ احتياطية من الملفات المهمة خارج مساحة العمل المشتركة دائما','تأكد من مدة الاشتراك وطريقة التجديد قبل بدء مشروع طويل الأمد','اختر الخطة المناسبة لعدد المحررين الحقيقي لا لعدد المشاهدين فقط','اطلب تأكيد نوع الحساب والصلاحيات كتابة قبل إتمام الدفع النهائي','راجع توافق الأداة مع متصفحك وجهازك قبل الاعتماد عليها يوميا','نظّم أسماء الصفحات والمكونات حتى يجد فريقك كل عنصر بسرعة وسهولة','راجع صلاحيات الروابط العامة قبل مشاركة أي تصميم مع عميل خارجي'],
+          'coursera':['قبل الاشتراك حدد المهارة التي تريد تطويرها وهدفك منها بوضوح تام','راجع محتوى الدورة ومستواها ومتطلباتها قبل أن تلتزم بوقت طويل فيها','تأكد هل تحتاج شهادة موثقة أم يكفيك التعلم دون اعتماد رسمي','انتبه إلى لغة الدورة وتوفر الترجمة حتى تتابع الدروس براحة كاملة','اسأل عن نوع الحساب وهل سيبقى تقدمك وشهاداتك باسمك الشخصي','قارن بين دورة واحدة واشتراك شامل بحسب عدد المواضيع المطلوبة فعلا','ضع جدولا واقعيا للمذاكرة لأن الاشتراك وحده لا يصنع التقدم المطلوب','راجع سياسة الإلغاء والتجديد حتى لا يستمر الاشتراك دون حاجة حقيقية','اختر مسارا يناسب مستواك الحالي ثم تقدم تدريجيا نحو مواضيع أصعب','تأكد من متطلبات التحقق من الهوية إذا كانت الشهادة هدفك الأساسي','اطلب تأكيد كل التفاصيل كتابة قبل الدفع لتجنب أي لبس لاحق','لا تشارك حسابك مع آخرين لأن التقدم والشهادات مرتبطة بصاحب الحساب','راجع مواعيد الواجبات والتقييمات حتى تناسب جدول عملك أو دراستك اليومي','دوّن ملاحظاتك أثناء الدروس حتى تراجع الأفكار المهمة بعد انتهاء الدورة'],
+          'edx':['قبل الاشتراك حدد المجال الذي تريد دراسته وهدفك منه بوضوح تام','راجع محتوى الدورة ومستواها ومتطلباتها قبل أن تلتزم بوقت طويل فيها','تأكد هل تحتاج شهادة موثقة أم يكفيك التعلم دون اعتماد رسمي','انتبه إلى لغة الدورة وتوفر الترجمة حتى تتابع الدروس براحة كاملة','اسأل عن نوع الحساب وهل سيبقى تقدمك وشهاداتك باسمك الشخصي','قارن بين دورة واحدة واشتراك شامل بحسب عدد المواضيع المطلوبة فعلا','ضع جدولا واقعيا للمذاكرة لأن الاشتراك وحده لا يصنع التقدم المطلوب','راجع سياسة الإلغاء والتجديد حتى لا يستمر الاشتراك دون حاجة حقيقية','اختر مسارا يناسب مستواك الحالي ثم تقدم تدريجيا نحو مواضيع أصعب','تأكد من متطلبات التحقق من الهوية إذا كانت الشهادة هدفك الأساسي','اطلب تأكيد كل التفاصيل كتابة قبل الدفع لتجنب أي لبس لاحق','لا تشارك حسابك مع آخرين لأن التقدم والشهادات مرتبطة بصاحب الحساب','راجع مواعيد الواجبات والتقييمات حتى تناسب جدول عملك أو دراستك اليومي','دوّن ملاحظاتك أثناء الدروس حتى تراجع الأفكار المهمة بعد انتهاء الدورة']}
+          expanded={}
+          for fam in FAMS:
+              # thinnest language version
+              lg=min(['ar','fr','en'],key=lambda x:before_words[(fam,x)])
+              p=T[(fam,lg)]
+              if before_words[(fam,lg)]>=550:
+                  expanded[fam]=(lg,before_words[(fam,lg)],words(read(p)),'skipped')
+                  continue
+              assert lg=='ar',(fam,lg)
+              chosen=[]; total=words(read(p))+4
+              for sent in EXP[fam]:
+                  if total>=596: break
+                  chosen.append(sent); total+=words('<p>'+sent+'</p>')
+              paras=[' '.join(chosen[i:i+4])+'.' for i in range(0,len(chosen),4)]
+              block='<section class="seo-guide"><h2>كيف تختار الخيار المناسب؟</h2>'+''.join(f'<p>{x}</p>' for x in paras)+'</section>'
+              assert not re.search(r'\d',text(block))
+              insert(p,block,'seo-guide')
+              expanded[fam]=(lg,before_words[(fam,lg)],words(read(p)),'expanded')
+              assert 590<=words(read(p))<=610,(fam,words(read(p)))
+          SENT={'ar':'إذا كنت تقارن خيارات {label}، راجع صفحة <a href="{url}">{anchor}</a> لتأكيد نوع الحساب والمدة قبل الدفع.','fr':'Si vous comparez les options {label}, consultez <a href="{url}">{anchor}</a> pour confirmer le type de compte et la durée avant de payer.','en':'If you are comparing {label} options, see the <a href="{url}">{anchor}</a> page to confirm the account type and duration before paying.'}
+          for (fam,lg),plist in donors.items():
+              for ep in plist:
+                  block='<p class="seo-donor">'+SENT[lg].format(label=LABEL[fam],url=T[(fam,lg)],anchor=ANCHOR[(lg,fam)])+'</p>'
+                  # marker must be unique per target within donor file
+                  s=read(ep)
+                  if T[(fam,lg)] in [norm(h) for h in hrefs(s)]: continue
+                  idx=s.lower().rfind('<footer')
+                  if idx<0: idx=s.lower().rfind('</body>')
+                  assert idx>0,ep
+                  write(ep,s[:idx]+block+'\n'+s[idx:])
+          # write changed html files
+          for p in sorted(changed):
+              open(fp(p),'w',encoding='utf-8').write(cache[p])
+          # sitemap lastmod only for edited pages
+          sm=sm0
+          def upd(m):
+              block=m.group(0); loc=re.search(r'<loc>(.*?)</loc>',block).group(1)
+              path=re.sub(r'^https?://[^/]+','',loc.strip()) or '/'
+              if path not in changed: return block
+              if '<lastmod>' in block:
+                  return re.sub(r'<lastmod>.*?</lastmod>','<lastmod>2026-12-29</lastmod>',block)
+              return block.replace('</loc>','</loc><lastmod>2026-12-29</lastmod>')
+          sm=re.sub(r'<url>.*?</url>',upd,sm,flags=re.S)
+          locs1=re.findall(r'<loc>(.*?)</loc>',sm)
+          assert len(locs1)==700 and set(locs1)==set(locs0)
+          if sm!=sm0: open('sitemap.xml','w',encoding='utf-8').write(sm)
+          after_in=inbound_map()
+          lines=['SEO batch 22 report','sitemap_urls '+str(len(locs1))+' set_unchanged '+str(set(locs1)==set(locs0)),'','AUDIT']+audit+['','CROSS_ADDED']
+          for k in sorted(T): lines.append(f"{k[0]} {k[1]} added={cross_added[k]}")
+          lines+=['','EXPANSIONS']
+          for fam in FAMS: lines.append(f"{fam} lang={expanded[fam][0]} words {expanded[fam][1]}->{expanded[fam][2]} {expanded[fam][3]}")
+          lines+=['','WORDS_AND_INBOUND']
+          for (fam,lg),p in sorted(T.items()):
+              s=read(p); links=[norm(h) for h in hrefs(s)]
+              cross={f:T[(f,lg)] in links for f in FAMS if f!=fam}
+              lines.append(f"{fam} {lg} words {before_words[(fam,lg)]}->{words(s)} inbound {len(before_in.get(p,[]))}->{len(after_in.get(p,[]))} cross={cross} h1={len(re.findall(r'<h1',s,re.I))}")
+              assert all(cross.values())
+              assert len(after_in.get(p,[]))>=len(before_in.get(p,[]))+3
+          lines+=['','DONORS']
+          for k in sorted(donors): lines.append(f"{k[0]} {k[1]} {donors[k]}")
+          lines+=['','CHANGED_FILES']+[fp(p) for p in sorted(changed)]+(['sitemap.xml'] if sm!=sm0 else [])
+          open('seo-batch22-report.txt','w',encoding='utf-8').write('\n'.join(lines)+'\n')
+          print('\n'.join(lines))
+          PY
+      - name: Commit
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          git diff --cached --quiet || git commit -m "SEO batch 22 Grammarly Figma Coursera edX linking and expansion [skip ci]"
+          git push
