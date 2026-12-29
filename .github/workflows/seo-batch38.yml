@@ -1,0 +1,156 @@
+name: seo-batch38
+on:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/seo-batch38.yml']
+permissions:
+  contents: write
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: apply batch38
+        run: |
+          python3 - <<'PY'
+          import os,re,json,html,hashlib,collections
+          DATE='2026-12-29'; DOM='https://saiddigital.dpdns.org'
+          rep=[]
+          def log(*a): rep.append(' '.join(str(x) for x in a))
+          sm=open('sitemap.xml',encoding='utf-8').read()
+          locs=re.findall(r'<loc>(.*?)</loc>',sm)
+          def tofile(u):
+           p=u[len(DOM):] if u.startswith(DOM) else u
+           p=p.split('?')[0].split('#')[0]
+           if p in ('','/'): return 'index.html'
+           p=p.lstrip('/')
+           return p+'index.html' if p.endswith('/') else p
+          pages={u:tofile(u) for u in locs}
+          frozen=[u for u in locs if 'apple-tv' in u or 'peacock' in u]
+          log('sitemap',len(locs),'frozen',frozen)
+          assert len(locs)==700 and len(frozen)==6
+          fhash={pages[u]:hashlib.sha256(open(pages[u],'rb').read()).hexdigest() for u in frozen}
+          data={}
+          for u,f in pages.items():
+           if os.path.exists(f): data[f]=open(f,encoding='utf-8',errors='replace').read()
+          log('sitemap files found',len(data),'missing',[f for f in pages.values() if not os.path.exists(f)])
+          titles0={f:(re.search(r'<title>(.*?)</title>',s,re.S|re.I).group(1) if re.search(r'<title>(.*?)</title>',s,re.S|re.I) else '') for f,s in data.items()}
+          def cov(pat): return sum(1 for s in data.values() if re.search(pat,s,re.I))
+          before={'theme':cov(r'name=["\']theme-color'),'manifest':cov(r'rel=["\']manifest'),'favicon':cov(r'rel=["\'][^"\']*icon'),'apple':cov(r'apple-touch-icon')}
+          log('coverage before of',len(data),before)
+          edited=set()
+          for u,f in pages.items():
+           if u in frozen or f not in data: continue
+           s=data[f]; add=''
+           if not re.search(r'name=["\']theme-color',s,re.I): add+='<meta name="theme-color" content="#5b3df5">'
+           if not re.search(r'rel=["\']manifest',s,re.I): add+='<link rel="manifest" href="/site.webmanifest">'
+           if not re.search(r'apple-touch-icon',s,re.I): add+='<link rel="apple-touch-icon" href="/favicon.png">'
+           if not re.search(r'rel=["\'][^"\']*icon',s,re.I): add+='<link rel="icon" href="/favicon.ico" sizes="any"><link rel="icon" type="image/png" href="/favicon.png">'
+           if add and '</head>' in s:
+            data[f]=s.replace('</head>',add+'</head>',1); edited.add(f)
+          clusters={
+          ('ar','chatgpt'):[DOM+'/produits/chatgpt-plus-maroc/',DOM+'/blog/prix-chatgpt-plus-maroc/',DOM+'/blog/paiement-chatgpt-plus-sans-carte-internationale/',DOM+'/blog/compte-prive-vs-compte-partage-maroc/',DOM+'/blog/chatgpt-gratuit-vs-plus-maroc/',DOM+'/blog/comment-commander-chatgpt-plus-maroc/'],
+          ('fr','chatgpt'):[DOM+'/fr/produits/chatgpt-plus-maroc/',DOM+'/fr/blog/prix-chatgpt-plus-maroc/',DOM+'/fr/blog/payer-chatgpt-plus-sans-carte-internationale/',DOM+'/fr/blog/compte-prive-vs-compte-partage-maroc/',DOM+'/fr/blog/chatgpt-gratuit-vs-plus-maroc/',DOM+'/fr/blog/comment-commander-chatgpt-plus-maroc/'],
+          ('en','chatgpt'):[DOM+'/en/products/chatgpt-plus-morocco/',DOM+'/en/blog/chatgpt-plus-price-morocco/',DOM+'/en/blog/pay-chatgpt-plus-without-international-card/',DOM+'/en/blog/chatgpt-plus-private-vs-shared-account-morocco/',DOM+'/en/blog/chatgpt-free-vs-plus-morocco/',DOM+'/en/blog/how-to-order-chatgpt-plus-morocco/'],
+          ('ar','canva'):[DOM+'/produits/canva-pro-maroc/',DOM+'/blog/prix-canva-pro-maroc/',DOM+'/blog/activer-canva-pro-email-personnel/',DOM+'/blog/canva-gratuit-vs-pro-maroc/',DOM+'/blog/comment-commander-canva-pro-maroc/'],
+          ('fr','canva'):[DOM+'/fr/produits/canva-pro-maroc/',DOM+'/fr/blog/prix-canva-pro-maroc/',DOM+'/fr/blog/activer-canva-pro-sur-votre-email/',DOM+'/fr/blog/canva-gratuit-vs-pro-maroc/',DOM+'/fr/blog/comment-commander-canva-pro-maroc/'],
+          ('en','canva'):[DOM+'/en/products/canva-pro-morocco/',DOM+'/en/blog/canva-pro-price-morocco/',DOM+'/en/blog/activate-canva-pro-on-your-email/',DOM+'/en/blog/canva-free-vs-pro-morocco/',DOM+'/en/blog/how-to-order-canva-pro-morocco/']}
+          heads={'ar':'أدلة مرتبطة','fr':'Guides liés','en':'Related guides'}
+          prefs={'ar':['اقرأ أيضاً: ','دليل مرتبط: ','مزيد من التفاصيل: ','قبل الطلب: '],'fr':['Voir aussi : ','Guide lié : ','À lire aussi : ','Avant de commander : '],'en':['See also: ','Related guide: ','Read next: ','Before you order: ']}
+          upd={'ar':'آخر تحديث: ','fr':'Dernière mise à jour : ','en':'Last updated: '}
+          official={'chatgpt':('https://help.openai.com/en/articles/6950777-what-is-chatgpt-plus',{'ar':'المصدر الرسمي: صفحة مساعدة OpenAI حول ChatGPT Plus','fr':"Source officielle : page d'aide OpenAI sur ChatGPT Plus",'en':'Official source: OpenAI Help page on ChatGPT Plus'}),'canva':('https://www.canva.com/pricing/',{'ar':'المصدر الرسمي: صفحة أسعار Canva','fr':'Source officielle : page des tarifs Canva','en':'Official source: Canva pricing page'})}
+          links_added=collections.Counter(); official_added=0; alt_added=0; cluster_files=[]
+          for (lang,topic),urls in clusters.items():
+           urls=[u for u in urls if pages.get(u) in data]
+           log('cluster',lang,topic,len(urls))
+           for idx,u in enumerate(urls):
+            f=pages[u]; cluster_files.append(f); s=data[f]
+            if 'data-batch38' in s: continue
+            items=[]
+            for j,t in enumerate(urls):
+             if t==u: continue
+             path=t[len(DOM):]
+             if path in s or t in s: continue
+             title=html.unescape(titles0[pages[t]].split('|')[0].strip())
+             anchor=prefs[lang][(idx+j)%len(prefs[lang])]+title
+             items.append('<li><a href="'+path+'">'+html.escape(anchor)+'</a></li>'); links_added[topic]+=1
+            ourl,olabel=official[topic]; ext=''
+            if ourl not in s:
+             ext='<p><a href="'+ourl+'" rel="noopener" target="_blank">'+html.escape(olabel[lang])+'</a></p>'; official_added+=1
+            sec='<section data-batch38="cluster"><h2>'+heads[lang]+'</h2><p>'+upd[lang]+DATE+'</p>'
+            if items: sec+='<ul>'+''.join(items)+'</ul>'
+            sec+=ext+'</section>'
+            if '</main>' in s: s=s.replace('</main>',sec+'</main>',1)
+            elif '<footer' in s: s=s.replace('<footer',sec+'<footer',1)
+            else: s=s.replace('</body>',sec+'</body>',1)
+            s=re.sub(r'((?:Dernière mise à jour|آخر تحديث|Last updated)[^<]{0,30}?)20\d\d-\d\d-\d\d',r'\g<1>'+DATE,s)
+            if '"dateModified"' in s: s=re.sub(r'("dateModified"\s*:\s*")[^"]+(")',r'\g<1>'+DATE+r'\g<2>',s)
+            else:
+             m=re.search(r'(<script type="application/ld\+json">)(.*?)(</script>)',s,re.S)
+             if m:
+              try:
+               obj=json.loads(m.group(2))
+               if isinstance(obj,dict): obj['dateModified']=DATE; s=s[:m.start()]+m.group(1)+json.dumps(obj,ensure_ascii=False)+m.group(3)+s[m.end():]
+              except Exception as e: log('dateModified json skip',f,e)
+            def altfix(m):
+             global alt_added
+             tag=m.group(0)
+             if re.search(r'alt\s*=\s*["\'][^"\']+',tag,re.I): return tag
+             alt_added+=1; t=html.unescape(titles0[f].split('|')[0].strip())
+             return tag[:-1]+' alt="'+html.escape(t,quote=True)+'">'
+            s=re.sub(r'<img\b[^>]*>',altfix,s,flags=re.I)
+            data[f]=s; edited.add(f)
+          log('cluster links added',dict(links_added),'official links added',official_added,'alt added',alt_added)
+          faqs={
+          ('chatgpt','ar'):[(['20 دولار','20$','$20'],'كم سعر ChatGPT Plus رسمياً مقارنة بسعره عند Said Digital؟','السعر الرسمي لدى OpenAI هو 20 دولاراً أمريكياً شهرياً. عند Said Digital تحصل على حساب خاص جاهز بـ120 درهماً شهرياً وتدفع بالدرهم دون بطاقة دولية، دون مشاركة الحساب مع آخرين.'),(['دفع سنوي','الدفع السنوي','لعدة أشهر مقدماً'],'هل يوجد دفع سنوي أو لعدة أشهر مقدماً لاشتراك ChatGPT Plus رسمياً؟','لا. لا تعرض OpenAI دفعاً سنوياً أو لعدة أشهر مقدماً لاشتراك Plus؛ الاشتراك الرسمي شهري. لذلك يُجدَّد حسابك الخاص عند Said Digital شهرياً بـ120 درهماً.')],
+          ('chatgpt','fr'):[(['20 $','20$','$20',"20 dollars"],'Quel est le prix officiel de ChatGPT Plus par rapport à Said Digital ?','Le prix officiel chez OpenAI est de 20 dollars américains par mois. Chez Said Digital, vous recevez un compte privé prêt à utiliser pour 120 MAD par mois, payable en dirhams sans carte internationale et sans partage du compte.'),(['paiement annuel','plusieurs mois','prépaiement'],'Peut-on payer ChatGPT Plus à l’année ou plusieurs mois d’avance officiellement ?','Non. OpenAI ne propose pas de paiement annuel ni de prépaiement de plusieurs mois pour Plus : l’abonnement officiel est mensuel. Votre compte privé Said Digital se renouvelle donc chaque mois pour 120 MAD.')],
+          ('chatgpt','en'):[(['$20','20 dollars'],'How does the official ChatGPT Plus price compare with Said Digital?','OpenAI charges 20 US dollars per month officially. At Said Digital you get a private, ready-to-use account for 120 MAD per month, paid in dirhams without an international card and without sharing the account.'),(['annual billing','multiple months','prepay'],'Can you pay annually or prepay several months for ChatGPT Plus officially?','No. OpenAI does not offer annual billing or multiple-month prepayment for Plus; the official subscription is monthly. Your private Said Digital account therefore renews monthly at 120 MAD.')],
+          ('canva','ar'):[(['18 دولار','144','18$','$18'],'كم سعر Canva Pro رسمياً مقارنة بسعره عند Said Digital؟','في الولايات المتحدة تعرض Canva اشتراك Pro بـ18 دولاراً شهرياً أو 144 دولاراً سنوياً، وقد يختلف السعر المعروض حسب البلد والعملة عند إتمام الشراء. عند Said Digital يُفعَّل Canva Pro على بريدك الشخصي بـ30 درهماً سنوياً، دون أن نطلب كلمة المرور.'),(['كلمة المرور'],'هل تطلبون كلمة مرور بريدي لتفعيل Canva Pro؟','لا. يُفعَّل الاشتراك على بريدك الشخصي دون مشاركة كلمة المرور.')],
+          ('canva','fr'):[(['18 $','144','18$','$18'],'Quel est le prix officiel de Canva Pro par rapport à Said Digital ?','Aux États-Unis, Canva affiche Pro à 18 dollars par mois ou 144 dollars par an ; le prix affiché peut varier selon le pays et la devise au moment du paiement. Chez Said Digital, Canva Pro est activé sur votre e-mail personnel pour 30 MAD par an, sans jamais demander votre mot de passe.'),(['mot de passe'],'Demandez-vous mon mot de passe pour activer Canva Pro ?','Non. L’activation se fait sur votre e-mail personnel, sans partager votre mot de passe.')],
+          ('canva','en'):[(['$18','144','18 dollars'],'How does the official Canva Pro price compare with Said Digital?','In the United States, Canva lists Pro at 18 US dollars per month or 144 US dollars per year; the price shown can vary by country and currency at checkout. At Said Digital, Canva Pro is activated on your own email for 30 MAD per year, and we never ask for your password.'),(['password'],'Do you ask for my password to activate Canva Pro?','No. Activation happens on your own email without sharing your password.')]}
+          money={('chatgpt','ar'):DOM+'/produits/chatgpt-plus-maroc/',('chatgpt','fr'):DOM+'/fr/produits/chatgpt-plus-maroc/',('chatgpt','en'):DOM+'/en/products/chatgpt-plus-morocco/',('canva','ar'):DOM+'/produits/canva-pro-maroc/',('canva','fr'):DOM+'/fr/produits/canva-pro-maroc/',('canva','en'):DOM+'/en/products/canva-pro-morocco/'}
+          faq_added=0
+          for key,items in faqs.items():
+           f=pages[money[key]]; s=data[f]; new=[]
+           for markers,q,a in items:
+            if any(mk in s for mk in markers): log('faq skip already answered',key,q); continue
+            new.append((q,a))
+           if not new: continue
+           vis=''.join('<details><summary>'+html.escape(q)+'</summary><p>'+html.escape(a)+'</p></details>' for q,a in new)
+           pos=s.rfind('</details>')
+           s=s[:pos+10]+vis+s[pos+10:] if pos>=0 else s.replace('</main>',vis+'</main>',1)
+           done=False
+           for m in re.finditer(r'(<script type="application/ld\+json">)(.*?)(</script>)',s,re.S):
+            try: obj=json.loads(m.group(2))
+            except Exception: continue
+            if isinstance(obj,dict) and obj.get('@type')=='FAQPage':
+             for q,a in new: obj.setdefault('mainEntity',[]).append({'@type':'Question','name':q,'acceptedAnswer':{'@type':'Answer','text':a}})
+             s=s[:m.start()]+m.group(1)+json.dumps(obj,ensure_ascii=False)+m.group(3)+s[m.end():]; done=True; break
+           log('faq added',key,len(new),'schema synced',done)
+           assert done
+           faq_added+=len(new); data[f]=s; edited.add(f)
+          log('faq total added',faq_added)
+          descs={'fr/blog/compte-prive-vs-compte-partage-maroc/index.html':'Compte ChatGPT Plus privé ou partagé au Maroc : différences de confidentialité, de sécurité et de prix, et pourquoi un compte privé à 120 MAD par mois protège vos conversations.','fr/blog/compte-prive-ou-compte-partage-maroc/index.html':'Faut-il choisir un compte privé ou un compte partagé au Maroc ? Comparaison claire des risques, de l’accès et du coût pour décider en confiance avant de commander.'}
+          for f,desc in descs.items():
+           if f in data and not re.search(r'name=["\']description',data[f],re.I):
+            data[f]=data[f].replace('</head>','<meta name="description" content="'+html.escape(desc,quote=True)+'"> </head>',1).replace(' </head>','</head>'); edited.add(f); log('meta description added (was missing)',f,len(desc))
+          for f in edited:
+           for m in re.finditer(r'<script type="application/ld\+json">(.*?)</script>',data[f],re.S): json.loads(m.group(1))
+           assert titles0[f] in data[f]
+          for u in frozen: assert hashlib.sha256(data[pages[u]].encode()).hexdigest()==fhash[pages[u]],u
+          after={'theme':cov(r'name=["\']theme-color'),'manifest':cov(r'rel=["\']manifest'),'favicon':cov(r'rel=["\'][^"\']*icon'),'apple':cov(r'apple-touch-icon')}
+          log('coverage after',after,'pages edited',len(edited))
+          edited_urls={u for u,f in pages.items() if f in edited}
+          def bump(m):
+           block=m.group(0); u=re.search(r'<loc>(.*?)</loc>',block).group(1)
+           return re.sub(r'<lastmod>.*?</lastmod>','<lastmod>'+DATE+'</lastmod>',block) if u in edited_urls else block
+          sm2=re.sub(r'<url>.*?</url>',bump,sm,flags=re.S)
+          assert re.findall(r'<loc>(.*?)</loc>',sm2)==locs
+          log('sitemap locs unchanged',len(locs),'lastmod',collections.Counter(re.findall(r'<lastmod>(.*?)</lastmod>',sm2)))
+          for f in edited: open(f,'w',encoding='utf-8').write(data[f])
+          open('sitemap.xml','w',encoding='utf-8').write(sm2)
+          open('seo-batch38.txt','w',encoding='utf-8').write(chr(10).join(rep)+chr(10))
+          print(chr(10).join(rep))
+          PY
+          git config user.name saiddigital; git config user.email actions@github.com
+          git add -A; git commit -m 'seo batch38 clusters faq head queue'; git push
