@@ -1,0 +1,105 @@
+SEO batch 22 report
+sitemap_urls 700 set_unchanged True
+
+AUDIT
+coursera ar /produits/coursera-maroc/ words=481 h1=1 title_len=51 desc_len=154 contact=True guarantee=True payment=True whatsapp=True inbound_before=3
+coursera en /en/products/coursera/ words=655 h1=1 title_len=46 desc_len=154 contact=True guarantee=True payment=True whatsapp=True inbound_before=3
+coursera fr /fr/produits/coursera-maroc/ words=639 h1=1 title_len=60 desc_len=160 contact=True guarantee=True payment=True whatsapp=True inbound_before=3
+edx ar /produits/edx-maroc/ words=481 h1=1 title_len=46 desc_len=157 contact=True guarantee=True payment=True whatsapp=True inbound_before=3
+edx en /en/products/edx/ words=661 h1=1 title_len=56 desc_len=160 contact=True guarantee=True payment=True whatsapp=True inbound_before=3
+edx fr /fr/produits/edx-maroc/ words=643 h1=1 title_len=55 desc_len=151 contact=True guarantee=True payment=True whatsapp=True inbound_before=3
+figma ar /produits/figma-maroc/ words=462 h1=1 title_len=48 desc_len=156 contact=True guarantee=True payment=True whatsapp=True inbound_before=2
+figma en /en/products/figma/ words=554 h1=1 title_len=58 desc_len=157 contact=True guarantee=True payment=True whatsapp=True inbound_before=2
+figma fr /fr/produits/figma-maroc/ words=530 h1=1 title_len=57 desc_len=143 contact=True guarantee=True payment=True whatsapp=True inbound_before=2
+grammarly ar /produits/grammarly-maroc/ words=468 h1=1 title_len=52 desc_len=160 contact=True guarantee=True payment=True whatsapp=True inbound_before=2
+grammarly en /en/products/grammarly/ words=540 h1=1 title_len=47 desc_len=146 contact=True guarantee=True payment=True whatsapp=True inbound_before=2
+grammarly fr /fr/produits/grammarly-maroc/ words=517 h1=1 title_len=46 desc_len=141 contact=True guarantee=True payment=True whatsapp=True inbound_before=2
+
+CROSS_ADDED
+coursera ar added=['grammarly', 'figma']
+coursera en added=['grammarly', 'figma']
+coursera fr added=['grammarly', 'figma']
+edx ar added=['grammarly', 'figma']
+edx en added=['grammarly', 'figma']
+edx fr added=['grammarly', 'figma']
+figma ar added=['grammarly', 'coursera', 'edx']
+figma en added=['grammarly', 'coursera', 'edx']
+figma fr added=['grammarly', 'coursera', 'edx']
+grammarly ar added=['figma', 'coursera', 'edx']
+grammarly en added=['figma', 'coursera', 'edx']
+grammarly fr added=['figma', 'coursera', 'edx']
+
+EXPANSIONS
+grammarly lang=ar words 468->600 expanded
+figma lang=ar words 462->601 expanded
+coursera lang=ar words 481->606 expanded
+edx lang=ar words 481->606 expanded
+
+WORDS_AND_INBOUND
+coursera ar words 481->606 inbound 3->6 cross={'grammarly': True, 'figma': True, 'edx': True} h1=1
+coursera en words 655->665 inbound 3->6 cross={'grammarly': True, 'figma': True, 'edx': True} h1=1
+coursera fr words 639->651 inbound 3->6 cross={'grammarly': True, 'figma': True, 'edx': True} h1=1
+edx ar words 481->606 inbound 3->6 cross={'grammarly': True, 'figma': True, 'coursera': True} h1=1
+edx en words 661->671 inbound 3->6 cross={'grammarly': True, 'figma': True, 'coursera': True} h1=1
+edx fr words 643->655 inbound 3->6 cross={'grammarly': True, 'figma': True, 'coursera': True} h1=1
+figma ar words 462->601 inbound 2->5 cross={'grammarly': True, 'coursera': True, 'edx': True} h1=1
+figma en words 554->566 inbound 2->5 cross={'grammarly': True, 'coursera': True, 'edx': True} h1=1
+figma fr words 530->545 inbound 2->5 cross={'grammarly': True, 'coursera': True, 'edx': True} h1=1
+grammarly ar words 468->600 inbound 2->5 cross={'figma': True, 'coursera': True, 'edx': True} h1=1
+grammarly en words 540->552 inbound 2->5 cross={'figma': True, 'coursera': True, 'edx': True} h1=1
+grammarly fr words 517->532 inbound 2->5 cross={'figma': True, 'coursera': True, 'edx': True} h1=1
+
+DONORS
+coursera ar ['/blog/abonnement-etudiant-enseignant-maroc/', '/blog/abonnement-auto-ecole-centre-formation-maroc/', '/blog/abonnements-enseignants-maroc/']
+coursera en ['/en/blog/cheap-canva-pro-morocco/', '/en/blog/cheap-canva-pro/', '/en/blog/payment-proof-screenshot-safety/']
+coursera fr ['/fr/blog/abonnement-etudiant-enseignant-maroc/', '/fr/blog/abonnement-auto-ecole-centre-formation-maroc/', '/fr/blog/abonnement-classe-ecole-universite-maroc/']
+edx ar ['/blog/abonnement-etudiant-enseignant-maroc/', '/blog/abonnement-auto-ecole-centre-formation-maroc/', '/blog/abonnements-enseignants-maroc/']
+edx en ['/en/blog/cheap-canva-pro-morocco/', '/en/blog/cheap-canva-pro/', '/en/blog/payment-proof-screenshot-safety/']
+edx fr ['/fr/blog/abonnement-etudiant-enseignant-maroc/', '/fr/blog/abonnement-auto-ecole-centre-formation-maroc/', '/fr/blog/abonnement-classe-ecole-universite-maroc/']
+figma ar ['/blog/abonnement-agence-marketing-imprimerie-maroc/', '/blog/abonnement-agence-bancaire-maroc/', '/blog/abonnement-architecte-bureau-etudes-maroc/']
+figma en ['/en/blog/subscription-marketing-agency-print-shop/', '/en/blog/canva-pro-own-email-vs-team-invite/', '/en/blog/chatgpt-canva-subscription-renewal/']
+figma fr ['/fr/blog/abonnement-agence-marketing-imprimerie-maroc/', '/fr/blog/abonnement-architecte-bureau-etudes-maroc/', '/fr/blog/abonnement-agence-voyage-transport-maroc/']
+grammarly ar ['/blog/abonnement-classe-ecole-universite-maroc/', '/blog/abonnement-freelance-travailleur-independant-maroc/', '/blog/activation-email-incorrect-maroc/']
+grammarly en ['/en/blog/subscription-architect-design-office/', '/en/blog/subscription-accounting-office/', '/en/blog/subscription-activated-wrong-email/']
+grammarly fr ['/fr/blog/changer-email-apres-activation-maroc/', '/fr/blog/abonnement-architecte-bureau-etudes-maroc/', '/fr/blog/abonnement-freelance-travailleur-independant-maroc/']
+
+CHANGED_FILES
+blog/abonnement-agence-bancaire-maroc/index.html
+blog/abonnement-agence-marketing-imprimerie-maroc/index.html
+blog/abonnement-architecte-bureau-etudes-maroc/index.html
+blog/abonnement-auto-ecole-centre-formation-maroc/index.html
+blog/abonnement-classe-ecole-universite-maroc/index.html
+blog/abonnement-etudiant-enseignant-maroc/index.html
+blog/abonnement-freelance-travailleur-independant-maroc/index.html
+blog/abonnements-enseignants-maroc/index.html
+blog/activation-email-incorrect-maroc/index.html
+en/blog/canva-pro-own-email-vs-team-invite/index.html
+en/blog/chatgpt-canva-subscription-renewal/index.html
+en/blog/cheap-canva-pro-morocco/index.html
+en/blog/cheap-canva-pro/index.html
+en/blog/payment-proof-screenshot-safety/index.html
+en/blog/subscription-accounting-office/index.html
+en/blog/subscription-activated-wrong-email/index.html
+en/blog/subscription-architect-design-office/index.html
+en/blog/subscription-marketing-agency-print-shop/index.html
+en/products/coursera/index.html
+en/products/edx/index.html
+en/products/figma/index.html
+en/products/grammarly/index.html
+fr/blog/abonnement-agence-marketing-imprimerie-maroc/index.html
+fr/blog/abonnement-agence-voyage-transport-maroc/index.html
+fr/blog/abonnement-architecte-bureau-etudes-maroc/index.html
+fr/blog/abonnement-auto-ecole-centre-formation-maroc/index.html
+fr/blog/abonnement-classe-ecole-universite-maroc/index.html
+fr/blog/abonnement-etudiant-enseignant-maroc/index.html
+fr/blog/abonnement-freelance-travailleur-independant-maroc/index.html
+fr/blog/changer-email-apres-activation-maroc/index.html
+fr/produits/coursera-maroc/index.html
+fr/produits/edx-maroc/index.html
+fr/produits/figma-maroc/index.html
+fr/produits/grammarly-maroc/index.html
+produits/coursera-maroc/index.html
+produits/edx-maroc/index.html
+produits/figma-maroc/index.html
+produits/grammarly-maroc/index.html
+sitemap.xml
