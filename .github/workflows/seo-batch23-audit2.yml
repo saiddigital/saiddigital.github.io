@@ -1,0 +1,63 @@
+name: seo-batch23-audit2
+on:
+  push:
+    paths: ['.github/workflows/seo-batch23-audit2.yml']
+permissions:
+  contents: read
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Census product families
+        run: |
+          python3 - <<'PY'
+          import os,re,html,collections,glob
+          sm=open('sitemap.xml',encoding='utf-8').read()
+          locs=re.findall(r'<loc>(.*?)</loc>',sm)
+          paths=['/'+re.sub(r'^https?://[^/]+','',x).strip('/')+'/' if re.sub(r'^https?://[^/]+','',x).strip('/') else '/' for x in locs]
+          def lang(p): return 'fr' if p.startswith('/fr/') else 'en' if p.startswith('/en/') else 'ar'
+          def fp(p):
+              q=p.strip('/'); return (q+'/index.html') if q else 'index.html'
+          def read(p):
+              f=fp(p); return open(f,encoding='utf-8',errors='ignore').read() if os.path.exists(f) else ''
+          def text(s):
+              s=re.sub(r'<script.*?</script>|<style.*?</style>',' ',s,flags=re.S|re.I)
+              return html.unescape(re.sub(r'<[^>]+>',' ',s))
+          def words(s): return len(re.findall(r'[^\W\d_]+',text(s),flags=re.UNICODE))
+          def norm(h):
+              h=html.unescape(h).split('#')[0].split('?')[0]
+              if 'wa.me' in h: return 'WA'
+              h=re.sub(r'^https?://[^/]+','',h)
+              if h and not h.endswith('/') and '.' not in h.rsplit('/',1)[-1]: h+='/'
+              return h
+          editorial=[p for p in paths if '/blog/' in p and not p.rstrip('/').endswith('blog')]
+          inbound=collections.Counter()
+          for p in editorial:
+              for h in set(norm(x) for x in re.findall(r'href=["\']([^"\']+)["\']',read(p))):
+                  if h.startswith('/'): inbound[h]+=1
+          prods=[]
+          for p in paths:
+              m=re.match(r'/(?:(fr|en)/)?(?:produits|products)/([^/]+)/$',p)
+              if m: prods.append((m.group(1) or 'ar',m.group(2),p))
+          def base(slug):
+              s=re.sub(r'-(maroc|morocco)$','',slug)
+              return s
+          fams=collections.defaultdict(dict)
+          for lg,slug,p in prods: fams[base(slug)][lg]=p
+          print('product_pages',len(prods),'families_by_base',len(fams))
+          for b in sorted(fams):
+              d=fams[b]
+              info=[]
+              for lg in ['ar','fr','en']:
+                  p=d.get(lg)
+                  if p:
+                      s=read(p); markers=sorted(set(re.findall(r'seo-batch\d+[^"\'<> ]*',s)))
+                      desc=re.search(r'<meta[^>]*name="description"[^>]*content="([^"]*)"',s,re.I)
+                      info.append(f"{lg}:in{inbound[p]}/w{words(s)}/d{len(desc.group(1)) if desc else 0}/{','.join(markers) or '-'}")
+                  else: info.append(lg+':MISSING')
+              print('FAM',b,' | '.join(info),'paths',d)
+          print('WORKFLOW_NAMES')
+          for f in sorted(glob.glob('.github/workflows/*.yml')): print(os.path.basename(f))
+          print('BUNDLE_PACK',[p for p in paths if 'bundle' in p or '/packs' in p or 'pack-' in p][:80])
+          PY
