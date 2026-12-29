@@ -38,7 +38,7 @@ jobs:
           D={
            'ar':['blog/canva-pro-design-maroc/index.html','blog/abonnement-magasin-instruments-musique-maroc/index.html','blog/outils-createur-contenu-maroc/index.html'],
            'fr':['fr/blog/abonnements-createur-contenu-maroc/index.html','fr/blog/abonnement-photographe-mariage-maroc/index.html','fr/blog/perdre-conversations-designs-abonnement-maroc/index.html'],
-           'en':['en/blog/subscription-architecture-interior-design-office/index.html','en/blog/losing-conversations-designs-subscription-morocco/index.html','en/blog/subscription-electronics-photographer-shop-morocco/index.html']}
+           'en':['en/blog/cheap-canva-pro/index.html','en/blog/subscription-music-instrument-shop/index.html','en/blog/subscription-prices-developed-countries/index.html']}
           D={L:[(sorted([p for p in files if isblog(p) and lang(p)==L and x.split('/')[-2] in p],key=len) or sorted([p for p in files if isblog(p) and lang(p)==L and any(k in p for k in ['design','canva','createur','photograph','musique','music'])],key=len))[0] for x in v] for L,v in D.items()};log(f'DONORS {D}');targets=[p for v in T.values() for p in v];donors=[p for v in D.values() for p in v]
           for p in targets+donors: assert os.path.exists(p),p
           assert not any(x in p for p in targets+donors for x in ['apple-tv','peacock'])
@@ -58,7 +58,7 @@ jobs:
           def insert(p,block,marker):
            s=read(p)
            if marker in s: log(f'SKIP {p}');return
-           assert not re.search(r'\d',re.sub(r'href="[^"]+"','',block)),block
+           assert not re.search(r'\d',re.sub(r'<[^>]+>','',block)),block
            if '</main>' in s: s=s.replace('</main>',block+'</main>',1)
            elif '</body>' in s: s=s.replace('</body>',block+'</body>',1)
            else: raise Exception('no anchor '+p)
