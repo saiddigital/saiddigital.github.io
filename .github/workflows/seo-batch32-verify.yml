@@ -1,0 +1,59 @@
+name: SEO batch32 verify
+on:
+  push:
+    paths: ['.github/workflows/seo-batch32-verify.yml']
+permissions:
+  contents: write
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Verify live batch32
+        run: |
+          python3 - <<'PY'
+          import urllib.request,re
+          base='https://saiddigital.dpdns.org'
+          checks={
+          '/blog/abonnements-digitaux/':'اشتراكات رقمية في المغرب بالدرهم وبلا بطاقة دولية | Said Digital',
+          '/blog/hisab-canva-pro-maroc/':'حساب كانفا برو في المغرب على إيميلك بـ30 درهم/عام | Said Digital',
+          '/blog/hisab-canva-pro/':'حساب Canva Pro في المغرب: عام كامل على إيميلك | Said Digital',
+          '/blog/remboursement-abonnements-maroc/':'قبل ما تطلب الاسترجاع: شنو تجهّز؟',
+          '/blog/commander-whatsapp-maroc/':'مثال رسالة طلب واضحة في واتساب',
+          '/blog/abonnement-sarrete-que-faire-maroc/':'شنو المعلومات اللي كتعاون في تشخيص التوقف؟',
+          '/blog/delai-activation-abonnement-maroc/':'علاش ما كايناش مدة تفعيل ثابتة لكلشي؟',
+          '/blog/capcut-pro-montage-maroc/':'قبل ما تطلب CapCut Pro: شنو تحدّد؟',
+          '/blog/compte-prive-abonnement-maroc/':'أسئلة تسولها قبل ما تختار نوع الحساب',
+          '/blog/packs-ia-maroc/':'كيفاش تقارن باك ذكاء اصطناعي بلا ما تخلّط؟',
+          '/blog/alternatives-canva-pro/':'كيفاش تختار البديل المناسب لخدمتك؟',
+          '/blog/payer-cash-plus-abonnement-maroc/':'خطوات الخلاص بـCash Plus بلا غلط',
+          '/blog/offres-abonnements-maroc/':'كيفاش تقرا عرض اشتراك وتقارنو بعقلانية؟'}
+          out=[];fails=0
+          for path,marker in checks.items():
+              try:
+                  req=urllib.request.Request(base+path,headers={'User-Agent':'batch32-verify'})
+                  with urllib.request.urlopen(req,timeout=30) as r:status=r.status;body=r.read().decode('utf-8','ignore')
+                  ok=(status==200 and marker in body)
+              except Exception as e:
+                  status=str(e);ok=False
+              if not ok:fails+=1
+              out.append(f'LIVE {path} status={status} marker={ok}')
+          req=urllib.request.Request(base+'/sitemap.xml',headers={'User-Agent':'batch32-verify'})
+          with urllib.request.urlopen(req,timeout=30) as r:sm=r.read().decode('utf-8','ignore')
+          locs=re.findall(r'<loc>(.*?)</loc>',sm)
+          entries={}
+          for e in re.findall(r'<url>(.*?)</url>',sm,re.S):
+              l=re.search(r'<loc>(.*?)</loc>',e).group(1);m=re.search(r'<lastmod>(.*?)</lastmod>',e);entries[l]=m.group(1) if m else None
+          edited_ok=sum(1 for p in checks if entries.get(base+p)=='2026-12-29')
+          out.append(f'LIVE_SITEMAP count={len(locs)} edited_lastmod_2026-12-29={edited_ok}/13 fails={fails}')
+          open('seo-batch32-verify.txt','w',encoding='utf-8').write('\n'.join(out)+'\n')
+          print('\n'.join(out))
+          assert fails==0 and len(locs)==700 and edited_ok==13
+          PY
+      - name: Commit verify report
+        run: |
+          git config user.name github-actions
+          git config user.email github-actions@github.com
+          git add seo-batch32-verify.txt
+          git diff --cached --quiet || git commit -m "SEO batch32 verify report"
+          git push
