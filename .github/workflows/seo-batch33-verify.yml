@@ -36,19 +36,19 @@ jobs:
            assert f not in edits, f; return rd(f)
           for slug,body in C.items():
            f='blog/'+slug+'/index.html'; s=load(f); before=words(s)
-           assert 'batch35' not in s and '24 December 2026' in s, slug
+           assert 'batch35' not in s and '24 دجنبر 2026' in s, slug
            for href in re.findall(r"href='(/[^']*)'",body):
             tf=href.strip('/')+'/index.html'; assert os.path.exists(tf), (slug,href)
-           wa="<p><a href='https://wa.me/212726633456?text=Salam%2C%20bghit%20infos%20(source%3A%20%2Fblog%2F"+slug+"%2F)'>تواصل معنا في واتساب بخصوص هاد الصفحة</a></p>"
+           wa="<p><a href='https://wa.me/212726634456?text=Salam%2C%20bghit%20infos%20(source%3A%20%2Fblog%2F"+slug+"%2F)'>تواصل معنا في واتساب بخصوص هاد الصفحة</a></p>"
            sec='<!-- batch35 --><section>'+body+wa+'</section>'
            assert '<footer' in s, slug; s=s.replace('<footer',sec+'<footer',1)
-           s=s.replace('24 December 2026','29 December 2026')
+           s=s.replace('24 دجنبر 2026','29 دجنبر 2026')
            s2,n=re.subn(r'("dateModified"\s*:\s*")2026-12-24(")',r'\g<1>2026-12-29\g<2>',s); assert n>=1,slug; s=s2
            edits[f]=s; report.append(slug+' words '+str(before)+' -> '+str(words(s)))
           for slug in b34:
-           f='blog/'+slug+'/index.html'; s=load(f); assert '24 December 2026' in s, slug
+           f='blog/'+slug+'/index.html'; s=load(f); assert '24 دجنبر 2026' in s, slug
            assert '"dateModified": "2026-12-29"' in s or '2026-12-29' in s, slug
-           edits[f]=s.replace('24 December 2026','29 December 2026'); report.append(slug+' visible-date synced')
+           edits[f]=s.replace('24 دجنبر 2026','29 دجنبر 2026'); report.append(slug+' visible-date synced')
           f='en/blog/index.html'; s=load(f); assert 'Last updated' not in s
           s2,n=re.subn(r'("dateModified"\s*:\s*")2026-12-24(")',r'\g<1>2026-12-29\g<2>',s); assert n>=1; s=s2
           assert '<footer' in s; s=s.replace('<footer',"<p>Last updated: 29 December 2026</p><footer",1)
@@ -65,7 +65,7 @@ jobs:
           locs_after=re.findall(r'<loc>(.*?)</loc>',sm); assert locs_before==locs_after and len(locs_after)==700
           assert not any(re.search(r'apple-tv|peacock',f) for f in edits)
           for f,s in edits.items():
-           assert not re.search(r'https://wa\.me/212726633456(?![?\w])',s),f
+           assert not re.search(r'https://wa\.me/212726634456(?![?\w])',s),f
            for m in re.finditer(r'<script type="application/ld\+json">(.*?)</script>',s,re.S): json.loads(m.group(1))
           for slug in exp: assert words(edits['blog/'+slug+'/index.html'])>350,slug
           for f,s in edits.items(): open(f,'w',encoding='utf-8').write(s)
