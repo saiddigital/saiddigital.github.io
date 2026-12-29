@@ -1,0 +1,24 @@
+name: seo-batch33-patch
+on: {push: {paths: ['.github/workflows/seo-batch33-patch.yml']}}
+permissions: {contents: write}
+jobs:
+  a:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          python3 - <<'PY'
+          import glob
+          f='.github/workflows/seo-batch33-fix.yml'; s=open(f).read()
+          helper="          def findpath(slug):\n           c=[x for x in glob.glob('**/'+slug+'/index.html',recursive=True) if not x.startswith(('fr/','en/'))]\n           assert c,slug\n           log('FINDPATH',slug,sorted(c,key=len)[0])\n           return sorted(c,key=len)[0]\n"
+          s=s.replace('import os,re,html,json,collections,traceback','import os,re,html,json,collections,traceback,glob')
+          s=s.replace('          try:\n',helper+'          try:\n',1)
+          for slug in ['agadir','marrakech','rabat','tanger','casablanca','egypte','tunisie']:
+           s=s.replace("'"+slug+"/index.html'","findpath('"+slug+"')")
+          for slug in ['abonnements-digitaux','compte-chatgpt-plus-prive-maroc','claude-travail-maroc']:
+           s=s.replace("'blog/"+slug+"/index.html'","findpath('"+slug+"')")
+          s=s.replace('https://wa.me/212600000000','https://wa.me/212726634456')
+          open(f,'w').write(s); print('patched')
+          PY
+          git config user.name saiddigital; git config user.email actions@github.com
+          git add .github/workflows/seo-batch33-fix.yml; git commit -m 'seo batch33 path fix' || true; git push
