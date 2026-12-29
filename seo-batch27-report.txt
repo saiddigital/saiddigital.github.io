@@ -1,0 +1,23 @@
+bc_names_paths=['/', '/fr/']
+COUNTS {"breadcrumbs": 18, "head_occurrences": 18, "head_pages": 18, "link_block_links": 2, "link_blocks": 2, "sitemap_entries_touched": 18, "sitemap_lastmod_changed": 10, "wa_tags": 20}
+sitemap_urls=700 identical_set_order=True fr-MA_in_sitemap=0
+/fr/abonnements-ia-maroc/ lang=fr hreflang_fixed=1 wa_bare_tagged=0 breadcrumb_now=True
+/fr/blog/chatgpt-gratuit-ou-plus-maroc/ link_block lang=fr missing=['/fr/prix-abonnements-maroc/'] where=footer
+/fr/blog/chatgpt-gratuit-ou-plus-maroc/ lang=fr hreflang_fixed=1 wa_bare_tagged=2 breadcrumb_now=True
+/fr/blog/canva-gratuit-ou-pro-maroc/ lang=fr hreflang_fixed=1 wa_bare_tagged=2 breadcrumb_now=True
+/fr/blog/eviter-arnaque-abonnement-maroc/ lang=fr hreflang_fixed=1 wa_bare_tagged=2 breadcrumb_now=True
+/fr/blog/abonnements-etudiants-maroc/ lang=fr hreflang_fixed=1 wa_bare_tagged=0 breadcrumb_now=True
+/fr/blog/abonnements-freelances-maroc/ lang=fr hreflang_fixed=1 wa_bare_tagged=2 breadcrumb_now=True
+/fr/blog/abonnements-createur-contenu-maroc/ lang=fr hreflang_fixed=1 wa_bare_tagged=2 breadcrumb_now=True
+/fr/blog/abonnements-boutiques-vente-en-ligne-maroc/ lang=fr hreflang_fixed=1 wa_bare_tagged=2 breadcrumb_now=True
+/abonnements-ia-maroc/ lang=ar hreflang_fixed=1 wa_bare_tagged=0 breadcrumb_now=True
+/blog/chatgpt-gratuit-ou-plus-maroc/ lang=ar hreflang_fixed=1 wa_bare_tagged=0 breadcrumb_now=True
+/blog/canva-gratuit-ou-pro-maroc/ lang=ar hreflang_fixed=1 wa_bare_tagged=2 breadcrumb_now=True
+/blog/eviter-arnaque-abonnement-maroc/ lang=ar hreflang_fixed=1 wa_bare_tagged=2 breadcrumb_now=True
+/blog/abonnements-etudiants-maroc/ lang=ar hreflang_fixed=1 wa_bare_tagged=0 breadcrumb_now=True
+/blog/abonnements-freelances-maroc/ lang=ar hreflang_fixed=1 wa_bare_tagged=0 breadcrumb_now=True
+/blog/abonnements-createur-contenu-maroc/ link_block lang=ar missing=['/faq/'] where=footer
+/blog/abonnements-createur-contenu-maroc/ lang=ar hreflang_fixed=1 wa_bare_tagged=2 breadcrumb_now=True
+/blog/abonnements-boutiques-vente-en-ligne-maroc/ lang=ar hreflang_fixed=1 wa_bare_tagged=2 breadcrumb_now=True
+/blog/compte-prive-vs-compte-partage-maroc/ lang=fr hreflang_fixed=1 wa_bare_tagged=0 breadcrumb_now=True
+/blog/hisab-khas-ou-moshtarak-maroc/ lang=ar hreflang_fixed=1 wa_bare_tagged=0 breadcrumb_now=True
