@@ -1,0 +1,89 @@
+name: seo-batch40-audit2
+on:
+  push:
+    paths: ['.github/workflows/seo-batch40-audit2.yml']
+permissions:
+  contents: write
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          python3 - <<'PY'
+          import re,html,collections
+          from pathlib import Path
+          from urllib.parse import urlparse,unquote
+          out=[]
+          def p(*a): out.append(' '.join(str(x) for x in a))
+          urls=re.findall(r'<loc>(.*?)</loc>',Path('sitemap.xml').read_text(errors='ignore'))
+          pages=[]
+          for u in urls:
+           path=unquote(urlparse(u).path); rel=path.strip('/')
+           f=Path(rel)/'index.html' if rel else Path('index.html')
+           s=f.read_text(errors='ignore') if f.exists() else ''
+           t=re.search(r'<title[^>]*>(.*?)</title>',s,re.I|re.S); title=html.unescape(re.sub('<[^>]+>','',t.group(1))).strip() if t else ''
+           h1=re.search(r'<h1[^>]*>(.*?)</h1>',s,re.I|re.S); h1=html.unescape(re.sub('<[^>]+>',' ',h1.group(1))).strip() if h1 else ''
+           og=re.search(r'property=[\"\']og:image[\"\'][^>]*content=[\"\']([^\"\']*)',s,re.I) or re.search(r'content=[\"\']([^\"\']*)[\"\'][^>]*property=[\"\']og:image',s,re.I)
+           hrefs=re.findall(r'<a[^>]+href=[\"\']([^\"\']+)',s,re.I)
+           ext=[h for h in hrefs if h.startswith('http') and 'saiddigital' not in h and 'wa.me' not in h and 'whatsapp' not in h]
+           pages.append(dict(path=path,f=f,s=s,title=title,h1=h1,og=og.group(1) if og else '',ext=ext,imgs=re.findall(r'<img[^>]+>',s,re.I)))
+          frozen=lambda x:'apple-tv' in x['path'] or 'peacock' in x['path']
+          aliases={
+          'chatgpt':['chatgpt','chat-gpt'],'canva':['canva'],'netflix':['netflix'],'spotify':['spotify'],'youtube':['youtube'],'disney':['disney'],'hbo':['hbo','max-'],'prime':['prime-video','amazon-prime'],'microsoft365':['microsoft-365','microsoft365','office-365','office365','microsoft-office'],'googleai':['google-ai','google-one','gemini'],'applemusic':['apple-music'],'icloud':['icloud'],'adobe':['adobe','photoshop','illustrator','premiere','after-effects','lightroom'],'figma':['figma'],'notion':['notion'],'grammarly':['grammarly'],'duolingo':['duolingo'],'linkedin':['linkedin'],'coursera':['coursera'],'udemy':['udemy'],'nordvpn':['nordvpn','nord-vpn'],'expressvpn':['expressvpn'],'surfshark':['surfshark'],'psplus':['playstation','ps-plus','psplus'],'xbox':['xbox'],'steam':['steam'],'capcut':['capcut'],'midjourney':['midjourney'],'perplexity':['perplexity'],'claude':['claude'],'grok':['grok'],'hulu':['hulu'],'paramount':['paramount'],'crunchyroll':['crunchyroll'],'deezer':['deezer'],'anghami':['anghami'],'shahid':['shahid'],'osn':['osn'],'canal':['canal-plus','canal+'],'bein':['bein'],'iptv':['iptv']}
+          logos={Path(x).stem.lower():str(x) for x in Path('assets/logos').glob('*')}
+          p('ALIASES_NOT_IN_LOGOS',[k for k in aliases if k not in logos])
+          generic=[x for x in pages if 'og-said-digital' in x['og'] and not frozen(x)]
+          mapped=[]; multi=[]; un=[]
+          for x in generic:
+           hay=(x['path']+' '+x['title'].lower())
+           hits=[k for k,vs in aliases.items() if k in logos and any(v in hay for v in vs)]
+           if len(hits)==1: mapped.append((x['path'],hits[0]))
+           elif len(hits)>1: multi.append((x['path'],hits))
+           else: un.append(x['path'])
+          p('GENERIC_NONFROZEN',len(generic),'SINGLE_ALIAS',len(mapped),'MULTI',len(multi),'NONE',len(un))
+          p('SINGLE_BY',collections.Counter(m[1] for m in mapped).most_common())
+          for m in mapped: p('MAP1',m)
+          p('MULTI_BY_FIRST',collections.Counter(m[1][0] for m in multi).most_common())
+          for m in multi[:40]: p('MAPMULTI',m)
+          # educational categories
+          cats={'comment':['comment-','/comment'],'how':['how-','how-to'],'difference':['difference','différence'],'vs':['-vs-'],'gratuit':['gratuit','free'],'guide':['guide'],'pourquoi':['pourquoi','why-'],'avis':['avis','review'],'cestquoi':['c-est-quoi','what-is','quest-ce'],'fonctionne':['fonctionne','works'],'utiliser':['utiliser','use-','using'],'choisir':['choisir','choose'],'meilleur':['meilleur','best-'],'alternative':['alternative'],'partager':['partager','share','sharing'],'annuler':['annuler','cancel'],'renouveler':['renouvel','renew'],'activer':['activer','activate'],'installer':['installer','install']}
+          for name,kws in cats.items():
+           sel=[x for x in pages if any(k in x['path'].lower() for k in kws) and not frozen(x)]
+           no=[x for x in sel if not x['ext']]
+           p('EDUCAT',name,len(sel),'NOEXT',len(no),[x['path'] for x in no[:15]])
+          # pages with external domains summary
+          dom=collections.Counter(urlparse(h).netloc for x in pages for h in x['ext'])
+          p('EXT_DOMAINS',dom.most_common(60))
+          # money/product-like: top-level product slugs and produits pages, no img
+          top=[x for x in pages if x['path'].count('/')==2 and x['path'] not in ('/fr/','/en/','/blog/')]
+          p('TOPLEVEL',len(top),'NOIMG',sum(1 for x in top if not x['imgs']))
+          for x in top: p('TOP',x['path'],'|',x['title'],'|imgs',len(x['imgs']),'|og',x['og'])
+          prod=[x for x in pages if '/produits/' in x['path'] or '/products/' in x['path']]
+          p('PROD_PATHS',len(prod),'NOIMG',sum(1 for x in prod if not x['imgs']))
+          for x in prod[:80]: p('PROD',x['path'],'|imgs',len(x['imgs']),'|og',x['og'])
+          # structure for a J-involved sample + edu sample
+          samples=['/blog/chatgpt-plus-pour-freelances-maroc/','/fr/blog/chatgpt-plus-pour-restaurants-maroc/','/en/blog/chatgpt-plus-for-freelancers-morocco/','/blog/comment-partager-abonnement-netflix-maroc/','/chatgpt-plus-maroc/']
+          for sp in samples:
+           x=next((y for y in pages if y['path']==sp),None)
+           if not x: p('SAMPLE_MISSING',sp); continue
+           s=x['s']
+           p('STRUCT',sp,'len',len(s),'mainclose',s.lower().count('</main>'),'articleclose',s.lower().count('</article>'),'footer',s.lower().count('<footer'),'section',s.lower().count('<section'))
+           p('STRUCT_DM',re.findall(r'dateModified[^,}\]]{0,60}',s)[:3])
+           txt=html.unescape(re.sub('<[^>]+>',' ',re.sub(r'<script.*?</script>|<style.*?</style>',' ',s,flags=re.I|re.S)))
+           txt=re.sub(r'\s+',' ',txt)
+           for kw in ('2026','mis à jour','Mis à jour','Updated','آخر تحديث','تحديث'):
+            i=txt.find(kw)
+            if i>=0: p('STRUCT_DATECTX',sp,kw,txt[max(0,i-80):i+120])
+           p('STRUCT_INTERNAL',[h for h in re.findall(r'href=[\"\']([^\"\']+)',s) if h.startswith('/')][:30])
+           p('STRUCT_WA',re.findall(r'https://wa\.me/[^\"\' ]+',s)[:3])
+           p('STRUCT_H2',[html.unescape(re.sub('<[^>]+>','',h)).strip() for h in re.findall(r'<h2[^>]*>(.*?)</h2>',s,re.I|re.S)])
+          Path('seo-batch40-audit2.txt').write_text('\n'.join(out)+'\n',encoding='utf-8')
+          print('done',len(out))
+          PY
+      - run: |
+          git config user.name saiddigital
+          git config user.email saiddigital@users.noreply.github.com
+          git add seo-batch40-audit2.txt
+          git commit -m 'seo batch40 audit2' || echo 'no changes'
+          git push
