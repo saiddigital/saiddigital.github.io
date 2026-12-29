@@ -1,0 +1,27 @@
+name: seo-batch33-run2
+on: {push: {paths: ['.github/workflows/seo-batch33-run2.yml']}}
+permissions: {contents: write}
+jobs:
+  a:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          python3 - <<'PY'
+          import textwrap
+          s=open('.github/workflows/seo-batch33-fix.yml').read()
+          a=s.index("<<'PY'")+6; b=s.rindex('          PY')
+          code=textwrap.dedent(s[a:b])
+          code=code.replace('import os,re,html,json,collections,traceback','import os,re,html,json,collections,traceback,glob')
+          helper=chr(10).join(["def findpath(slug):"," c=[x for x in glob.glob('**/'+slug+'/index.html',recursive=True) if not x.startswith(('fr/','en/'))]"," assert c,slug"," log('FINDPATH',slug,sorted(c,key=len)[0])"," return sorted(c,key=len)[0]",""])
+          code=code.replace(chr(10)+'try:'+chr(10),chr(10)+helper+'try:'+chr(10),1)
+          for slug in ['agadir','marrakech','rabat','tanger','casablanca','egypte','tunisie']:
+           code=code.replace(chr(39)+slug+'/index.html'+chr(39),'findpath('+chr(39)+slug+chr(39)+')')
+          for slug in ['abonnements-digitaux','compte-chatgpt-plus-prive-maroc','claude-travail-maroc']:
+           code=code.replace(chr(39)+'blog/'+slug+'/index.html'+chr(39),'findpath('+chr(39)+slug+chr(39)+')')
+          code=code.replace('212600000000','212726634456')
+          open('/tmp/run33.py','w').write(code); print(code[:300])
+          PY
+          python3 /tmp/run33.py
+          git config user.name saiddigital; git config user.email actions@github.com
+          git add -A; git commit -m 'seo batch33' || true; git push
