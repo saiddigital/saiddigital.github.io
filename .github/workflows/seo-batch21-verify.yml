@@ -1,0 +1,69 @@
+name: SEO Batch21 Verify
+on:
+  push:
+    paths: ['.github/workflows/seo-batch21-verify.yml']
+permissions:
+  contents: write
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Verify and repair batch21 donor links
+        run: |
+          python3 - <<'PY'
+          import re, ast, os, html
+          FAMS={'google-ai-plus':('Google AI Plus',{'ar':'produits/google-ai-plus-maroc/index.html','fr':'fr/produits/google-ai-plus-maroc/index.html','en':'en/products/google-ai-plus/index.html'}),'leonardo-ai':('Leonardo AI',{'ar':'produits/leonardo-ai-maroc/index.html','fr':'fr/produits/leonardo-ai-maroc/index.html','en':'en/products/leonardo-ai/index.html'}),'notion-plus':('Notion Plus',{'ar':'produits/notion-plus-maroc/index.html','fr':'fr/produits/notion-plus-maroc/index.html','en':'en/products/notion-plus/index.html'}),'osn-plus':('OSN+',{'ar':'produits/osn-plus-maroc/index.html','fr':'fr/produits/osn-plus-maroc/index.html','en':'en/products/osn-plus/index.html'})}
+          DONOR={'ar':'للمزيد من المقارنة قبل الطلب، اطّلع على صفحة <a href="{u}">{n} في المغرب</a> لمعرفة نوع الحساب والمدة وكيفية التأكيد قبل الدفع.','fr':'Pour comparer avant de commander, consultez la page <a href="{u}">{n} au Maroc</a> afin de vérifier le type de compte, la durée et la confirmation avant paiement.','en':'To compare before ordering, see the <a href="{u}">{n} subscription</a> page to check the account type, duration and confirmation before payment.'}
+          def url(p): return '/'+p.replace('index.html','')
+          def langof(p): return 'fr' if p.startswith('fr/') else 'en' if p.startswith('en/') else 'ar'
+          def text(s):
+              s=re.sub(r'<script.*?</script>',' ',s,flags=re.S|re.I); s=re.sub(r'<style.*?</style>',' ',s,flags=re.S|re.I); s=re.sub(r'<!--.*?-->',' ',s,flags=re.S)
+              return re.sub(r'\s+',' ',html.unescape(re.sub(r'<[^>]+>',' ',s))).strip()
+          rep=open('seo-batch21-report.txt',encoding='utf-8').read()
+          donors={}
+          for line in rep.splitlines():
+              m=re.match(r'(\S+) (ar|fr|en) .*donors=(\[.*\])',line)
+              if m: donors[(m.group(1),m.group(2))]=ast.literal_eval(m.group(3))
+          assert len(donors)==12, donors.keys()
+          allhtml=[]
+          for root,dirs,files in os.walk('.'):
+              if '/.git' in root: continue
+              for f in files:
+                  if f.endswith('.html'): allhtml.append(os.path.normpath(os.path.join(root,f)))
+          contents={p:open(p,encoding='utf-8',errors='ignore').read() for p in allhtml}
+          repaired=[]
+          for (fam,lang),chosen in donors.items():
+              name,langs=FAMS[fam]; u=url(langs[lang])
+              for p in chosen:
+                  if u in contents[p]: continue
+                  block='<!-- seo-batch21-donor-'+fam+' --><p>'+DONOR[lang].format(u=u,n=name)+'</p>'
+                  s=contents[p]
+                  m=re.search(r'<h2[^>]*>[^<]*(?:Common questions|Questions fréquentes|الأسئلة الشائعة|أسئلة شائعة)[^<]*</h2>',s,re.I)
+                  if m: s2=s[:m.start()]+block+s[m.start():]
+                  elif '<footer' in s: s2=s.replace('<footer',block+'<footer',1)
+                  else: s2=s.replace('</body>',block+'</body>',1)
+                  assert u in s2 and s2!=s
+                  contents[p]=s2; repaired.append(p+' -> '+u)
+                  open(p,'w',encoding='utf-8').write(s2)
+          out=['repaired='+str(len(repaired))]+repaired
+          for fam,(name,langs) in FAMS.items():
+              for lang,path in langs.items():
+                  u=url(path); s=contents[path]
+                  inbound=[p for p,c in contents.items() if p!=path and u in c and '/blog/' in '/'+p and langof(p)==lang]
+                  cross=[o for o,(on,ol) in FAMS.items() if o!=fam and url(ol[lang]) in s]
+                  out.append(f"{fam} {lang} words={len(text(s).split())} editorial={len(inbound)} cross={len(cross)} h1={len(re.findall(r'<h1[ >]',s,re.I))}")
+                  assert len(inbound)>=3 and len(cross)==3
+          sm=open('sitemap.xml',encoding='utf-8').read(); locs=re.findall(r'<loc>(.*?)</loc>',sm)
+          out.append(f"sitemap={len(locs)} unique={len(set(locs))}")
+          assert len(locs)==700 and len(set(locs))==700
+          open('seo-batch21-verify.txt','w',encoding='utf-8').write('\n'.join(out)+'\n')
+          print('\n'.join(out))
+          PY
+      - name: Commit verify report
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git add -A
+          git commit -m "SEO batch21 verify donor links" || echo "no changes"
+          git push
