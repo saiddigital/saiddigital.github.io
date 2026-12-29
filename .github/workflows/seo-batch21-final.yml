@@ -1,0 +1,141 @@
+name: SEO Batch21 Final
+on:
+  push:
+    paths: ['.github/workflows/seo-batch21-final.yml']
+permissions:
+  contents: write
+jobs:
+  batch:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Apply batch21 cross links donors expansions
+        run: |
+          python3 - <<'PY'
+          import re, html, os, hashlib
+          FAMS={
+           'google-ai-plus':('Google AI Plus',{'ar':'produits/google-ai-plus-maroc/index.html','fr':'fr/produits/google-ai-plus-maroc/index.html','en':'en/products/google-ai-plus/index.html'}),
+           'leonardo-ai':('Leonardo AI',{'ar':'produits/leonardo-ai-maroc/index.html','fr':'fr/produits/leonardo-ai-maroc/index.html','en':'en/products/leonardo-ai/index.html'}),
+           'notion-plus':('Notion Plus',{'ar':'produits/notion-plus-maroc/index.html','fr':'fr/produits/notion-plus-maroc/index.html','en':'en/products/notion-plus/index.html'}),
+           'osn-plus':('OSN+',{'ar':'produits/osn-plus-maroc/index.html','fr':'fr/produits/osn-plus-maroc/index.html','en':'en/products/osn-plus/index.html'})}
+          DESC={
+           'ar':{'google-ai-plus':'لمساعدة يومية في الكتابة والبحث وتنظيم الأفكار داخل خدمات مألوفة','leonardo-ai':'لإنشاء الصور والتصاميم البصرية وتجربة أفكار إبداعية بسرعة','notion-plus':'لتنظيم الملاحظات والمشاريع والمهام في مساحة عمل واحدة','osn-plus':'لمشاهدة الأفلام والمسلسلات والمحتوى الترفيهي في المنزل'},
+           'fr':{'google-ai-plus':'pour une aide quotidienne en rédaction, recherche et organisation des idées','leonardo-ai':'pour créer des images et des visuels et tester des idées créatives','notion-plus':'pour organiser notes, projets et tâches dans un seul espace de travail','osn-plus':'pour regarder films, séries et divertissement à la maison'},
+           'en':{'google-ai-plus':'for everyday help with writing, research and organising ideas','leonardo-ai':'for creating images and visuals and testing creative ideas','notion-plus':'for organising notes, projects and tasks in one workspace','osn-plus':'for watching films, series and entertainment at home'}}
+          HEAD={'ar':'كيف تختار بين هذه الاشتراكات؟','fr':'Comment choisir entre ces abonnements ?','en':'How to choose between these subscriptions'}
+          INTRO={'ar':'قارن حاجتك الحالية قبل الطلب، ثم اختر الخدمة الأقرب إلى استعمالك اليومي بدل جمع اشتراكات متداخلة لا تستعملها فعلا في عملك أو دراستك أو ترفيهك.','fr':'Comparez votre besoin actuel avant de commander, puis choisissez le service le plus proche de votre usage quotidien plutôt que cumuler des abonnements qui se recoupent.','en':'Compare your current need before ordering, then choose the service closest to your daily use rather than collecting overlapping subscriptions you rarely open.'}
+          EXPAND={
+           ('google-ai-plus','ar'):'<h2>قبل أن تطلب: ما الذي يجب تأكيده؟</h2><p>ابدأ بتحديد استعمالك الحقيقي: هل تحتاج المساعدة في الكتابة والتلخيص، أم في البحث وتنظيم الأفكار، أم في مهام الدراسة والعمل اليومية؟ هذا التحديد يساعدك على الحكم هل يناسبك الاشتراك فعلا أم أن أداة أخرى أقرب إلى حاجتك. اسأل قبل الدفع عن نوع الحساب بالضبط، وهل سيكون على بريدك الخاص أم على حساب جاهز، وكيف يتم التفعيل خطوة بخطوة، وما المدة المتفق عليها، وهل التجديد يدوي أم تلقائي. تأكد أيضا مما يحدث إذا توقف الوصول أثناء المدة، وكيف تتواصل مع الدعم، وما المعلومات التي يجب الاحتفاظ بها بعد التفعيل. لا تشارك كلمة مرور بريدك الشخصي مع أي طرف، وغيّر كلمات المرور عند الحاجة، واحتفظ برسائل التأكيد. إذا كان استعمالك متقطعا، فقد لا تحتاج اشتراكا مستمرا، أما إذا كنت تستعمل أدوات الذكاء الاصطناعي كل يوم في الدراسة أو العمل، فالاشتراك المنظم على حسابك يمنحك تجربة أهدأ واستمرارية أفضل لمحادثاتك وملفاتك وإعداداتك.</p>',
+           ('notion-plus','ar'):'<h2>قبل أن تطلب: ما الذي يجب تأكيده؟</h2><p>فكّر أولا في طريقة عملك: هل تستعمل الملاحظات وحدك للدراسة أو العمل الحر، أم تشارك المشاريع مع فريق صغير يحتاج إلى صفحات وقواعد بيانات مشتركة؟ اسأل قبل الدفع هل ستكون مساحة العمل على بريدك الخاص أم على مساحة جاهزة، ومن يملك الصلاحيات، وكيف تتم دعوة الأعضاء والضيوف، وما الذي يحدث لصفحاتك إذا انتهت المدة. تأكد من طريقة التفعيل والمدة المتفق عليها وهل التجديد يدوي أم تلقائي، ومن خطوات الدعم إذا تعذر الدخول. إذا كانت ملاحظاتك حساسة أو مرتبطة بعملائك، فملكية مساحة العمل على حسابك أهم من أي ميزة إضافية، واحتفظ بنسخ احتياطية من الصفحات المهمة بتصديرها عند الحاجة. أما إذا كنت تستعمل الأداة بشكل خفيف ومتقطع، فقد تكفيك الخطة المجانية، بينما يفيدك الاشتراك عندما تكبر مشاريعك وتحتاج إلى تنظيم أوسع وتاريخ أطول للصفحات ومشاركة أسهل مع الآخرين دون فوضى في الملفات والروابط.</p>',
+           ('osn-plus','fr'):'<h2>Avant de commander : quoi confirmer ?</h2><p>Commencez par votre usage réel : regardez-vous surtout des films et des séries à la maison, sur télévision, téléphone ou ordinateur, et combien de personnes du foyer utiliseront le service en même temps ? Demandez avant le paiement s\'il s\'agit d\'un compte complet ou d\'un profil, sur quelle adresse il sera activé, quelle durée est convenue et si le renouvellement est manuel ou automatique. Vérifiez aussi ce qui se passe si l\'accès s\'interrompt pendant la période, comment joindre le support et quelles informations conserver après activation. Le catalogue peut varier selon le pays et évoluer avec le temps, donc confirmez que les contenus qui vous intéressent sont bien disponibles pour votre usage avant de vous engager. Évitez de partager vos mots de passe personnels, gardez les messages de confirmation et notez la date de fin convenue. Si vous regardez rarement, un abonnement continu n\'est peut-être pas utile, alors qu\'un foyer qui regarde chaque semaine profitera davantage d\'un accès stable et clairement confirmé dès le départ.</p>',
+           ('leonardo-ai','fr'):'<h2>Avant de commander</h2><p>Précisez votre usage : images pour les réseaux sociaux, visuels de produits ou essais créatifs. Demandez le type de compte, la durée convenue, les limites d\'usage applicables et ce qui se passe si l\'accès s\'interrompt, afin de choisir en connaissance de cause avant tout paiement.</p>'}
+          def url(p): return '/'+p.replace('index.html','')
+          def text(s):
+              s=re.sub(r'<script.*?</script>',' ',s,flags=re.S|re.I); s=re.sub(r'<style.*?</style>',' ',s,flags=re.S|re.I); s=re.sub(r'<!--.*?-->',' ',s,flags=re.S)
+              return re.sub(r'\s+',' ',html.unescape(re.sub(r'<[^>]+>',' ',s))).strip()
+          def words(s): return len(text(s).split())
+          def langof(p): return 'fr' if p.startswith('fr/') else 'en' if p.startswith('en/') else 'ar'
+          def insert_before_faq(s,block):
+              m=re.search(r'<h2[^>]*>[^<]*(?:Common questions|Questions fréquentes|الأسئلة الشائعة|أسئلة شائعة)[^<]*</h2>',s,re.I)
+              if m: return s[:m.start()]+block+s[m.start():]
+              if '<footer' in s: return s.replace('<footer',block+'<footer',1)
+              return s.replace('</body>',block+'</body>',1)
+          allhtml=[]
+          for root,dirs,files in os.walk('.'):
+              if '/.git' in root: continue
+              for f in files:
+                  if f.endswith('.html'): allhtml.append(os.path.normpath(os.path.join(root,f)))
+          contents={p:open(p,encoding='utf-8',errors='ignore').read() for p in allhtml}
+          sm_before=open('sitemap.xml',encoding='utf-8').read()
+          locs_before=re.findall(r'<loc>(.*?)</loc>',sm_before)
+          assert len(locs_before)==700 and len(set(locs_before))==700, len(locs_before)
+          sha_before=hashlib.sha256(('\n'.join(sorted(locs_before))).encode()).hexdigest()[:16]
+          changed=set(); report=[f'sitemap_before={len(locs_before)} sha={sha_before}']
+          before_words={}; inbound_before={}
+          for fam,(name,langs) in FAMS.items():
+              for lang,path in langs.items():
+                  assert os.path.exists(path), path
+                  before_words[(fam,lang)]=words(contents[path])
+                  u=url(path)
+                  inbound_before[(fam,lang)]=len([p for p,c in contents.items() if p!=path and u in c and '/blog/' in '/'+p and langof(p)==lang])
+          # product cross-link blocks + expansions
+          for fam,(name,langs) in FAMS.items():
+              for lang,path in langs.items():
+                  s=contents[path]
+                  if 'seo-batch21-cross' in s: continue
+                  items=''
+                  for other,(oname,olangs) in FAMS.items():
+                      if other==fam: continue
+                      items+='<li><a href="'+url(olangs[lang])+'">'+oname+'</a> — '+DESC[lang][other]+'.</li>'
+                  block='<!-- seo-batch21-cross --><div class="card"><h2>'+HEAD[lang]+'</h2><p>'+INTRO[lang]+'</p><ul>'+items+'</ul></div>'
+                  if (fam,lang) in EXPAND: block+=EXPAND[(fam,lang)]
+                  assert not re.search(r'[0-9]',text(block)), (fam,lang,text(block))
+                  s2=insert_before_faq(s,block)
+                  assert s2!=s
+                  contents[path]=s2; changed.add(path)
+          # donor selection
+          KEY={'google-ai-plus':{'gemini':5,'google':5,'chatgpt':3,'claude':2,'perplexity':3,'intelligence':3,'outils-ia':4,'ai-tools':4,'alternatives':2,'ia-maroc':2},'leonardo-ai':{'leonardo':5,'canva':4,'design':4,'image':3,'photo':3,'midjourney':4,'visuel':3,'architecture':2},'notion-plus':{'notion':5,'travail':4,'freelance':4,'workspace':4,'productiv':4,'organisation':3,'etudiant':3,'student':3,'projet':3,'bureau':3,'independant':3,'notes':3},'osn-plus':{'netflix':5,'osn':5,'streaming':4,'film':3,'serie':3,'video':2,'ichtirak':3}}
+          TEXTKEY={'google-ai-plus':['gemini','google ai','chatgpt'],'leonardo-ai':['leonardo','canva','image'],'notion-plus':['notion','workspace','productivity','freelance','productivité'],'osn-plus':['netflix','osn','streaming']}
+          JUNK=['-shop','magasin','vetement','lingerie','chaussure','parapharmacie','optician','lawyer','psycholog','vet-pet','perfume','pest','car-wash','tiling','menuiserie','plomberie','electricien','nettoyage','traiteur','patisserie','lavage','desinsectisation','gardiennage','construction','materiaux','maroquinerie','cosmetic','pharmacy','security-guard']
+          DONOR={'ar':'للمزيد من المقارنة قبل الطلب، اطّلع على صفحة <a href="{u}">{n} في المغرب</a> لمعرفة نوع الحساب والمدة وكيفية التأكيد قبل الدفع.','fr':'Pour comparer avant de commander, consultez la page <a href="{u}">{n} au Maroc</a> afin de vérifier le type de compte, la durée et la confirmation avant paiement.','en':'To compare before ordering, see the <a href="{u}">{n} subscription</a> page to check the account type, duration and confirmation before payment.'}
+          used={}
+          donors={}
+          for lang in ['ar','fr','en']:
+              blogs=[p for p in contents if '/blog/' in '/'+p and langof(p)==lang and p.endswith('index.html') and p.count('/')>=2 and not any(j in p for j in JUNK)]
+              for fam,(name,langs) in FAMS.items():
+                  scored=[]
+                  for p in blogs:
+                      score=sum(w for k,w in KEY[fam].items() if k in p)*10
+                      low=text(contents[p]).lower()
+                      score+=min(sum(low.count(k) for k in TEXTKEY[fam]),5)
+                      score-=used.get(p,0)*15
+                      scored.append((score,p))
+                  scored.sort(key=lambda x:(-x[0],x[1]))
+                  chosen=[p for sc,p in scored[:3] if sc>0]
+                  assert len(chosen)==3,(fam,lang,scored[:5])
+                  donors[(fam,lang)]=chosen
+                  for p in chosen: used[p]=used.get(p,0)+1
+          for (fam,lang),chosen in donors.items():
+              name,langs=FAMS[fam]; u=url(langs[lang])
+              for p in chosen:
+                  s=contents[p]
+                  if u in s: continue
+                  block='<!-- seo-batch21-donor-'+fam+' --><p>'+DONOR[lang].format(u=u,n=name)+'</p>'
+                  assert not re.search(r'[0-9]',text(block))
+                  s2=insert_before_faq(s,block); assert s2!=s
+                  contents[p]=s2; changed.add(p)
+          for p in changed:
+              open(p,'w',encoding='utf-8').write(contents[p])
+          # sitemap lastmod only for changed pages present in sitemap
+          sm=sm_before; sm_changed=[]
+          for p in sorted(changed):
+              full='https://saiddigital.dpdns.org'+url(p)
+              pat=re.compile(re.escape(full)+r'(</loc>\s*<lastmod>)[^<]*(</lastmod>)')
+              sm,n=pat.subn(full+r'\g<1>2026-12-29\g<2>',sm)
+              if n: sm_changed.append(p)
+          locs_after=re.findall(r'<loc>(.*?)</loc>',sm)
+          assert len(locs_after)==700 and sorted(locs_after)==sorted(locs_before)
+          open('sitemap.xml','w',encoding='utf-8').write(sm)
+          # verify + report
+          for fam,(name,langs) in FAMS.items():
+              for lang,path in langs.items():
+                  s=contents[path]; u=url(path)
+                  inbound=[p for p,c in contents.items() if p!=path and u in c and '/blog/' in '/'+p and langof(p)==lang]
+                  cross=[o for o,(on,ol) in FAMS.items() if o!=fam and url(ol[lang]) in s]
+                  assert len(inbound)>=3,(fam,lang,inbound)
+                  assert len(cross)==3,(fam,lang,cross)
+                  assert len(re.findall(r'<h1[ >]',s,re.I))==1
+                  report.append(f"{fam} {lang} words {before_words[(fam,lang)]}->{words(s)} editorial {inbound_before[(fam,lang)]}->{len(inbound)} cross={cross} donors={donors[(fam,lang)]}")
+          report.append(f"changed_files={len(changed)+1} html_changed={len(changed)} sitemap_lastmod_updated={len(sm_changed)}")
+          report.append('changed: '+' | '.join(sorted(changed)))
+          report.append(f"sitemap_after={len(locs_after)} unique={len(set(locs_after))} sha={hashlib.sha256(('\n'.join(sorted(locs_after))).encode()).hexdigest()[:16]} set_identical=True")
+          open('seo-batch21-report.txt','w',encoding='utf-8').write('\n'.join(report)+'\n')
+          print('\n'.join(report))
+          PY
+      - name: Commit batch21 changes
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git add -A
+          git commit -m "SEO batch21 GoogleAIPlus Leonardo Notion OSN cross links donors" || echo "no changes"
+          git push
