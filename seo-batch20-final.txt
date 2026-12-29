@@ -1,0 +1,44 @@
+PATHCHECK apple-one []
+PATHCHECK autodesk []
+PATHCHECK autocad []
+DONORS {'ar': ['blog/canva-pro-design-maroc/index.html', 'blog/abonnement-magasin-instruments-musique-maroc/index.html', 'blog/outils-createur-contenu-maroc/index.html'], 'fr': ['fr/blog/abonnements-createur-contenu-maroc/index.html', 'fr/blog/prix-canva-pro-maroc/index.html', 'fr/blog/perdre-conversations-designs-abonnement-maroc/index.html'], 'en': ['en/blog/cheap-canva-pro/index.html', 'en/blog/subscription-music-instrument-shop/index.html', 'en/blog/subscription-prices-developed-countries/index.html']}
+BEFORE {'produits/adobe-creative-cloud-maroc/index.html': (0, 0, 604), 'produits/apple-music-maroc/index.html': (1, 1, 544), 'fr/produits/adobe-creative-cloud-maroc/index.html': (0, 0, 523), 'fr/produits/apple-music-maroc/index.html': (2, 0, 502), 'en/products/adobe-creative-cloud/index.html': (0, 0, 556), 'en/products/apple-music/index.html': (2, 0, 528)}
+EDITED produits/adobe-creative-cloud-maroc/index.html
+EDITED produits/apple-music-maroc/index.html
+EDITED fr/produits/adobe-creative-cloud-maroc/index.html
+EDITED fr/produits/apple-music-maroc/index.html
+EDITED en/products/adobe-creative-cloud/index.html
+EDITED en/products/apple-music/index.html
+EDITED blog/canva-pro-design-maroc/index.html
+EDITED blog/abonnement-magasin-instruments-musique-maroc/index.html
+EDITED blog/outils-createur-contenu-maroc/index.html
+EDITED fr/blog/abonnements-createur-contenu-maroc/index.html
+EDITED fr/blog/prix-canva-pro-maroc/index.html
+EDITED fr/blog/perdre-conversations-designs-abonnement-maroc/index.html
+EDITED en/blog/cheap-canva-pro/index.html
+EDITED en/blog/subscription-music-instrument-shop/index.html
+EDITED en/blog/subscription-prices-developed-countries/index.html
+LASTMOD produits/adobe-creative-cloud-maroc/index.html 1
+LASTMOD produits/apple-music-maroc/index.html 1
+LASTMOD fr/produits/adobe-creative-cloud-maroc/index.html 1
+LASTMOD fr/produits/apple-music-maroc/index.html 1
+LASTMOD en/products/adobe-creative-cloud/index.html 1
+LASTMOD en/products/apple-music/index.html 1
+LASTMOD blog/canva-pro-design-maroc/index.html 1
+LASTMOD blog/abonnement-magasin-instruments-musique-maroc/index.html 1
+LASTMOD blog/outils-createur-contenu-maroc/index.html 1
+LASTMOD fr/blog/abonnements-createur-contenu-maroc/index.html 1
+LASTMOD fr/blog/prix-canva-pro-maroc/index.html 0
+LASTMOD fr/blog/perdre-conversations-designs-abonnement-maroc/index.html 1
+LASTMOD en/blog/cheap-canva-pro/index.html 1
+LASTMOD en/blog/subscription-music-instrument-shop/index.html 1
+LASTMOD en/blog/subscription-prices-developed-countries/index.html 1
+AFTER {'produits/adobe-creative-cloud-maroc/index.html': (3, 1, 655), 'produits/apple-music-maroc/index.html': (4, 2, 595), 'fr/produits/adobe-creative-cloud-maroc/index.html': (3, 1, 579), 'fr/produits/apple-music-maroc/index.html': (5, 1, 558), 'en/products/adobe-creative-cloud/index.html': (3, 1, 614), 'en/products/apple-music/index.html': (3, 1, 586)}
+FINAL produits/adobe-creative-cloud-maroc/index.html words=655 h1=1 cross=True
+FINAL produits/apple-music-maroc/index.html words=595 h1=1 cross=True
+FINAL fr/produits/adobe-creative-cloud-maroc/index.html words=579 h1=1 cross=True
+FINAL fr/produits/apple-music-maroc/index.html words=558 h1=1 cross=True
+FINAL en/products/adobe-creative-cloud/index.html words=614 h1=1 cross=True
+FINAL en/products/apple-music/index.html words=586 h1=1 cross=True
+EDITED_COUNT 16 ['produits/adobe-creative-cloud-maroc/index.html', 'produits/apple-music-maroc/index.html', 'fr/produits/adobe-creative-cloud-maroc/index.html', 'fr/produits/apple-music-maroc/index.html', 'en/products/adobe-creative-cloud/index.html', 'en/products/apple-music/index.html', 'blog/canva-pro-design-maroc/index.html', 'blog/abonnement-magasin-instruments-musique-maroc/index.html', 'blog/outils-createur-contenu-maroc/index.html', 'fr/blog/abonnements-createur-contenu-maroc/index.html', 'fr/blog/prix-canva-pro-maroc/index.html', 'fr/blog/perdre-conversations-designs-abonnement-maroc/index.html', 'en/blog/cheap-canva-pro/index.html', 'en/blog/subscription-music-instrument-shop/index.html', 'en/blog/subscription-prices-developed-countries/index.html', 'sitemap.xml']
+SITEMAP 700 identical set
