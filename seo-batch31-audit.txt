@@ -1,0 +1,121 @@
+SEO batch31 audit 2026-12-29
+total_index_html=702 indexable=700 noindex=2
+noindex_pages=['/fr/blog/compte-prive-ou-compte-partage-maroc/', '/fr/blog/compte-prive-vs-compte-partage-maroc/']
+breadcrumb_pages_indexable=599 lacking=101
+blog_articles=89 blog_indexes=3 frozen=6 homepages=3 other=0
+article_type_indexable=550 article_lacking_bc=91 article_with_bc=459
+sitemap_count=700 unique=700 sitemap_equals_indexable_set=True in_sitemap_not_indexable=[] indexable_not_sitemap=[]
+candidate_count=92 candidate_in_sitemap=92 candidate_lastmod_2026-12-29=24
+candidate_missing_h1=[]
+candidate_jsonld_parse_errors=0 all_indexable_parse_errors=0
+candidate_wa_total=277 candidate_wa_bare=0 []
+duplicate_bc_indexable=[]
+LACKING_NONCANDIDATE /
+LACKING_NONCANDIDATE /en/
+LACKING_NONCANDIDATE /fr/
+LACKING_NONCANDIDATE /blog/
+LACKING_NONCANDIDATE /en/blog/
+LACKING_NONCANDIDATE /fr/blog/
+LACKING_NONCANDIDATE /en/products/apple-tv-plus/
+LACKING_NONCANDIDATE /en/products/peacock/
+LACKING_NONCANDIDATE /fr/produits/apple-tv-plus-maroc/
+LACKING_NONCANDIDATE /fr/produits/peacock-maroc/
+LACKING_NONCANDIDATE /produits/apple-tv-plus-maroc/
+LACKING_NONCANDIDATE /produits/peacock-maroc/
+CANDIDATE /blog/ | مدونة Said Digital — أدلة الاشتراكات الرقمية في المغرب
+CANDIDATE /blog/abonnement-sarrete-que-faire-maroc/ | ماذا يحدث إذا توقف الاشتراك؟
+CANDIDATE /blog/abonnements-algerie/ | اشتراكات رقمية — الجزائر
+CANDIDATE /blog/abonnements-digitaux-agadir/ | اشتراكات رقمية في أكادير
+CANDIDATE /blog/abonnements-digitaux-casablanca/ | اشتراكات رقمية في الدار البيضاء
+CANDIDATE /blog/abonnements-digitaux-maroc/ | اشتراكات رقمية في المغرب
+CANDIDATE /blog/abonnements-digitaux-marrakech/ | اشتراكات رقمية في مراكش
+CANDIDATE /blog/abonnements-digitaux-rabat/ | اشتراكات رقمية في الرباط
+CANDIDATE /blog/abonnements-digitaux-tanger/ | اشتراكات رقمية في طنجة
+CANDIDATE /blog/abonnements-digitaux/ | اشتراكات رقمية
+CANDIDATE /blog/abonnements-egypte/ | اشتراكات رقمية — مصر
+CANDIDATE /blog/abonnements-enseignants-maroc/ | اشتراكات للأساتذة في المغرب
+CANDIDATE /blog/abonnements-golfe/ | اشتراكات رقمية — الخليج
+CANDIDATE /blog/abonnements-maroc/ | اشتراكات رقمية — المغرب
+CANDIDATE /blog/abonnements-tunisie/ | اشتراكات رقمية — تونس
+CANDIDATE /blog/acheter-canva-pro-maroc/ | شراء اشتراك Canva Pro في المغرب
+CANDIDATE /blog/activer-canva-pro-email-maroc/ | كيفاش تفعل Canva Pro على الإيميل ديالك
+CANDIDATE /blog/alternatives-canva-pro/ | بدائل Canva Pro — المجاني وEducation
+CANDIDATE /blog/alternatives-chatgpt-gratuit/ | بدائل ChatGPT المجانية — Claude وGemini وChatGPT Free
+CANDIDATE /blog/canva-pro-design-maroc/ | Canva Pro للتصميم — شنو كيزيد بالصح؟
+CANDIDATE /blog/canva-pro-gratuit-maroc/ | كيفاش تاخذ Canva Pro مجاناً في المغرب؟
+CANDIDATE /blog/capcut-pro-gratuit-maroc/ | كيفاش تاخذ CapCut Pro مجاناً في المغرب؟
+CANDIDATE /blog/capcut-pro-montage-maroc/ | CapCut Pro للمونتاج — إمتى تحتاجو؟
+CANDIDATE /blog/chatgpt-claude-pack-maroc/ | ChatGPT + Claude — واش تحتاج بجوج؟
+CANDIDATE /blog/chatgpt-etudes-maroc/ | ChatGPT في الدراسة — كيفاش تستعملو بلا ما يضرك
+CANDIDATE /blog/chatgpt-kiwqef-f-nass-maroc/ | ChatGPT كيوقف في النص؟ علاش وشنو الحل
+CANDIDATE /blog/chatgpt-plus-gratuit-maroc/ | كيفاش تاخذ ChatGPT Plus مجاناً في المغرب؟
+CANDIDATE /blog/claude-gratuit-maroc/ | كيفاش تاخذ Claude مجاناً في المغرب؟
+CANDIDATE /blog/claude-travail-maroc/ | Claude في الخدمة — الكتابة والملفات
+CANDIDATE /blog/claude-vs-chatgpt-maroc/ | Claude ضد ChatGPT — شنو تختار؟
+CANDIDATE /blog/commander-whatsapp-maroc/ | كيفاش كيتم الطلب في واتساب؟
+CANDIDATE /blog/comparatif-prix-abonnements-maroc/ | مقارنة أثمنة الاشتراكات الرقمية في المغرب
+CANDIDATE /blog/compte-chatgpt-plus-prive-maroc/ | حساب ChatGPT Plus خاص ماشي مشترك
+CANDIDATE /blog/compte-prive-abonnement-maroc/ | الحساب الخاص — شنو كيعني بالضبط؟
+CANDIDATE /blog/delai-activation-abonnement-maroc/ | مدة التفعيل — شحال كتاخد؟
+CANDIDATE /blog/garantie-abonnements-maroc/ | الضمان في الاشتراكات الرقمية — شنو كيوقع إلا وقف؟
+CANDIDATE /blog/gemini-gratuit-maroc/ | كيفاش تاخذ Gemini مجاناً في المغرب؟
+CANDIDATE /blog/hisab-canva-pro-maroc/ | حساب كانفا برو
+CANDIDATE /blog/hisab-canva-pro/ | حساب Canva Pro
+CANDIDATE /blog/ichtirak-chatgpt-maroc/ | اشتراك شات جي بي تي المغرب
+CANDIDATE /blog/ichtirak-chatgpt-plus/ | اشتراك ChatGPT Plus
+CANDIDATE /blog/ichtirak-netflix-maroc/ | اشتراك نتفليكس المغرب
+CANDIDATE /blog/limites-chatgpt-gratuit-maroc/ | حدود ChatGPT المجاني — شنو كيوقف وإمتى
+CANDIDATE /blog/meilleurs-outils-ia-maroc/ | أفضل أدوات الذكاء الاصطناعي في المغرب — حسب الخدمة
+CANDIDATE /blog/netflix-gratuit-maroc/ | كيفاش تاخذ Netflix مجاناً في المغرب؟
+CANDIDATE /blog/offres-abonnements-maroc/ | عروض الاشتراكات في المغرب
+CANDIDATE /blog/outils-createur-contenu-maroc/ | أدوات صناع المحتوى في المغرب
+CANDIDATE /blog/packs-ia-maroc/ | باقات الذكاء الاصطناعي في المغرب
+CANDIDATE /blog/payer-abonnement-cash-plus-maroc/ | كيفاش تخلص اشتراك بـCash Plus؟
+CANDIDATE /blog/payer-abonnement-cih-maroc/ | كيفاش تخلص اشتراك بـCIH؟
+CANDIDATE /blog/payer-abonnement-virement-maroc/ | كيفاش تخلص اشتراك بـتحويل بنكي؟
+CANDIDATE /blog/payer-abonnement-wafacash-maroc/ | كيفاش تخلص اشتراك بـWafacash؟
+CANDIDATE /blog/payer-cash-plus-abonnement-maroc/ | الدفع بـCash Plus — كيفاش؟
+CANDIDATE /blog/remboursement-abonnements-maroc/ | استرجاع الفلوس في الاشتراكات الرقمية
+CANDIDATE /blog/said-digital-mowthouq/ | واش Said Digital موثوق؟
+CANDIDATE /blog/spotify-premium-gratuit-maroc/ | كيفاش تاخذ Spotify Premium مجاناً في المغرب؟
+CANDIDATE /blog/tafil-youtube-premium-maroc/ | تفعيل يوتيوب بريميوم
+CANDIDATE /blog/youtube-premium-gratuit-maroc/ | كيفاش تاخذ YouTube Premium مجاناً في المغرب؟
+CANDIDATE /en/blog/ | Cheap digital subscriptions — honest guides, prices by country
+CANDIDATE /en/blog/cheap-canva-pro-morocco/ | Cheap Canva Pro in Morocco
+CANDIDATE /en/blog/cheap-canva-pro/ | Cheap Canva Pro
+CANDIDATE /en/blog/cheap-capcut-pro-morocco/ | Cheap CapCut Pro in Morocco
+CANDIDATE /en/blog/cheap-capcut-pro/ | Cheap CapCut Pro
+CANDIDATE /en/blog/cheap-chatgpt-plus-morocco/ | Cheap ChatGPT Plus in Morocco
+CANDIDATE /en/blog/cheap-chatgpt-plus/ | Cheap ChatGPT Plus
+CANDIDATE /en/blog/cheap-claude-morocco/ | Cheap Claude in Morocco
+CANDIDATE /en/blog/cheap-claude/ | Cheap Claude
+CANDIDATE /en/blog/cheap-gemini-morocco/ | Cheap Gemini in Morocco
+CANDIDATE /en/blog/cheap-gemini/ | Cheap Gemini
+CANDIDATE /en/blog/cheap-netflix-morocco/ | Cheap Netflix in Morocco
+CANDIDATE /en/blog/cheap-netflix/ | Cheap Netflix
+CANDIDATE /en/blog/cheap-spotify-premium-morocco/ | Cheap Spotify Premium in Morocco
+CANDIDATE /en/blog/cheap-spotify-premium/ | Cheap Spotify Premium
+CANDIDATE /en/blog/cheap-subscriptions-morocco/ | Cheap subscriptions in Morocco
+CANDIDATE /en/blog/cheap-subscriptions/ | Cheap digital subscriptions
+CANDIDATE /en/blog/cheap-youtube-premium-morocco/ | Cheap YouTube Premium in Morocco
+CANDIDATE /en/blog/cheap-youtube-premium/ | Cheap YouTube Premium
+CANDIDATE /en/blog/subscription-prices-developed-countries/ | Subscription prices for developed countries
+CANDIDATE /en/blog/subscriptions-international/ | Digital subscriptions — worldwide
+CANDIDATE /fr/blog/ | Blog Said Digital — guides des abonnements digitaux au Maroc
+CANDIDATE /fr/blog/abonnement-pas-cher-maroc/ | Abonnement pas cher au Maroc
+CANDIDATE /fr/blog/abonnement-pas-cher/ | Abonnement pas cher — guides honnêtes par produit
+CANDIDATE /fr/blog/abonnements-europe-francophone/ | Abonnements digitaux — Europe francophone
+CANDIDATE /fr/blog/acheter-chatgpt-plus-maroc/ | Acheter ChatGPT Plus au Maroc
+CANDIDATE /fr/blog/acheter-chatgpt-plus/ | Acheter ChatGPT Plus — compte privé, prix par pays
+CANDIDATE /fr/blog/canva-pro-pas-cher-maroc/ | Canva Pro pas cher au Maroc
+CANDIDATE /fr/blog/chatgpt-plus-pas-cher-maroc/ | ChatGPT Plus pas cher au Maroc
+CANDIDATE /fr/blog/compte-prive-chatgpt-plus/ | Compte ChatGPT Plus privé — pas partagé
+CANDIDATE /fr/blog/prix-abonnements-pays-developpes/ | Prix des abonnements pour les pays développés
+CANDIDATE /fr/blog/prix-canva-pro-maroc/ | Prix Canva Pro au Maroc
+CANDIDATE /fr/blog/prix-chatgpt-plus-maroc/ | Prix ChatGPT Plus au Maroc
+CANDIDATE /fr/blog/prix-netflix-maroc/ | Prix Netflix au Maroc
+EXAMPLE_BC_ar /blog/abonnement-agence-bancaire-maroc/ {"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Said Digital", "item": "https://saiddigital.dpdns.org/"}, {"@type": "ListItem", "position": 2, "name": "المدونة", "item": "https://saiddigital.dpdns.org/blog/"}, {"@type": "ListItem", "position": 3, "name": "عندي وكالة بنكية، واش الاشتراكات تنفعني للعروض والردود؟", "item": "https://saiddigital.dpdns.org/blog/abonnement-agence-bancaire-maroc/"}]}
+EXAMPLE_BC_en /en/blog/buy-in-one-country-use-in-another/ {"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Said Digital", "item": "https://saiddigital.dpdns.org/en/"}, {"@type": "ListItem", "position": 2, "name": "Blog", "item": "https://saiddigital.dpdns.org/en/blog/"}, {"@type": "ListItem", "position": 3, "name": "Can I buy a subscription in one country and use it in another?", "item": "https://saiddigital.dpdns.org/en/blog/buy-in-one-country-use-in-another/"}]}
+EXAMPLE_BC_fr /fr/blog/abonnement-agence-bancaire-maroc/ {"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Said Digital", "item": "https://saiddigital.dpdns.org/fr/"}, {"@type": "ListItem", "position": 2, "name": "Blog", "item": "https://saiddigital.dpdns.org/fr/blog/"}, {"@type": "ListItem", "position": 3, "name": "Je tiens un agence bancaire, les abonnements servent-ils pour mes offres et réponses ?", "item": "https://saiddigital.dpdns.org/fr/blog/abonnement-agence-bancaire-maroc/"}]}
+two_item_bc_count=42 examples=['/produits/', '/produits/packs-abonnements-maroc/', '/fr/produits/', '/fr/produits/packs-abonnements-maroc/', '/fr/a-propos/']
+EXAMPLE_2ITEM /produits/ {"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "الرئيسية", "item": "https://saiddigital.dpdns.org/"}, {"@type": "ListItem", "position": 2, "name": "جميع الاشتراكات الرقمية في المغرب بالدرهم | Said Digital", "item": "https://saiddigital.dpdns.org/produits/"}]}
