@@ -1,0 +1,25 @@
+name: seo-batch38-run
+on:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/seo-batch38-run.yml']
+permissions:
+  contents: write
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: apply batch38 corrected
+        run: |
+          python3 - <<'PY'
+          s=open('.github/workflows/seo-batch38.yml',encoding='utf-8').read()
+          body=s.split("<<'PY'",1)[1].rsplit(chr(10)+'          PY',1)[0]
+          lines=[l[10:] if l.startswith('          ') else l for l in body.split(chr(10))]
+          code=chr(10).join(lines)
+          reps=[('/en/products/chatgpt-plus-morocco/','/en/products/chatgpt-plus/'),('/en/products/canva-pro-morocco/','/en/products/canva-pro/'),('/en/blog/chatgpt-plus-price-morocco/','/en/blog/cheap-chatgpt-plus-morocco/'),('/en/blog/pay-chatgpt-plus-without-international-card/','/en/blog/cheap-chatgpt-plus/'),('/en/blog/chatgpt-plus-private-vs-shared-account-morocco/','/en/blog/chatgpt-plus-private-vs-shared-account/'),('/en/blog/canva-pro-price-morocco/','/en/blog/cheap-canva-pro/'),('/en/blog/activate-canva-pro-on-your-email/','/en/blog/canva-pro-own-email-vs-team-invite/'),('private, ready-to-use account for 120 MAD per month, paid in dirhams without an international card','private, ready-to-use account for 15 USD/EUR/GBP per month, with payment confirmed on WhatsApp'),('renews monthly at 120 MAD','renews monthly'),('activated on your own email for 30 MAD per year','activated on your own email for 9 USD/EUR/GBP per year')]
+          for a,b in reps: code=code.replace(a,b)
+          exec(compile(code,'batch38','exec'))
+          PY
+          git config user.name saiddigital; git config user.email actions@github.com
+          git add -A; git commit -m 'seo batch38 clusters faq head queue'; git push
