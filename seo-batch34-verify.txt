@@ -1,0 +1,18 @@
+VERIFY_SET orgproduct 128 utility 3 expanded 10 total_unique 143
+LIVE_HOME 200 True True
+LIVE_EXPAND blog/hisab-canva-pro/index.html 200 400
+LIVE_EXPAND blog/ichtirak-chatgpt-plus/index.html 200 384
+LIVE_EXPAND blog/abonnements-golfe/index.html 200 440
+LIVE_EXPAND blog/abonnements-digitaux-maroc/index.html 200 437
+LIVE_EXPAND blog/abonnements-algerie/index.html 200 430
+LIVE_EXPAND blog/chatgpt-claude-pack-maroc/index.html 200 449
+LIVE_EXPAND blog/outils-createur-contenu-maroc/index.html 200 442
+LIVE_EXPAND blog/limites-chatgpt-gratuit-maroc/index.html 200 439
+LIVE_EXPAND blog/activer-canva-pro-email-maroc/index.html 200 446
+LIVE_EXPAND blog/abonnements-maroc/index.html 200 442
+LIVE_STEP4 en/blog/subscription-prices-developed-countries/index.html 200 True False
+LIVE_STEP4 fr/blog/prix-abonnements-pays-developpes/index.html 200 True False
+BAD []
+LIVE_SITEMAP 200 700 True e10c58482cef2cb21a756b01561cad2cbe21ad69c52f6bc8c57847da46161a07 Counter({'2026-12-29': 692, '2026-12-28': 8})
+TITLE_DUPLICATES []
+FROZEN_UNTOUCHED_IN_SET 6 False
