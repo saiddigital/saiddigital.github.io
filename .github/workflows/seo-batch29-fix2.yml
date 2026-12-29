@@ -1,0 +1,33 @@
+name: seo-batch29-fix2
+on:
+  push:
+    paths: ['.github/workflows/seo-batch29-fix2.yml']
+permissions:
+  contents: write
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: fix
+        run: |
+          python3 - <<'PY'
+          import re
+          y=open('.github/workflows/seo-batch29-fix.yml').read()
+          code=y.split("<<'PY'",1)[1].rsplit('PY',1)[0]
+          lines=[l[10:] if l.startswith(' '*10) else l for l in code.splitlines()]
+          code='\n'.join(lines)
+          diag='\n'.join(["a,b=visible(s),visible(s0)","            if a!=b:","                i=next((k for k in range(min(len(a),len(b))) if a[k]!=b[k]),min(len(a),len(b)))","                print('DIFF',f,i,repr(a[max(0,i-120):i+220]),'---',repr(b[max(0,i-120):i+220]))","                raise SystemExit(1)"])
+          code2=re.sub(r'exec\("a,b=visible.*?raise SystemExit\(1\)"\)',diag,code,flags=re.S)
+          print('patched',code2!=code)
+          open('/tmp/fix.py','w').write(code2)
+          PY
+          python3 /tmp/fix.py
+      - name: commit
+        run: |
+          git config user.name saiddigital
+          git config user.email actions@github.com
+          git add -A
+          git status --short | head -200
+          git commit -m "seo batch29 product and breadcrumb schema" || echo nothing
+          git push
