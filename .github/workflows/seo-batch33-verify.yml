@@ -80,7 +80,7 @@ jobs:
           links='<p><a href="/fr/produits/">Produits (FR)</a> · <a href="/en/products/">Products (EN)</a></p>'
           edits['index.html']=s.replace('</footer>',links+'</footer>',1); p('HOME_LINKS_ADDED')
           # step4 visible dates
-          for f,pat,repl in [('en/blog/subscription-prices-developed-countries/index.html',r'24 December 2026','29 December 2026'),('fr/blog/prix-abonnements-pays-developpes/index.html',r'24 décembre 2026','29 décembre 2026')]:
+          for f,pat,repl in [('en/blog/subscription-prices-developed-countries/index.html',r'24 December 2026','29 December 2026'),('fr/blog/prix-abonnements-pays-developpes/index.html',r'24 December 2026','29 December 2026')]:
            s=load(f); s2,n=re.subn(pat,repl,s); p('STEP4',f,n); assert n>=1,f; edits[f]=s2
           assert not (set(edits)&set(frozen))
           # validate edited in memory
