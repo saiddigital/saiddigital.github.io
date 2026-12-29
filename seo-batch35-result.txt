@@ -1,0 +1,25 @@
+said-digital-mowthouq words 254 -> 390
+chatgpt-kiwqef-f-nass-maroc words 258 -> 392
+chatgpt-etudes-maroc words 262 -> 387
+payer-abonnement-wafacash-maroc words 262 -> 389
+tafil-youtube-premium-maroc words 263 -> 384
+abonnements-enseignants-maroc words 264 -> 377
+hisab-canva-pro-maroc words 264 -> 387
+comparatif-prix-abonnements-maroc words 266 -> 378
+payer-abonnement-cash-plus-maroc words 266 -> 378
+ichtirak-chatgpt-maroc words 269 -> 380
+abonnements-maroc visible-date synced
+abonnements-algerie visible-date synced
+abonnements-golfe visible-date synced
+abonnements-digitaux-maroc visible-date synced
+activer-canva-pro-email-maroc visible-date synced
+chatgpt-claude-pack-maroc visible-date synced
+hisab-canva-pro visible-date synced
+ichtirak-chatgpt-plus visible-date synced
+limites-chatgpt-gratuit-maroc visible-date synced
+outils-createur-contenu-maroc visible-date synced
+en/blog visible date added, dateModified 2026-12-29
+fr prix page label localised
+edited pages 22 + sitemap
+sitemap 700 hash e10c58482cef2cb21a756b01561cad2cbe21ad69c52f6bc8c57847da46161a07
+lastmod Counter({'2026-12-29': 692, '2026-12-28': 8})
