@@ -1,0 +1,6 @@
+ANCHOR ChatGPT Plus au Maroc en français count=1
+ANCHOR Canva Pro au Maroc en français count=1
+ANCHOR Comment payer en français count=0
+LASTMOD https://saiddigital.dpdns.org/fr/blog/prix-chatgpt-plus-maroc/ updated=0
+LASTMOD https://saiddigital.dpdns.org/fr/blog/prix-canva-pro-maroc/ updated=0
+SITEMAP urls=700 setIdentical=True
