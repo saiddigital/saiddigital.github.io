@@ -1,0 +1,62 @@
+name: seo-batch36-audit
+on:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/seo-batch36-audit.yml']
+permissions:
+  contents: write
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: audit
+        run: |
+          python3 - <<'PY'
+          import re,html,json,hashlib,collections,urllib.parse,os
+          out=[]
+          def p(*a): out.append(' '.join(str(x) for x in a))
+          def vis(s):
+           s=re.sub(r'<!--.*?-->',' ',s,flags=re.S)
+           s=re.sub(r'<script.*?</script>|<style.*?</style>',' ',s,flags=re.S)
+           return re.sub(r'\s+',' ',html.unescape(re.sub(r'<[^>]+>',' ',s))).strip()
+          def words(s): return len(vis(s).split())
+          sm=open('sitemap.xml',encoding='utf-8').read()
+          locs=re.findall(r'<loc>(.*?)</loc>',sm)
+          p('SITEMAP',len(locs),'hash',hashlib.sha256(chr(10).join(locs).encode()).hexdigest(),'lastmod',collections.Counter(re.findall(r'<lastmod>(.*?)</lastmod>',sm)))
+          targets=['/blog/acheter-canva-pro-maroc/','/blog/payer-abonnement-virement-maroc/','/blog/payer-abonnement-cih-maroc/','/blog/claude-vs-chatgpt-maroc/','/blog/prix-canva-pro-maroc/','/blog/garantie-abonnements-maroc/','/fr/blog/canva-pro-pas-cher-maroc/','/fr/blog/chatgpt-plus-pas-cher-maroc/','/blog/alternatives-chatgpt-gratuit/','/blog/canva-pro-design-maroc/']
+          under=[]; titles=collections.Counter(); missing=[]
+          for u in locs:
+           x=urllib.parse.urlparse(u).path; f='index.html' if x=='/' else x.strip('/')+'/index.html'
+           if not os.path.exists(f): missing.append((u,f)); continue
+           s=open(f,encoding='utf-8').read(); w=words(s)
+           if w<300: under.append((w,x))
+           m=re.search(r'<title>(.*?)</title>',s,re.S); titles[m.group(1).strip() if m else '']+=1
+          p('UNDER300',len(under),sorted(under))
+          p('MISSING',missing)
+          p('TITLES',len(titles),'dup',[(t,c) for t,c in titles.items() if c>1])
+          p('CANDIDATES',[urllib.parse.urlparse(u).path for u in locs if re.search(r'/(blog|fr/blog)/[^/]*(prix|garantie|faq|contact|payer|canva|chatgpt|claude|alternatives)[^/]*/$',urllib.parse.urlparse(u).path)])
+          for x in targets:
+           f=x.strip('/')+'/index.html'; s=open(f,encoding='utf-8').read(); v=vis(s)
+           hrefs=re.findall(r'href="([^"]+)"',s)
+           internal=sorted(set(h for h in hrefs if h.startswith('/')))
+           wa=[h for h in hrefs if 'wa.me' in h]
+           jl='ok'
+           try:
+            for m in re.finditer(r'<script type="application/ld\+json">(.*?)</script>',s,re.S): json.loads(m.group(1))
+           except Exception as e: jl=repr(e)
+           p('===',x,'words',len(v.split()),'lang',re.search(r'<html[^>]*lang="([^"]*)"',s).group(1) if re.search(r'<html[^>]*lang="([^"]*)"',s) else '?','dir',re.search(r'<html[^>]*dir="([^"]*)"',s).group(1) if re.search(r'<html[^>]*dir="([^"]*)"',s) else '-')
+           p('TITLE',re.search(r'<title>(.*?)</title>',s,re.S).group(1).strip())
+           p('DM',re.findall(r'"dateModified"\s*:\s*"([^"]*)"',s),'jsonld',jl,'faqschema','FAQPage' in s)
+           p('DATESNIP',[v[max(0,m.start()-60):m.start()+80] for m in re.finditer(r'2026|mise à jour|Last updated',v)][:6])
+           p('INTERNAL',internal)
+           p('WA',wa,'bare',len(re.findall(r'https://wa\.me/212726634456(?![?\w])',s)))
+           p('H2',[vis(h) for h in re.findall(r'<h2[^>]*>(.*?)</h2>',s,re.S)])
+           p('MARKERS article',s.count('</article>'),'main',s.count('</main>'),'section',s.count('</section>'),'faqclass',len(re.findall(r'faq',s,re.I)))
+           p('TEXT',v[:4500])
+           p('TAILHTML',re.sub(r'\s+',' ',s[-1800:]))
+          open('seo-batch36-audit.txt','w',encoding='utf-8').write(chr(10).join(out)+chr(10))
+          print(chr(10).join(out))
+          PY
+          git config user.name saiddigital; git config user.email actions@github.com
+          git add seo-batch36-audit.txt; git commit -m 'seo batch36 audit' || true; git push
