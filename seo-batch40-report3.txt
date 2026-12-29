@@ -1,0 +1,10 @@
+REMOVED_WRONG /en/blog/changing-phone-keeping-subscription/
+EN_PHONE_CANDIDATES ['/en/blog/changing-phone-keeping-subscription/', '/en/blog/change-email-phone-on-account/', '/en/blog/phone-lost-stolen-subscription/', '/en/blog/subscription-phone-shop/']
+EN_PHONE_SHOP ['/en/blog/subscription-phone-shop/']
+SECTOR_EN_PHONE_ADDED /en/blog/subscription-phone-shop/
+SECTOR_PIECES_ADDED /fr/blog/abonnement-pieces-detachees-maroc/
+SECTOR_PIECES_ADDED /blog/abonnement-pieces-detachees-maroc/
+EDU_CANVA_FIXED 3 ['/blog/canva-pro-gratuit-maroc/', '/blog/alternatives-canva-pro/', '/blog/canva-pro-email-vs-invitation-equipe-maroc/']
+SECTOR_PAGES_TOTAL_NOW 48
+VERIFY_FROZEN True
+EDITED3 7 {'remove_wrong': 1, 'sector_en_phone': 1, 'sector_pieces': 2, 'edu_canva': 3}
