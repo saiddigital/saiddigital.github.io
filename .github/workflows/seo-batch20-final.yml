@@ -37,7 +37,7 @@ jobs:
            'en':['en/products/adobe-creative-cloud/index.html','en/products/apple-music/index.html']}
           D={
            'ar':['blog/canva-pro-design-maroc/index.html','blog/abonnement-magasin-instruments-musique-maroc/index.html','blog/outils-createur-contenu-maroc/index.html'],
-           'fr':['fr/blog/abonnement-createur-contenu-maroc/index.html','fr/blog/canva-gratuit-ou-pro/index.html','fr/blog/perdre-conversations-designs-abonnement-maroc/index.html'],
+           'fr':['fr/blog/abonnements-createur-contenu-maroc/index.html','fr/blog/canva-gratuit-ou-pro/index.html','fr/blog/perdre-conversations-designs-abonnement-maroc/index.html'],
            'en':['en/blog/subscription-architecture-interior-design-office/index.html','en/blog/losing-conversations-designs-subscription-morocco/index.html','en/blog/subscription-electronics-photographer-shop-morocco/index.html']}
           targets=[p for v in T.values() for p in v];donors=[p for v in D.values() for p in v]
           for p in targets+donors: assert os.path.exists(p),p
