@@ -1,0 +1,95 @@
+name: seo-batch19-audit2
+on:
+  push:
+    paths: ['.github/workflows/seo-batch19-audit2.yml']
+permissions:
+  contents: write
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Audit2
+        shell: python
+        run: |
+          import re,html,collections
+          from pathlib import Path
+          out=[]
+          def words(s):
+              s=re.sub(r'<script.*?</script>|<style.*?</style>',' ',s,flags=re.S|re.I)
+              s=re.sub(r'<[^>]+>',' ',s); s=html.unescape(s)
+              return len([w for w in s.split() if any(c.isalnum() for c in w)])
+          def read(p):
+              p=Path(p); return p.read_text(errors='ignore') if p.exists() else None
+          def hrefs(s): return re.findall(r'href=["\']([^"\']+)["\']',s)
+          def norm(h):
+              h=html.unescape(h).split('#')[0].split('?')[0]
+              h=re.sub(r'^https?://(saiddigital\.dpdns\.org|saiddigital\.github\.io)','',h)
+              if not h.startswith('/'): return None
+              if not h.endswith('/') and '.' not in h.rsplit('/',1)[-1]: h+='/'
+              return h
+          allhtml=sorted(str(p) for p in Path('.').rglob('*.html') if '.git' not in str(p))
+          inbound=collections.defaultdict(list)
+          for p in allhtml:
+              seen=set()
+              for h in hrefs(read(p) or ''):
+                  n=norm(h)
+                  if n and n not in seen: seen.add(n); inbound[n].append(p)
+          def classify(p):
+              if re.match(r'(fr/|en/)?blog/',p): return 'editorial'
+              if re.match(r'(fr/)?produits/|en/products/',p): return 'product'
+              return 'other'
+          for p in ['blog/hisab-khas-ou-moshtarak-maroc/index.html','blog/compte-prive-vs-compte-partage-maroc/index.html','fr/blog/compte-prive-vs-compte-partage-maroc/index.html','fr/blog/compte-prive-ou-compte-partage-maroc/index.html']:
+              s=read(p)
+              if s is None: out.append(p+' MISSING'); continue
+              lang=re.search(r'<html[^>]+lang=["\']([^"\']+)',s)
+              out.append(f"ARTICLE {p} lang={lang.group(1) if lang else ''} words={words(s)}")
+              for a in re.findall(r'<link[^>]+(?:rel=["\'](?:alternate|canonical)["\'])[^>]*>',s): out.append('  '+a)
+              for a in re.findall(r'<meta[^>]+name=["\']robots["\'][^>]*>',s): out.append('  '+a)
+          sm=read('sitemap.xml') or ''
+          for m in re.finditer(r'<url>(.*?)</url>',sm,re.S):
+              loc=re.search(r'<loc>([^<]+)</loc>',m.group(1))
+              if loc and ('compte-prive' in loc.group(1) or 'hisab-khas' in loc.group(1)):
+                  out.append('SITEMAP_LOC '+re.sub(r'\s+',' ',m.group(1))[:1500])
+          fams=['peacock','claude-max-5x','midjourney','google-ai-pro','lovable-pro','spotify-premium']
+          for f in fams:
+              for pre in ['produits/','fr/produits/','en/products/']:
+                  for suf in ['-maroc','']:
+                      p=f"{pre}{f}{suf}/index.html"; s=read(p)
+                      if s is None: continue
+                      lang='fr' if pre.startswith('fr') else 'en' if pre.startswith('en') else 'ar'
+                      url='/'+p[:-10]; src=[x for x in inbound.get(url,[]) if x!=p]
+                      ed=[x for x in src if classify(x)=='editorial']; pr=[x for x in src if classify(x)=='product']; ot=[x for x in src if classify(x)=='other']
+                      title=re.search(r'<title>(.*?)</title>',s,re.S)
+                      meta=re.search(r'<meta[^>]+name=["\']description["\'][^>]+content=["\']([^"\']*)',s) or re.search(r'<meta[^>]+content=["\']([^"\']*)[^>]+name=["\']description',s)
+                      hs=hrefs(s); flags={k:any(k in h.lower() for h in hs) for k in ['contact','garantie','guarantee','paiement','payment','wa.me','whatsapp']}
+                      prices=re.findall(r'\d+(?:[.,]\d+)?\s*(?:MAD|DH|dirhams?|USD|EUR|GBP|\$|€|£|درهم)',s,re.I)
+                      h2=re.findall(r'<h2[^>]*>(.*?)</h2>',s,re.S)
+                      out.append(f"PAGE {f} {lang} {p} words={words(s)} h1={len(re.findall(r'<h1[ >]',s))} titlelen={len(html.unescape(title.group(1)).strip()) if title else 0} title={html.unescape(title.group(1)).strip() if title else ''!r} metalen={len(html.unescape(meta.group(1))) if meta else 0} meta={html.unescape(meta.group(1)) if meta else ''!r} flags={flags} prices={prices[:8]} ed={len(ed)} prod={len(pr)} other={len(ot)} main_close={'</main>' in s} faq={'faq' in s.lower()}")
+                      out.append('  h2='+ ' | '.join(re.sub(r'<[^>]+>','',html.unescape(x)).strip() for x in h2[:12]))
+                      out.append('  ed_src='+','.join(ed)+' prod_src='+','.join(pr))
+          donors=['blog/eviter-arnaque-abonnements-maroc/index.html','blog/hisab-khas-ou-moshtarak-maroc/index.html','blog/garantie-abonnement-maroc/index.html','fr/blog/eviter-arnaque-abonnements-maroc/index.html','fr/blog/compte-prive-ou-compte-partage-chatgpt-maroc/index.html','fr/blog/garantie-abonnement-maroc/index.html','en/blog/avoid-subscription-scams-morocco/index.html','en/blog/private-vs-shared-account-morocco/index.html','en/blog/subscription-guarantee-morocco/index.html']
+          for p in donors:
+              s=read(p)
+              if s is None: out.append('DONOR MISSING '+p); continue
+              lang=re.search(r'<html[^>]+lang=["\']([^"\']+)',s)
+              out.append(f"DONOR {p} lang={lang.group(1) if lang else ''} words={words(s)} main_close={'</main>' in s} tail={s[-300:]!r}")
+          # sample previous cross-link card
+          for p in allhtml:
+              s=read(p) or ''
+              if 'seo-batch18' in s or 'batch18' in s:
+                  out.append('MARKER18 '+p)
+          for p in ['produits/perplexity-pro-maroc/index.html','produits/nordvpn-maroc/index.html']:
+              s=read(p)
+              if s:
+                  idx=s.lower().rfind('</section>')
+                  out.append(f"SAMPLE {p} tail={s[-2500:]!r}")
+          Path('seo-batch19-audit2.txt').write_text('\n'.join(out)+'\n')
+          print('\n'.join(out))
+      - name: Commit audit2
+        run: |
+          git config user.name github-actions
+          git config user.email github-actions@github.com
+          git add seo-batch19-audit2.txt
+          git diff --cached --quiet || git commit -m "SEO batch19 audit2"
+          git push
