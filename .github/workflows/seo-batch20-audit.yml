@@ -1,0 +1,86 @@
+name: seo-batch20-audit
+on:
+  push:
+    paths: ['.github/workflows/seo-batch20-audit.yml']
+permissions:
+  contents: write
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: audit
+        run: |
+          python3 - <<'PY'
+          import re,os,glob,json,html,collections
+          out=[]
+          def log(x=''):
+           print(x);out.append(str(x))
+          files=glob.glob('**/index.html',recursive=True)
+          def read(p): return open(p,encoding='utf-8',errors='ignore').read()
+          def hrefs(s): return re.findall(r'href=["\']([^"\']+)',s)
+          def words(s):
+           s=re.sub(r'<script.*?</script>',' ',s,flags=re.S|re.I);s=re.sub(r'<style.*?</style>',' ',s,flags=re.S|re.I)
+           return len(re.sub(r'<[^>]+>',' ',html.unescape(s)).split())
+          def visible(s):
+           s=re.sub(r'<script.*?</script>',' ',s,flags=re.S|re.I);s=re.sub(r'<style.*?</style>',' ',s,flags=re.S|re.I)
+           return re.sub(r'\s+',' ',re.sub(r'<[^>]+>',' ',html.unescape(s)))
+          def isprod(p): return re.match(r'^(fr/|en/)?produits?/[^/]+/index\.html$',p) or re.match(r'^en/products/[^/]+/index\.html$',p)
+          def isblog(p): return '/blog/' in '/'+p
+          def lang(p): return 'fr' if p.startswith('fr/') else 'en' if p.startswith('en/') else 'ar'
+          # discover families
+          keys=['adobe','apple-music','apple-one','autodesk']
+          cand=[]
+          for p in files:
+           if isprod(p) and any(k in p for k in keys): cand.append(p)
+          log('CANDIDATES '+json.dumps(sorted(cand)))
+          targets=sorted(cand)
+          sm=read('sitemap.xml');urls=re.findall(r'<loc>([^<]+)</loc>',sm)
+          log(f'SITEMAP {len(urls)} uniq={len(set(urls))}')
+          # inbound maps (exact href variants)
+          allh={}
+          for p in files: allh[p]=hrefs(read(p))
+          def variants(p):
+           u='/'+p[:-len('index.html')]
+           return {u,u.rstrip('/'),'https://saiddigital.dpdns.org'+u,'https://saiddigital.dpdns.org'+u.rstrip('/')}
+          for p in targets:
+           s=read(p);v=variants(p)
+           ed=[q for q in files if q!=p and isblog(q) and lang(q)==lang(p) and any(h in v for h in allh[q])]
+           pr=[q for q in files if q!=p and isprod(q) and lang(q)==lang(p) and any(h in v for h in allh[q])]
+           t=re.search(r'<title>(.*?)</title>',s,re.S|re.I);m=re.search(r'<meta[^>]+name=["\']description["\'][^>]+content=["\']([^"\']*)',s,re.I) or re.search(r'<meta[^>]+content=["\']([^"\']*)["\'][^>]+name=["\']description',s,re.I)
+           tv=html.unescape(re.sub(r'<[^>]+>','',t.group(1))).strip() if t else ''
+           mv=html.unescape(m.group(1)).strip() if m else ''
+           vis=visible(s)
+           prices=re.findall(r'\d[\d\s.,]*\s*(?:MAD|درهم|USD|EUR|GBP|\$|€|£)',vis)
+           log(f"TARGET {p} lang={lang(p)} words={words(s)} h1={len(re.findall(r'<h1[ >]',s,re.I))} titlelen={len(tv)} metalen={len(mv)} title={tv!r} meta={mv!r}")
+           log(f" LINKS contact={'contact' in s} guarantee={bool(re.search(r'garantie|guarantee|ضمان|الضمان',s))} payment={bool(re.search(r'how-to-pay|comment-payer|كيفاش-تخلص|payer|payment|تخلص',s))} whatsapp={'wa.me' in s or 'whatsapp' in s.lower()} prices={prices[:8]} cross20={'seo-batch20-cross' in s}")
+           log(f" HREFS_SAMPLE {[h for h in hrefs(s) if any(x in h for x in ['contact','garant','guarantee','pay','payer','تخلص','ضمان'])]}")
+           log(f" EDITORIAL {len(ed)} {ed}")
+           log(f" PRODUCTIN {len(pr)} {pr[:15]}")
+           log(f" IN_SITEMAP {('https://saiddigital.dpdns.org/'+p[:-10]) in urls}")
+          # donor candidates per language topical
+          topics=['adobe','apple','autodesk','musique','music','design','creative','logiciel','software','برامج','تصميم','موسيقى','créatif','creatif','montage','video','photo']
+          for L in ['ar','fr','en']:
+           blogs=[p for p in files if isblog(p) and lang(p)==L]
+           scored=[]
+           for p in blogs:
+            score=sum(3 if t in p.lower() else 0 for t in topics)
+            s=read(p).lower();score+=sum(min(s.count(t),3) for t in topics)
+            scored.append((score,p))
+           log(f'DONORCAND {L} blogs={len(blogs)} top={sorted(scored,reverse=True)[:15]}')
+          # next queue: product pages editorial 0 grouped by slug base
+          zero=[]
+          for p in files:
+           if not isprod(p): continue
+           v=variants(p);ed=[q for q in files if q!=p and isblog(q) and lang(q)==lang(p) and any(h in v for h in allh[q])]
+           if len(ed)==0: zero.append(p)
+          log(f'ZERO_EDITORIAL_PRODUCTS {len(zero)} {sorted(zero)[:80]}')
+          open('seo-batch20-audit.txt','w',encoding='utf-8').write('\n'.join(out)+'\n')
+          PY
+      - name: commit
+        run: |
+          git config user.name github-actions
+          git config user.email actions@github.com
+          git add seo-batch20-audit.txt
+          git diff --cached --quiet || git commit -m "SEO batch20 audit Adobe AppleMusic AppleOne Autodesk"
+          git push
