@@ -1,0 +1,188 @@
+name: seo-batch40-fix2
+on:
+  push:
+    paths: ['.github/workflows/seo-batch40-fix2.yml']
+permissions:
+  contents: write
+jobs:
+  fix:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          python3 - <<'PY'
+          import re,html,json,collections,hashlib,subprocess
+          from pathlib import Path
+          from urllib.parse import urlparse,unquote
+          DATE='2026-12-29'; out=[]
+          def p(*a): out.append(' '.join(str(x) for x in a))
+          sm0=Path('sitemap.xml').read_text(errors='ignore')
+          urls=re.findall(r'<loc>(.*?)</loc>',sm0); pages={}
+          for u in urls:
+           path=unquote(urlparse(u).path); rel=path.strip('/')
+           f=Path(rel)/'index.html' if rel else Path('index.html')
+           s=f.read_text(errors='ignore') if f.exists() else ''
+           pages[path]=dict(url=u,f=f,s=s,orig=s)
+          frozen=[k for k in pages if 'apple-tv' in k or 'peacock' in k]
+          fh={k:hashlib.sha256(pages[k]['s'].encode()).hexdigest() for k in frozen}
+          edited=set(); counts=collections.Counter()
+          def mark(path,why): edited.add(path); counts[why]+=1
+          def lang_of(path,s):
+           m=re.search(r'<html[^>]*lang=[\"\']([^\"\']+)',s,re.I); return m.group(1)[:2] if m else 'ar'
+          # og format sample
+          for path,pg in pages.items():
+           m=re.search(r'[^\"\' ]*og-said-digital[^\"\' ]*',pg['s'])
+           if m: p('OG_SAMPLE',path,m.group(0)); break
+          p('EN_PRODUCTS_CHATGPT',[k for k in pages if k.startswith('/en/products/') and 'chatgpt' in k])
+          p('EN_PRODUCTS_CANVA',[k for k in pages if k.startswith('/en/products/') and 'canva' in k])
+          p('PIECES_PATHS',[k for k in pages if 'pieces-detachees' in k or 'auto-parts' in k])
+          # ---------- og:image with generic pattern ----------
+          LOGO_TOKENS=[('apple-music','applemusic'),('microsoft-365','microsoft365'),('microsoft365','microsoft365'),('google-ai','google-ai'),('prime-video','prime'),('chatgpt','chatgpt'),('canva','canva'),('netflix','netflix'),('spotify','spotify'),('youtube','youtube'),('disney','disney'),('gemini','gemini'),('adobe','adobe'),('capcut','capcut'),('claude','claude'),('crunchyroll','crunchyroll'),('duolingo','duolingo'),('edx','edx'),('grok','grok'),('iptv','iptv'),('leonardo','leonardo'),('midjourney','midjourney'),('nordvpn','nordvpn'),('notion','notion'),('perplexity','perplexity'),('shahid','shahid'),('surfshark','surfshark'),('bitdefender','bitdefender'),('malwarebytes','malwarebytes'),('windows','windows'),('office','office'),('osn','osn'),('tod','tod')]
+          og_changed=[]; multi=0; none=0
+          for path,pg in pages.items():
+           if path in frozen: continue
+           s=pg['s']
+           if 'og-said-digital' not in s: continue
+           if path in ('/','/fr/','/en/'): found=['chatgpt']
+           else:
+            slug=path.lower(); found=[]
+            for tok,logo in LOGO_TOKENS:
+             if tok in ('tod','osn','edx'):
+              if re.search(r'(^|[-/])'+tok+r'([- /]|$)',slug) and logo not in found: found.append(logo)
+             elif tok in slug and logo not in found: found.append(logo)
+           if len(found)!=1:
+            multi+=len(found)>1; none+=len(found)==0; continue
+           logo=found[0]
+           if not Path(f'assets/logos/{logo}.webp').exists(): continue
+           def repl(m):
+            old=m.group(0)
+            if 'assets/' in old: return old.split('assets/')[0]+f'assets/logos/{logo}.webp'
+            return f'https://saiddigital.dpdns.org/assets/logos/{logo}.webp'
+           s2=re.sub(r'[^\"\' ]*og-said-digital[^\"\' ]*',repl,s)
+           if s2!=s: pg['s']=s2; og_changed.append((path,logo)); mark(path,'og')
+          p('OG_CHANGED',len(og_changed),collections.Counter(x[1] for x in og_changed).most_common())
+          p('OG_SKIPPED_MULTI',multi,'NONE',none)
+          # in-page img for product pages now having logo og but no img (newly og-fixed)
+          img_added=[]
+          for path,pg in pages.items():
+           if path in frozen: continue
+           if not re.match(r'^/(fr/|en/)?(produits|products)/[^/]+/$',path): continue
+           s=pg['s']
+           if re.search(r'<img[^>]+>',s,re.I): continue
+           m=re.search(r'property=[\"\']og:image[\"\'][^>]*content=[\"\']([^\"\']*assets/logos/[^\"\']+)',s,re.I) or re.search(r'content=[\"\']([^\"\']*assets/logos/[^\"\']+)[\"\'][^>]*property=[\"\']og:image',s,re.I)
+           if not m: continue
+           t=re.search(r'<title[^>]*>(.*?)</title>',s,re.I|re.S)
+           name=html.unescape(re.sub('<[^>]+>','',t.group(1))).split('|')[0].strip() if t else 'Product'
+           img=f'<p style="text-align:center;margin:16px auto"><img src="{m.group(1)}" alt="{html.escape(name+chr(32)+chr(8212)+chr(32)+chr(108)+chr(111)+chr(103)+chr(111),quote=True)}" loading="lazy" width="96" height="96" style="max-width:96px;height:auto"></p>'
+           if '</h1>' in s: pg['s']=s.replace('</h1>','</h1>'+img,1); img_added.append(path); mark(path,'inpage_img')
+          p('INPAGE_IMG_ADDED2',len(img_added))
+          # ---------- English sector pages (discover slugs) ----------
+          EN=[("tiling","On site: what actually helps a tiling contractor||A tiler juggles quotes, measurements and finishing work. ChatGPT Plus helps rewrite a clear quote for a client choosing between porcelain stoneware and ceramic wall tiles, draft a materials list before a bathroom job and write a polite follow-up when a deposit is late. Canva Pro is handy for showing laying patterns, zellige motifs and colour combinations in a simple visual you can send on WhatsApp.||Clearer quotes and measurement notes|Visual examples of patterns and finishes|Client messages: follow-ups, scheduling, handover"),
+          ("landscaping","In the garden: practical uses for a landscaper||Between villa maintenance, pruning olive trees and drip-irrigation quotes, a landscaper also has to sell the vision. ChatGPT Plus helps describe a Mediterranean garden project, shortlist drought-tolerant plants and prepare seasonal care advice for clients. Canva Pro lets you build mood boards with palms, lawn and garden lighting before any work starts.||Project descriptions and plant shortlists|Seasonal maintenance advice for clients|Visual mood boards before work begins"),
+          ("marble","In the workshop: marble, granite and client questions||Kitchen worktops, stairs, thresholds and facade cladding: every marble or granite order starts with measurements and care questions. ChatGPT Plus helps explain marble versus granite to a client, write a care sheet and answer price enquiries that arrive by message. Canva Pro is useful for presenting stone samples and finishes, polished or bush-hammered, in a tidy catalogue.||Marble versus granite explained for clients|Care sheets and enquiry replies|Sample and finish catalogues"),
+          ("event-hall","For an event hall: keeping the calendar full||Weddings, family celebrations and company evenings still spread by word of mouth, but enquiries increasingly arrive by message. ChatGPT Plus helps draft answers to the usual questions about capacity, catering and timings, plus clear booking confirmations. Canva Pro makes it easy to create visuals of the decorated hall, seasonal offers and posters for the venue social pages.||Standard answers: capacity, catering, timings|Clear booking confirmations|Hall visuals and seasonal offers"),
+          ("dress","Dress rental: replying fast in wedding season||Caftans, takchitas and evening dresses: in wedding season, availability and size enquiries pile up. ChatGPT Plus helps prepare short, polite replies, clear rental terms and return reminders that do not upset the client. Canva Pro is made for showcasing new collections, fittings and end-of-season promotions with elegant visuals.||Availability and size replies|Rental terms and return reminders|Collection and fitting visuals"),
+          ("glazing","Aluminium and glazing: quotes clients understand||Sliding windows, verandas, railings and shopfronts: clients often compare quotes they do not really understand. ChatGPT Plus helps break a quote down line by line, explain single versus double glazing and draft a follow-up after measuring up. Canva Pro lets you present completed jobs and profile options in a clean layout.||Line-by-line quote breakdowns|Single versus double glazing in plain words|Finished work presented neatly"),
+          ("painting","Building painting: reassuring clients before the first roller||Facade repainting, flat interiors or decorative tadelakt-style plaster: clients want to know the preparation, the timeline and the finish. ChatGPT Plus helps write a scope of works, list wall-preparation steps and answer matt versus satin versus gloss questions. Canva Pro is ideal for colour charts and before-and-after photos that sell the next job.||Scopes of work and preparation steps|Finish choices explained to clients|Colour charts and before-and-after images"),
+          ("copy","Copy and print shop: handling back-to-school peaks||Student dissertations, admin files, posters and business cards: a copy shop lives on short deadlines. ChatGPT Plus helps write a clear services list, replies about binding and laminating, and ready-for-collection messages. Canva Pro lets you offer card, flyer and dissertation-cover templates to clients who arrive without a finished file.||Clear services list and quick replies|Order-ready messages|Card and cover templates"),
+          ("internet-cafe","Internet cafe: more than connected computers||Document printing, help with online admin, gaming and office work: an internet cafe provides varied services. ChatGPT Plus helps the manager write service posters, clear house rules and answers for students asking about CVs and cover letters. Canva Pro is useful for in-store posters, displayed price lists and new-service announcements.||Service posters and house rules|CV and letter help for students|New-service announcements"),
+          ("appliance","Appliance shop: helping clients choose without overload||Fridges, washing machines, air conditioners and small appliances: clients weigh capacity, energy use and warranty. ChatGPT Plus helps prepare simple comparison sheets, answers about delivery and installation, and after-sales follow-up messages. Canva Pro makes shop posters, shelf labels and current-offer visuals quick to produce.||Capacity and energy comparison sheets|Delivery, installation and after-sales answers|Shop posters and shelf labels"),
+          ("air-conditioning","Air conditioning: from sizing to maintenance||Choosing the right capacity for a living room, installing without damaging walls, then cleaning filters: the same client questions return every summer. ChatGPT Plus helps explain sizing in plain language, write maintenance advice and pre-summer service reminders. Canva Pro is handy for presenting models, installation services and maintenance plans in clear visuals.||Sizing explained in plain language|Filter advice and service reminders|Models and services presented clearly"),
+          ("auto-parts","Auto parts: the right reference first time||Brake pads, shock absorbers, batteries and filters: a wrong reference means a return and an unhappy client. ChatGPT Plus helps write messages asking for the registration document or chassis number, availability replies and original-versus-aftermarket explanations. Canva Pro is useful for new-arrival posters, stocked brands and shop services.||Error-free reference requests|Original versus aftermarket explained|New-arrival and brand posters"),
+          ("butcher","Butcher shop: loyalty beyond the counter||Cuts for celebrations, mechoui orders, marinated skewers: a butcher benefits from announcing preparations in advance. ChatGPT Plus helps draft order messages, storage advice and replies about lead times around Eid. Canva Pro makes weekend-preparation posters and appetising display labels.||Order messages and celebration lead times|Storage advice for clients|Weekend preparation posters"),
+          ("fishmonger","Fishmonger: announcing the morning catch||Sardines, whiting, prawns or premium fish depending on the auction: the catch changes daily. ChatGPT Plus helps write the morning-arrival message, simple cooking tips and replies about cleaning and filleting. Canva Pro makes arrival boards, seafood-platter visuals and Friday posters.||Morning catch message|Cooking and preparation tips|Arrival boards and platter visuals"),
+          ("haberdashery","Haberdashery and sewing: inspiring local dressmakers||Threads, lace, buttons and caftan fabrics: clients look for ideas as much as supplies. ChatGPT Plus helps answer fabric-quantity questions, describe new arrivals and prepare messages for partner sewing workshops. Canva Pro presents colour assortments, patterns and end-of-roll promotions.||Fabric-quantity and supply answers|New arrivals described to clients|Colour assortments in images"),
+          ("phone","Phone shop: accessories, repairs and trust||Cases, screen protectors, chargers and screen repairs: clients want a clear timeframe and price, with no surprises. ChatGPT Plus helps draft repair-time replies, phone-ready messages and compatible-accessory explanations. Canva Pro displays new arrivals, repair services and accessory offers in the window.||Repair times stated clearly|Phone-ready messages|Window displays for new arrivals")]
+          en_money=[k for k in pages if k.startswith('/en/products/') and 'chatgpt' in k]
+          en_canva=[k for k in pages if k.startswith('/en/products/') and 'canva' in k]
+          m1=en_money[0] if en_money else '/en/'
+          m2=en_canva[0] if en_canva else '/en/'
+          sector_en=[]; links_en=0
+          for kw,txt in EN:
+           cands=[k for k in pages if k.startswith('/en/blog/') and kw in k and 'subscription' in k]
+           if not cands: p('EN_SECTOR_NOT_FOUND',kw,[k for k in pages if k.startswith('/en/blog/') and kw in k][:5]); continue
+           path=cands[0]; s=pages[path]['s']
+           if 'batch40-sector' in s: continue
+           h2,para,bullets=txt.split('||')
+           lis=''.join(f'<li>{html.escape(b)}</li>' for b in bullets.split('|'))
+           sec=(f'<section class="batch40-sector" style="max-width:820px;margin:32px auto;padding:0 20px;line-height:1.7"><h2>{html.escape(h2)}</h2><p>{html.escape(para)}</p><ul>{lis}</ul>'
+                f'<p>To order, message us on WhatsApp from the button on this page: confirm the product, the payment method that suits you among those offered, and the timing before you pay. '
+                f'<a href="{m1}">see the ChatGPT Plus offer in Morocco</a> · <a href="{m2}">Canva Pro on your own email</a></p></section>')
+           s=s.replace('</main>',sec+'</main>',1) if '</main>' in s else re.sub(r'<footer',sec+'<footer',s,count=1)
+           pages[path]['s']=s; sector_en.append(path); links_en+=2; mark(path,'sector_en')
+          p('SECTOR_EN_EDITED',len(sector_en),sector_en,'LINKS',links_en)
+          # back-links on en money page
+          if en_money and sector_en and 'batch40-guides' not in pages[m1]['s']:
+           lis=''.join(f'<li><a href="{x}">{html.escape(x.strip(chr(47)).split(chr(47))[-1].replace(chr(45),chr(32)))}</a></li>' for x in sector_en[:6])
+           sec=f'<section class="batch40-guides" style="max-width:820px;margin:32px auto;padding:0 20px;line-height:1.7"><h2>Guides by trade</h2><ul>{lis}</ul></section>'
+           s=pages[m1]['s']; pages[m1]['s']=s.replace('</main>',sec+'</main>',1) if '</main>' in s else re.sub(r'<footer',sec+'<footer',s,count=1)
+           mark(m1,'backlink_en'); p('BACK_LINKS_EN',min(6,len(sector_en)))
+          # ---------- edu official for chatgpt/canva with live alternatives ----------
+          ALT={'chatgpt':('OpenAI','https://openai.com/chatgpt/'),'canva':('Canva','https://www.canva.com/pro/')}
+          for k,(label,url) in ALT.items():
+           r=subprocess.run(['curl','-s','-o','/dev/null','-w','%{http_code}','-L','--max-time','20','-A','Mozilla/5.0',url],capture_output=True,text=True,timeout=30)
+           p('ALT_LIVE',k,url,r.stdout.strip())
+           ALT[k]=(label,url,r.stdout.strip())
+          edu_kw=('comment-','how-','difference','-vs-','gratuit','-free','guide','pourquoi','why-','avis','review','c-est-quoi','what-is','kifach','fonctionne','utiliser','choisir','meilleur','best-','alternative','partager','sharing','annuler','cancel','activer','activate','installer','install')
+          edu_fixed=[]
+          for path,pg in pages.items():
+           if path in frozen: continue
+           slug=path.lower()
+           if not any(k in slug for k in edu_kw): continue
+           s=pg['s']
+           if 'batch40-source' in s: continue
+           hrefs=re.findall(r'<a[^>]+href=[\"\']([^\"\']+)',s,re.I)
+           ext=[h for h in hrefs if h.startswith('http') and 'saiddigital' not in h and 'wa.me' not in h and 'whatsapp' not in h]
+           if ext: continue
+           key='chatgpt' if 'chatgpt' in slug else ('canva' if 'canva' in slug else None)
+           if not key: continue
+           label,url,code=ALT[key]
+           if not (code.isdigit() and 200<=int(code)<400): p('EDU_ALT_NOT_LIVE',path,code); continue
+           lg=lang_of(path,s); intro={'fr':'Source officielle :','en':'Official source:','ar':'المصدر الرسمي:'}.get(lg,'Official source:')
+           sec=f'<section class="batch40-source" style="max-width:820px;margin:24px auto;padding:0 20px;line-height:1.7"><p>{intro} <a href="{url}" rel="noopener" target="_blank">{label}</a></p></section>'
+           pg['s']=s.replace('</main>',sec+'</main>',1) if '</main>' in s else re.sub(r'<footer',sec+'<footer',s,count=1)
+           edu_fixed.append((path,key,url)); mark(path,'edu_official2')
+          p('EDU_FIXED2',len(edu_fixed),edu_fixed)
+          # dates
+          for path in sorted(edited):
+           pg=pages[path]; s=pg['s']; lg=lang_of(path,s)
+           s=re.sub(r'("dateModified"\s*:\s*")[0-9]{4}-[0-9]{2}-[0-9]{2}',r'\g<1>'+DATE,s)
+           pat=re.compile(r'((?:Dernière mise à jour|Last updated|آخر تحديث)\s*[:：]\s*)[^<\n]{0,40}',re.I)
+           if pat.search(s): s=pat.sub(lambda m:m.group(1)+DATE,s,count=1)
+           else:
+            label={'fr':'Dernière mise à jour','en':'Last updated','ar':'آخر تحديث'}.get(lg,'Last updated')
+            line=f'<p style="text-align:center;font-size:14px;opacity:.75">{label}: {DATE}</p>'
+            s=re.sub(r'<footer',line+'<footer',s,count=1) if '<footer' in s else s+line
+           pg['s']=s
+          for path in sorted(edited):
+           pg=pages[path]
+           if pg['s']!=pg['orig']: pg['f'].write_text(pg['s'],encoding='utf-8')
+          def repl_entry(m):
+           block=m.group(0); loc=re.search(r'<loc>(.*?)</loc>',block).group(1); path=unquote(urlparse(loc).path)
+           if path in edited and '<lastmod>' in block: block=re.sub(r'<lastmod>[^<]*</lastmod>',f'<lastmod>{DATE}</lastmod>',block)
+           return block
+          sm=re.sub(r'<url>.*?</url>',repl_entry,sm0,flags=re.S)
+          assert re.findall(r'<loc>(.*?)</loc>',sm)==urls
+          Path('sitemap.xml').write_text(sm,encoding='utf-8')
+          titles=[]; generic_after=0; img_pages=0; bad=[]
+          for path,pg in pages.items():
+           s=pg['s']; t=re.search(r'<title[^>]*>(.*?)</title>',s,re.I|re.S); titles.append(html.unescape(re.sub('<[^>]+>','',t.group(1))).strip() if t else '')
+           if 'og-said-digital' in s: generic_after+=1
+           if re.search(r'<img[^>]+>',s,re.I): img_pages+=1
+           if path in edited:
+            for block in re.findall(r'<script[^>]+application/ld\+json[^>]*>(.*?)</script>',s,re.I|re.S):
+             try: json.loads(block)
+             except Exception as e: bad.append((path,str(e)[:60]))
+          p('VERIFY_SITEMAP',len(urls),re.findall(r'<loc>(.*?)</loc>',sm)==urls)
+          p('VERIFY_FROZEN',all(hashlib.sha256(pages[k]['s'].encode()).hexdigest()==fh[k] for k in frozen))
+          p('VERIFY_TITLES_UNIQUE',len(set(titles)),'GENERIC_AFTER',generic_after,'IMG_PAGES',img_pages,'JSONLD_BAD',len(bad),bad[:5])
+          p('EDITED2_TOTAL',len(edited),'COUNTS',dict(counts))
+          Path('seo-batch40-report2.txt').write_text('\n'.join(out)+'\n',encoding='utf-8')
+          print('\n'.join(out))
+          PY
+      - run: |
+          git config user.name saiddigital
+          git config user.email saiddigital@users.noreply.github.com
+          git add -A
+          git commit -m 'seo batch40 fix2 og english sector official links' || echo 'no changes'
+          git push
