@@ -1,0 +1,51 @@
+name: seo-batch42-audit3
+on:
+  push:
+    paths: ['.github/workflows/seo-batch42-audit3.yml']
+permissions:
+  contents: write
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Fetch official sources
+        run: |
+          pip install -q pypdf
+          python3 - <<'PY'
+          import urllib.request,ssl,io,re
+          out=[]
+          urls=[
+           'https://www.cnom-maroc.com/wp-content/uploads/2022/07/Decret-n%C2%B0-2-21-225-du-14-chaabane-1442-29-mars-2021-portant-code-de-deontologie-medicale.pdf',
+           'https://www.cndp.ma/loi-09-08/',
+           'https://app.oec.ma/uploads/Loi_n_15_89_reglementant_la_profession_d_expert_comptable_et_instituant_un_ordre_des_experts_comptables_e5282e118b.pdf',
+           'https://cnoa.ma/s/a/library/2024-03-26/58d47d04-da68-4593-b913-a434d566caf3.pdf',
+           'https://notaires.org.ma/wp-content/uploads/2023/08/loi-32-09-BO-6062-Fr.pdf',
+           'https://onmd.ma/lois-et-decrets']
+          ctx=ssl._create_unverified_context()
+          for u in urls:
+              try:
+                  req=urllib.request.Request(u,headers={'User-Agent':'Mozilla/5.0'})
+                  with urllib.request.urlopen(req,timeout=30,context=ctx) as r:
+                      data=r.read();out.append('SRC %s status=%s bytes=%d ctype=%s'%(u,r.status,len(data),r.headers.get_content_type()))
+                  if data[:4]==b'%PDF' and 'cnom' in u:
+                      from pypdf import PdfReader
+                      txt='\n'.join((pg.extract_text() or '') for pg in PdfReader(io.BytesIO(data)).pages)
+                      for art in ['Article 10','Article 11','Article 17']:
+                          i=txt.find(art);out.append('MED '+art+' '+re.sub(r'\s+',' ',txt[i:i+1400]) if i>=0 else 'MED '+art+' NOTFOUND')
+                  if 'cndp' in u:
+                      h=data.decode('utf-8','replace')
+                      out.append('CNDP links '+repr(re.findall(r'href=["\']([^"\']*(?:pdf|09-08)[^"\']*)',h,re.I)[:20]))
+                      out.append('CNDP text '+re.sub(r'\s+',' ',re.sub(r'<[^>]+>',' ',h))[:2000])
+              except Exception as e:
+                  out.append('SRCFAIL %s %r'%(u,e))
+          open('seo-batch42-audit3.txt','w',encoding='utf-8').write('\n'.join(out)+'\n')
+          print('\n'.join(out))
+          PY
+      - name: Commit
+        run: |
+          git config user.name "seo-batch42"
+          git config user.email "seo-batch42@users.noreply.github.com"
+          git add seo-batch42-audit3.txt
+          git diff --cached --quiet || git commit -m "SEO batch 42: audit3 sources"
+          git push
