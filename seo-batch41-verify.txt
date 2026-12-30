@@ -1,0 +1,24 @@
+LIVE_SITEMAP_STATUS 200 COUNT 700 UNIQUE 700 SHA256 e10c58482cef2cb21a756b01561cad2cbe21ad69c52f6bc8c57847da46161a07 IDENTICAL_SET_ORDER True
+STATUS_COUNTS {200: 700}
+LIVE_TITLES 700 UNIQUE 700
+LIVE_META_DUP_GROUPS 0
+LIVE_JSONLD 2210 INVALID 0
+LIVE_FROZEN https://saiddigital.dpdns.org/produits/apple-tv-plus-maroc/ 200 10015 b11b1daff756069567ab2ad06953f0f26ea65139140d4b8f5d14ebdfe8df49be REPO_IDENTICAL True
+LIVE_FROZEN https://saiddigital.dpdns.org/fr/produits/apple-tv-plus-maroc/ 200 8729 9ef7903c67a96b79f45de4eeb587ba348fc4b8f71b35a09bdec59e1f5c0cb0de REPO_IDENTICAL True
+LIVE_FROZEN https://saiddigital.dpdns.org/en/products/apple-tv-plus/ 200 8510 525671480ae8c36a1feb9cc67447826895127224f291c0e428bd4327454c2921 REPO_IDENTICAL True
+LIVE_FROZEN https://saiddigital.dpdns.org/produits/peacock-maroc/ 200 9915 644b5945baf1b1108944145d2e81eea1d45c583b5c6f4a401f09991c5562a154 REPO_IDENTICAL True
+LIVE_FROZEN https://saiddigital.dpdns.org/fr/produits/peacock-maroc/ 200 8764 9a17d5c4694be48f52edd4a13103114fed416c7f55cd26694e0519f008496d24 REPO_IDENTICAL True
+LIVE_FROZEN https://saiddigital.dpdns.org/en/products/peacock/ 200 8544 30cab8c3389e81295a9389492a19aeab352b34559b09a628ddaf36d37e0e381b REPO_IDENTICAL True
+LIVE_HOME 200 240602 4f13931f7c6e066244bb85b5fdc931e103ad3cd62407914726b2cb7b1baa65c6 REPO_IDENTICAL True HAS120 True HAS30 True
+LIVE_EN_ISO 0 EN_MISSING_LABEL 6
+LIVE_OG_GENERIC 517 IMG_PAGES 161 IMG_TAGS 223
+LIVE_WA_PAGES 700 WA_SOURCE_PAGES 700
+SAMPLE /en/blog/subscription-clinic-dental-practice/ STATUS 200 NEEDLE_FOUND True H1 Dental clinic: which treatment photos and appointment details belong on a public card, and which stay in the patient file?
+SAMPLE /fr/blog/abonnement-comptabilite-maroc/ STATUS 200 NEEDLE_FOUND True H1 Je tiens un cabinet de comptabilité : quelles informations clients ne doivent jamais entrer dans un compte partagé ?
+SAMPLE /en/blog/cheap-canva-pro-morocco/ STATUS 200 NEEDLE_FOUND True H1 Cheap Canva Pro in Morocco
+SAMPLE /fr/blog/abonnement-magasin-instruments-musique-maroc/ STATUS 200 NEEDLE_FOUND True H1 Je tiens un magasin d'instruments de musique, les abonnements servent-ils pour mes offres et réponses ?
+SAMPLE /fr/blog/abonnement-magasin-electronique-informatique-maroc/ STATUS 200 NEEDLE_FOUND True H1 Je tiens un magasin d'électronique et d'informatique, les abonnements servent-ils pour mes offres et réponses ?
+SAMPLE /en/products/chatgpt-plus/ STATUS 200 NEEDLE_FOUND True H1 ChatGPT Plus private account — not shared
+SAMPLE /en/blog/subscription-veterinarian-pet-shop/ STATUS None NEEDLE_FOUND False H1 
+SAMPLE /fr/blog/abonnement-podologue-maroc/ STATUS 200 NEEDLE_FOUND True H1 Pédicure-podologue : quelles photos et quels soins du pied publier, et que faut-il demander au patient avant ?
+SAMPLE /en/blog/subscription-architect-design-office/ STATUS 200 NEEDLE_FOUND True H1 As an architect or design office, which project images can go on a public page and which plans stay private?
