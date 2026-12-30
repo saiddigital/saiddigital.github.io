@@ -1,0 +1,61 @@
+name: seo-batch42d
+on:
+  push:
+    paths: ['.github/workflows/seo-batch42d.yml']
+permissions:
+  contents: write
+jobs:
+  batch42d:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Batch 42 part D EN label and final counts
+        run: |
+          python3 - <<'PY'
+          import re,hashlib,urllib.parse,collections,json
+          from html.parser import HTMLParser
+          urls=re.findall(r'<loc>(.*?)</loc>',open('sitemap.xml',encoding='utf-8').read())
+          def path(u):
+              x=u.split('saiddigital.dpdns.org',1)[1].lstrip('/')
+              return (x+'index.html') if (x=='' or x.endswith('/')) else x
+          F={u:path(u) for u in urls}
+          log=[]
+          for s in ['en/products/','en/prices/','en/how-to-pay/','en/guarantee/','en/faq/','en/about/']:
+              f=s+'index.html';h=open(f,encoding='utf-8').read()
+              if 'Orders and support' not in h:
+                  i=h.lower().rfind('<footer')
+                  j=h.find('wa.me',i if i>=0 else 0)
+                  log.append('EN6 %s footer_idx=%d wa_idx=%d ctx=%s'%(s,i,j,re.sub(r'\s+',' ',h[max(0,j-200):j+120]) if j>=0 else h[-300:]))
+                  if j>=0:
+                      k=h.rfind('<a',0,j)
+                      h=h[:k]+'Orders and support: '+h[k:]
+                  elif '</footer>' in h:
+                      h=h.replace('</footer>','<p>Orders and support</p></footer>',1)
+                  open(f,'w',encoding='utf-8').write(h)
+              log.append('EN6 %s label_now=%s'%(s,'Orders and support' in open(f,encoding='utf-8').read()))
+          # final repo counts
+          H={u:open(F[u],encoding='utf-8').read() for u in urls}
+          def wasrc(h):
+              for href in re.findall(r'href=["\']([^"\']*wa\.me[^"\']*)',h):
+                  if '(from /' in urllib.parse.unquote_plus(href): return True
+              return False
+          nosrc=[u for u in urls if not wasrc(H[u])]
+          log.append('WA source_tag=%d nosrc=%s'%(700-len(nosrc),nosrc))
+          log.append('WA sample='+repr(re.findall(r'href=["\']([^"\']*wa\.me[^"\']*)',H[urls[1]])[:1]))
+          audit=open('seo-batch42-audit-before.txt',encoding='utf-8').read()
+          frozen_before=dict(re.findall(r'FROZEN\? (\S+) ([0-9a-f]{64})',audit))
+          home_before=re.search(r'HOMEPAGE sha256=([0-9a-f]{64})',audit).group(1)
+          log.append('HOME identical=%s'%(hashlib.sha256(open('index.html','rb').read()).hexdigest()==home_before))
+          for u,hh in frozen_before.items():
+              log.append('FROZEN identical=%s %s'%(hashlib.sha256(open(F[u],'rb').read()).hexdigest()==hh,u))
+          log.append('SITEMAP count=%d orderhash=%s'%(len(urls),hashlib.sha256('\n'.join(urls).encode()).hexdigest()))
+          open('seo-batch42-log-d.txt','w',encoding='utf-8').write('\n'.join(log)+'\n')
+          print('\n'.join(log))
+          PY
+      - name: Commit
+        run: |
+          git config user.name "seo-batch42"
+          git config user.email "seo-batch42@users.noreply.github.com"
+          git add -A
+          git diff --cached --quiet || git commit -m "SEO batch 42: EN orders label, final counts"
+          git push
