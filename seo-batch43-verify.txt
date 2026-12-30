@@ -13,12 +13,12 @@ live_titles_unique=700 dup_title_groups=0
 live_dup_meta_groups=1 dup_meta_pages=2
 live_jsonld_blocks=2210 invalid=0 img_pages=475 en_iso_visible=0
 live_og=[('category-guides.png', 291), ('category-retail.png', 53), ('category-services.png', 41), ('category-health.png', 38), ('chatgpt.webp', 34), ('category-products.png', 21), ('canva.webp', 20), ('category-info.png', 20), ('category-food.png', 18), ('category-education.png', 12), ('category-regulated.png', 12), ('netflix.webp', 11), ('claude.webp', 11), ('capcut.webp', 10), ('youtube.webp', 10), ('spotify.webp', 9), ('gemini.webp', 6), ('google-ai.webp', 6), ('og-said-digital.jpg', 6), ('prime.webp', 5)]
-tranche_pages=36 bylang=Counter({'ar': 18, 'fr': 18})
+tranche_pages=41 bylang=Counter({'ar': 18, 'fr': 18, 'en': 5})
 tranche_money_gap_ar=0 [] sector_money_links_in_section=36
 tranche_money_gap_fr=0 [] sector_money_links_in_section=36
-tranche_money_gap_en=0 [] sector_money_links_in_section=0
+tranche_money_gap_en=0 [] sector_money_links_in_section=10
 money_pages_with_sector_section=6 money_sector_links=18
-tranche_faq_questions_visible=198 tranche_img_category=36
+tranche_faq_questions_visible=227 tranche_img_category=41
 date_issues_above_count=0
 price_chatgpt https://saiddigital.dpdns.org/produits/chatgpt-plus-maroc/ has120=True
 price_canva https://saiddigital.dpdns.org/produits/canva-pro-maroc/ has30=True
