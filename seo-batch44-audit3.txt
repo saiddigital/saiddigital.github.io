@@ -1,0 +1,142 @@
+INPAGE category-beauty.png pages=5 bylang=Counter({'ar': 2, 'fr': 2, 'en': 1}) tags=5
+ INPAGEPAGE category-beauty.png ar /blog/abonnement-salon-coiffure-beaute-maroc/ H1=عندي صالون حلاقة ولا تجميل، واش الاشتراكات تنفعني للعروض والمنشورات؟ alt=['صورة تصنيف Said Digital']
+ INPAGEPAGE category-beauty.png fr /fr/blog/abonnement-salon-coiffure-beaute-maroc/ H1=J'ai un salon de coiffure ou de beauté, les abonnements peuvent-ils aider pour les offres et publications ? alt=['Image de catégorie Said Digital']
+ INPAGEPAGE category-beauty.png en /en/blog/subscription-hair-beauty-salon/ H1=I run a hair or beauty salon, can subscriptions help with offers and posts? alt=['Said Digital category image']
+ INPAGEPAGE category-beauty.png ar /blog/abonnement-parfumerie-cosmetique-maroc/ H1=عندي parfumerie ولا محل تجميل، واش الاشتراكات تنفعني للعروض؟ alt=['صورة تصنيف Said Digital']
+ INPAGEPAGE category-beauty.png fr /fr/blog/abonnement-parfumerie-cosmetique-maroc/ H1=J’ai une parfumerie ou une boutique cosmétique, les abonnements m’aident-ils ? alt=['Image de catégorie Said Digital']
+INPAGE category-education.png pages=9 bylang=Counter({'ar': 3, 'fr': 3, 'en': 3}) tags=9
+ INPAGEPAGE category-education.png ar /blog/abonnement-classe-ecole-universite-maroc/ H1=واش نقدر نشري اشتراكات لقسم مدرسي ولا طلبة جامعة؟ alt=['صورة تصنيف Said Digital']
+ INPAGEPAGE category-education.png fr /fr/blog/abonnement-classe-ecole-universite-maroc/ H1=Puis-je acheter des abonnements pour une classe ou des étudiants d'université ? alt=['Image de catégorie Said Digital']
+ INPAGEPAGE category-education.png en /en/blog/subscription-for-school-university-class/ H1=Can I buy subscriptions for a school class or university students? alt=['Said Digital category image']
+ INPAGEPAGE category-education.png ar /blog/abonnement-auto-ecole-centre-formation-maroc/ H1=عندي مدرسة سياقة ولا مركز تكوين، واش الاشتراكات تنفعنا للإعلانات والدروس؟ alt=['صورة تصنيف Said Digital']
+ INPAGEPAGE category-education.png fr /fr/blog/abonnement-auto-ecole-centre-formation-maroc/ H1=J'ai une auto-école ou un centre de formation, les abonnements peuvent-ils aider pour les annonces et les cours ? alt=['Image de catégorie Said Digital']
+ INPAGEPAGE category-education.png en /en/blog/subscription-driving-school-training-centre/ H1=I run a driving school or training centre, can subscriptions help with announcements and lessons? alt=['Said Digital category image']
+ INPAGEPAGE category-education.png ar /blog/abonnement-ecole-privee-creche-maroc/ H1=عندي مدرسة خاصة ولا حضانة، واش الاشتراكات تنفعنا للإعلانات والتواصل مع الآباء؟ alt=['صورة تصنيف Said Digital']
+ INPAGEPAGE category-education.png fr /fr/blog/abonnement-ecole-privee-creche-maroc/ H1=J'ai une école privée ou une crèche, les abonnements peuvent-ils aider ? alt=['Image de catégorie Said Digital']
+ INPAGEPAGE category-education.png en /en/blog/subscription-private-school-nursery/ H1=I run a private school or nursery, can subscriptions help? alt=['Said Digital category image']
+INPAGE category-health.png pages=7 bylang=Counter({'en': 3, 'ar': 2, 'fr': 2}) tags=7
+ INPAGEPAGE category-health.png ar /blog/abonnement-optique-maroc/ H1=عندي محل النظارات والبصريات، واش الاشتراكات تنفعني للعروض والردود؟ alt=['صورة تصنيف Said Digital']
+ INPAGEPAGE category-health.png fr /fr/blog/abonnement-optique-maroc/ H1=Je tiens un boutique d'optique, les abonnements servent-ils pour mes offres et réponses ? alt=['Image de catégorie Said Digital']
+ INPAGEPAGE category-health.png en /en/blog/subscription-optician-shop/ H1=I run a optician and optical shop, do subscriptions help with my offers and replies? alt=['Said Digital category image']
+ INPAGEPAGE category-health.png ar /blog/abonnement-dentiste-maroc/ H1=عندي عيادة أسنان، واش الاشتراكات تنفعني للعروض والردود؟ alt=['صورة تصنيف Said Digital']
+ INPAGEPAGE category-health.png fr /fr/blog/abonnement-dentiste-maroc/ H1=Je tiens un cabinet dentaire, les abonnements servent-ils pour mes offres et réponses ? alt=['Image de catégorie Said Digital']
+ INPAGEPAGE category-health.png en /en/blog/subscription-dental-clinic/ H1=I run a dental clinic, do subscriptions help with my offers and replies? alt=['Said Digital category image']
+ INPAGEPAGE category-health.png en /en/blog/subscription-podiatrist/ H1=I run a podiatrist clinic, do subscriptions help with my offers and replies? alt=['Said Digital category image']
+INPAGE category-regulated.png pages=6 bylang=Counter({'ar': 2, 'fr': 2, 'en': 2}) tags=6
+ INPAGEPAGE category-regulated.png ar /blog/abonnement-avocat-comptable-cabinet-maroc/ H1=أنا محامي ولا محاسب ولا عندي مكتب استشارة، واش الاشتراكات تنفعنا؟ alt=['صورة تصنيف Said Digital']
+ INPAGEPAGE category-regulated.png fr /fr/blog/abonnement-avocat-comptable-cabinet-maroc/ H1=Je suis avocat, comptable ou j'ai un cabinet de conseil, les abonnements peuvent-ils nous aider ? alt=['Image de catégorie Said Digital']
+ INPAGEPAGE category-regulated.png en /en/blog/subscription-lawyer-accountant-firm/ H1=I am a lawyer, accountant or run an advisory firm, can subscriptions help us? alt=['Said Digital category image']
+ INPAGEPAGE category-regulated.png ar /blog/abonnement-architecture-decoration-maroc/ H1=عندي استوديو الهندسة والديكور الداخلي، واش الاشتراكات تنفعني للعروض والردود؟ alt=['صورة تصنيف Said Digital']
+ INPAGEPAGE category-regulated.png fr /fr/blog/abonnement-architecture-decoration-maroc/ H1=Je tiens un studio d'architecture et décoration intérieure, les abonnements servent-ils pour mes offres et réponses ? alt=['Image de catégorie Said Digital']
+ INPAGEPAGE category-regulated.png en /en/blog/subscription-architecture-interior-design/ H1=I run a architecture and interior decoration studio, do subscriptions help with my offers and replies? alt=['Said Digital category image']
+EN_H1_SUFFIX [('do subscriptions help with my offers and replies?', 22), ('are subscriptions useful for my offers and replies?', 17), ('can subscriptions help with offers and replies?', 4), ('what is the solution?', 2), ('what should I know?', 2), ('do subscriptions help with offers and replies?', 2), ('Cheap ChatGPT Plus in Morocco', 1), ('Cheap ChatGPT Plus', 1), ('Cheap Canva Pro in Morocco', 1), ('Cheap Canva Pro', 1), ('Cheap CapCut Pro in Morocco', 1), ('Cheap CapCut Pro', 1), ('Cheap YouTube Premium in Morocco', 1), ('Cheap YouTube Premium', 1), ('Cheap Spotify Premium in Morocco', 1)]
+EN_H1_START [('I run a', 68), ('Can I buy', 3), ('I am a', 3), ('Cheap ChatGPT Plus', 2), ('Cheap Canva Pro', 2), ('Cheap CapCut Pro', 2), ('Cheap YouTube Premium', 2), ('Cheap Spotify Premium', 2), ('Cheap digital subscriptions', 2), ('Can I cancel', 2), ('Can I change', 2), ('Buying a subscription', 2), ('We are a', 2), ('I run an', 2), ('Cheap Netflix in', 1)]
+ ENOTHER /en/blog/cheap-chatgpt-plus-morocco/ :: Cheap ChatGPT Plus in Morocco
+ ENOTHER /en/blog/cheap-chatgpt-plus/ :: Cheap ChatGPT Plus
+ ENOTHER /en/blog/cheap-canva-pro-morocco/ :: Cheap Canva Pro in Morocco
+ ENOTHER /en/blog/cheap-canva-pro/ :: Cheap Canva Pro
+ ENOTHER /en/blog/cheap-capcut-pro-morocco/ :: Cheap CapCut Pro in Morocco
+ ENOTHER /en/blog/cheap-capcut-pro/ :: Cheap CapCut Pro
+ ENOTHER /en/blog/cheap-youtube-premium-morocco/ :: Cheap YouTube Premium in Morocco
+ ENOTHER /en/blog/cheap-youtube-premium/ :: Cheap YouTube Premium
+ ENOTHER /en/blog/cheap-spotify-premium-morocco/ :: Cheap Spotify Premium in Morocco
+ ENOTHER /en/blog/cheap-spotify-premium/ :: Cheap Spotify Premium
+ ENOTHER /en/blog/cheap-netflix-morocco/ :: Cheap Netflix in Morocco
+ ENOTHER /en/blog/cheap-netflix/ :: Cheap Netflix
+ ENOTHER /en/blog/cheap-claude-morocco/ :: Cheap Claude in Morocco
+ ENOTHER /en/blog/cheap-claude/ :: Cheap Claude
+ ENOTHER /en/blog/cheap-gemini-morocco/ :: Cheap Gemini in Morocco
+ ENOTHER /en/blog/cheap-gemini/ :: Cheap Gemini
+ ENOTHER /en/blog/cheap-subscriptions-morocco/ :: Cheap subscriptions in Morocco
+ ENOTHER /en/blog/cheap-subscriptions/ :: Cheap digital subscriptions
+ ENOTHER /en/blog/subscriptions-international/ :: Digital subscriptions — worldwide
+ ENOTHER /en/blog/subscription-prices-developed-countries/ :: Subscription prices for developed countries
+ ENOTHER /en/blog/ :: Cheap digital subscriptions — honest guides, prices by country
+ ENOTHER /en/blog/netflix-profile-pin-vs-private-account/ :: Netflix PIN profile vs private account — what is the difference?
+ ENOTHER /en/blog/spotify-shared-vs-own-account/ :: Spotify Premium shared vs your own account — what is the difference?
+ ENOTHER /en/blog/capcut-pro-account-vs-your-account/ :: CapCut Pro: ready account or activation on your account?
+ ENOTHER /en/blog/chatgpt-plus-private-vs-shared-account/ :: ChatGPT Plus: private account or shared account — what is the difference?
+ ENOTHER /en/blog/canva-pro-own-email-vs-team-invite/ :: Canva Pro: on your own email or a team invite — what is the difference?
+ ENOTHER /en/blog/youtube-premium-family-place-vs-individual/ :: YouTube Premium: family place or individual account — what is the difference?
+ ENOTHER /en/blog/chatgpt-canva-subscription-renewal/ :: Renewal: will you lose your conversations and designs?
+ ENOTHER /en/blog/what-happens-when-subscription-ends/ :: When the subscription ends, what happens to your conversations and designs?
+ ENOTHER /en/blog/how-to-order-said-digital/ :: How to order from Said Digital, step by step
+ ENOTHER /en/blog/buy-without-sharing-password/ :: Do you have to give your password to buy? Never
+ ENOTHER /en/blog/subscription-no-auto-renewal/ :: No auto-renewal: you decide
+ ENOTHER /en/blog/gift-a-subscription/ :: Gifting a subscription: whose email is it activated on?
+ ENOTHER /en/blog/subscription-multiple-devices/ :: How many devices can one account cover?
+ ENOTHER /en/blog/subscription-activated-wrong-email/ :: What if I type the wrong activation email?
+ ENOTHER /en/blog/subscription-travel-moving-country/ :: Does it keep working if I travel or move country?
+ ENOTHER /en/blog/subscription-offline-without-internet/ :: Does the subscription work without internet?
+ ENOTHER /en/blog/losing-conversations-designs-subscription/ :: Will I lose my conversations and designs if the subscription ends?
+ ENOTHER /en/blog/changing-phone-keeping-subscription/ :: I changed my phone, will my subscription keep working?
+ ENOTHER /en/blog/forgot-password-locked-out-subscription/ :: Forgot your password or locked out of your account?
+ ENOTHER /en/blog/one-month-only-pause-subscription/ :: One month only, and can I pause the subscription?
+ ENOTHER /en/blog/what-can-seller-see-in-my-account/ :: What can the seller see in my account?
+ ENOTHER /en/blog/paid-but-subscription-not-activated/ :: Paid but your subscription is not activated? What to do
+ ENOTHER /en/blog/family-plan-verification-subscription/ :: Family plan verification: is the seat safe?
+ ENOTHER /en/blog/invoice-receipt-for-subscription/ :: Do you provide an invoice or receipt for the subscription?
+ ENOTHER /en/blog/cancel-order-before-activation/ :: Can I cancel my order before activation?
+ ENOTHER /en/blog/subscription-second-person-second-device/ :: Can a second person or a second device use it?
+ ENOTHER /en/blog/upgrade-downgrade-mid-period/ :: Can I upgrade or downgrade mid-period?
+ ENOTHER /en/blog/renew-subscription-before-it-ends/ :: Can I renew my subscription before it ends?
+ ENOTHER /en/blog/student-teacher-subscription/ :: Is there a special student or teacher price?
+ ENOTHER /en/blog/price-change-at-renewal/ :: Can the renewal price change?
+ ENOTHER /en/blog/pay-in-installments/ :: Can I pay for the subscription in installments?
+ ENOTHER /en/blog/change-email-after-activation/ :: Can I change the email after activation?
+ ENOTHER /en/blog/company-team-subscriptions/ :: I want subscriptions for a company or small team, what is the solution?
+ ENOTHER /en/blog/gift-subscription-chosen-date/ :: Can I gift a subscription that starts on a chosen date?
+ ENOTHER /en/blog/cancel-refund-after-activation/ :: Can I cancel or get a refund after activation?
+ ENOTHER /en/blog/pay-from-someone-elses-account/ :: Can someone else pay for me from their account?
+ ENOTHER /en/blog/buy-in-one-country-use-in-another/ :: Can I buy a subscription in one country and use it in another?
+ ENOTHER /en/blog/paid-wrong-amount-overpaid-underpaid/ :: Paid the wrong amount, too much or too little?
+ ENOTHER /en/blog/subscription-minor-parental-consent/ :: Can a minor buy a subscription with parental consent?
+ ENOTHER /en/blog/subscription-for-company-small-team/ :: Can I buy subscriptions for a company or a small team?
+ ENOTHER /en/blog/pause-subscription-holiday/ :: Can I pause my subscription during a holiday and continue later?
+ ENOTHER /en/blog/change-email-phone-on-account/ :: Can I change the email or phone number linked to the account?
+ ENOTHER /en/blog/subscription-for-school-university-class/ :: Can I buy subscriptions for a school class or university students?
+ ENOTHER /en/blog/phone-lost-stolen-subscription/ :: If my phone is lost or stolen, what happens to my subscription?
+ ENOTHER /en/blog/payment-proof-screenshot-safety/ :: Payment-proof screenshot: what should I show and what should I hide?
+ ENOTHER /en/blog/buying-subscription-during-sale-promo/ :: If I buy during a sale, does the price stay fixed at renewal?
+ ENOTHER /en/blog/subscription-for-freelancer-solo-worker/ :: Does a subscription suit a freelancer or someone working solo?
+ ENOTHER /en/blog/whatsapp-number-change-subscription/ :: If I change my WhatsApp number, how do I continue my subscription and support?
+ ENOTHER /en/blog/subscription-for-parent-elderly-relative/ :: Buying a subscription for a parent or elderly relative, what should I know?
+ ENOTHER /en/blog/paid-wrong-beneficiary-subscription/ :: I sent the money to the wrong beneficiary for a subscription, what do I do?
+ ENOTHER /en/blog/subscription-ramadan-eid/ :: Buying a subscription in Ramadan or gifting it for Eid, what should I know?
+ ENOTHER /en/blog/moroccan-card-declined-online-subscription/ :: My Moroccan card was declined online for a subscription, what is the solution?
+ ENOTHER /en/blog/subscription-small-association-ngo/ :: We are a small association, can we get subscriptions for staff or volunteers?
+ ENOTHER /en/blog/subscription-clinic-dental-practice/ :: Dental clinic: which treatment photos and appointment details belong on a public card, and which stay in the patient file?
+ ENOTHER /en/blog/subscription-riad-hotel-guesthouse/ :: Riad and guesthouse in Morocco: rooms described as guests live them
+ ENOTHER /en/blog/subscription-pharmacy-parapharmacy/ :: Pharmacy and parapharmacy: how do I show products and opening hours without promising a medicine is in stock?
+ ENOTHER /en/blog/subscription-travel-agency-transport/ :: Travel agency and transport in Morocco: itineraries guests can follow
+ ENOTHER /en/blog/subscription-architect-design-office/ :: As an architect or design office, which project images can go on a public page and which plans stay private?
+ ENOTHER /en/blog/subscription-optician/ :: Optician: can I publish frame photos and lens offers without sharing a customer prescription?
+ ENOTHER /en/blog/subscription-vet-pet-shop/ :: Veterinarian and pet shop: which animal photos and care offers can I post, and what owner details stay private?
+ ENOTHER /en/blog/subscription-garage-car-repair/ :: Car repair garage in Morocco: explain the repair before billing it
+ ENOTHER /en/blog/subscription-cleaning-company/ :: Cleaning company in Morocco: packages by premises, not vague promises
+ ENOTHER /en/blog/subscription-jewellery-watch-shop/ :: I run a jewellery shop: how do I photograph pieces and state carat and weight?
+ ENOTHER /en/blog/subscription-bookshop-stationery/ :: I run a stationery shop: how do I prepare for the school season?
+ ENOTHER /en/blog/subscription-butcher/ :: I run a butcher shop: how do I present cuts and orders cleanly?
+ ENOTHER /en/blog/subscription-shoe-repair/ :: Shoe repair in Morocco: show the before and after
+ ENOTHER /en/blog/subscription-haberdashery/ :: I run a haberdashery: how do I show colours and references without photographing everything?
+ ENOTHER /en/blog/subscription-phone-shop/ :: I run a phone shop: how do I present accessories and repairs without false promises?
+ ENOTHER /en/blog/subscription-accounting-office/ :: I run an accounting office: what client information must never go into a shared subscription account?
+ ENOTHER /en/blog/subscription-notary-office/ :: Notary office: what can a notaire publish about services without putting client deeds at risk?
+ ENOTHER /en/blog/subscription-medical-laboratory/ :: Medical laboratory: how do I publish tests and turnaround information without sending results through a shared account?
+ ENOTHER /en/blog/subscription-physiotherapy-clinic/ :: Physiotherapist: what can I post about sessions and exercises without showing a patient health details?
+ ENOTHER /en/blog/subscription-bailiff-office/ :: I run a bailiff office: how do I present the office online without exposing case documents?
+ ENOTHER /en/blog/subscription-psychologist-clinic/ :: Psychologist clinic: what can be said publicly about sessions while keeping every patient story private?
+ ENOTHER /en/blog/subscription-speech-therapist/ :: Speech therapist: how do I explain assessments and sessions to parents without sharing a child file?
+ ENOTHER /en/blog/subscription-midwife/ :: Midwife: what pregnancy and postnatal services can I announce without exposing mothers private details?
+ ENOTHER /en/blog/subscription-furniture-store/ :: I run a furniture store: how do I show sofas, sizes and delivery options clearly?
+ ENOTHER /en/blog/subscription-dietitian/ :: Dietitian: how do I share meal-plan ideas publicly without publishing a client weight or health history?
+ ENOTHER /en/blog/subscription-toy-shop/ :: I run a toy store: how do I sort by age and prepare for gift seasons?
+ ENOTHER /en/blog/subscription-hearing-aid-clinic/ :: Hearing-aid clinic: what can I publish about hearing tests and devices without sharing audiograms or patient names?
+ ENOTHER /en/blog/subscription-medical-equipment-shop/ :: Medical equipment and orthopaedic shop: how do I show devices and rental options without recording a customer condition publicly?
+ ENOTHER /en/blog/subscription-sports-shop/ :: I run a sports store: how do I present sizes and models by sport?
+ ENOTHER /en/blog/subscription-shoe-shop/ :: I run a shoe store: how do I show available sizes without redoing the post daily?
+ ENOTHER /en/blog/subscription-clothing-shop/ :: I run a clothing store: how do I photograph styles and state colours and sizes?
+ ENOTHER /en/blog/subscription-lingerie-shop/ :: I run a lingerie store: how do I present products respectfully and discreetly?
+ ENOTHER /en/blog/subscription-music-instrument-shop/ :: I run a music instrument store: how do I advise beginners and experienced players?
+ ENOTHER /en/blog/subscription-carpet-shop/ :: I run a rug store: how do I photograph patterns and true colours?
+ ENOTHER /en/blog/subscription-bedding-shop/ :: I run a bedding store: how do I explain differences between mattresses and pillows?
