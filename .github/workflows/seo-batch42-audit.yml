@@ -1,0 +1,121 @@
+name: seo-batch42-audit
+on:
+  push:
+    paths: ['.github/workflows/seo-batch42-audit.yml']
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Audit before batch 42
+        run: |
+          python3 - <<'PY'
+          import re,json,hashlib,collections,os
+          from html.parser import HTMLParser
+          sm=open('sitemap.xml',encoding='utf-8').read()
+          urls=re.findall(r'<loc>(.*?)</loc>',sm)
+          out=[]
+          def p(s=''): out.append(str(s))
+          p('SITEMAP count=%d orderhash=%s sethash=%s'%(len(urls),hashlib.sha256('\n'.join(urls).encode()).hexdigest(),hashlib.sha256('\n'.join(sorted(urls)).encode()).hexdigest()))
+          def path(u):
+              x=u.split('saiddigital.dpdns.org',1)[1].lstrip('/')
+              return (x+'index.html') if (x=='' or x.endswith('/')) else x
+          class P(HTMLParser):
+              def __init__(self):
+                  super().__init__(convert_charrefs=True);self.title='';self.metas={};self.h1=[];self.links=[];self.imgs=[];self.ld=[];self.cur=None;self.buf=''
+              def handle_starttag(self,t,a):
+                  d=dict(a)
+                  if t=='meta':
+                      k=d.get('name') or d.get('property')
+                      if k: self.metas[k]=d.get('content','')
+                  elif t=='a': self.links.append(d.get('href',''))
+                  elif t=='img': self.imgs.append(d.get('src',''))
+                  elif t in('title','h1'): self.cur=t;self.buf=''
+                  elif t=='script' and d.get('type')=='application/ld+json': self.cur='ld';self.buf=''
+              def handle_data(self,d):
+                  if self.cur: self.buf+=d
+              def handle_endtag(self,t):
+                  if t=='title' and self.cur=='title': self.title=self.buf.strip();self.cur=None
+                  elif t=='h1' and self.cur=='h1': self.h1.append(re.sub(r'\s+',' ',self.buf).strip());self.cur=None
+                  elif t=='script' and self.cur=='ld': self.ld.append(self.buf);self.cur=None
+          pages={}
+          for u in urls:
+              f=path(u)
+              if not os.path.exists(f): p('MISSING FILE '+u+' '+f);continue
+              raw=open(f,'rb').read();html=raw.decode('utf-8','replace')
+              q=P();q.feed(html)
+              pages[u]=dict(f=f,raw=raw,html=html,q=q)
+          p('FILES %d'%len(pages))
+          titles=collections.Counter(v['q'].title for v in pages.values())
+          p('TITLES unique=%d dupgroups=%d'%(len(titles),sum(1 for c in titles.values() if c>1)))
+          for t,c in titles.most_common():
+              if c>1: p(' DUPTITLE %d %s'%(c,t))
+          metas=collections.Counter(v['q'].metas.get('description','') for v in pages.values())
+          p('META desc unique=%d dupgroups=%d empty=%d'%(len(metas),sum(1 for c in metas.values() if c>1),metas.get('',0)))
+          for t,c in metas.most_common(10):
+              if c>1: p(' DUPMETA %d %s'%(c,t[:160]))
+          og=collections.Counter(v['q'].metas.get('og:image','') for v in pages.values())
+          p('OG distinct=%d'%len(og))
+          for k,c in og.most_common(25): p(' OG %d %s'%(c,k))
+          p('IMG pages=%d total=%d'%(sum(1 for v in pages.values() if v['q'].imgs),sum(len(v['q'].imgs) for v in pages.values())))
+          isrc=collections.Counter(i for v in pages.values() for i in v['q'].imgs)
+          for k,c in isrc.most_common(20): p(' IMGSRC %d %s'%(c,k))
+          ldtot=0;ldbad=[]
+          for u,v in pages.items():
+              for b in v['q'].ld:
+                  ldtot+=1
+                  try: json.loads(b)
+                  except Exception as e: ldbad.append(u+' '+str(e))
+          p('JSONLD blocks=%d invalid=%d'%(ldtot,len(ldbad)))
+          for x in ldbad[:20]: p(' BADLD '+x)
+          p('HOMEPAGE sha256='+hashlib.sha256(pages['https://saiddigital.dpdns.org/']['raw']).hexdigest())
+          for u in urls:
+              if 'apple-tv' in u or 'peacock' in u: p('FROZEN? %s %s'%(u,hashlib.sha256(pages[u]['raw']).hexdigest()))
+          def wa(v): return [h for h in v['q'].links if 'wa.me' in h or 'whatsapp' in h]
+          def wasrc(v): return any('source' in h.lower() for h in wa(v))
+          p('WA pages_with=%d source_tag=%d'%(sum(1 for v in pages.values() if wa(v)),sum(1 for v in pages.values() if wasrc(v))))
+          p('WA no-source pages:')
+          for u,v in pages.items():
+              if not wasrc(v): p(' NOSRC '+u)
+          for u in list(pages)[:2]: p('WASAMPLE '+u+' '+repr(wa(pages[u])[:2]))
+          p('MONEY URLS chatgpt/canva:')
+          for u in urls:
+              if 'chatgpt-plus' in u or 'canva-pro' in u: p(' MONEY '+u)
+          kw=['dentist','dental','medecin','medical','clinic','clinique','pharmacie','pharmacy','opticien','optique','optician','kine','physio','psycho','infirm','nurse','sage-femme','midwife','orthophon','speech','podiatr','veterin','radiolog','laboratoire','expert-comptable','accounting','architect','notaire','notary','huissier','bailiff','avocat','lawyer','sante','health','cabinet','osteo','dermato','pediatr','gyneco','cardio','ophtalmo','chirurg']
+          cand=[u for u in urls if any(k in u for k in kw)]
+          p('HEALTHREG candidates=%d'%len(cand))
+          for u in cand:
+              v=pages[u];L=v['q'].links
+              cg=[h for h in L if 'chatgpt-plus' in h];cv=[h for h in L if 'canva-pro' in h]
+              p(' HR %s cg=%d cv=%d wa=%d src=%d h1=%s'%(u,len(cg),len(cv),len(wa(v)),wasrc(v),v['q'].h1[:1]))
+          p('SECTOR slugs abonnement/subscription:')
+          sec=[u for u in urls if 'abonnement-' in u or 'subscription-' in u]
+          p('SECTOR count=%d'%len(sec))
+          for u in sec: p(' SEC '+u+' | '+str(pages[u]['q'].h1[:1]))
+          h1c=collections.Counter(v['q'].h1[0] for v in pages.values() if v['q'].h1)
+          p('H1 unique=%d dupgroups=%d noh1=%d'%(len(h1c),sum(1 for c in h1c.values() if c>1),sum(1 for v in pages.values() if not v['q'].h1)))
+          for t,c in h1c.most_common(40):
+              if c>1: p(' DUPH1 %d %s'%(c,t))
+          for slug in ['en/products/','en/prices/','en/how-to-pay/','en/guarantee/','en/faq/','en/about/']:
+              u='https://saiddigital.dpdns.org/'+slug;v=pages.get(u)
+              if v: p('EN6 %s dateModified=%s lastupdated=%s orderslabel=%s'%(slug,re.findall(r'dateModified[^0-9]*(20\d\d-\d\d-\d\d)',v['html'])[:3],'Last updated' in v['html'],'Orders and support' in v['html']))
+          for slug in ['blog/abonnement-dentiste-maroc/','fr/blog/abonnement-dentiste-maroc/','en/blog/subscription-dental-clinic/']:
+              u='https://saiddigital.dpdns.org/'+slug;v=pages.get(u)
+              if v:
+                  p('SAMPLE '+slug+' headings='+repr(re.findall(r'<h[23][^>]*>(.*?)</h[23]>',v['html'],re.S)[:30]))
+                  p('SAMPLETAIL '+slug+' '+v['html'][-2500:].replace('\n',' '))
+          p('ROOTFILES '+repr(sorted([f for f in os.listdir('.') if f.endswith(('.txt','.md'))])))
+          p('ASSETS '+repr(sorted(os.listdir('assets'))[:80]) if os.path.isdir('assets') else 'no assets dir')
+          open('seo-batch42-audit-before.txt','w',encoding='utf-8').write('\n'.join(out)+'\n')
+          print('\n'.join(out[:60]))
+          PY
+      - name: Commit audit output
+        run: |
+          git config user.name "seo-batch42"
+          git config user.email "seo-batch42@users.noreply.github.com"
+          git add seo-batch42-audit-before.txt
+          git diff --cached --quiet || git commit -m "SEO batch 42: audit before"
+          git push
