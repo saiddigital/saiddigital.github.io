@@ -1,0 +1,52 @@
+name: seo-batch43-c
+on: {push: {paths: ['.github/workflows/seo-batch43-c.yml']}}
+permissions: {contents: write}
+jobs:
+  main:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Batch43 money links and notes
+        run: |
+          python3 - <<'PY'
+          import re
+          from pathlib import Path
+          M=[
+          ('produits/chatgpt-plus-maroc/index.html','أمثلة من خدمات القرب',[('/blog/abonnement-garage-reparation-auto-maroc/','كاراج كيشرح الإصلاح قبل الفاتورة'),('/blog/abonnement-riad-hotel-maison-hotes-maroc/','رياض كيوصف غرفو كيفاش كتعاش'),('/blog/abonnement-location-voitures-maroc/','كراء طوموبيلات بشروط واضحة')]),
+          ('produits/canva-pro-maroc/index.html','تصاميم لخدمات القرب',[('/blog/abonnement-location-robes-maroc/','كاتالوغ كساوي حسب المناسبة والمقاس'),('/blog/abonnement-menuiserie-atelier-maroc/','نجارة كتبين الخشب والتشطيبات'),('/blog/abonnement-nettoyage-entreprise-proprete-maroc/','شركة نظافة بصيغ حسب نوع المحل')]),
+          ('fr/produits/chatgpt-plus-maroc/index.html','Exemples dans les services de proximité',[('/fr/blog/abonnement-garage-reparation-auto-maroc/','un garage qui explique la réparation avant la facture'),('/fr/blog/abonnement-riad-hotel-maison-hotes-maroc/','un riad qui décrit ses chambres comme on les vit'),('/fr/blog/abonnement-location-voitures-maroc/','une location de voitures aux conditions affichées')]),
+          ('fr/produits/canva-pro-maroc/index.html','Visuels pour les services de proximité',[('/fr/blog/abonnement-location-robes-maroc/','un catalogue de robes par occasion et par taille'),('/fr/blog/abonnement-menuiserie-atelier-maroc/','une menuiserie qui montre bois et finitions'),('/fr/blog/abonnement-nettoyage-entreprise-proprete-maroc/','une entreprise de nettoyage par type de local')]),
+          ('en/products/chatgpt-plus/index.html','Examples from local services',[('/en/blog/subscription-garage-car-repair-morocco/','a garage that explains the repair before billing'),('/en/blog/subscription-riad-hotel-guesthouse-morocco/','a riad describing rooms as guests live them'),('/en/blog/subscription-travel-agency-transport-morocco/','a travel agency with followable itineraries')]),
+          ('en/products/canva-pro/index.html','Visuals for local services',[('/en/blog/subscription-cleaning-company-morocco/','a cleaning company with packages by premises'),('/en/blog/subscription-shoe-repair-morocco/','shoe repair before-and-after photos'),('/en/blog/subscription-travel-agency-transport-morocco/','excursion posters travellers can read')])]
+          changed=links=0
+          for path,h2,ls in M:
+           f=Path(path)
+           if not f.is_file(): print('MISSING',path);continue
+           t=f.read_text(encoding='utf-8')
+           if 'batch43-money' in t: print('SKIP',path);continue
+           sec='<!--batch43-money--><section><h2>'+h2+'</h2><ul>'+''.join('<li><a href="'+u+'">'+a+'</a></li>' for u,a in ls)+'</ul></section>'
+           t=t.replace('<footer',sec+'<footer',1) if '<footer' in t else t.replace('</body>',sec+'</body>',1)
+           t=re.sub(r'("dateModified"\s*:\s*")20\d\d-\d\d-\d\d(")',r'\g<1>2026-12-30\g<2>',t)
+           t=re.sub(r'Dernière mise à jour\s*:\s*[^<]+','Dernière mise à jour : 30 décembre 2026',t)
+           t=re.sub(r'Last updated\s*:\s*[^<]+','Last updated: 30 December 2026',t)
+           t=re.sub(r'(آخر تحديث\s*[:：]\s*)[^<]+',r'\g<1>30 دجنبر 2026',t)
+           f.write_text(t,encoding='utf-8');changed+=1;links+=len(ls);print(path,'ok')
+          print('money_pages_changed',changed,'money_sector_links_added',links)
+          notes='''SEO batch 43 notes - 30 December 2026
+          Tranche: services category (og category-services.png), 41 pages: 18 slugs ar + 18 fr + 5 en.
+          Why: largest remaining undifferentiated sector family after health, regulated trades and retail/food; 33/41 pages in a >=0.70 similarity pair at audit; repeated H1 question pattern (fr pattern family n=37 across blog, en n=22+17).
+          Audit before: sitemap 700 urls, titles unique 700, duplicate meta groups 0, JSON-LD 2099 blocks 0 invalid, img pages 662/700, EN ISO visible dates 0, blog 551 pages, blog sim>=0.70 289/551.
+          Frozen: 6 Apple TV+/Peacock pages untouched. Homepage untouched. No new pages, no deletions, no merges, sitemap unchanged.
+          Cannibalisation proposals only (Said decides, nothing merged or deleted):
+          1. Title-similar pair (0.78): /blog/abonnement-boulangerie-maroc/ vs /blog/abonnement-patisserie-maroc/ - proposal: keep both, retarget boulangerie to daily bread/viennoiserie orders and patisserie to celebration cakes; cross-link with distinct anchors.
+          2. Title-similar pair (0.76): /fr/blog/abonnement-boulangerie-maroc/ vs /fr/blog/abonnement-patisserie-maroc/ - same retargeting in French.
+          3. Title-similar pair (0.75): /en/blog/subscription-cafe-coffee-shop-morocco/ vs /en/blog/subscription-tea-house-cafe-morocco/ - proposal: cafe page targets coffee-shop menus/loyalty, tea-house page targets mint-tea service and terrace; avoid identical H1 question pattern in a later batch.
+          4. Repeated H1 pattern remains outside services (fr pattern family, en pattern families) - proposal: next batches take education (31 pages) then beauty (28), then office (20), same method.
+          5. en services sports-store page carries category-services og image - proposal: Said to confirm its category in a later batch; not changed here.
+          Prices: no price added or changed; only confirmed 120 MAD/month ChatGPT Plus private account and 30 MAD/year Canva Pro on customer email used in new link text.
+          GSC read-only 30 Dec 2026: 0 indexed, 41 not indexed, 0 clicks, 0 impressions; sitemap last read 24 Dec 2026, status Success, 293 discovered pages. No indexing request (quota refused today), no sitemap resubmit.
+          '''
+          Path('seo-batch43-notes.txt').write_text(notes,encoding='utf-8')
+          PY
+          git config user.name github-actions; git config user.email github-actions@github.com
+          git add -A; git commit -m 'SEO batch 43 money-sector links and notes' || echo nochange; git push
