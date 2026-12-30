@@ -1,0 +1,87 @@
+name: seo-batch44-fix2
+on: {push: {paths: ['.github/workflows/seo-batch44-fix2.yml']}}
+permissions: {contents: write}
+jobs:
+  a:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          python3 - <<'PY'
+          import re,collections,html as H,json
+          from pathlib import Path
+          DATA=[
+          ('bijou',{'fr':('une bijouterie',['photographier une bague en gardant sa vraie couleur','indiquer le métal et le poids sans ambiguïté','créer une carte cadeau mariage']),'en':('a jewellery shop',['photograph a ring in its true colour','state metal and weight clearly','design a wedding gift card']),'ar':('محل مجوهرات',['تصوير خاتم بلونه الحقيقي','ذكر المعدن والوزن بوضوح','تصميم بطاقة هدية زفاف'])}),
+          ('lingerie',{'fr':('une boutique de lingerie',['présenter les tailles disponibles avec discrétion','annoncer une nouvelle collection','créer une affiche soldes respectueuse']),'en':('a lingerie shop',['present available sizes discreetly','announce a new collection','design a respectful sale poster']),'ar':('محل ملابس داخلية',['عرض المقاسات المتوفرة باحتشام','الإعلان عن مجموعة جديدة','تصميم ملصق تخفيضات محترم'])}),
+          ('vetement',{'fr':('une boutique de vêtements et mode',['montrer les couleurs réelles d\'une pièce','lister les tailles en stock','créer un lookbook de saison']),'en':('a clothing and fashion shop',['show a garment\'s true colours','list sizes in stock','make a seasonal lookbook']),'ar':('محل ملابس وموضة',['إظهار الألوان الحقيقية لقطعة','ذكر المقاسات المتوفرة','إعداد كتيب موسمي'])}),
+          ('chaussure',{'fr':('une boutique de chaussures et maroquinerie',['présenter les pointures disponibles','décrire la matière d\'un sac sans exagérer','créer une affiche nouvelle collection']),'en':('a shoe and leather-goods shop',['present available shoe sizes','describe a bag\'s material without exaggeration','design a new-collection poster']),'ar':('محل أحذية ومنتجات جلدية',['عرض مقاسات الأحذية المتوفرة','وصف مادة حقيبة دون مبالغة','تصميم ملصق مجموعة جديدة'])}),
+          ('droguerie',{'fr':('une droguerie',['lister les produits d\'entretien disponibles','expliquer l\'usage d\'un produit sans promesse excessive','créer une affiche promotion claire']),'en':('a hardware and household shop',['list available household products','explain a product\'s use without overpromising','design a clear promotion poster']),'ar':('محل مواد تنظيف وخردوات',['ذكر منتجات التنظيف المتوفرة','شرح استعمال منتج دون وعود مبالغ فيها','تصميم ملصق عرض واضح'])}),
+          ('papeterie',{'fr':('une librairie-papeterie',['présenter les fournitures de rentrée','conseiller un livre selon le niveau du lecteur','créer une affiche rentrée scolaire']),'en':('a bookshop and stationery shop',['present back-to-school supplies','recommend a book for the reader\'s level','design a back-to-school poster']),'ar':('مكتبة ووراقة',['عرض لوازم الدخول المدرسي','اقتراح كتاب حسب مستوى القارئ','تصميم ملصق الدخول المدرسي'])})]
+          MONEY={'ar':('/produits/chatgpt-plus-maroc/','/produits/canva-pro-maroc/'),'fr':('/fr/produits/chatgpt-plus-maroc/','/fr/produits/canva-pro-maroc/'),'en':('/en/products/chatgpt-plus/','/en/products/canva-pro/')}
+          DATE={'ar':'آخر تحديث: 30 ديسمبر 2026','fr':'Dernière mise à jour : 30 décembre 2026','en':'Last updated: 30 December 2026'}
+          esc=lambda s:H.escape(s,quote=True); counts=collections.Counter(); tranche=[]
+          frdirs=[p.name for p in Path('fr/blog').iterdir() if p.is_dir()]
+          used=set()
+          for kw,data in DATA:
+           if len(tranche)>=12: break
+           cand=[d for d in frdirs if kw in d and d not in used]
+           if not cand: counts['missing_'+kw]+=1; continue
+           slug=sorted(cand,key=len)[0]; used.add(slug)
+           frt=(Path('fr/blog')/slug/'index.html').read_text(errors='ignore')
+           if 'seo-batch44' in frt: continue
+           alts=dict(re.findall(r'hreflang="(ar|fr|en)" href="https?://[^/"]+([^"]+)"',frt))
+           alts.setdefault('fr','/fr/blog/'+slug+'/')
+           for lang in ('ar','fr','en'):
+            if lang not in alts: continue
+            p=alts[lang]; f=Path(p.strip('/'))/'index.html'
+            if not f.is_file(): continue
+            name,tasks=data[lang]; t=f.read_text(errors='ignore')
+            h1={'fr':f"ChatGPT et Canva pour {name} au Maroc : {tasks[0]}",'en':f"ChatGPT and Canva for {name} in Morocco: how to {tasks[0]}",'ar':f"ChatGPT وCanva ل{name} في المغرب: {tasks[0]}"}[lang]
+            t=re.sub(r'<h1[^>]*>.*?</h1>','<h1>'+esc(h1)+'</h1>',t,count=1,flags=re.S)
+            if 'category-beauty.png' not in t:
+             alt={'fr':f"Illustration {name} au Maroc",'en':f"Illustration for {name} in Morocco",'ar':f"صورة توضيحية ل{name} في المغرب"}[lang]
+             t=t.replace('</h1>',f'</h1><p><img src="/assets/og/category-beauty.png" alt="{esc(alt)}" width="1200" height="630" loading="lazy" style="max-width:100%;height:auto"></p>',1); counts['images_added']+=1; counts['images_added_'+lang]+=1
+            cg,cv=MONEY[lang]
+            if lang=='fr':
+             head=f"Exemples concrets pour {name}"; bullets=[f"Avec ChatGPT : {tasks[0]}, puis relire avant envoi.",f"Pour vos clients : {tasks[1]}, avec des informations exactes.",f"Avec Canva : {tasks[2]}, en gardant vos vraies photos."]
+             linkp=f'Pour démarrer, voyez <a href="{cg}">ChatGPT Plus à 120 MAD/mois, compte privé prêt, non partagé</a> et <a href="{cv}">Canva Pro à 30 MAD/an sur votre e-mail</a>.'
+             faq=[(f"ChatGPT peut-il aider {name} à {tasks[0]} ?","Oui, pour un premier brouillon clair, à relire et adapter avant publication. ChatGPT Plus coûte 120 MAD/mois chez Said Digital, en compte privé prêt, non partagé."),(f"Canva Pro convient-il pour {tasks[2]} ?","Oui, avec vos vraies photos et vos textes exacts. Canva Pro coûte 30 MAD/an sur votre e-mail chez Said Digital.")]
+            elif lang=='en':
+             head=f"Concrete examples for {name}"; bullets=[f"With ChatGPT: {tasks[0]}, then proofread before sending.",f"For your customers: {tasks[1]}, using accurate information.",f"With Canva: {tasks[2]}, keeping your real photos."]
+             linkp=f'To get started, see <a href="{cg}">ChatGPT Plus at 15/month in developed countries, private ready account, not shared</a> and <a href="{cv}">Canva Pro at 9/year on your email</a>.'
+             faq=[(f"Can ChatGPT help {name} to {tasks[0]}?","Yes, for a clear first draft that you proofread and adapt before publishing. In developed countries ChatGPT Plus is 15/month in USD, EUR or GBP, as a private ready account, not shared."),(f"Is Canva Pro suitable to {tasks[2]}?","Yes, using your real photos and accurate text. In developed countries Canva Pro is 9/year in USD, EUR or GBP, on your email.")]
+            else:
+             head=f"أمثلة عملية ل{name}"; bullets=[f"مع ChatGPT: {tasks[0]}، ثم المراجعة قبل الإرسال.",f"لزبنائك: {tasks[1]}، بمعلومات دقيقة.",f"مع Canva: {tasks[2]}، مع الحفاظ على صورك الحقيقية."]
+             linkp=f'للبدء، اطلع على <a href="{cg}">ChatGPT Plus بـ120 درهم/شهر، حساب خاص جاهز غير مشترك</a> و<a href="{cv}">Canva Pro بـ30 درهم/سنة على بريدك الإلكتروني</a>.'
+             faq=[(f"هل يساعد ChatGPT {name} على {tasks[0]}؟","نعم، كمسودة أولى واضحة تراجعها وتكيّفها قبل النشر. ChatGPT Plus بـ120 درهم/شهر عند Said Digital، حساب خاص جاهز غير مشترك."),(f"هل يناسب Canva Pro {tasks[2]}؟","نعم، بصورك الحقيقية ونصوص دقيقة. Canva Pro بـ30 درهم/سنة على بريدك الإلكتروني عند Said Digital.")]
+            block='<section class="seo-batch44"><h2>'+esc(head)+'</h2><ul>'+''.join('<li>'+esc(b)+'</li>' for b in bullets)+'</ul><p>'+linkp+'</p><h2>'+{'fr':'Questions fréquentes','en':'Frequently asked questions','ar':'أسئلة شائعة'}[lang]+'</h2>'+''.join(f'<details><summary>{esc(q)}</summary><p>{esc(a)}</p></details>' for q,a in faq)+'<p><small>'+DATE[lang]+'</small></p></section>'
+            for marker in ('<p><small>Dernière','<p><small>Last updated','<p><small>آخر تحديث','</main>','<footer'):
+             if marker in t: t=t.replace(marker,block+marker,1); break
+            else: t=t.replace('</body>',block+'</body>',1)
+            ld={"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":q,"acceptedAnswer":{"@type":"Answer","text":a}} for q,a in faq]}
+            t=t.replace('</body>','<script type="application/ld+json">'+json.dumps(ld,ensure_ascii=False)+'</script></body>',1)
+            t=re.sub(r'("dateModified"\s*:\s*")[0-9-]+(")',r'\g<1>2026-12-30\2',t)
+            f.write_text(t); tranche.append((lang,p,slug)); counts['tranche_'+lang]+=1; counts['sector_to_money']+=2; counts['sector_to_money_'+lang]+=2; counts['faq']+=2
+          for lang in ('ar','fr','en'):
+           links=[p for l,p,s in tranche if l==lang]
+           for mp in MONEY[lang]:
+            f=Path(mp.strip('/'))/'index.html'; t=f.read_text(errors='ignore')
+            items=''.join(f'<li><a href="{p}">{p.strip("/").split("/")[-1].replace("-"," ")}</a></li>' for p in links if p not in t)
+            if items and 'seo-batch44-links' in t:
+             t=re.sub(r'(<section class="seo-batch44-links">.*?<ul>.*?)</ul>',r'\1'+items+'</ul>',t,count=1,flags=re.S); f.write_text(t); counts['money_to_sector']+=items.count('<li>'); counts['money_to_sector_'+lang]+=items.count('<li>')
+          # fix duplicate date labels + meta dup, scan html files with batch44 or instruments
+          for f in Path('.').rglob('index.html'):
+           t=f.read_text(errors='ignore'); o=t
+           t=t.replace('Dernière mise à jour : Dernière mise à jour : 30 décembre 2026','Dernière mise à jour : 30 décembre 2026')
+           t=t.replace('Last updated: Last updated: 30 December 2026','Last updated: 30 December 2026')
+           if 'instruments-musique' in str(f):
+            new='ChatGPT et Canva pour un magasin d\'instruments de musique au Maroc : fiches produits, affiches de cours et réponses clients, avec les prix Said Digital.'
+            t=re.sub(r'(<meta[^>]+name="description"[^>]+content=")[^"]+(")',lambda m:m.group(1)+new+m.group(2),t,count=1)
+            t=re.sub(r'(<meta[^>]+content=")[^"]+("[^>]+name="description")',lambda m:m.group(1)+new+m.group(2),t,count=1)
+            if t!=o: counts['meta_fixed']+=1
+           if t!=o: f.write_text(t); counts['files_date_or_meta_fixed']+=1
+          with open('seo-batch44-notes.txt','a') as fh: fh.write('Fix2 counts: '+repr(dict(counts))+' tranche2='+repr(tranche)+'\nTotal tranche = 18 + '+str(len(tranche))+' = '+str(18+len(tranche))+'. Sector-to-money total 36+'+str(counts['sector_to_money'])+', money-to-sector total 36+'+str(counts['money_to_sector'])+', FAQ questions total 36+'+str(counts['faq'])+', images added total 4+'+str(counts['images_added'])+'.\n')
+          print(dict(counts),tranche)
+          PY
+          git config user.name github-actions; git config user.email github-actions@github.com
+          git add -A; git commit -m 'SEO batch 44 complete tranche to 30' || echo nochange; git push
