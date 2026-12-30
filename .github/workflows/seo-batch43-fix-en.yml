@@ -1,0 +1,56 @@
+name: seo-batch43-fix-en
+on: {push: {paths: ['.github/workflows/seo-batch43-fix-en.yml']}}
+permissions: {contents: write}
+jobs:
+  main:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Fix EN services slugs
+        run: |
+          python3 - <<'PY'
+          import re,json,html
+          from pathlib import Path
+          EN={
+          "subscription-cleaning-company":["Cleaning company in Morocco: packages by premises, not vague promises","Offices, building sites and end-of-tenancy are different jobs","An office manager and a landlord at the end of a lease are not buying the same thing. Separate packages stop quotes from turning vague.","Packages by use: regular office cleaning, post-construction cleaning, deep cleans.","Team and equipment visuals with the districts you cover.","Short visit reports for contract clients, sent after each visit.","How should a cleaning package be presented?","By type of premises and frequency, with what is included at each visit. Clients compare packages, not promises.","Is a first trial clean worth offering?","For offices, yes: one full visit, then the regular package is discussed on something concrete."],
+          "subscription-garage-car-repair":["Car repair garage in Morocco: explain the repair before billing it","A driver who understands the fault comes back","A driver who receives a photo of the worn part and a plain explanation accepts the quote more calmly than one who only sees a total.","Quote templates by job: brakes, clutch, timing belt, parts and labour separated.","Posters of garage services and makes you work on.","WhatsApp messages with a photo of the replaced part and pick-up time.","Should you send photos during a repair?","Yes. The worn part next to the new one explains the quote better than a long speech, especially on big jobs.","How should a garage quote be laid out?","Separate parts and labour, write the delay, and keep the old part to show the customer."],
+          "subscription-riad-hotel-guesthouse":["Riad and guesthouse in Morocco: rooms described as guests live them","Breakfast on the terrace sells the night","A traveller chooses between ten riads from photos. The one that describes the quiet patio and breakfast time is the one remembered.","Room descriptions by feel: patio, terrace, floor, bed size.","Seasonal visuals: terrace in summer, lounge and fireplace in winter.","Arrival messages: route from the car park, check-in time, welcome tea.","What should each room description cover?","Floor, view, bathroom and what makes it different from the others. Guests compare rooms before booking.","What message should guests get before arrival?","The exact meeting point, a reachable number and when the room will be ready. The medina loses everyone."],
+          "subscription-shoe-repair":["Shoe repair in Morocco: show the before and after","A saved sole beats a thrown-away shoe","Customers hesitate because they do not know whether the shoe is worth repairing. Before-and-after photos and a service list answer before they walk in.","Readable service list: resoling, heels, stitching, dyeing, with stated delays.","Before-and-after photos laid out for the window and social feeds.","Short messages when a pair is ready, with closing time.","Which services belong in the window?","The ones people ask for most: heels, soles, bag zips. Add the usual delay for each repair.","Do before-and-after photos really help?","Yes, when they show your real repairs. Photograph the pair on arrival and departure in the same light."],
+          "subscription-travel-agency-transport":["Travel agency and transport in Morocco: itineraries guests can follow","The programme the traveller keeps in a pocket","A traveller who receives a day-by-day programme with times and meeting points asks fewer questions the night before departure.","Day-by-day itineraries rewritten clearly, plus a short WhatsApp version.","Excursion posters with departure, duration and what is included.","Answers to recurring questions: luggage, cancellation, pick-up point.","Can ChatGPT translate a travel programme?","Yes, for a first version in French, Arabic or English. Have times and place names checked before sending.","What belongs on an excursion poster?","Destination, departure day and time, duration, confirmed price and what is included. The rest goes in the confirmation message."]}
+          changed=faqs=imgs=0
+          for slug,v in EN.items():
+           f=Path('en/blog')/slug/'index.html'
+           if not f.is_file(): print('MISSING',f);continue
+           t=f.read_text(encoding='utf-8')
+           if 'batch43-services' in t: continue
+           h1,h2,intro,b1,b2,b3,q1,a1,q2,a2=v
+           t=re.sub(r'<h1[^>]*>.*?</h1>','<h1>'+html.escape(h1)+'</h1>',t,count=1,flags=re.S|re.I)
+           img=''
+           if '<img' not in t.lower().split('<footer')[0].split('</head>')[-1]:
+            img='<p><img src="/assets/og/category-services.png" alt="Local services in Morocco, Said Digital illustration" loading="lazy" style="max-width:100%;height:auto;border-radius:12px"></p>';imgs+=1
+           sec='<!--batch43-services--><section><h2>'+html.escape(h2)+'</h2>'+img+'<p>'+html.escape(intro)+'</p><ul><li>'+html.escape(b1)+'</li><li>'+html.escape(b2)+'</li><li>'+html.escape(b3)+'</li></ul><p>To prepare these texts and visuals: <a href="/en/products/chatgpt-plus/">ChatGPT Plus in Morocco, private account at 120 MAD a month</a> and <a href="/en/products/canva-pro/">Canva Pro at 30 MAD a year on your email</a>.</p><details><summary>'+html.escape(q1)+'</summary><p>'+html.escape(a1)+'</p></details><details><summary>'+html.escape(q2)+'</summary><p>'+html.escape(a2)+'</p></details></section>'
+           t=t.replace('<footer',sec+'<footer',1) if '<footer' in t else t.replace('</body>',sec+'</body>',1)
+           def faqsub(m):
+            global faqs
+            try: obj=json.loads(m.group(2))
+            except: return m.group(0)
+            if obj.get('@type')!='FAQPage': return m.group(0)
+            ent=obj.setdefault('mainEntity',[])
+            for q,a in [(q1,a1),(q2,a2)]:
+             if not any(e.get('name')==q for e in ent): ent.append({"@type":"Question","name":q,"acceptedAnswer":{"@type":"Answer","text":a}});faqs+=1
+            return m.group(1)+json.dumps(obj,ensure_ascii=False)+'</script>'
+           t=re.sub(r'(<script[^>]+application/ld\+json[^>]*>)(.*?)</script>',faqsub,t,flags=re.S|re.I)
+           t=re.sub(r'("dateModified"\s*:\s*")20\d\d-\d\d-\d\d(")',r'\g<1>2026-12-30\g<2>',t)
+           t=re.sub(r'Last updated\s*:\s*[^<]+','Last updated: 30 December 2026',t)
+           f.write_text(t,encoding='utf-8');changed+=1;print(slug,'ok')
+          # fix money->sector EN hrefs that used -morocco suffix
+          fixed=0
+          for p in ['en/products/chatgpt-plus/index.html','en/products/canva-pro/index.html']:
+           f=Path(p)
+           if f.is_file():
+            t=f.read_text(encoding='utf-8');t2=re.sub(r'(/en/blog/subscription-[a-z-]+)-morocco/',r'\g<1>/',t)
+            if t2!=t: f.write_text(t2,encoding='utf-8');fixed+=1
+          print('en_changed',changed,'faq_added',faqs,'images_added',imgs,'money_files_fixed',fixed)
+          PY
+          git config user.name github-actions; git config user.email github-actions@github.com
+          git add -A; git commit -m 'SEO batch 43 EN services slug fix' || echo nochange; git push
