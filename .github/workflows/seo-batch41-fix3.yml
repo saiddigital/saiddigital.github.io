@@ -1,0 +1,75 @@
+name: seo-batch41-fix3
+on:
+  push:
+    paths: ['.github/workflows/seo-batch41-fix3.yml']
+permissions:
+  contents: write
+jobs:
+  fix3:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          python3 - <<'PY'
+          import re,json,hashlib,collections
+          from pathlib import Path
+          from urllib.parse import urlparse,unquote
+          R=[]
+          def log(*a): R.append(' '.join(str(x) for x in a))
+          urls=re.findall(r'<loc>(.*?)</loc>',Path('sitemap.xml').read_text(errors='ignore'))
+          F={}; ORIG={}
+          for u in urls:
+              rel=unquote(urlparse(u).path).strip('/')
+              f=Path(rel)/'index.html' if rel else Path('index.html')
+              F[u]=f; ORIG[u]=f.read_text(errors='ignore') if f.exists() else ''
+          NEW=dict(ORIG); frozen=[u for u in urls if 'apple-tv' in u or 'peacock' in u]
+          def lang(u): return 'fr' if '/fr/' in u else 'en' if '/en/' in u else 'ar'
+          def grab(pat,s):
+              m=re.search(pat,s,re.I|re.S); return re.sub(r'\s+',' ',m.group(1)).strip() if m else ''
+          tails=[]; labels=[]
+          for u in urls:
+              if u in frozen: continue
+              s=NEW[u]
+              s2,n=re.subn(r'(Orders and support:)\s*-\d\d-\d\d',r'\1',s)
+              if n: tails.append(u); s=s2
+              if lang(u)=='en' and 'Orders and support' not in s:
+                  s2,n=re.subn(r'(Last updated:\s*\d{1,2} [A-Z][a-z]+ 2026)(</p>)',r'\1 · Orders and support: WhatsApp\2',s,count=1)
+                  if n: labels.append(u); s=s2
+              NEW[u]=s
+          log('TAIL_CLEANED',len(tails),tails)
+          log('LABEL_ADDED_DATELINE',len(labels),labels)
+          log('EN_MISSING_LABEL_AFTER',sum(1 for u in urls if lang(u)=='en' and 'Orders and support' not in NEW[u]))
+          for u in urls:
+              if lang(u)=='en' and 'Orders and support' not in NEW[u]: log('NOLABEL_LEFT',u,'has_dateline','Last updated:' in NEW[u],'footer_ordering','Ordering and support' in NEW[u])
+          log('EN_ISO_AFTER',sum(1 for u in urls if lang(u)=='en' and u not in frozen and re.search(r'Last updated:\s*20\d\d-',NEW[u])))
+          titles=[grab(r'<title[^>]*>(.*?)</title>',NEW[u]) for u in urls]
+          log('SITEMAP',len(urls),len(set(urls)),hashlib.sha256('\n'.join(urls).encode()).hexdigest(),'TITLES_UNIQUE',len(set(titles)))
+          metas=[grab(r'name="description"[^>]*content="([^"]*)"',NEW[u]) for u in urls]
+          mc=collections.Counter(x for x in metas if x)
+          log('META_DUP_GROUPS',sum(1 for v in mc.values() if v>1),'META_MISSING',sum(1 for x in metas if not x))
+          bad=0; blocks=0
+          for u in urls:
+              for b in re.findall(r'<script[^>]+application/ld\+json[^>]*>(.*?)</script>',NEW[u],re.I|re.S):
+                  blocks+=1
+                  try: json.loads(b)
+                  except Exception: bad+=1
+          log('JSONLD',blocks,'INVALID',bad)
+          log('OG_GENERIC_AFTER',sum(1 for s in NEW.values() if 'og-said-digital' in s),'IMG_PAGES_WITH',sum(1 for s in NEW.values() if re.search(r'<img[\s>]',s,re.I)),'IMG_TAGS',sum(len(re.findall(r'<img[\s>]',s,re.I)) for s in NEW.values()))
+          for u in frozen: log('FROZEN',u,len(NEW[u].encode()),hashlib.sha256(NEW[u].encode()).hexdigest())
+          home='https://saiddigital.dpdns.org/'
+          log('HOME',len(NEW[home].encode()),hashlib.sha256(NEW[home].encode()).hexdigest(),'HAS_120_MAD','120' in NEW[home],'HAS_30_MAD','30' in NEW[home])
+          log('WA_PAGES',sum(1 for s in NEW.values() if 'wa.me' in s),'WA_SOURCE_TAG_PAGES',sum(1 for s in NEW.values() if 'from%20' in s or '(from' in s))
+          log('NOTES_EXISTS',Path('seo-batch41-notes.txt').exists())
+          if Path('seo-batch41-notes.txt').exists(): log('NOTES',Path('seo-batch41-notes.txt').read_text(errors='ignore').replace('\n',' | ')[:1200])
+          changed=[u for u in urls if NEW[u]!=ORIG[u]]
+          log('FILES_CHANGED_FIX3',len(changed))
+          for u in changed: F[u].write_text(NEW[u],encoding='utf-8')
+          Path('seo-batch41-report3.txt').write_text('\n'.join(R)+'\n',encoding='utf-8')
+          print('\n'.join(R))
+          PY
+      - run: |
+          git config user.name saiddigital
+          git config user.email saiddigital@users.noreply.github.com
+          git add -A
+          git commit -m 'seo batch41 fix3: date tail and label cleanup' || echo 'no changes'
+          git push
