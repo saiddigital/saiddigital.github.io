@@ -1,0 +1,57 @@
+name: seo-batch44-verify
+on: {push: {paths: ['.github/workflows/seo-batch44-verify.yml']}}
+permissions: {contents: write}
+jobs:
+  a:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          sleep 240
+          python3 - <<'PY'
+          import re,collections,html as H,json,hashlib,urllib.request,concurrent.futures,time
+          from pathlib import Path
+          base='https://saiddigital.dpdns.org'
+          def fetch(u):
+           for i in range(3):
+            try:
+             req=urllib.request.Request(u,headers={'User-Agent':'Mozilla/5.0'})
+             with urllib.request.urlopen(req,timeout=30) as r: return u,r.status,r.read().decode('utf-8','ignore')
+            except Exception as e:
+             if i==2: return u,0,str(e)
+             time.sleep(3)
+          _,st,sm=fetch(base+'/sitemap.xml?b44='+str(int(time.time())))
+          urls=re.findall(r'<loc>(.*?)</loc>',sm)
+          repo_urls=re.findall(r'<loc>(.*?)</loc>',Path('sitemap.xml').read_text(errors='ignore'))
+          with concurrent.futures.ThreadPoolExecutor(20) as ex: res=list(ex.map(fetch,urls))
+          clean=lambda s:H.unescape(re.sub(r'\s+',' ',re.sub(r'<[^>]+>',' ',s or ''))).strip()
+          titles=[];metas=collections.defaultdict(list);h1s=collections.defaultdict(list);tot=inv=oggen=eniso=batch44=0;hashes={}
+          for u,s,t in res:
+           p=re.sub(r'^https?://[^/]+','',u)
+           g=lambda pat,t=t:(re.search(pat,t,re.I|re.S).group(1) if re.search(pat,t,re.I|re.S) else '')
+           titles.append(clean(g(r'<title>(.*?)</title>')))
+           meta=g(r'<meta[^>]+name="description"[^>]+content="([^"]+)"') or g(r'<meta[^>]+content="([^"]+)"[^>]+name="description"')
+           metas[meta].append(p);h1s[clean(g(r'<h1[^>]*>(.*?)</h1>'))].append(p)
+           if 'og-said-digital.jpg' in g(r'og:image[^>]+content="([^"]+)"'): oggen+=1
+           if 'seo-batch44' in t: batch44+=1
+           for b in re.findall(r'application/ld\+json[^>]*>(.*?)</script>',t,re.S|re.I):
+            tot+=1
+            try: json.loads(b)
+            except Exception: inv+=1
+           if p.startswith('/en/'):
+            vis=clean(re.sub(r'<(script|style).*?</\1>',' ',t,flags=re.S|re.I)); eniso+=len(re.findall(r'20\d\d-\d\d-\d\d',vis))
+           if 'apple-tv' in p or 'peacock' in p or p=='/': hashes[p]=hashlib.sha256(t.encode()).hexdigest()
+          audit=Path('seo-batch44-audit.txt').read_text(errors='ignore') if Path('seo-batch44-audit.txt').exists() else ''
+          before=dict(re.findall(r'HASH (\S+) ([0-9a-f]{64})',audit))
+          frozen_match={p:(before.get(p)==h) for p,h in hashes.items()}
+          prices={}
+          for path in ('/produits/chatgpt-plus-maroc/','/produits/canva-pro-maroc/','/fr/produits/chatgpt-plus-maroc/','/en/products/chatgpt-plus/','/en/products/canva-pro/'):
+           t=next((x[2] for x in res if x[0].endswith(path)),'')
+           prices[path]={k:(k in t) for k in ('120','30','15','9')}
+          out=[f"live_sitemap_status={st} live_urls={len(urls)} same_set_order_as_repo={urls==repo_urls} http200={sum(1 for _,s,_ in res if s==200)}/{len(res)} non200={[(u,s) for u,s,_ in res if s!=200][:10]}",f"titles_unique={len(set(titles))} meta_dup_groups={sum(1 for v in metas.values() if len(v)>1)} meta_dup_detail={[(k[:80],v) for k,v in metas.items() if len(v)>1]} h1_dup_groups={sum(1 for v in h1s.values() if len(v)>1)} h1_dup_detail={[(k[:80],v) for k,v in h1s.items() if len(v)>1][:5]}",f"jsonld={tot} invalid={inv} og_generic={oggen} en_visible_iso={eniso} pages_with_batch44_section={batch44}",f"frozen_homepage_hash_match_vs_audit={frozen_match}",f"price_spot={prices}"]
+          Path('seo-batch44-verify.txt').write_text('\n'.join(out)+'\n')
+          print('\n'.join(out))
+          PY
+          git config user.name github-actions; git config user.email github-actions@github.com
+          git pull --rebase || true
+          git add seo-batch44-verify.txt; git commit -m 'SEO batch 44 live verify' || echo nochange; git push
