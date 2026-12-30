@@ -1,0 +1,155 @@
+name: seo-batch42
+on:
+  push:
+    paths: ['.github/workflows/seo-batch42.yml']
+permissions:
+  contents: write
+jobs:
+  batch42:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Batch 42 edits part A
+        run: |
+          python3 - <<'PY'
+          import re,os,hashlib,collections
+          urls=re.findall(r'<loc>(.*?)</loc>',open('sitemap.xml',encoding='utf-8').read())
+          assert len(urls)==700,len(urls)
+          def path(u):
+              x=u.split('saiddigital.dpdns.org',1)[1].lstrip('/')
+              return (x+'index.html') if (x=='' or x.endswith('/')) else x
+          F={u:path(u) for u in urls}
+          H={u:open(F[u],encoding='utf-8').read() for u in urls}
+          frozen=[u for u in urls if 'apple-tv' in u or 'peacock' in u]
+          home='https://saiddigital.dpdns.org/'
+          guard={u:hashlib.sha256(H[u].encode()).hexdigest() for u in frozen+[home]}
+          log=[];edited=set();links_added=0
+          def lang(u):
+              x=u.replace('https://saiddigital.dpdns.org','')
+              return 'fr' if x.startswith('/fr/') else 'en' if x.startswith('/en/') else 'ar'
+          CG={'ar':'/produits/chatgpt-plus-maroc/','fr':'/fr/produits/chatgpt-plus-maroc/','en':'/en/products/chatgpt-plus-morocco/'}
+          CV={'ar':'/produits/canva-pro-maroc/','fr':'/fr/produits/canva-pro-maroc/','en':'/en/products/canva-pro-morocco/'}
+          def insert_before_footer(u,html):
+              if html.strip() in H[u]: return 0
+              if '<footer' in H[u]: H[u]=H[u].replace('<footer',html+'<footer',1)
+              else: H[u]=H[u].replace('</body>',html+'</body>',1)
+              edited.add(u);return 1
+          # 1 conversion gaps health+regulated
+          kw=['dentist','dental','medecin','medical','clinic','clinique','pharmacie','pharmacy','opticien','optique','optician','kine','physio','psycho','infirm','nurse','sage-femme','midwife','orthophon','speech','podiatr','veterin','radiolog','laboratoire','expert-comptable','accounting','architect','notaire','notary','huissier','bailiff','avocat','lawyer','sante','health','cabinet','osteo','dermato','pediatr','gyneco','cardio','ophtalmo','chirurg','comptable']
+          hr=[u for u in urls if any(k in u for k in kw)]
+          conv={
+           'ar':["إلا بغيتي تبدا بالأساسيات، شوف <a href='{cg}'>ChatGPT Plus في المغرب بـ120 درهم في الشهر</a> للصياغة والتنظيم، و<a href='{cv}'>Canva Pro بـ30 درهم في السنة على الإيميل ديالك</a> للتصاميم والمنشورات.","للمقارنة العملية: <a href='{cg}'>حساب ChatGPT Plus خاص وجاهز</a> كيعاون في النصوص والردود، و<a href='{cv}'>اشتراك Canva Pro السنوي</a> كيصلح للملصقات ووسائل التواصل.","قبل ما تطلب، راجع <a href='{cg}'>صفحة ChatGPT Plus والثمن المؤكد</a> و<a href='{cv}'>صفحة Canva Pro والثمن المؤكد</a>، ومن بعد أكد التوفر في واتساب."],
+           'fr':["Pour commencer par l'essentiel, voyez <a href='{cg}'>ChatGPT Plus au Maroc à 120 MAD par mois</a> pour la rédaction et l'organisation, et <a href='{cv}'>Canva Pro à 30 MAD par an sur votre e-mail</a> pour les visuels.","En pratique, <a href='{cg}'>un compte ChatGPT Plus privé et prêt</a> aide pour les textes et les réponses, tandis que <a href='{cv}'>l'abonnement annuel Canva Pro</a> sert aux affiches et aux réseaux sociaux.","Avant de commander, consultez <a href='{cg}'>la page ChatGPT Plus et son prix confirmé</a> puis <a href='{cv}'>la page Canva Pro et son prix confirmé</a>, et confirmez la disponibilité sur WhatsApp."],
+           'en':["To start with the essentials, see <a href='{cg}'>ChatGPT Plus in Morocco at 120 MAD per month</a> for drafting and organising, and <a href='{cv}'>Canva Pro at 30 MAD per year on your own email</a> for visuals.","In practice, <a href='{cg}'>a private, ready ChatGPT Plus account</a> helps with texts and replies, while <a href='{cv}'>the yearly Canva Pro subscription</a> covers posters and social posts.","Before ordering, check <a href='{cg}'>the ChatGPT Plus page and its confirmed price</a> and <a href='{cv}'>the Canva Pro page and its confirmed price</a>, then confirm availability on WhatsApp."]}
+          gaps_before=collections.Counter();gaps_fixed=[]
+          for i,u in enumerate(hr):
+              body=H[u].split('<footer')[0]
+              cg=CG[lang(u)] in body;cv=CV[lang(u)] in body
+              if not(cg and cv):
+                  gaps_before[lang(u)]+=1
+                  t=conv[lang(u)][i%3].format(cg=CG[lang(u)],cv=CV[lang(u)])
+                  if insert_before_footer(u,'<p>'+t+'</p>'): gaps_fixed.append(u);links_added+=2
+          log.append('HR pages=%d gaps_before=%s fixed=%d'%(len(hr),dict(gaps_before),len(gaps_fixed)))
+          for u in gaps_fixed: log.append(' GAPFIX '+u)
+          # 2 off-topic links
+          offmap={'figma':'cv','prime-video':'cg','capcut':'cv','grammarly':'cg','openart':'cv','microsoft-365':'cg'}
+          offpages=['blog/abonnement-architecture-decoration-maroc/','fr/blog/abonnement-opticien-maroc/','fr/blog/abonnement-optique-maroc/','fr/blog/abonnement-architecte-bureau-etudes-maroc/','en/blog/subscription-architect-design-office/','en/blog/subscription-accounting-office/','en/blog/subscription-notary-office/']
+          offcount=0
+          for s in offpages:
+              u='https://saiddigital.dpdns.org/'+s
+              if u not in H: log.append('OFFPAGE MISSING '+s);continue
+              def repl(m):
+                  global offcount
+                  href=m.group(1).lower()
+                  key=[k for k in offmap if k in href]
+                  if not key: return m.group(0)
+                  offcount+=1
+                  target=CG[lang(u)] if offmap[key[0]]=='cg' else CV[lang(u)]
+                  label='ChatGPT Plus' if offmap[key[0]]=='cg' else 'Canva Pro'
+                  return '<a href="%s">%s</a>'%(target,label)
+              new=re.sub(r'<a[^>]+href=["\']([^"\']*(?:figma|prime-video|capcut|grammarly|openart|microsoft-365)[^"\']*)["\'][^>]*>.*?</a>',repl,H[u],flags=re.I|re.S)
+              if new!=H[u]: H[u]=new;edited.add(u);links_added+=1
+          log.append('OFFTOPIC replaced=%d'%offcount)
+          # 3 legal sections
+          SRC={'ec':'https://app.oec.ma/uploads/Loi_n_15_89_reglementant_la_profession_d_expert_comptable_et_instituant_un_ordre_des_experts_comptables_e5282e118b.pdf','arch':'https://cnoa.ma/s/a/library/2024-03-26/58d47d04-da68-4593-b913-a434d566caf3.pdf','not':'https://notaires.org.ma/wp-content/uploads/2023/08/loi-32-09-BO-6062-Fr.pdf','dent':'https://onmd.ma/lois-et-decrets','med':'https://www.cndp.ma/loi-09-08/'}
+          LEGAL={
+          'ec':{'ar':('شنو يمكن تنشر كمكتب محاسبة؟',"المادة 17 من القانون 15-89 كتمنع الإشهار الشخصي على الخبير المحاسب، وكتسمح غير بذكر الألقاب والديبلومات المهنية. داكشي علاش المحتوى الآمن هو تقديم المكتب والخدمات بلا وعود تجارية ولا مقارنة مع الزملاء."),'fr':("Que peut publier un cabinet d'expertise comptable ?","L'article 17 de la loi 15-89 interdit la publicité personnelle à l'expert-comptable et ne permet de mentionner que ses titres et diplômes professionnels. Un contenu prudent présente donc le cabinet et ses services, sans promesse commerciale ni comparaison avec des confrères."),'en':('What may an accounting office publish?',"Article 17 of Law 15-89 prohibits personal advertising by a chartered accountant and allows only professional titles and diplomas to be stated. Prudent content therefore presents the office and its services, without commercial promises or comparisons with colleagues.")},
+          'arch':{'ar':('شنو يمكن تنشر كمهندس معماري؟',"المادة 29 من مدونة الواجبات المهنية للمهندسين المعماريين كتمنع بصرامة الإشهار التجاري أو الإعلامي، ولكن تقديم الخدمات والمراجع والإنجازات في موقع إلكتروني ما كيتعتبرش إشهار. والمادة 23 كتفرض السر المهني، فخاص أي مشروع منشور يحترم سرية الزبون."),'fr':("Que peut publier un architecte ?","L'article 29 du code des devoirs professionnels des architectes interdit strictement la publicité commerciale ou médiatique, mais présenter ses services, ses références et ses réalisations sur un site web n'est pas de la publicité. L'article 23 impose aussi le secret professionnel : tout projet publié doit respecter la confidentialité du client."),'en':('What may an architect publish?',"Article 29 of the architects' code of professional duties strictly prohibits commercial or media advertising, but presenting services, references and achievements on a website is not advertising. Article 23 also imposes professional secrecy, so any published project must respect client confidentiality.")},
+          'not':{'ar':('شنو يمكن تنشر كموثق؟',"المادة 90 من القانون 32-09 كتمنع السمسرة والاستقطاب، والمادة 91 كتمنع الإشهار، ولكن كتسمح بموقع إلكتروني فيه نبذة قصيرة والتكوين والمسار والاهتمامات القانونية والأبحاث، بشرط إذن مسبق من رئيس المجلس الجهوي."),'fr':("Que peut publier un notaire ?","L'article 90 de la loi 32-09 interdit le courtage et le démarchage, et l'article 91 interdit la publicité. Un site web reste possible avec une brève biographie, la formation, le parcours, les centres d'intérêt juridiques et les recherches, avec l'autorisation préalable du président du conseil régional."),'en':('What may a notary publish?',"Article 90 of Law 32-09 prohibits brokerage and soliciting, and Article 91 prohibits advertising. A website remains possible with a brief biography, training, career, legal interests and research, subject to prior permission from the president of the regional council.")},
+          'dent':{'ar':('شنو يمكن تنشر كطبيب أسنان؟',"مدونة أخلاقيات أطباء الأسنان: المادة 11-2 كتحدد ما يمكن يظهر في الوثائق المهنية، والمادة 12 كتمنع الإشهار الشخصي التجاري إلا في حالات استثنائية بإذن المجلس الجهوي، والمادة 19 كتمنع الدعاية الشخصية. ومعطيات صحة المرضى معطيات حساسة في القانون 09-08، وكتطلب ترخيصا مسبقا من CNDP وتدابير أمنية."),'fr':("Que peut publier un médecin dentiste ?","Selon le code de déontologie des médecins dentistes, l'article 11-2 encadre ce qui peut figurer sur les documents professionnels, l'article 12 interdit la publicité personnelle commerciale sauf cas exceptionnels avec l'autorisation du conseil régional, et l'article 19 interdit la publicité personnelle. Les données de santé des patients sont des données sensibles au sens de la loi 09-08 : autorisation préalable de la CNDP et mesures de sécurité s'imposent."),'en':('What may a dentist publish?',"Under the dentists' code of ethics, Article 11-2 governs what may appear on professional documents, Article 12 prohibits commercial personal advertising except in exceptional cases with regional council permission, and Article 19 prohibits personal advertising. Patient health data are sensitive data under Law 09-08, requiring prior CNDP authorisation and security measures.")},
+          'med':{'ar':('شنو خاصك تراعي قبل النشر كطبيب؟',"قبل أي محتوى، راجع مدونة أخلاقيات مهنة الطب وقواعد المجلس الجهوي بخصوص الإشهار الشخصي. ومن جهة المعطيات، القانون 09-08 كيعتبر معطيات الصحة معطيات حساسة: المعالجة كتطلب ترخيصا مسبقا من CNDP وتدابير أمنية مناسبة، فما تنشر حتى معلومة كتحدد مريض."),'fr':("Que vérifier avant de publier comme médecin ?","Avant tout contenu, vérifiez le code de déontologie médicale et les règles du conseil régional sur la publicité personnelle. Côté données, la loi 09-08 traite les données de santé comme des données sensibles : leur traitement exige une autorisation préalable de la CNDP et des mesures de sécurité adaptées, et aucune information identifiant un patient ne doit être publiée."),'en':('What should a doctor check before publishing?',"Before any content, check the medical code of ethics and the regional council rules on personal advertising. On data, Law 09-08 treats health data as sensitive data: processing requires prior CNDP authorisation and suitable security measures, and nothing identifying a patient should be published.")}}
+          DISC={'ar':'معلومات عامة فقط، ماشي استشارة قانونية. المصدر الرسمي: ','fr':"Information générale, pas un avis juridique. Source officielle : ",'en':'General information only, not legal advice. Official source: '}
+          SRCLABEL={'ar':'النص الرسمي','fr':'le texte officiel','en':'the official text'}
+          def findpages(keys,exclude=[]):
+              return [u for u in urls if any(k in u for k in keys) and not any(e in u for e in exclude)]
+          legalpages={'ec':findpages(['expert-comptable','accounting-office'],['avocat']),'arch':findpages(['architect','architecture']),'not':findpages(['notaire','notary']),'dent':findpages(['dentiste','dental-clinic']),'med':findpages(['medecin','doctor','general-practice','cabinet-medical','medical-office','medical-practice'])}
+          legalcount=0
+          for trade,pages in legalpages.items():
+              for u in pages:
+                  if 'data-batch42-legal' in H[u]: continue
+                  title,body=LEGAL[trade][lang(u)]
+                  html='<section data-batch42-legal="%s"><h2>%s</h2><p>%s</p><p>%s<a href="%s" rel="noopener">%s</a>.</p></section>'%(trade,title,body,DISC[lang(u)],SRC[trade],SRCLABEL[lang(u)])
+                  legalcount+=insert_before_footer(u,html)
+              log.append('LEGAL %s pages=%s'%(trade,pages))
+          log.append('LEGAL sections=%d huissier_legal=0'%legalcount)
+          # 4 retail tranche 12 professions x3
+          RET=[
+          ('meubles','magasin-meubles','furniture-store',"عندي محل أثاث، كيفاش نصور الصالونات ونجاوب على أسئلة المقاسات والتوصيل؟","Je tiens un magasin de meubles : comment présenter canapés et dimensions sans promettre de délais intenables ?",'I run a furniture store: how do I show sofas, sizes and delivery options clearly?',"في الأثاث، الصورة بوحدها ما كافياش: خاص المقاسات، نوع الخشب أو القماش، واش التوصيل والتركيب داخلين، ومدة التحضير. هاد التفاصيل كتنقص الأسئلة المتكررة في واتساب.","En ameublement, une photo ne suffit pas : dimensions, matière, livraison, montage et délai de préparation évitent les questions répétées sur WhatsApp.",'For furniture, a photo is not enough: dimensions, materials, delivery, assembly and lead time prevent repeated WhatsApp questions.'),
+          ('jouets','magasin-jouets','toy-store',"عندي محل ألعاب، كيفاش نرتب الألعاب حسب العمر ونحضر لمواسم الهدايا؟","Je tiens un magasin de jouets : comment classer par âge et préparer les périodes de cadeaux ?",'I run a toy store: how do I sort by age and prepare for gift seasons?',"في الألعاب، الترتيب حسب العمر والمناسبة كيسهل الاختيار على الآباء، مع ذكر واش اللعبة فيها بطاريات أو قطع صغيرة. قبل المواسم، حضر قوائم هدايا جاهزة للإرسال.","Pour les jouets, le classement par âge et par occasion aide les parents, en précisant piles et petites pièces. Avant les fêtes, préparez des listes de cadeaux prêtes à envoyer.",'For toys, sorting by age and occasion helps parents, noting batteries and small parts. Before gift seasons, prepare ready-to-send gift lists.'),
+          ('sport','magasin-sport','sports-store',"عندي محل رياضة، كيفاش نقدم المقاسات والموديلات ديال كل رياضة؟","Je tiens un magasin de sport : comment présenter tailles et modèles par discipline ?",'I run a sports store: how do I present sizes and models by sport?',"في الرياضة، كل زبون كيسول على المقاس والاستعمال: جري، كرة، أو تدريب. جداول المقاسات وصور المنتج وهو مستعمل كينقصو التردد والرجوع.","En sport, chaque client demande la taille et l'usage : course, football ou entraînement. Guides des tailles et photos en situation réduisent hésitations et retours.",'In sport, every customer asks about size and use: running, football or training. Size guides and in-use photos reduce hesitation and returns.'),
+          ('chaussures','magasin-chaussures','shoe-store',"عندي محل أحذية، كيفاش نوضح المقاسات المتوفرة بلا ما نبدل المنشور كل نهار؟","Je tiens un magasin de chaussures : comment indiquer les pointures disponibles sans refaire le post chaque jour ?",'I run a shoe store: how do I show available sizes without redoing the post daily?',"في الأحذية، المقاسات كتسالي بسرعة: صورة واضحة مع لائحة المقاسات في التعليق الأول، وتحديثها ملي تسالي مقاس، كيحافظ على ثقة الزبون.","En chaussures, les pointures partent vite : photo nette, liste des pointures en premier commentaire, mise à jour dès qu'une taille est épuisée.",'With shoes, sizes sell out fast: a clear photo, the size list in the first comment, updated as soon as a size is gone.'),
+          ('vetements','magasin-vetements','clothing-store',"عندي محل ملابس، كيفاش نصور الموديلات ونوضح الألوان والمقاسات؟","Je tiens un magasin de vêtements : comment photographier les modèles et préciser couleurs et tailles ?",'I run a clothing store: how do I photograph styles and state colours and sizes?',"في الملابس، الإضاءة كتبدل اللون: صور في ضوء النهار، وذكر القماش والمقاسات من S حتى XL، كيخلي الزبون يقرر بلا ما يجي للمحل.","En vêtements, la lumière change la couleur : photos en lumière du jour, matière et tailles de S à XL aident à décider sans se déplacer.",'With clothing, light changes colour: daylight photos, fabric and sizes from S to XL help customers decide without travelling.'),
+          ('lingerie','magasin-lingerie','lingerie-store',"عندي محل ملابس داخلية، كيفاش نقدم المنتجات باحترام وخصوصية؟","Je tiens un magasin de lingerie : comment présenter les produits avec respect et discrétion ?",'I run a lingerie store: how do I present products respectfully and discreetly?',"في هاد المجال، الخصوصية أساسية: صور المنتج بوحدو بلا عارضات، مقاسات واضحة، وجواب خاص في واتساب كيحترم الزبونات وكيبني الثقة.","Dans ce rayon, la discrétion compte : produit seul sans mannequin, tailles claires et réponse privée sur WhatsApp respectent les clientes.",'In this category, discretion matters: product-only photos, clear sizes and private WhatsApp replies respect customers.'),
+          ('instruments','magasin-instruments-musique','music-instrument-store',"عندي محل آلات موسيقية، كيفاش نقدم الآلات للمبتدئين والمحترفين؟","Je tiens un magasin d'instruments de musique : comment conseiller débutants et musiciens confirmés ?",'I run a music instrument store: how do I advise beginners and experienced players?',"في الآلات، المبتدئ كيحتاج باقة كاملة: آلة، حقيبة، وملحقات، مع فيديو قصير للصوت. المحترف كيسول على الخشب والصناعة والضمان.","Pour les instruments, le débutant veut un pack complet avec housse et accessoires, plus une courte vidéo du son. Le musicien confirmé demande bois, fabrication et garantie.",'For instruments, beginners want a complete pack with case and accessories, plus a short sound video. Experienced players ask about wood, build and warranty.'),
+          ('electronique','magasin-electronique','electronics-store',"عندي محل إلكترونيك، كيفاش نوضح المواصفات والضمان بلا مبالغة؟","Je tiens un magasin d'électronique : comment expliquer caractéristiques et garantie sans exagérer ?",'I run an electronics store: how do I explain specs and warranty without exaggerating?',"في الإلكترونيك، المواصفات خاصها تكون دقيقة: الذاكرة، البطارية، ومدة الضمان وشنو كيشمل. المقارنة الصادقة بين موديلين كتبيع أكثر من الوعود الكبيرة.","En électronique, les caractéristiques doivent être exactes : mémoire, batterie, durée et couverture de la garantie. Une comparaison honnête vend mieux que de grandes promesses.",'In electronics, specs must be exact: memory, battery, warranty length and coverage. An honest comparison sells better than big promises.'),
+          ('tapis','magasin-tapis','rug-store',"عندي محل زربية، كيفاش نصور النقوش والألوان الحقيقية؟","Je tiens un magasin de tapis : comment photographier motifs et vraies couleurs ?",'I run a rug store: how do I photograph patterns and true colours?',"الزربية كتبان في التفاصيل: صورة من الفوق، صورة قريبة للنسيج، والمقاس بالمتر. ذكر واش صناعة يدوية أو آلية كيبرر الفرق في الثمن.","Un tapis se juge aux détails : vue du dessus, gros plan du tissage, dimensions en mètres. Préciser fait main ou machine explique l'écart de prix.",'A rug is judged on detail: top view, close-up of the weave, dimensions in metres. Stating handmade or machine-made explains the price gap.'),
+          ('literie','magasin-literie','bedding-store',"عندي محل أفرشة، كيفاش نشرح الفرق بين أنواع الماطلات والوسائد؟","Je tiens un magasin de literie : comment expliquer les différences entre matelas et oreillers ?",'I run a bedding store: how do I explain differences between mattresses and pillows?',"في الأفرشة، الزبون كيجرب قبل ما يشري: شرح الصلابة، السمك، ومواد الحشو، مع إمكانية التجربة في المحل، كينقص الرجوع بعد الشراء.","En literie, le client essaie avant d'acheter : fermeté, épaisseur et garnissage expliqués, avec essai en magasin, réduisent les retours.",'In bedding, customers try before buying: explained firmness, thickness and filling, with in-store trial, reduce returns.'),
+          ('boulangerie','boulangerie-patisserie','bakery-pastry-shop',"عندي مخبزة وحلويات، كيفاش نعلن على منتجات اليوم والطلبات الخاصة؟","Je tiens une boulangerie-pâtisserie : comment annoncer les produits du jour et les commandes spéciales ?",'I run a bakery and pastry shop: how do I announce daily items and special orders?',"في المخبزة، التوقيت هو كلشي: منشور الصباح بمنتجات اليوم، وطلبات الكيك خاصها أجل واضح للحجز والمقاسات وعدد الأشخاص.","En boulangerie, le timing compte : post du matin avec les produits du jour, et pour les gâteaux un délai de réservation, les tailles et le nombre de parts.",'In a bakery, timing is everything: a morning post with daily items, and for cakes a booking lead time, sizes and servings.'),
+          ('boucherie','boucherie','butcher-shop',"عندي جزارة، كيفاش نقدم القطع والطلبات بلا ما نعرض اللحم بطريقة خاطئة؟","Je tiens une boucherie : comment présenter les pièces et les commandes proprement ?",'I run a butcher shop: how do I present cuts and orders cleanly?',"في الجزارة، النظافة والثقة قبل الثمن: صور مرتبة، ذكر مصدر اللحم وطريقة الحفظ، وطلبات المناسبات بالوزن والتقطيع المطلوب.","En boucherie, hygiène et confiance avant le prix : photos soignées, origine et conservation, commandes de fêtes au poids avec la découpe souhaitée.",'In a butcher shop, hygiene and trust come before price: tidy photos, origin and storage, celebration orders by weight with the cut wanted.')]
+          retailpages=[]
+          for key,slugfr,slugen,h1ar,h1fr,h1en,bar,bfr,ben in RET:
+              trio=[('ar','blog/abonnement-%s-maroc/'%slugfr,h1ar,bar),('fr','fr/blog/abonnement-%s-maroc/'%slugfr,h1fr,bfr),('en','en/blog/subscription-%s/'%slugen,h1en,ben)]
+              for lg,s,h1,body in trio:
+                  u='https://saiddigital.dpdns.org/'+s
+                  if u not in H: log.append('RETAIL MISSING '+s);continue
+                  retailpages.append((key,lg,u))
+                  H[u]=re.sub(r'<h1[^>]*>.*?</h1>','<h1>'+h1+'</h1>',H[u],count=1,flags=re.S)
+                  edited.add(u)
+                  head={'ar':'نصيحة خاصة بهاد الحرفة','fr':'Conseil propre à ce métier','en':'Advice specific to this trade'}[lg]
+                  linktxt={'ar':"لتحضير هاد المحتوى، <a href='%s'>ChatGPT Plus</a> كيعاون في الصياغة و<a href='%s'>Canva Pro</a> في التصاميم."%(CG[lg],CV[lg]),'fr':"Pour préparer ce contenu, <a href='%s'>ChatGPT Plus</a> aide à rédiger et <a href='%s'>Canva Pro</a> à créer les visuels."%(CG[lg],CV[lg]),'en':"To prepare this content, <a href='%s'>ChatGPT Plus</a> helps with wording and <a href='%s'>Canva Pro</a> with visuals."%(CG[lg],CV[lg])}[lg]
+                  insert_before_footer(u,'<section data-batch42-retail="%s"><h2>%s</h2><p>%s</p><p>%s</p></section>'%(key,head,body,linktxt))
+                  links_added+=2
+          log.append('RETAIL pages=%d'%len(retailpages))
+          # money -> sector backlinks
+          for lg in ['ar','fr','en']:
+              for money in [CG[lg],CV[lg]]:
+                  u='https://saiddigital.dpdns.org'+money
+                  if u not in H or 'data-batch42-sector-links' in H[u]: continue
+                  items=''.join('<li><a href="%s">%s</a></li>'%(x[2].replace('https://saiddigital.dpdns.org',''),x[0]) for x in retailpages if x[1]==lg)
+                  head={'ar':'أدلة حسب الحرفة','fr':'Guides par métier','en':'Guides by trade'}[lg]
+                  insert_before_footer(u,'<section data-batch42-sector-links="1"><h2>%s</h2><ul>%s</ul></section>'%(head,items))
+                  links_added+=12
+          # dates on edited pages
+          for u in edited:
+              if u in guard: continue
+              H[u]=re.sub(r'("dateModified"\s*:\s*")20\d\d-\d\d-\d\d',r'\g<1>2026-12-30',H[u])
+              H[u]=re.sub(r'(Dernière mise à jour\s*:\s*)\d{1,2} décembre 2026',r'\g<1>30 décembre 2026',H[u])
+              H[u]=re.sub(r'(آخر تحديث:\s*)\d{1,2} دجنبر 2026',r'\g<1>30 دجنبر 2026',H[u])
+              H[u]=re.sub(r'(Last updated:?\s*)\d{1,2} December 2026',r'\g<1>30 December 2026',H[u])
+              H[u]=re.sub(r'(Last updated:?\s*)December \d{1,2}, 2026',r'\g<1>December 30, 2026',H[u])
+          for u in edited:
+              assert u not in guard,u
+              open(F[u],'w',encoding='utf-8').write(H[u])
+          for u,h in guard.items():
+              assert hashlib.sha256(open(F[u],'rb').read()).hexdigest()==h,u
+          log.append('EDITED files=%d links_added=%d'%(len(edited),links_added))
+          open('seo-batch42-log-a.txt','w',encoding='utf-8').write('\n'.join(log)+'\n')
+          print('\n'.join(log))
+          PY
+      - name: Commit
+        run: |
+          git config user.name "seo-batch42"
+          git config user.email "seo-batch42@users.noreply.github.com"
+          git add -A
+          git diff --cached --quiet || git commit -m "SEO batch 42: conversion, legal, retail tranche"
+          git push
