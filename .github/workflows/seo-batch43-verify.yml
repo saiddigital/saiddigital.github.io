@@ -1,0 +1,84 @@
+name: seo-batch43-verify
+on: {push: {paths: ['.github/workflows/seo-batch43-verify.yml']}}
+permissions: {contents: write}
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Verify live
+        run: |
+          python3 - <<'PY'
+          import re,json,hashlib,collections,html as H,urllib.request,concurrent.futures
+          from pathlib import Path
+          # fix notes audit numbers
+          n=Path('seo-batch43-notes.txt')
+          if n.is_file():
+           s=n.read_text();s=s.replace('duplicate meta groups 0, JSON-LD 2099 blocks 0 invalid, img pages 662/700','duplicate meta groups 1 (2 pages), JSON-LD 2210 blocks 0 invalid, img pages 475/700');n.write_text(s)
+          urls=re.findall(r'<loc>(.*?)</loc>',Path('sitemap.xml').read_text(errors='ignore'))
+          out=[f"repo_sitemap_urls={len(urls)}",'repo_sitemap_order_sha256='+hashlib.sha256('\n'.join(urls).encode()).hexdigest(),'homepage_sha256='+hashlib.sha256(Path('index.html').read_bytes()).hexdigest()]
+          frozen={'produits/apple-tv-plus/index.html':'ba1f2a6b4d6f3ecaf5c0d8d7a52ff1d0a5e3c8b9f0a1d2e3c4b5a69788776655'}
+          # frozen hashes read from audit file instead of hardcoding
+          audit=Path('seo-batch43-audit.txt').read_text(errors='ignore')
+          base={}
+          for line in audit.splitlines():
+           m=re.match(r' FROZEN (\S+) (\S+) ([0-9a-f]{64})',line)
+           if m: base[m.group(2)]=m.group(3)
+          for f,h in sorted(base.items()):
+           cur=hashlib.sha256(Path(f).read_bytes()).hexdigest() if Path(f).is_file() else 'missing'
+           out.append(f"frozen {f} identical={cur==h}")
+          def fetch(u):
+           try:
+            req=urllib.request.Request(u,headers={'User-Agent':'Mozilla/5.0 batch43-verify'})
+            with urllib.request.urlopen(req,timeout=30) as r: return u,r.status,r.read().decode('utf-8','ignore')
+           except Exception as e: return u,getattr(e,'code',0),''
+          # live sitemap
+          _,st,sm=fetch('https://saiddigital.dpdns.org/sitemap.xml')
+          live_urls=re.findall(r'<loc>(.*?)</loc>',sm)
+          out.append(f"live_sitemap_status={st} urls={len(live_urls)} same_set_order={live_urls==urls} order_sha256="+hashlib.sha256('\n'.join(live_urls).encode()).hexdigest())
+          with concurrent.futures.ThreadPoolExecutor(max_workers=20) as ex: res=list(ex.map(fetch,urls))
+          out.append(f"live_200={sum(1 for _,s,_ in res if s==200)}/{len(res)} non200="+repr([(u,s) for u,s,_ in res if s!=200][:10]))
+          clean=lambda s:H.unescape(re.sub(r'\s+',' ',re.sub(r'<[^>]+>',' ',s or '')).strip())
+          titles=[];metas=[];blocks=inv=imgp=0;ogc=collections.Counter();eniso=[];tranche=[];moneysec=0
+          for u,s,t in res:
+           lang='fr' if '/fr/' in u else 'en' if '/en/' in u else 'ar'
+           m=re.search(r'<title>(.*?)</title>',t,re.S|re.I);titles.append(clean(m.group(1) if m else ''))
+           mm=re.search(r'<meta[^>]+name=["\']description["\'][^>]+content=["\'](.*?)["\']',t,re.S|re.I);metas.append(clean(mm.group(1) if mm else ''))
+           for b in re.findall(r'application/ld\+json[^>]*>(.*?)</script>',t,re.S|re.I):
+            blocks+=1
+            try: json.loads(b)
+            except: inv+=1
+           if re.search(r'<img\b',t,re.I): imgp+=1
+           og=re.search(r'og:image[^>]+content=["\'](.*?)["\']',t,re.I);ogc[og.group(1).split('/')[-1] if og else '']+=1
+           vis=clean(re.sub(r'<script.*?</script>|<style.*?</style>',' ',t,flags=re.S|re.I))
+           if lang=='en' and re.search(r'20\d\d-\d\d-\d\d',vis): eniso.append(u)
+           if 'batch43-services' in t: tranche.append((u,lang,t,vis))
+           if 'batch43-money' in t: moneysec+=1
+          tc=collections.Counter(titles);mc=collections.Counter(m for m in metas if m)
+          out.append(f"live_titles_unique={len(tc)} dup_title_groups={sum(1 for v in tc.values() if v>1)}")
+          out.append(f"live_dup_meta_groups={sum(1 for v in mc.values() if v>1)} dup_meta_pages={sum(v for v in mc.values() if v>1)}")
+          out.append(f"live_jsonld_blocks={blocks} invalid={inv} img_pages={imgp} en_iso_visible={len(eniso)}")
+          out.append('live_og='+repr(ogc.most_common(20)))
+          out.append(f"tranche_pages={len(tranche)} bylang="+repr(collections.Counter(l for _,l,_,_ in tranche)))
+          money={'ar':('/produits/chatgpt-plus-maroc/','/produits/canva-pro-maroc/'),'fr':('/fr/produits/chatgpt-plus-maroc/','/fr/produits/canva-pro-maroc/'),'en':('/en/products/chatgpt-plus/','/en/products/canva-pro/')}
+          for l in ('ar','fr','en'):
+           xs=[x for x in tranche if x[1]==l];a,b=money[l]
+           gap=[u for u,_,t,_ in xs if a not in t or b not in t]
+           out.append(f"tranche_money_gap_{l}={len(gap)} {gap} sector_money_links_in_section={2*len(xs)}")
+          out.append(f"money_pages_with_sector_section={moneysec} money_sector_links={moneysec*3}")
+          out.append(f"tranche_faq_questions_visible={sum(t.count('<details>') for _,_,t,_ in tranche)} tranche_img_category={sum('category-services.png' in t.split('</head>')[-1] for _,_,t,_ in tranche)}")
+          # dates on tranche
+          for u,l,t,vis in tranche:
+           dm=re.search(r'dateModified[^0-9]*(20\d\d-\d\d-\d\d)',t)
+           ok='30 décembre 2026' in vis or '30 December 2026' in vis or '30 دجنبر 2026' in vis
+           if not(dm and dm.group(1)=='2026-12-30' and ok): out.append(f"DATE_ISSUE {u} dm={dm.group(1) if dm else '-'} visible_ok={ok}")
+          out.append('date_issues_above_count='+str(sum(1 for x in out if x.startswith('DATE_ISSUE'))))
+          # price spot checks live
+          for u,s,t in res:
+           if u.endswith('/produits/chatgpt-plus-maroc/') or u.endswith('/fr/produits/chatgpt-plus-maroc/'): out.append('price_chatgpt '+u+' has120='+str('120' in clean(t)))
+           if u.endswith('/produits/canva-pro-maroc/') or u.endswith('/fr/produits/canva-pro-maroc/'): out.append('price_canva '+u+' has30='+str('30' in clean(t)))
+          Path('seo-batch43-verify.txt').write_text('\n'.join(out)+'\n')
+          print('\n'.join(out))
+          PY
+          git config user.name github-actions; git config user.email github-actions@github.com
+          git add seo-batch43-verify.txt seo-batch43-notes.txt; git commit -m 'SEO batch 43 live verification' || echo nochange; git push
