@@ -1,0 +1,5 @@
+live_sitemap_status=200 live_urls=700 same_set_order_as_repo=True http200=700/700 non200=[]
+titles_unique=700 meta_dup_groups=1 meta_dup_detail=[("ChatGPT et Canva pour un magasin d'instruments de musique au Maroc : fiches prod", ['/blog/abonnement-magasin-instruments-musique-maroc/', '/fr/blog/abonnement-magasin-instruments-musique-maroc/'])] h1_dup_groups=0 h1_dup_detail=[]
+jsonld=2240 invalid=0 og_generic=6 en_visible_iso=0 pages_with_batch44_section=36
+frozen_homepage_hash_match_vs_audit={'/': True, '/produits/apple-tv-plus-maroc/': True, '/fr/produits/apple-tv-plus-maroc/': True, '/en/products/apple-tv-plus/': True, '/produits/peacock-maroc/': True, '/fr/produits/peacock-maroc/': True, '/en/products/peacock/': True}
+price_spot={'/produits/chatgpt-plus-maroc/': {'120': True, '30': True, '15': True, '9': True}, '/produits/canva-pro-maroc/': {'120': False, '30': True, '15': True, '9': True}, '/fr/produits/chatgpt-plus-maroc/': {'120': True, '30': True, '15': True, '9': True}, '/en/products/chatgpt-plus/': {'120': True, '30': True, '15': True, '9': True}, '/en/products/canva-pro/': {'120': False, '30': True, '15': True, '9': True}}
