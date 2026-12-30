@@ -1,0 +1,576 @@
+CAT category-guides.png n=291 bylang={'ar': 119, 'fr': 91, 'en': 81} sim70=120 img=189 faq=291
+ ar abonnement-agriculture-maroc sim=0.75 H1=عندي ضيعة فلاحية ولا مشروع زراعي، واش الاشتراكات تنفعني للعروض والردود؟
+ fr abonnement-agriculture-maroc sim=0.83 H1=Je tiens un ferme ou projet agricole, les abonnements servent-ils pour mes offres et réponses ?
+ ar abonnement-aluminium-vitrerie-maroc sim=0.74 H1=عندي ورشة الألمنيوم والزجاج، واش الاشتراكات تنفعني للعروض والردود؟
+ fr abonnement-aluminium-vitrerie-maroc sim=0.77 H1=Je tiens aluminium et vitrerie, les abonnements servent-ils pour mes offres et réponses ?
+ ar abonnement-association-ong-maroc sim=0.52 H1=حنا جمعية صغيرة، واش نقدرو ناخدو اشتراكات للفريق ولا المتطوعين؟
+ fr abonnement-association-ong-maroc sim=0.63 H1=Nous sommes une petite association, pouvons-nous prendre des abonnements pour l'équipe ou les bénévo
+ ar abonnement-assurance-maroc sim=0.79 H1=عندي وكالة تأمين، واش الاشتراكات تنفعني للعروض والردود؟
+ fr abonnement-assurance-maroc sim=0.84 H1=Je tiens un bureau d'assurance, les abonnements servent-ils pour mes offres et réponses ?
+ ar abonnement-audioprothesiste-maroc sim=0.73 H1=مركز سمعيات: شنو نقدر ننشر على فحوص السمع والأجهزة بلا ما نشارك مخططات السمع ولا أسماء المرضى؟
+ fr abonnement-audioprothesiste-maroc sim=0.80 H1=Centre d'audioprothèse : que publier sur tests auditifs et appareils sans partager audiogrammes ni n
+ ar abonnement-bijouterie-horlogerie-maroc sim=0.66 H1=عندي محل مجوهرات، كيفاش نصور القطع ونوضح العيار والوزن؟
+ fr abonnement-bijouterie-horlogerie-maroc sim=0.73 H1=Je tiens une bijouterie : comment photographier les pièces et préciser carat et poids ?
+ ar abonnement-carrelage-maroc sim=0.72 H1=عندي شركة تركيب الزليج والسيراميك، واش الاشتراكات تنفعني للعروض والردود؟
+ fr abonnement-carrelage-maroc sim=0.76 H1=Je tiens pose de carrelage, les abonnements servent-ils pour mes offres et réponses ?
+ ar abonnement-comptabilite-maroc sim=0.66 H1=عندي مكتب محاسبة: شنو هي معلومات الزبناء اللي ما خاصهاش تدخل أبداً لحساب مشترك؟
+ fr abonnement-comptabilite-maroc sim=0.75 H1=Je tiens un cabinet de comptabilité : quelles informations clients ne doivent jamais entrer dans un 
+ ar abonnement-desinsectisation-maroc sim=0.84 H1=عندي شركة مكافحة الحشرات والقوارض، واش الاشتراكات تنفعني للعروض والردود؟
+ fr abonnement-desinsectisation-maroc sim=0.87 H1=Je tiens un entreprise de désinsectisation et dératisation, les abonnements servent-ils pour mes off
+ ar abonnement-deuxieme-personne-appareil-maroc sim=0.57 H1=واش نقدر نشارك الاشتراك مع شخص ثاني ولا جهاز ثاني؟
+ fr abonnement-deuxieme-personne-appareil-maroc sim=0.68 H1=Puis-je partager l'abonnement avec une 2e personne ou un 2e appareil ?
+ ar abonnement-dieteticien-maroc sim=0.76 H1=أخصائي تغذية: كيفاش نشارك أفكار وجبات عمومياً بلا ما ننشر وزن الزبون ولا تاريخه الصحي؟
+ fr abonnement-dieteticien-maroc sim=0.82 H1=Diététicien : comment partager des idées de repas sans publier le poids ou les antécédents de santé 
+ ar abonnement-droguerie-maroc sim=0.82 H1=عندي محل دروغري ومواد التنظيف والصباغة، واش الاشتراكات تنفعني للعروض والردود؟
+ fr abonnement-droguerie-maroc sim=0.87 H1=Je tiens un droguerie (nettoyage et peinture), les abonnements servent-ils pour mes offres et répons
+ ar abonnement-electromenager-maroc sim=0.72 H1=عندي محل الأجهزة المنزلية، واش الاشتراكات تنفعني للعروض والردود؟
+ fr abonnement-electromenager-maroc sim=0.80 H1=Je tiens électroménager, les abonnements servent-ils pour mes offres et réponses ?
+ ar abonnement-entreprise-petite-equipe-maroc sim=0.68 H1=واش نقدر نشري اشتراكات لشركة ولا فريق صغير؟
+ fr abonnement-entreprise-petite-equipe-maroc sim=0.76 H1=Puis-je acheter des abonnements pour une entreprise ou une petite équipe ?
+ ar abonnement-etudiant-enseignant-maroc sim=0.58 H1=واش كاين ثمن خاص بالطلبة والأساتذة؟
+ fr abonnement-etudiant-enseignant-maroc sim=0.63 H1=Existe-t-il un prix spécial étudiants et enseignants ?
+ ar abonnement-ferronnerie-maroc sim=0.79 H1=عندي ورشة الحدادة والفيرونري، واش الاشتراكات تنفعني للعروض والردود؟
+ fr abonnement-ferronnerie-maroc sim=0.84 H1=Je tiens un atelier de ferronnerie, les abonnements servent-ils pour mes offres et réponses ?
+ ar abonnement-fleuriste-maroc sim=0.68 H1=عندي محل ورد، واش الاشتراكات تنفعنا للعروض والردود؟
+ fr abonnement-fleuriste-maroc sim=0.76 H1=J'ai un magasin de fleurs, les abonnements peuvent-ils aider ?
+ ar abonnement-freelance-travailleur-independant-maroc sim=0.55 H1=واش الاشتراك يناسب فريلانس ولا واحد خدام بوحدو؟
+ fr abonnement-freelance-travailleur-independant-maroc sim=0.63 H1=L'abonnement convient-il à un freelance ou à quelqu'un qui travaille seul ?
+ ar abonnement-herboristerie-maroc sim=0.83 H1=عندي محل الأعشاب، واش الاشتراكات تنفعني للعروض والردود؟
+ fr abonnement-herboristerie-maroc sim=0.86 H1=Je tiens un herboristerie, les abonnements servent-ils pour mes offres et réponses ?
+ ar abonnement-hors-ligne-maroc sim=0.52 H1=واش الاشتراك كيخدم بلا أنترنت؟
+ fr abonnement-hors-ligne-maroc sim=0.59 H1=L'abonnement marche-t-il sans internet ?
+ ar abonnement-jardinage-paysagiste-maroc sim=0.72 H1=عندي شركة البستنة وتنسيق الحدائق، واش الاشتراكات تنفعني للعروض والردود؟
+ fr abonnement-jardinage-paysagiste-maroc sim=0.76 H1=Je tiens jardinage et paysagisme, les abonnements servent-ils pour mes offres et réponses ?
+ ar abonnement-jardinerie-maroc sim=0.83 H1=عندي محل الحديقة والنباتات، واش الاشتراكات تنفعني للعروض والردود؟
+ fr abonnement-jardinerie-maroc sim=0.84 H1=Je tiens un jardinerie, les abonnements servent-ils pour mes offres et réponses ?
+ ar abonnement-lavage-auto-maroc sim=0.84 H1=عندي محطة غسل السيارات، واش الاشتراكات تنفعني للعروض والردود؟
+ fr abonnement-lavage-auto-maroc sim=0.87 H1=Je tiens un station de lavage auto, les abonnements servent-ils pour mes offres et réponses ?
+ ar abonnement-librairie-papeterie-maroc sim=0.62 H1=عندي مكتبة ولوازم مدرسية، كيفاش نحضر لموسم الدخول المدرسي؟
+ fr abonnement-librairie-papeterie-maroc sim=0.71 H1=Je tiens une papeterie : comment préparer la rentrée scolaire ?
+ ar abonnement-logistique-maroc sim=0.75 H1=عندي شركة اللوجستيك والنقل، واش الاشتراكات تنفعني للعروض والردود؟
+ fr abonnement-logistique-maroc sim=0.83 H1=Je tiens un entreprise de logistique et transport, les abonnements servent-ils pour mes offres et ré
+ ar abonnement-marbre-granit-maroc sim=0.74 H1=عندي ورشة الرخام والغرانيت، واش الاشتراكات تنفعني للعروض والردود؟
+ fr abonnement-marbre-granit-maroc sim=0.77 H1=Je tiens marbre et granit, les abonnements servent-ils pour mes offres et réponses ?
+ ar abonnement-maroquinerie-maroc sim=0.85 H1=عندي محل الجلديات والحقائب، واش الاشتراكات تنفعني للعروض والردود؟
+ fr abonnement-maroquinerie-maroc sim=0.85 H1=Je tiens un magasin de maroquinerie, les abonnements servent-ils pour mes offres et réponses ?
+ ar abonnement-materiaux-construction-maroc sim=0.83 H1=عندي محل مواد البناء، واش الاشتراكات تنفعني للعروض والردود؟
+ fr abonnement-materiaux-construction-maroc sim=0.85 H1=Je tiens un magasin de matériaux de construction, les abonnements servent-ils pour mes offres et rép
+ ar abonnement-mercerie-couture-maroc sim=0.67 H1=عندي محل خياطة ولوازم، كيفاش نرتب الألوان والقياسات للزبونات؟
+ fr abonnement-mercerie-couture-maroc sim=0.76 H1=Je tiens une mercerie : comment présenter couleurs et références sans tout photographier ?
+ ar abonnement-mineur-consentement-parental-maroc sim=0.50 H1=واش يقدر قاصر يشري اشتراك بموافقة الوالدين؟
+ fr abonnement-mineur-consentement-parental-maroc sim=0.60 H1=Un mineur peut-il acheter un abonnement avec l'accord des parents ?
+ fr abonnement-pas-cher sim=0.88 H1=Abonnement pas cher — guides honnêtes par produit
+ fr abonnement-pas-cher-maroc sim=0.80 H1=Abonnement pas cher au Maroc
+ ar abonnement-photographe-mariage-evenement-maroc sim=0.79 H1=أنا مصور ولا منظم أعراس ومناسبات، واش الاشتراكات تنفعني؟
+ fr abonnement-photographe-mariage-evenement-maroc sim=0.80 H1=Je suis photographe ou organisateur de mariages et événements, les abonnements peuvent-ils m'aider ?
+ ar abonnement-pieces-detachees-maroc sim=0.72 H1=عندي محل قطع غيار السيارات، واش الاشتراكات تنفعني للعروض والردود؟
+ fr abonnement-pieces-detachees-maroc sim=0.80 H1=Je tiens pièces détachées auto, les abonnements servent-ils pour mes offres et réponses ?
+ ar abonnement-piscine-maroc sim=0.79 H1=عندي شركة المسابح، واش الاشتراكات تنفعني للعروض والردود؟
+ fr abonnement-piscine-maroc sim=0.84 H1=Je tiens un entreprise de piscine, les abonnements servent-ils pour mes offres et réponses ?
+ ar abonnement-plusieurs-appareils-maroc sim=0.55 H1=شحال من جهاز يقدر يخدم بحساب واحد؟
+ fr abonnement-plusieurs-appareils-maroc sim=0.65 H1=Combien d'appareils avec un seul compte ?
+ ar abonnement-podologue-maroc sim=0.76 H1=أخصائي أقدام: شنو هي صور وخدمات العناية بالقدم اللي تقدر تنشر، وشنو خاصك إذن المريض قبل؟
+ fr abonnement-podologue-maroc sim=0.82 H1=Pédicure-podologue : quelles photos et quels soins du pied publier, et que faut-il demander au patie
+ ar abonnement-pour-parent-personne-agee-maroc sim=0.49 H1=بغيت نشري اشتراك لوالديا ولا شخص كبير في السن، شنو خاصني نعرف؟
+ fr abonnement-pour-parent-personne-agee-maroc sim=0.58 H1=Acheter un abonnement pour un parent âgé, que faut-il savoir ?
+ ar abonnement-pressing-laverie-maroc sim=0.71 H1=عندي pressing ولا laverie، واش الاشتراكات تنفعني للعروض والردود؟
+ fr abonnement-pressing-laverie-maroc sim=0.79 H1=J’ai un pressing ou une laverie, les abonnements m’aident-ils ?
+ ar abonnement-quincaillerie-outillage-maroc sim=0.71 H1=عندي quincaillerie ولا محل أدوات، واش الاشتراكات تنفعني للعروض والردود؟
+ fr abonnement-quincaillerie-outillage-maroc sim=0.79 H1=J’ai une quincaillerie ou un magasin d’outillage, les abonnements m’aident-ils ?
+ ar abonnement-ramadan-aid-maroc sim=0.51 H1=بغيت نشري اشتراك في رمضان ولا نهديه في العيد، شنو خاصني نعرف؟
+ fr abonnement-ramadan-aid-maroc sim=0.63 H1=Acheter un abonnement pendant le Ramadan ou l'offrir pour l'Aïd, que faut-il savoir ?
+ ar abonnement-recherche-emploi-cv-entretien-maroc sim=0.48 H1=كنقلب على خدمة، واش الاشتراك غادي يعاوني في CV والمقابلة؟
+ fr abonnement-recherche-emploi-cv-entretien-maroc sim=0.58 H1=Je cherche un emploi, un abonnement aide-t-il pour le CV et l'entretien ?
+ ar abonnement-salle-des-fetes-maroc sim=0.72 H1=عندي قاعة الحفلات، واش الاشتراكات تنفعني للعروض والردود؟
+ fr abonnement-salle-des-fetes-maroc sim=0.80 H1=Je tiens salle des fêtes, les abonnements servent-ils pour mes offres et réponses ?
+ ar abonnement-salle-sport-coach-maroc sim=0.64 H1=عندي قاعة رياضة ولا أنا مدرب، واش الاشتراكات تنفعنا للعروض والمحتوى؟
+ fr abonnement-salle-sport-coach-maroc sim=0.72 H1=J'ai une salle de sport ou je suis coach, les abonnements peuvent-ils aider pour les offres et le co
+ ar abonnement-sans-renouvellement-automatique-maroc sim=0.58 H1=اشتراك بلا تجديد تلقائي: نتا اللي كتقرر
+ fr abonnement-sans-renouvellement-automatique-maroc sim=0.71 H1=Sans renouvellement automatique : c'est vous qui décidez
+ ar abonnement-sarrete-que-faire-maroc sim=0.39 H1=ماذا يحدث إذا توقف الاشتراك؟
+ ar abonnement-securite-gardiennage-maroc sim=0.69 H1=عندي شركة حراسة، واش الاشتراكات تنفعنا للعروض والتنظيم بلا ما نعرضو المواقع للخطر؟
+ fr abonnement-securite-gardiennage-maroc sim=0.80 H1=J'ai une entreprise de gardiennage, les abonnements peuvent-ils aider sans exposer les sites ?
+ ar abonnement-solaire-maroc sim=0.76 H1=عندي شركة الطاقة الشمسية والألواح، واش الاشتراكات تنفعني للعروض والردود؟
+ fr abonnement-solaire-maroc sim=0.80 H1=Je tiens un entreprise de panneaux solaires, les abonnements servent-ils pour mes offres et réponses
+ ar abonnement-supermarche-maroc sim=0.82 H1=عندي سوبرماركت، واش الاشتراكات تنفعني للعروض والردود؟
+ fr abonnement-supermarche-maroc sim=0.86 H1=Je tiens un supermarché, les abonnements servent-ils pour mes offres et réponses ?
+ ar abonnement-tabac-presse-maroc sim=0.80 H1=عندي محل تبغ وجرائد، واش الاشتراكات تنفعني للعروض والردود؟
+ fr abonnement-tabac-presse-maroc sim=0.88 H1=Je tiens un tabac-presse, les abonnements servent-ils pour mes offres et réponses ?
+ ar abonnement-telephonie-accessoires-maroc sim=0.69 H1=عندي محل هواتف، كيفاش نقدم الإكسسوارات والإصلاح بلا وعود خاطئة؟
+ fr abonnement-telephonie-accessoires-maroc sim=0.76 H1=Je tiens un magasin de téléphonie : comment présenter accessoires et réparations sans fausses promes
+ ar abonnement-traducteur-assermente-maroc sim=0.75 H1=عندي مكتب ترجمان محلف، واش الاشتراكات تنفعني للعروض والردود؟
+ fr abonnement-traducteur-assermente-maroc sim=0.84 H1=Je tiens un cabinet de traducteur assermenté, les abonnements servent-ils pour mes offres et réponse
+ ar abonnement-un-mois-seulement-pause-maroc sim=0.55 H1=بغيت غير شهر واحد، ونقدر نوقف الاشتراك؟
+ fr abonnement-un-mois-seulement-pause-maroc sim=0.67 H1=Un mois seulement, et puis-je mettre l'abonnement en pause ?
+ ar abonnements-algerie sim=0.69 H1=اشتراكات رقمية — الجزائر
+ ar abonnements-createur-contenu-maroc sim=0.47 H1=اشتراكات صانع المحتوى في المغرب: شنو تحتاج بالصح للريلز والتصميم؟
+ fr abonnements-createur-contenu-maroc sim=0.55 H1=Abonnements pour créateur de contenu au Maroc : reels et design en dirhams
+ ar abonnements-digitaux sim=0.37 H1=اشتراكات رقمية
+ ar abonnements-digitaux-agadir sim=0.97 H1=اشتراكات رقمية في أكادير
+ ar abonnements-digitaux-casablanca sim=0.96 H1=اشتراكات رقمية في الدار البيضاء
+ ar abonnements-digitaux-maroc sim=0.46 H1=اشتراكات رقمية في المغرب
+ ar abonnements-digitaux-marrakech sim=0.97 H1=اشتراكات رقمية في مراكش
+ ar abonnements-digitaux-rabat sim=0.97 H1=اشتراكات رقمية في الرباط
+ ar abonnements-digitaux-tanger sim=0.97 H1=اشتراكات رقمية في طنجة
+ ar abonnements-egypte sim=0.99 H1=اشتراكات رقمية — مصر
+ ar abonnements-enseignants-maroc sim=0.34 H1=اشتراكات للأساتذة في المغرب
+ ar abonnements-entreprise-equipe-maroc sim=0.55 H1=بغيت اشتراكات لشركة ولا فريق صغير، شنو الحل؟
+ fr abonnements-entreprise-equipe-maroc sim=0.65 H1=Je veux des abonnements pour une entreprise ou une petite équipe, quelle solution ?
+ ar abonnements-etudiants-maroc sim=0.53 H1=اشتراكات الطلبة في المغرب بالدرهم — شنو تحتاج للدراسة بلا بطاقة دولية؟
+ fr abonnements-etudiants-maroc sim=0.58 H1=Abonnements pour étudiants au Maroc en dirhams — étudier sans carte bancaire
+ fr abonnements-europe-francophone sim=0.73 H1=Abonnements digitaux — Europe francophone
+ ar abonnements-freelances-maroc sim=0.53 H1=اشتراكات الخدمة الحرة في المغرب بالدرهم — أدوات الفريلانس بلا بطاقة دولية
+ fr abonnements-freelances-maroc sim=0.58 H1=Abonnements pour freelance au Maroc : travailler en dirhams, sans carte internationale
+ ar abonnements-golfe sim=0.69 H1=اشتراكات رقمية — الخليج
+ ar abonnements-maroc sim=0.59 H1=اشتراكات رقمية — المغرب
+ ar abonnements-tunisie sim=0.99 H1=اشتراكات رقمية — تونس
+ ar achat-promo-soldes-abonnement-maroc sim=0.54 H1=إلا شريت وقت التخفيضات، واش الثمن كيبقى ثابت في التجديد؟
+ fr achat-promo-soldes-abonnement-maroc sim=0.64 H1=Si j'achète pendant les soldes, le prix reste-t-il fixe au renouvellement ?
+ ar acheter-maroc-utiliser-autre-pays sim=0.53 H1=واش نقدر نشري الاشتراك من بلاد ونستعملو في بلاد أخرى؟
+ fr acheter-maroc-utiliser-autre-pays sim=0.62 H1=Puis-je acheter un abonnement dans un pays et l'utiliser dans un autre ?
+ ar acheter-sans-mot-de-passe-maroc sim=0.57 H1=واش خاصك تعطي كلمة السر باش تشري الاشتراك؟ لا أبداً
+ fr acheter-sans-mot-de-passe-maroc sim=0.63 H1=Faut-il donner son mot de passe pour acheter ? Jamais
+ ar activation-email-incorrect-maroc sim=0.52 H1=شنو كيوقع إلا غلطت في إيميل التفعيل؟
+ fr activation-email-incorrect-maroc sim=0.61 H1=Que se passe-t-il si je me trompe d'e-mail d'activation ?
+ ar annuler-commande-avant-activation-maroc sim=0.61 H1=واش نقدر نلغي الطلب قبل التفعيل؟
+ fr annuler-commande-avant-activation-maroc sim=0.68 H1=Puis-je annuler la commande avant l'activation ?
+ ar annuler-rembourser-apres-activation-maroc sim=0.57 H1=واش نقدر نلغي ولا نسترجع من بعد ما تفعل الاشتراك؟
+ fr annuler-rembourser-apres-activation-maroc sim=0.65 H1=Puis-je annuler ou être remboursé après l'activation ?
+ ar blog sim=0.18 H1=مدونة Said Digital — أدلة الاشتراكات الرقمية في المغرب
+ en blog sim=0.29 H1=Cheap digital subscriptions — honest guides, prices by country
+ fr blog sim=0.25 H1=Blog Said Digital — guides des abonnements digitaux au Maroc
+ en buy-in-one-country-use-in-another sim=0.63 H1=Can I buy a subscription in one country and use it in another?
+ en buy-without-sharing-password sim=0.61 H1=Do you have to give your password to buy? Never
+ en buying-subscription-during-sale-promo sim=0.61 H1=If I buy during a sale, does the price stay fixed at renewal?
+ en cancel-order-before-activation sim=0.65 H1=Can I cancel my order before activation?
+ en cancel-refund-after-activation sim=0.64 H1=Can I cancel or get a refund after activation?
+ ar capture-preuve-paiement-securite-maroc sim=0.53 H1=تصويرة إثبات الخلاص: شنو خاصني نبين وشنو خاصني نخبي؟
+ fr capture-preuve-paiement-securite-maroc sim=0.60 H1=Capture de preuve de paiement : que montrer et que cacher ?
+ ar carte-marocaine-refusee-en-ligne-abonnement sim=0.47 H1=بطاقتي المغربية ترفضات أونلاين ملي بغيت نشري اشتراك، شنو الحل؟
+ fr carte-marocaine-refusee-en-ligne-abonnement sim=0.60 H1=Ma carte marocaine a été refusée en ligne pour un abonnement, quelle solution ?
+ en change-email-after-activation sim=0.66 H1=Can I change the email after activation?
+ en change-email-phone-on-account sim=0.66 H1=Can I change the email or phone number linked to the account?
+ ar changement-numero-whatsapp-abonnement-maroc sim=0.56 H1=إلا بدلت رقم واتساب، كيفاش نكمل الاشتراك والدعم؟
+ fr changement-numero-whatsapp-abonnement-maroc sim=0.65 H1=Si je change de numéro WhatsApp, comment continuer l'abonnement et le support ?
+ ar changer-email-apres-activation-maroc sim=0.55 H1=واش نقدر نبدل الإيميل بعد التفعيل؟
+ fr changer-email-apres-activation-maroc sim=0.63 H1=Puis-je changer d'e-mail après l'activation ?
+ ar changer-email-telephone-compte-maroc sim=0.61 H1=واش نقدر نبدل الإيميل ولا رقم الهاتف المرتبط بالحساب؟
+ fr changer-email-telephone-compte-maroc sim=0.65 H1=Puis-je changer l'e-mail ou le numéro de téléphone lié au compte ?
+ ar changer-plan-milieu-periode-maroc sim=0.61 H1=واش نقدر نبدل الخطة في وسط المدة؟
+ fr changer-plan-milieu-periode-maroc sim=0.67 H1=Puis-je changer de forfait en cours de période ?
+ ar changer-telephone-garder-abonnement-maroc sim=0.56 H1=بدلت التلفون، واش الاشتراك غادي يبقى خدام؟
+ fr changer-telephone-garder-abonnement-maroc sim=0.60 H1=J'ai changé de téléphone, mon abonnement reste-t-il actif ?
+ en changing-phone-keeping-subscription sim=0.59 H1=I changed my phone, will my subscription keep working?
+ en cheap-subscriptions sim=0.63 H1=Cheap digital subscriptions
+ en cheap-subscriptions-morocco sim=0.63 H1=Cheap subscriptions in Morocco
+ ar commander-whatsapp-maroc sim=0.41 H1=كيفاش كيتم الطلب في واتساب؟
+ ar comment-commander-said-digital-maroc sim=0.55 H1=كيفاش كتطلب من Said Digital؟ خطوة بخطوة
+ fr comment-commander-said-digital-maroc sim=0.63 H1=Comment commander chez Said Digital ? Étape par étape
+ en company-team-subscriptions sim=0.66 H1=I want subscriptions for a company or small team, what is the solution?
+ ar comparatif-prix-abonnements-maroc sim=0.44 H1=مقارنة أثمنة الاشتراكات الرقمية في المغرب
+ ar compte-prive-abonnement-maroc sim=0.44 H1=الحساب الخاص — شنو كيعني بالضبط؟
+ ar compte-prive-vs-compte-partage-maroc sim=0.21 H1=Compte privé ou compte partagé au Maroc : pourquoi le même abonnement n'a pas le même prix
+ ar delai-activation-abonnement-maroc sim=0.41 H1=مدة التفعيل — شحال كتاخد؟
+ ar eviter-arnaque-abonnement-maroc sim=0.40 H1=كيفاش ما تطيحش في النصب ملي تشري اشتراك رقمي في المغرب؟
+ fr eviter-arnaque-abonnement-maroc sim=0.43 H1=Éviter les arnaques d'abonnements digitaux au Maroc : les signaux et les 4 questions
+ ar facture-recu-abonnement-maroc sim=0.53 H1=واش تعطيوني فاتورة ولا وصل على الاشتراك؟
+ fr facture-recu-abonnement-maroc sim=0.61 H1=Fournissez-vous une facture ou un reçu pour l'abonnement ?
+ en family-plan-verification-subscription sim=0.60 H1=Family plan verification: is the seat safe?
+ ar fin-abonnement-que-se-passe-t-il-maroc sim=0.52 H1=ملي كيسالي الاشتراك، شنو كيوقع للمحادثات والتصاميم؟
+ fr fin-abonnement-que-se-passe-t-il-maroc sim=0.55 H1=Quand l'abonnement se termine, que deviennent vos conversations et designs ?
+ en forgot-password-locked-out-subscription sim=0.61 H1=Forgot your password or locked out of your account?
+ ar garantie-abonnements-maroc sim=0.40 H1=الضمان في الاشتراكات الرقمية — شنو كيوقع إلا وقف؟
+ en gift-a-subscription sim=0.74 H1=Gifting a subscription: whose email is it activated on?
+ en gift-subscription-chosen-date sim=0.65 H1=Can I gift a subscription that starts on a chosen date?
+ ar hisab-khas-ou-moshtarak-maroc sim=0.41 H1=حساب خاص ولا حساب مشترك في المغرب — علاش نفس الاشتراك ما عندوش نفس الثمن؟
+ en how-to-order-said-digital sim=0.70 H1=How to order from Said Digital, step by step
+ en invoice-receipt-for-subscription sim=0.60 H1=Do you provide an invoice or receipt for the subscription?
+ en losing-conversations-designs-subscription sim=0.61 H1=Will I lose my conversations and designs if the subscription ends?
+ ar meilleurs-outils-ia-maroc sim=0.50 H1=أفضل أدوات الذكاء الاصطناعي في المغرب — حسب الخدمة
+ ar montant-paye-erreur-trop-ou-pas-assez-maroc sim=0.52 H1=خلصتي مبلغ غلط، زايد ولا ناقص، شنو تدير؟
+ fr montant-paye-erreur-trop-ou-pas-assez-maroc sim=0.62 H1=Vous avez payé un mauvais montant, trop ou pas assez ?
+ en moroccan-card-declined-online-subscription sim=0.59 H1=My Moroccan card was declined online for a subscription, what is the solution?
+ ar mot-de-passe-oublie-compte-bloque-maroc sim=0.57 H1=نسيت كلمة السر ولا تسد عليك الحساب؟
+ fr mot-de-passe-oublie-compte-bloque-maroc sim=0.64 H1=Mot de passe oublié ou compte bloqué ?
+ ar offres-abonnements-maroc sim=0.44 H1=عروض الاشتراكات في المغرب
+ ar offrir-abonnement-cadeau-maroc sim=0.58 H1=تهدي اشتراك لشخص آخر: على إيميل شكون كيتفعل؟
+ fr offrir-abonnement-cadeau-maroc sim=0.71 H1=Offrir un abonnement : sur l'e-mail de qui est-il activé ?
+ ar offrir-abonnement-date-choisie-maroc sim=0.57 H1=واش نقدر نهدي اشتراك يبدا في نهار معين؟
+ fr offrir-abonnement-date-choisie-maroc sim=0.65 H1=Puis-je offrir un abonnement qui commence à une date précise ?
+ en one-month-only-pause-subscription sim=0.65 H1=One month only, and can I pause the subscription?
+ ar outils-createur-contenu-maroc sim=0.39 H1=أدوات صناع المحتوى في المغرب
+ ar packs-ia-maroc sim=0.43 H1=باقات الذكاء الاصطناعي في المغرب
+ en paid-but-subscription-not-activated sim=0.60 H1=Paid but your subscription is not activated? What to do
+ en paid-wrong-amount-overpaid-underpaid sim=0.60 H1=Paid the wrong amount, too much or too little?
+ en paid-wrong-beneficiary-subscription sim=0.58 H1=I sent the money to the wrong beneficiary for a subscription, what do I do?
+ ar paiement-en-plusieurs-fois-maroc sim=0.60 H1=واش نقدر نخلص الاشتراك على دفعات؟
+ fr paiement-en-plusieurs-fois-maroc sim=0.70 H1=Puis-je payer l'abonnement en plusieurs fois ?
+ ar pause-abonnement-vacances-maroc sim=0.54 H1=واش نقدر نوقف الاشتراك في العطلة ونكمل من بعد؟
+ fr pause-abonnement-vacances-maroc sim=0.61 H1=Puis-je mettre mon abonnement en pause pendant les vacances ?
+ en pause-subscription-holiday sim=0.63 H1=Can I pause my subscription during a holiday and continue later?
+ en pay-from-someone-elses-account sim=0.61 H1=Can someone else pay for me from their account?
+ en pay-in-installments sim=0.67 H1=Can I pay for the subscription in installments?
+ ar paye-mais-pas-active-maroc sim=0.53 H1=خلصت وما تفعلش الاشتراك؟ شنو تدير
+ fr paye-mais-pas-active-maroc sim=0.59 H1=Payé mais abonnement non activé ? Que faire
+ ar payer-abonnement-cash-plus-maroc sim=0.65 H1=كيفاش تخلص اشتراك بـCash Plus؟
+ ar payer-abonnement-cih-maroc sim=0.73 H1=كيفاش تخلص اشتراك بـCIH؟
+ ar payer-abonnement-virement-maroc sim=0.73 H1=كيفاش تخلص اشتراك بـتحويل بنكي؟
+ ar payer-abonnement-wafacash-maroc sim=0.65 H1=كيفاش تخلص اشتراك بـWafacash؟
+ ar payer-cash-plus-abonnement-maroc sim=0.43 H1=الدفع بـCash Plus — كيفاش؟
+ ar payer-depuis-compte-autre-personne-maroc sim=0.52 H1=واش يقدر شخص آخر يخلص عليا من حسابو؟
+ fr payer-depuis-compte-autre-personne-maroc sim=0.63 H1=Quelqu'un d'autre peut-il payer depuis son compte pour moi ?
+ ar payer-mauvais-beneficiaire-abonnement-maroc sim=0.49 H1=صيفطت الفلوس لمستفيد غلط ملي كنت كنشري اشتراك، شنو ندير؟
+ fr payer-mauvais-beneficiaire-abonnement-maroc sim=0.60 H1=J'ai envoyé l'argent au mauvais bénéficiaire pour un abonnement, que faire ?
+ en payment-proof-screenshot-safety sim=0.59 H1=Payment-proof screenshot: what should I show and what should I hide?
+ ar perdre-conversations-designs-abonnement-maroc sim=0.56 H1=واش غادي نضيع المحادثات والتصاميم إلا سالى الاشتراك؟
+ fr perdre-conversations-designs-abonnement-maroc sim=0.59 H1=Vais-je perdre mes conversations et designs si l'abonnement se termine ?
+ en phone-lost-stolen-subscription sim=0.67 H1=If my phone is lost or stolen, what happens to my subscription?
+ en price-change-at-renewal sim=0.70 H1=Can the renewal price change?
+ fr prix-abonnements-pays-developpes sim=0.33 H1=Prix des abonnements pour les pays développés
+ ar prix-renouvellement-change-maroc sim=0.64 H1=واش ثمن التجديد يقدر يتبدل؟
+ fr prix-renouvellement-change-maroc sim=0.71 H1=Le prix du renouvellement peut-il changer ?
+ ar remboursement-abonnements-maroc sim=0.38 H1=استرجاع الفلوس في الاشتراكات الرقمية
+ en renew-subscription-before-it-ends sim=0.70 H1=Can I renew my subscription before it ends?
+ ar renouveler-abonnement-avant-fin-maroc sim=0.64 H1=واش نقدر نجدد الاشتراك قبل ما يسالي؟
+ fr renouveler-abonnement-avant-fin-maroc sim=0.71 H1=Puis-je renouveler l'abonnement avant la fin ?
+ ar said-digital-mowthouq sim=0.43 H1=واش Said Digital موثوق؟
+ en subscription-activated-wrong-email sim=0.63 H1=What if I type the wrong activation email?
+ en subscription-air-conditioning-company sim=0.72 H1=I run a air conditioning company, are subscriptions useful for my offers and replies?
+ en subscription-bank-branch sim=0.88 H1=I run a bank branch, do subscriptions help with my offers and replies?
+ en subscription-building-painting-company sim=0.73 H1=I run a building painting company, are subscriptions useful for my offers and replies?
+ en subscription-car-rental sim=0.71 H1=I run a car rental agency, can subscriptions help with offers and replies?
+ en subscription-car-wash sim=0.88 H1=I run a car wash, do subscriptions help with my offers and replies?
+ en subscription-dietitian sim=0.76 H1=Dietitian: how do I share meal-plan ideas publicly without publishing a client weight or health hist
+ en subscription-dress-rental sim=0.76 H1=I run a dress and caftan rental, are subscriptions useful for my offers and replies?
+ en subscription-dry-cleaner-laundry sim=0.78 H1=I run a dry cleaner or laundry, do subscriptions help with offers and replies?
+ en subscription-event-hall sim=0.76 H1=I run a event hall, are subscriptions useful for my offers and replies?
+ en subscription-farm-agriculture sim=0.83 H1=I run a farm or agricultural business, do subscriptions help with my offers and replies?
+ en subscription-fishmonger sim=0.75 H1=I run a fish shop, are subscriptions useful for my offers and replies?
+ en subscription-florist sim=0.76 H1=I run a flower shop, can subscriptions help with offers and replies?
+ en subscription-for-company-small-team sim=0.80 H1=Can I buy subscriptions for a company or a small team?
+ en subscription-for-freelancer-solo-worker sim=0.63 H1=Does a subscription suit a freelancer or someone working solo?
+ en subscription-for-parent-elderly-relative sim=0.58 H1=Buying a subscription for a parent or elderly relative, what should I know?
+ en subscription-garden-centre sim=0.84 H1=I run a garden centre, do subscriptions help with my offers and replies?
+ en subscription-gym-fitness-coach sim=0.73 H1=I run a gym or I am a fitness coach, can subscriptions help with offers and content?
+ en subscription-haberdashery sim=0.73 H1=I run a haberdashery: how do I show colours and references without photographing everything?
+ en subscription-insurance-agency sim=0.88 H1=I run an insurance agency, do subscriptions help with my offers and replies?
+ en subscription-job-search-cv-interview sim=0.58 H1=I am looking for a job, will a subscription help with my CV and interviews?
+ en subscription-landscaping-gardening-company sim=0.72 H1=I run a landscaping and gardening company, are subscriptions useful for my offers and replies?
+ en subscription-locksmith sim=0.79 H1=I run a locksmith shop, are subscriptions useful for my offers and replies?
+ en subscription-logistics-company sim=0.83 H1=I run a logistics and transport company, do subscriptions help with my offers and replies?
+ en subscription-minor-parental-consent sim=0.59 H1=Can a minor buy a subscription with parental consent?
+ en subscription-moving-company sim=0.71 H1=I run a moving company, do subscriptions help with quotes and replies?
+ en subscription-multiple-devices sim=0.67 H1=How many devices can one account cover?
+ en subscription-no-auto-renewal sim=0.74 H1=No auto-renewal: you decide
+ en subscription-offline-without-internet sim=0.61 H1=Does the subscription work without internet?
+ en subscription-pest-control sim=0.88 H1=I run a pest control company, do subscriptions help with my offers and replies?
+ en subscription-plumber-electrician sim=0.78 H1=I am a plumber or electrician, can subscriptions help with offers and replies?
+ en subscription-prices-developed-countries sim=0.39 H1=Subscription prices for developed countries
+ en subscription-ramadan-eid sim=0.64 H1=Buying a subscription in Ramadan or gifting it for Eid, what should I know?
+ en subscription-real-estate-agency sim=0.75 H1=We are a real-estate agency, can subscriptions help with listings and presentations?
+ en subscription-second-person-second-device sim=0.66 H1=Can a second person or a second device use it?
+ en subscription-security-guard-company sim=0.79 H1=I run a security guard company, can subscriptions help without exposing sites?
+ en subscription-small-association-ngo sim=0.65 H1=We are a small association, can we get subscriptions for staff or volunteers?
+ en subscription-solar-panel-company sim=0.81 H1=I run a solar panel company, do subscriptions help with my offers and replies?
+ en subscription-supermarket sim=0.85 H1=I run a supermarket, do subscriptions help with my offers and replies?
+ en subscription-swimming-pool-company sim=0.79 H1=I run a swimming-pool company, do subscriptions help with my offers and replies?
+ en subscription-sworn-translator sim=0.84 H1=I run a sworn translator office, do subscriptions help with my offers and replies?
+ en subscription-tiling-company sim=0.72 H1=I run a tiling company, are subscriptions useful for my offers and replies?
+ en subscription-tobacco-newsagent sim=0.88 H1=I run a tobacco and news shop, are subscriptions useful for my offers and replies?
+ en subscription-travel-moving-country sim=0.67 H1=Does it keep working if I travel or move country?
+ en subscription-wedding-event-photographer sim=0.78 H1=I am a wedding or event photographer or organiser, can subscriptions help me?
+ en subscriptions-international sim=0.63 H1=Digital subscriptions — worldwide
+ ar telephone-perdu-vole-abonnement-maroc sim=0.61 H1=إلا ضاع ليا الهاتف ولا تسرق، شنو يوقع للاشتراك ديالي؟
+ fr telephone-perdu-vole-abonnement-maroc sim=0.65 H1=Si je perds mon téléphone ou qu'il est volé, que devient mon abonnement ?
+ en upgrade-downgrade-mid-period sim=0.66 H1=Can I upgrade or downgrade mid-period?
+ ar vendeur-peut-voir-compte-maroc sim=0.57 H1=شنو يقدر البائع يشوف في حسابي؟
+ fr vendeur-peut-voir-compte-maroc sim=0.64 H1=Que peut voir le vendeur dans mon compte ?
+ ar verification-plan-famille-maroc sim=0.53 H1=التحقق من الخطة العائلية: واش البلاصة آمنة؟
+ fr verification-plan-famille-maroc sim=0.61 H1=Vérification du plan famille : la place est-elle sûre ?
+ en what-can-seller-see-in-my-account sim=0.61 H1=What can the seller see in my account?
+ en what-happens-when-subscription-ends sim=0.60 H1=When the subscription ends, what happens to your conversations and designs?
+ en whatsapp-number-change-subscription sim=0.67 H1=If I change my WhatsApp number, how do I continue my subscription and support?
+CAT category-retail.png n=53 bylang={'ar': 12, 'fr': 12, 'en': 29} sim70=50 img=53 faq=53
+ ar abonnement-magasin-chaussures-maroc sim=0.80 H1=عندي محل أحذية، كيفاش نوضح المقاسات المتوفرة بلا ما نبدل المنشور كل نهار؟
+ fr abonnement-magasin-chaussures-maroc sim=0.84 H1=Je tiens un magasin de chaussures : comment indiquer les pointures disponibles sans refaire le post 
+ ar abonnement-magasin-electronique-informatique-maroc sim=0.85 H1=عندي محل الإلكترونيك والمعلوماتية، واش الاشتراكات تنفعني للعروض والردود؟
+ fr abonnement-magasin-electronique-informatique-maroc sim=0.82 H1=Je tiens un magasin d'électronique : comment expliquer caractéristiques et garantie sans exagérer ?
+ ar abonnement-magasin-instruments-musique-maroc sim=0.72 H1=عندي محل آلات موسيقية، كيفاش نقدم الآلات للمبتدئين والمحترفين؟
+ fr abonnement-magasin-instruments-musique-maroc sim=0.78 H1=Je tiens un magasin d'instruments de musique : comment conseiller débutants et musiciens confirmés ?
+ ar abonnement-magasin-jouets-maroc sim=0.76 H1=عندي محل ألعاب، كيفاش نرتب الألعاب حسب العمر ونحضر لمواسم الهدايا؟
+ fr abonnement-magasin-jouets-maroc sim=0.81 H1=Je tiens un magasin de jouets : comment classer par âge et préparer les périodes de cadeaux ?
+ ar abonnement-magasin-lingerie-maroc sim=0.76 H1=عندي محل ملابس داخلية، كيفاش نقدم المنتجات باحترام وخصوصية؟
+ fr abonnement-magasin-lingerie-maroc sim=0.81 H1=Je tiens un magasin de lingerie : comment présenter les produits avec respect et discrétion ?
+ ar abonnement-magasin-literie-maroc sim=0.76 H1=عندي محل أفرشة، كيفاش نشرح الفرق بين أنواع الماطلات والوسائد؟
+ fr abonnement-magasin-literie-maroc sim=0.80 H1=Je tiens un magasin de literie : comment expliquer les différences entre matelas et oreillers ?
+ ar abonnement-magasin-meubles-maroc sim=0.76 H1=عندي محل أثاث، كيفاش نصور الصالونات ونجاوب على أسئلة المقاسات والتوصيل؟
+ fr abonnement-magasin-meubles-maroc sim=0.81 H1=Je tiens un magasin de meubles : comment présenter canapés et dimensions sans promettre de délais in
+ ar abonnement-magasin-sport-maroc sim=0.76 H1=عندي محل رياضة، كيفاش نقدم المقاسات والموديلات ديال كل رياضة؟
+ fr abonnement-magasin-sport-maroc sim=0.81 H1=Je tiens un magasin de sport : comment présenter tailles et modèles par discipline ?
+ ar abonnement-magasin-tapis-maroc sim=0.77 H1=عندي محل زربية، كيفاش نصور النقوش والألوان الحقيقية؟
+ fr abonnement-magasin-tapis-maroc sim=0.82 H1=Je tiens un magasin de tapis : comment photographier motifs et vraies couleurs ?
+ ar abonnement-magasin-vetements-maroc sim=0.80 H1=عندي محل ملابس، كيفاش نصور الموديلات ونوضح الألوان والمقاسات؟
+ fr abonnement-magasin-vetements-maroc sim=0.84 H1=Je tiens un magasin de vêtements : comment photographier les modèles et préciser couleurs et tailles
+ ar abonnement-rideaux-stores-maroc sim=0.78 H1=عندي محل الستائر والستور، واش الاشتراكات تنفعني للعروض والردود؟
+ fr abonnement-rideaux-stores-maroc sim=0.84 H1=Je tiens un boutique de rideaux et stores, les abonnements servent-ils pour mes offres et réponses ?
+ ar abonnements-boutiques-vente-en-ligne-maroc sim=0.47 H1=اشتراكات أصحاب المحلات والبيع أونلاين في المغرب بالدرهم
+ fr abonnements-boutiques-vente-en-ligne-maroc sim=0.55 H1=Abonnements pour boutiques et vente en ligne au Maroc en dirhams
+ en subscription-aluminium-glazing-workshop sim=0.74 H1=I run a aluminium and glazing workshop, are subscriptions useful for my offers and replies?
+ en subscription-appliance-shop sim=0.74 H1=I run a appliance shop, are subscriptions useful for my offers and replies?
+ en subscription-auto-parts-shop sim=0.75 H1=I run a auto parts shop, are subscriptions useful for my offers and replies?
+ en subscription-bedding-shop sim=0.79 H1=I run a bedding store: how do I explain differences between mattresses and pillows?
+ en subscription-bookshop-stationery sim=0.71 H1=I run a stationery shop: how do I prepare for the school season?
+ en subscription-building-material-shop sim=0.84 H1=I run a building-material shop, do subscriptions help with my offers and replies?
+ en subscription-carpentry-workshop sim=0.78 H1=I run a carpentry workshop, can subscriptions help with offers and replies?
+ en subscription-carpet-shop sim=0.80 H1=I run a rug store: how do I photograph patterns and true colours?
+ en subscription-clothing-shop sim=0.85 H1=I run a clothing store: how do I photograph styles and state colours and sizes?
+ en subscription-copy-shop sim=0.78 H1=I run a copy and print shop, are subscriptions useful for my offers and replies?
+ en subscription-curtains-blinds-shop sim=0.82 H1=I run a curtains and blinds shop, do subscriptions help with my offers and replies?
+ en subscription-droguerie-shop sim=0.87 H1=I run a droguerie (cleaning and paint shop), do subscriptions help with my offers and replies?
+ en subscription-electronics-shop sim=0.89 H1=I run a electronics shop, do subscriptions help with my offers and replies?
+ en subscription-furniture-store sim=0.82 H1=I run a furniture store: how do I show sofas, sizes and delivery options clearly?
+ en subscription-hardware-tool-shop sim=0.77 H1=I run a hardware or tool shop, do subscriptions help with offers and replies?
+ en subscription-herbalist-shop sim=0.85 H1=I run a herbalist shop, do subscriptions help with my offers and replies?
+ en subscription-jewellery-watch-shop sim=0.71 H1=I run a jewellery shop: how do I photograph pieces and state carat and weight?
+ en subscription-leather-goods-shop sim=0.89 H1=I run a leather goods shop, do subscriptions help with my offers and replies?
+ en subscription-lingerie-shop sim=0.83 H1=I run a lingerie store: how do I present products respectfully and discreetly?
+ en subscription-marble-granite-workshop sim=0.74 H1=I run a marble and granite workshop, are subscriptions useful for my offers and replies?
+ en subscription-marketing-agency-print-shop sim=0.68 H1=I run a marketing agency or print shop, can subscriptions help with client work?
+ en subscription-metalwork-workshop sim=0.82 H1=I run a metalwork and ironwork workshop, do subscriptions help with my offers and replies?
+ en subscription-music-instrument-shop sim=0.76 H1=I run a music instrument store: how do I advise beginners and experienced players?
+ en subscription-perfume-cosmetics-shop sim=0.78 H1=I run a perfume or cosmetics shop, do subscriptions help with offers?
+ en subscription-phone-shop sim=0.73 H1=I run a phone shop: how do I present accessories and repairs without false promises?
+ en subscription-shoe-shop sim=0.85 H1=I run a shoe store: how do I show available sizes without redoing the post daily?
+ en subscription-sports-shop sim=0.81 H1=I run a sports store: how do I present sizes and models by sport?
+ en subscription-toy-shop sim=0.82 H1=I run a toy store: how do I sort by age and prepare for gift seasons?
+ en subscription-vet-pet-shop sim=0.75 H1=Veterinarian and pet shop: which animal photos and care offers can I post, and what owner details st
+CAT category-services.png n=41 bylang={'ar': 18, 'fr': 18, 'en': 5} sim70=33 img=41 faq=41
+ ar abonnement-agence-bancaire-maroc sim=0.79 H1=عندي وكالة بنكية، واش الاشتراكات تنفعني للعروض والردود؟
+ fr abonnement-agence-bancaire-maroc sim=0.84 H1=Je tiens un agence bancaire, les abonnements servent-ils pour mes offres et réponses ?
+ ar abonnement-agence-immobiliere-maroc sim=0.58 H1=حنا وكالة عقارية، واش الاشتراكات تنفعنا للإعلانات والعروض؟
+ fr abonnement-agence-immobiliere-maroc sim=0.71 H1=Nous sommes une agence immobilière, les abonnements peuvent-ils aider pour les annonces et présentat
+ ar abonnement-agence-voyage-transport-maroc sim=0.63 H1=عندي وكالة أسفار ولا شركة نقل، واش الاشتراكات تنفعنا للعروض والردود؟
+ fr abonnement-agence-voyage-transport-maroc sim=0.73 H1=J'ai une agence de voyage ou une société de transport, les abonnements peuvent-ils aider pour les of
+ ar abonnement-climatisation-maroc sim=0.75 H1=عندي شركة التكييف والتبريد، واش الاشتراكات تنفعني للعروض والردود؟
+ fr abonnement-climatisation-maroc sim=0.78 H1=Je tiens climatisation et froid, les abonnements servent-ils pour mes offres et réponses ?
+ ar abonnement-cordonnerie-maroc sim=0.79 H1=عندي محل إصلاح أحذية، واش الاشتراكات تنفعني للعروض والردود؟
+ fr abonnement-cordonnerie-maroc sim=0.86 H1=Je tiens une cordonnerie, les abonnements servent-ils pour mes offres et réponses ?
+ ar abonnement-cyber-maroc sim=0.73 H1=عندي السيبر ومقهى الإنترنت، واش الاشتراكات تنفعني للعروض والردود؟
+ fr abonnement-cyber-maroc sim=0.81 H1=Je tiens cybercafé, les abonnements servent-ils pour mes offres et réponses ?
+ ar abonnement-demenagement-transporteur-maroc sim=0.67 H1=عندي شركة رحيل ونقل، واش الاشتراكات تنفعني للعروض والردود؟
+ fr abonnement-demenagement-transporteur-maroc sim=0.74 H1=J’ai une entreprise de déménagement, les abonnements m’aident-ils pour les devis ?
+ ar abonnement-garage-reparation-auto-maroc sim=0.68 H1=عندي گاراج، واش الاشتراكات تنفعنا للعروض والردود بلا ما نعرضو الزبناء للخطر؟
+ fr abonnement-garage-reparation-auto-maroc sim=0.79 H1=J'ai un garage, les abonnements peuvent-ils aider sans exposer nos clients ?
+ ar abonnement-location-robes-maroc sim=0.72 H1=عندي كراء القفطان والفساتين، واش الاشتراكات تنفعني للعروض والردود؟
+ fr abonnement-location-robes-maroc sim=0.79 H1=Je tiens location de robes et caftans, les abonnements servent-ils pour mes offres et réponses ?
+ ar abonnement-location-voitures-maroc sim=0.64 H1=عندي وكالة كراء سيارات، واش الاشتراكات تنفعنا للعروض والردود؟
+ fr abonnement-location-voitures-maroc sim=0.73 H1=J'ai une agence de location de voitures, les abonnements peuvent-ils aider ?
+ ar abonnement-menuiserie-atelier-maroc sim=0.75 H1=عندي ورشة نجارة، واش الاشتراكات تنفعنا للعروض والردود؟
+ fr abonnement-menuiserie-atelier-maroc sim=0.81 H1=J'ai un atelier de menuiserie, les abonnements peuvent-ils aider ?
+ ar abonnement-nettoyage-entreprise-proprete-maroc sim=0.69 H1=عندي شركة تنظيف، واش الاشتراكات تنفعنا للعروض والتنظيم؟
+ fr abonnement-nettoyage-entreprise-proprete-maroc sim=0.80 H1=J'ai une entreprise de nettoyage, les abonnements peuvent-ils aider ?
+ ar abonnement-peinture-batiment-maroc sim=0.75 H1=عندي شركة صباغة البنايات، واش الاشتراكات تنفعني للعروض والردود؟
+ fr abonnement-peinture-batiment-maroc sim=0.78 H1=Je tiens peinture en bâtiment, les abonnements servent-ils pour mes offres et réponses ?
+ ar abonnement-photocopie-maroc sim=0.73 H1=عندي محل الفوطوكوبي والطباعة، واش الاشتراكات تنفعني للعروض والردود؟
+ fr abonnement-photocopie-maroc sim=0.81 H1=Je tiens photocopie et impression, les abonnements servent-ils pour mes offres et réponses ?
+ ar abonnement-plomberie-electricien-maroc sim=0.75 H1=أنا سباك ولا كهربائي، واش الاشتراكات تنفعني للعروض والردود؟
+ fr abonnement-plomberie-electricien-maroc sim=0.81 H1=Je suis plombier ou électricien, les abonnements peuvent-ils aider ?
+ ar abonnement-riad-hotel-maison-hotes-maroc sim=0.71 H1=عندي رياض ولا فندق ولا دار ضيافة، واش الاشتراكات تنفعنا للعروض والردود؟
+ fr abonnement-riad-hotel-maison-hotes-maroc sim=0.78 H1=J'ai un riad, un hôtel ou une maison d'hôtes, les abonnements peuvent-ils aider pour les offres et l
+ ar abonnement-serrurerie-maroc sim=0.70 H1=عندي محل مفاتيح وأقفال، واش الاشتراكات تنفعني للعروض والردود؟
+ fr abonnement-serrurerie-maroc sim=0.77 H1=Je tiens une serrurerie, les abonnements servent-ils pour mes offres et réponses ?
+ ar abonnement-voyage-etranger-maroc sim=0.55 H1=واش الاشتراك كيبقى خدام إلا سافرت ولا بدلت البلاد؟
+ fr abonnement-voyage-etranger-maroc sim=0.65 H1=L'abonnement reste-t-il actif si je voyage ou je change de pays ?
+ en subscription-cleaning-company sim=0.79 H1=I run a cleaning company, can subscriptions help with offers and organisation?
+ en subscription-garage-car-repair sim=0.76 H1=I run a garage, can subscriptions help without putting customers at risk?
+ en subscription-riad-hotel-guesthouse sim=0.76 H1=I run a riad, hotel or guesthouse, can subscriptions help with offers and replies?
+ en subscription-shoe-repair sim=0.77 H1=I run a shoe store: how do I show available sizes without redoing the post daily?
+ en subscription-travel-agency-transport sim=0.71 H1=I run a sports store: how do I present sizes and models by sport?
+CAT category-health.png n=38 bylang={'en': 14, 'ar': 12, 'fr': 12} sim70=31 img=37 faq=38
+ ar abonnement-clinique-cabinet-dentaire-maroc sim=0.67 H1=عيادة أسنان: شنو هي صور العلاج وتفاصيل المواعيد اللي تقدر تنشر، وشنو يبقى فملف المريض؟
+ fr abonnement-clinique-cabinet-dentaire-maroc sim=0.72 H1=Clinique dentaire : quelles photos de soins et quels détails de rendez-vous publier, et que garder a
+ ar abonnement-dentiste-maroc sim=0.69 H1=عندي عيادة أسنان، واش الاشتراكات تنفعني للعروض والردود؟
+ fr abonnement-dentiste-maroc sim=0.76 H1=Je tiens un cabinet dentaire, les abonnements servent-ils pour mes offres et réponses ?
+ ar abonnement-kinesitherapeute-maroc sim=0.73 H1=أخصائي ترويض طبي: شنو نقدر ننشر على الحصص والتمارين بلا ما نبين تفاصيل صحة المريض؟
+ fr abonnement-kinesitherapeute-maroc sim=0.80 H1=Kinésithérapeute : que publier sur les séances et les exercices sans montrer les détails de santé d 
+ ar abonnement-laboratoire-analyses-maroc sim=0.73 H1=مختبر تحاليل: كيفاش ننشر التحاليل وآجالها بلا ما نصيفط النتائج عبر حساب مشترك؟
+ fr abonnement-laboratoire-analyses-maroc sim=0.79 H1=Laboratoire d'analyses : comment publier examens et délais sans envoyer de résultats par un compte p
+ ar abonnement-materiel-medical-orthopedie-maroc sim=0.68 H1=معدات طبية وتقويم: كيفاش تبين الأجهزة وخيارات الكراء بلا ما تسجل حالة الزبون عمومياً؟
+ fr abonnement-materiel-medical-orthopedie-maroc sim=0.80 H1=Matériel médical et orthopédie : comment montrer appareils et location sans exposer l'état d'un clie
+ ar abonnement-opticien-maroc sim=0.67 H1=بصريات: واش نقدر ننشر صور الإطارات وعروض العدسات بلا ما نشارك وصفة الزبون؟
+ fr abonnement-opticien-maroc sim=0.74 H1=Opticien : puis-je publier photos de montures et offres de verres sans partager l'ordonnance d'un cl
+ ar abonnement-optique-maroc sim=0.76 H1=عندي محل النظارات والبصريات، واش الاشتراكات تنفعني للعروض والردود؟
+ fr abonnement-optique-maroc sim=0.80 H1=Je tiens un boutique d'optique, les abonnements servent-ils pour mes offres et réponses ?
+ ar abonnement-orthophoniste-maroc sim=0.75 H1=أخصائي نطق: كيفاش نشرح التقييم والحصص للوالدين بلا ما نشارك ملف الطفل؟
+ fr abonnement-orthophoniste-maroc sim=0.78 H1=Orthophoniste : comment expliquer bilans et séances aux parents sans partager le dossier d'un enfant
+ ar abonnement-pharmacie-parapharmacie-maroc sim=0.64 H1=صيدلية وشبه صيدلية: كيفاش تبين المنتجات وأوقات العمل بلا ما توعد بأن دواء معين موجود؟
+ fr abonnement-pharmacie-parapharmacie-maroc sim=0.71 H1=Pharmacie et parapharmacie : comment montrer produits et horaires sans promettre qu un médicament es
+ ar abonnement-psychologue-maroc sim=0.73 H1=عيادة نفسانية: شنو تقدر تقول عمومياً على الحصص وتبقى قصة كل مريض خاصة؟
+ fr abonnement-psychologue-maroc sim=0.78 H1=Cabinet de psychologue : que dire publiquement sur les séances en gardant chaque histoire de patient
+ ar abonnement-sage-femme-maroc sim=0.75 H1=قابلة: شنو هي خدمات الحمل وما بعد الولادة اللي تقدر تعلن عليها بلا ما تعرض خصوصية الأمهات؟
+ fr abonnement-sage-femme-maroc sim=0.75 H1=Sage-femme : quels services de grossesse et de postnatal annoncer sans exposer la vie privée des mèr
+ ar abonnement-veterinaire-animalerie-maroc sim=0.67 H1=بيطري ومحل حيوانات: شنو هي صور الحيوانات وعروض العناية اللي تقدر تنشر، وشنو هي بيانات المالكين اللي 
+ fr abonnement-veterinaire-animalerie-maroc sim=0.74 H1=Vétérinaire et animalerie : quelles photos d animaux et offres de soins publier, et quelles données 
+ en student-teacher-subscription sim=0.63 H1=Is there a special student or teacher price?
+ en subscription-clinic-dental-practice sim=0.72 H1=Dental clinic: which treatment photos and appointment details belong on a public card, and which sta
+ en subscription-dental-clinic sim=0.73 H1=I run a dental clinic, do subscriptions help with my offers and replies?
+ en subscription-hearing-aid-clinic sim=0.77 H1=Hearing-aid clinic: what can I publish about hearing tests and devices without sharing audiograms or
+ en subscription-medical-equipment-shop sim=0.77 H1=Medical equipment and orthopaedic shop: how do I show devices and rental options without recording a
+ en subscription-medical-laboratory sim=0.75 H1=Medical laboratory: how do I publish tests and turnaround information without sending results throug
+ en subscription-midwife sim=0.77 H1=Midwife: what pregnancy and postnatal services can I announce without exposing mothers private detai
+ en subscription-optician sim=0.75 H1=Optician: can I publish frame photos and lens offers without sharing a customer prescription?
+ en subscription-optician-shop sim=0.81 H1=I run a optician and optical shop, do subscriptions help with my offers and replies?
+ en subscription-pharmacy-parapharmacy sim=0.72 H1=Pharmacy and parapharmacy: how do I show products and opening hours without promising a medicine is 
+ en subscription-physiotherapy-clinic sim=0.77 H1=Physiotherapist: what can I post about sessions and exercises without showing a patient health detai
+ en subscription-podiatrist sim=0.80 H1=I run a podiatrist clinic, do subscriptions help with my offers and replies?
+ en subscription-psychologist-clinic sim=0.77 H1=Psychologist clinic: what can be said publicly about sessions while keeping every patient story priv
+ en subscription-speech-therapist sim=0.77 H1=Speech therapist: how do I explain assessments and sessions to parents without sharing a child file?
+CAT chatgpt.webp n=25 bylang={'ar': 13, 'fr': 8, 'en': 4} sim70=6 img=4 faq=25
+ fr acheter-chatgpt-plus sim=0.88 H1=Acheter ChatGPT Plus — compte privé, prix par pays
+ fr acheter-chatgpt-plus-maroc sim=0.62 H1=Acheter ChatGPT Plus au Maroc
+ ar alternatives-chatgpt-gratuit sim=0.52 H1=بدائل ChatGPT المجانية — Claude وGemini وChatGPT Free
+ en chatgpt-canva-subscription-renewal sim=0.64 H1=Renewal: will you lose your conversations and designs?
+ ar chatgpt-claude-pack-maroc sim=0.35 H1=ChatGPT + Claude — واش تحتاج بجوج؟
+ ar chatgpt-etudes-maroc sim=0.34 H1=ChatGPT في الدراسة — كيفاش تستعملو بلا ما يضرك
+ ar chatgpt-gratuit-ou-plus-maroc sim=0.35 H1=ChatGPT المجاني ولا Plus في المغرب — واش يستاهل 120 درهم/شهر؟
+ fr chatgpt-gratuit-ou-plus-maroc sim=0.48 H1=ChatGPT gratuit ou Plus au Maroc ? Quand la version gratuite suffit, et quand Plus vaut 120 DH
+ ar chatgpt-kiwqef-f-nass-maroc sim=0.38 H1=ChatGPT كيوقف في النص؟ علاش وشنو الحل
+ ar chatgpt-plus-compte-prive-vs-partage-maroc sim=0.51 H1=ChatGPT Plus: حساب خاص ولا حساب مشترك؟ شنو الفرق
+ fr chatgpt-plus-compte-prive-vs-partage-maroc sim=0.63 H1=ChatGPT Plus : compte privé ou compte partagé ? La différence
+ ar chatgpt-plus-gratuit-maroc sim=0.80 H1=كيفاش تاخذ ChatGPT Plus مجاناً في المغرب؟
+ fr chatgpt-plus-pas-cher-maroc sim=0.62 H1=ChatGPT Plus pas cher au Maroc
+ en chatgpt-plus-private-vs-shared-account sim=0.64 H1=ChatGPT Plus: private account or shared account — what is the difference?
+ en cheap-chatgpt-plus sim=0.73 H1=Cheap ChatGPT Plus
+ en cheap-chatgpt-plus-morocco sim=0.78 H1=Cheap ChatGPT Plus in Morocco
+ ar compte-chatgpt-plus-prive-maroc sim=0.40 H1=حساب ChatGPT Plus خاص ماشي مشترك
+ fr compte-prive-chatgpt-plus sim=0.84 H1=Compte ChatGPT Plus privé — pas partagé
+ ar ichtirak-chatgpt-maroc sim=0.51 H1=اشتراك شات جي بي تي المغرب
+ ar ichtirak-chatgpt-plus sim=0.47 H1=اشتراك ChatGPT Plus
+ ar limites-chatgpt-gratuit-maroc sim=0.32 H1=حدود ChatGPT المجاني — شنو كيوقف وإمتى
+ ar prix-chatgpt-plus-maroc sim=0.55 H1=ثمن ChatGPT Plus في المغرب
+ fr prix-chatgpt-plus-maroc sim=0.77 H1=Prix ChatGPT Plus au Maroc
+ ar renouvellement-abonnement-chatgpt-canva-maroc sim=0.54 H1=تجديد الاشتراك: واش غادي تضيع المحادثات والتصاميم ديالك؟
+ fr renouvellement-abonnement-chatgpt-canva-maroc sim=0.63 H1=Renouvellement : allez-vous perdre vos conversations et designs ?
+CAT category-food.png n=18 bylang={'ar': 6, 'fr': 6, 'en': 6} sim70=15 img=18 faq=18
+ ar abonnement-boucherie-maroc sim=0.67 H1=عندي جزارة، كيفاش نقدم القطع والطلبات بلا ما نعرض اللحم بطريقة خاطئة؟
+ fr abonnement-boucherie-maroc sim=0.74 H1=Je tiens une boucherie : comment présenter les pièces et les commandes proprement ?
+ ar abonnement-boulangerie-maroc sim=0.80 H1=عندي مخبزة، واش الاشتراكات تنفعني للعروض والردود؟
+ fr abonnement-boulangerie-maroc sim=0.80 H1=Je tiens une boulangerie-pâtisserie : comment annoncer les produits du jour et les commandes spécial
+ ar abonnement-epicerie-maroc sim=0.80 H1=عندي حانوت، واش الاشتراكات تنفعني للعروض والردود؟
+ fr abonnement-epicerie-maroc sim=0.88 H1=Je tiens une épicerie, les abonnements servent-ils pour mes offres et réponses ?
+ ar abonnement-poissonnerie-maroc sim=0.68 H1=عندي محل سمك، واش الاشتراكات تنفعني للعروض والردود؟
+ fr abonnement-poissonnerie-maroc sim=0.74 H1=Je tiens une poissonnerie, les abonnements servent-ils pour mes offres et réponses ?
+ ar abonnement-restaurant-cafe-maroc sim=0.72 H1=عندي مطعم ولا مقهى، واش الاشتراكات تنفعني للمينيو والمنشورات؟
+ fr abonnement-restaurant-cafe-maroc sim=0.78 H1=J'ai un restaurant ou un café, les abonnements peuvent-ils aider pour le menu et les publications ?
+ ar abonnement-traiteur-patisserie-maroc sim=0.69 H1=عندي ترايتور ولا محل حلويات، واش الاشتراكات تنفعنا للمنيوهات والعروض؟
+ fr abonnement-traiteur-patisserie-maroc sim=0.77 H1=J'ai un service traiteur ou une pâtisserie, les abonnements peuvent-ils aider ?
+ en subscription-bakery sim=0.89 H1=I run a bakery, are subscriptions useful for my offers and replies?
+ en subscription-butcher sim=0.75 H1=I run a butcher shop: how do I present cuts and orders cleanly?
+ en subscription-catering-bakery sim=0.78 H1=I run a catering service or bakery, can subscriptions help with menus and offers?
+ en subscription-grocery sim=0.89 H1=I run a grocery shop, are subscriptions useful for my offers and replies?
+ en subscription-internet-cafe sim=0.78 H1=I run a internet cafe, are subscriptions useful for my offers and replies?
+ en subscription-restaurant-cafe sim=0.76 H1=I run a restaurant or cafe, can subscriptions help with the menu and posts?
+CAT canva.webp n=17 bylang={'ar': 10, 'fr': 4, 'en': 3} sim70=4 img=3 faq=17
+ ar acheter-canva-pro-maroc sim=0.43 H1=شراء اشتراك Canva Pro في المغرب
+ ar activer-canva-pro-email-maroc sim=0.36 H1=كيفاش تفعل Canva Pro على الإيميل ديالك
+ ar alternatives-canva-pro sim=0.43 H1=بدائل Canva Pro — المجاني وEducation
+ ar canva-gratuit-ou-pro-maroc sim=0.36 H1=Canva المجاني ولا Pro في المغرب؟ إمتى يستاهل 30 درهم/عام
+ fr canva-gratuit-ou-pro-maroc sim=0.46 H1=Canva gratuit ou Pro au Maroc ? Quand les 30 DH/an valent le coup
+ ar canva-pro-design-maroc sim=0.43 H1=Canva Pro للتصميم — شنو كيزيد بالصح؟
+ ar canva-pro-email-vs-invitation-equipe-maroc sim=0.53 H1=Canva Pro: على إيميلك نتا ولا دعوة فريق؟ شنو الفرق
+ fr canva-pro-email-vs-invitation-equipe-maroc sim=0.63 H1=Canva Pro : sur votre e-mail ou invitation d'équipe ? La différence
+ ar canva-pro-gratuit-maroc sim=0.78 H1=كيفاش تاخذ Canva Pro مجاناً في المغرب؟
+ en canva-pro-own-email-vs-team-invite sim=0.65 H1=Canva Pro: on your own email or a team invite — what is the difference?
+ fr canva-pro-pas-cher-maroc sim=0.60 H1=Canva Pro pas cher au Maroc
+ en cheap-canva-pro sim=0.71 H1=Cheap Canva Pro
+ en cheap-canva-pro-morocco sim=0.73 H1=Cheap Canva Pro in Morocco
+ ar hisab-canva-pro sim=0.47 H1=حساب Canva Pro
+ ar hisab-canva-pro-maroc sim=0.51 H1=حساب كانفا برو
+ ar prix-canva-pro-maroc sim=0.55 H1=ثمن Canva Pro في المغرب
+ fr prix-canva-pro-maroc sim=0.77 H1=Prix Canva Pro au Maroc
+CAT category-regulated.png n=12 bylang={'ar': 5, 'fr': 5, 'en': 2} sim70=5 img=12 faq=12
+ ar abonnement-architecte-bureau-etudes-maroc sim=0.58 H1=أنا مهندس معماري وعندي مكتب دراسات: شنو هي صور المشاريع اللي تقدر تنشر، وشنو هي التصاميم اللي تبقى خ
+ fr abonnement-architecte-bureau-etudes-maroc sim=0.62 H1=Bureau d'architecte et d'études : quelles images de projets publier, et quels plans garder privés ?
+ ar abonnement-architecture-decoration-maroc sim=0.67 H1=عندي استوديو الهندسة والديكور الداخلي، واش الاشتراكات تنفعني للعروض والردود؟
+ fr abonnement-architecture-decoration-maroc sim=0.72 H1=Je tiens un studio d'architecture et décoration intérieure, les abonnements servent-ils pour mes off
+ ar abonnement-avocat-comptable-cabinet-maroc sim=0.62 H1=أنا محامي ولا محاسب ولا عندي مكتب استشارة، واش الاشتراكات تنفعنا؟
+ fr abonnement-avocat-comptable-cabinet-maroc sim=0.72 H1=Je suis avocat, comptable ou j'ai un cabinet de conseil, les abonnements peuvent-ils nous aider ?
+ ar abonnement-huissier-justice-maroc sim=0.69 H1=عندي مكتب مفوض قضائي: كيفاش نقدم المكتب فالإنترنت بلا ما نعرض وثائق الملفات؟
+ fr abonnement-huissier-justice-maroc sim=0.79 H1=Je tiens un cabinet d'huissier de justice : comment présenter le cabinet sans exposer les dossiers ?
+ ar abonnement-notaire-maroc sim=0.65 H1=مكتب موثق: شنو تقدر تنشر على الخدمات بلا ما تعرض عقود الزبناء للخطر؟
+ fr abonnement-notaire-maroc sim=0.72 H1=Étude de notaire : que publier sur vos services sans exposer les actes des clients ?
+ en subscription-architecture-interior-design sim=0.68 H1=I run a architecture and interior decoration studio, do subscriptions help with my offers and replie
+ en subscription-lawyer-accountant-firm sim=0.73 H1=I am a lawyer, accountant or run an advisory firm, can subscriptions help us?
+CAT category-education.png n=9 bylang={'ar': 3, 'fr': 3, 'en': 3} sim70=3 img=9 faq=9
+ ar abonnement-auto-ecole-centre-formation-maroc sim=0.59 H1=عندي مدرسة سياقة ولا مركز تكوين، واش الاشتراكات تنفعنا للإعلانات والدروس؟
+ fr abonnement-auto-ecole-centre-formation-maroc sim=0.70 H1=J'ai une auto-école ou un centre de formation, les abonnements peuvent-ils aider pour les annonces e
+ ar abonnement-classe-ecole-universite-maroc sim=0.68 H1=واش نقدر نشري اشتراكات لقسم مدرسي ولا طلبة جامعة؟
+ fr abonnement-classe-ecole-universite-maroc sim=0.76 H1=Puis-je acheter des abonnements pour une classe ou des étudiants d'université ?
+ ar abonnement-ecole-privee-creche-maroc sim=0.64 H1=عندي مدرسة خاصة ولا حضانة، واش الاشتراكات تنفعنا للإعلانات والتواصل مع الآباء؟
+ fr abonnement-ecole-privee-creche-maroc sim=0.68 H1=J'ai une école privée ou une crèche, les abonnements peuvent-ils aider ?
+ en subscription-driving-school-training-centre sim=0.73 H1=I run a driving school or training centre, can subscriptions help with announcements and lessons?
+ en subscription-for-school-university-class sim=0.80 H1=Can I buy subscriptions for a school class or university students?
+ en subscription-private-school-nursery sim=0.67 H1=I run a private school or nursery, can subscriptions help?
+CAT netflix.webp n=8 bylang={'ar': 3, 'en': 3, 'fr': 2} sim70=2 img=0 faq=8
+ en cheap-netflix sim=0.72 H1=Cheap Netflix
+ en cheap-netflix-morocco sim=0.72 H1=Cheap Netflix in Morocco
+ ar ichtirak-netflix-maroc sim=0.45 H1=اشتراك نتفليكس المغرب
+ ar netflix-gratuit-maroc sim=0.69 H1=كيفاش تاخذ Netflix مجاناً في المغرب؟
+ ar netflix-profil-pin-vs-compte-prive-maroc sim=0.50 H1=بروفايل Netflix بـ PIN ولا حساب خاص؟ شنو الفرق
+ fr netflix-profil-pin-vs-compte-prive-maroc sim=0.58 H1=Profil Netflix PIN ou compte privé ? La différence
+ en netflix-profile-pin-vs-private-account sim=0.59 H1=Netflix PIN profile vs private account — what is the difference?
+ fr prix-netflix-maroc sim=0.67 H1=Prix Netflix au Maroc
+CAT capcut.webp n=7 bylang={'ar': 3, 'en': 3, 'fr': 1} sim70=3 img=0 faq=7
+ en capcut-pro-account-vs-your-account sim=0.62 H1=CapCut Pro: ready account or activation on your account?
+ ar capcut-pro-compte-vs-votre-compte-maroc sim=0.50 H1=CapCut Pro: حساب جاهز ولا التفعيل على حسابك نتا؟
+ fr capcut-pro-compte-vs-votre-compte-maroc sim=0.56 H1=CapCut Pro : compte prêt ou activation sur votre compte ?
+ ar capcut-pro-gratuit-maroc sim=0.78 H1=كيفاش تاخذ CapCut Pro مجاناً في المغرب؟
+ ar capcut-pro-montage-maroc sim=0.43 H1=CapCut Pro للمونتاج — إمتى تحتاجو؟
+ en cheap-capcut-pro sim=0.82 H1=Cheap CapCut Pro
+ en cheap-capcut-pro-morocco sim=0.83 H1=Cheap CapCut Pro in Morocco
+CAT youtube.webp n=7 bylang={'ar': 3, 'en': 3, 'fr': 1} sim70=3 img=0 faq=7
+ en cheap-youtube-premium sim=0.82 H1=Cheap YouTube Premium
+ en cheap-youtube-premium-morocco sim=0.81 H1=Cheap YouTube Premium in Morocco
+ ar tafil-youtube-premium-maroc sim=0.48 H1=تفعيل يوتيوب بريميوم
+ en youtube-premium-family-place-vs-individual sim=0.65 H1=YouTube Premium: family place or individual account — what is the difference?
+ ar youtube-premium-gratuit-maroc sim=0.81 H1=كيفاش تاخذ YouTube Premium مجاناً في المغرب؟
+ ar youtube-premium-place-famille-vs-individuel-maroc sim=0.53 H1=YouTube Premium: بلاصة عائلية ولا حساب فردي؟ شنو الفرق
+ fr youtube-premium-place-famille-vs-individuel-maroc sim=0.60 H1=YouTube Premium : place familiale ou compte individuel ? La différence
+CAT spotify.webp n=6 bylang={'ar': 2, 'en': 3, 'fr': 1} sim70=3 img=0 faq=6
+ en cheap-spotify-premium sim=0.82 H1=Cheap Spotify Premium
+ en cheap-spotify-premium-morocco sim=0.83 H1=Cheap Spotify Premium in Morocco
+ ar spotify-partage-vs-compte-maroc sim=0.50 H1=Spotify Premium مشترك ولا حساب خاص بيك؟ شنو الفرق
+ fr spotify-partage-vs-compte-maroc sim=0.58 H1=Spotify Premium partagé ou compte personnel ? La différence
+ ar spotify-premium-gratuit-maroc sim=0.81 H1=كيفاش تاخذ Spotify Premium مجاناً في المغرب؟
+ en spotify-shared-vs-own-account sim=0.62 H1=Spotify Premium shared vs your own account — what is the difference?
+CAT claude.webp n=5 bylang={'ar': 3, 'en': 2} sim70=3 img=0 faq=5
+ en cheap-claude sim=0.81 H1=Cheap Claude
+ en cheap-claude-morocco sim=0.79 H1=Cheap Claude in Morocco
+ ar claude-gratuit-maroc sim=0.80 H1=كيفاش تاخذ Claude مجاناً في المغرب؟
+ ar claude-travail-maroc sim=0.34 H1=Claude في الخدمة — الكتابة والملفات
+ ar claude-vs-chatgpt-maroc sim=0.52 H1=Claude ضد ChatGPT — شنو تختار؟
+CAT category-beauty.png n=5 bylang={'ar': 2, 'fr': 2, 'en': 1} sim70=4 img=5 faq=5
+ ar abonnement-parfumerie-cosmetique-maroc sim=0.69 H1=عندي parfumerie ولا محل تجميل، واش الاشتراكات تنفعني للعروض؟
+ fr abonnement-parfumerie-cosmetique-maroc sim=0.79 H1=J’ai une parfumerie ou une boutique cosmétique, les abonnements m’aident-ils ?
+ ar abonnement-salon-coiffure-beaute-maroc sim=0.79 H1=عندي صالون حلاقة ولا تجميل، واش الاشتراكات تنفعني للعروض والمنشورات؟
+ fr abonnement-salon-coiffure-beaute-maroc sim=0.80 H1=J'ai un salon de coiffure ou de beauté, les abonnements peuvent-ils aider pour les offres et publica
+ en subscription-hair-beauty-salon sim=0.78 H1=I run a hair or beauty salon, can subscriptions help with offers and posts?
+CAT office.webp n=4 bylang={'en': 4} sim70=1 img=4 faq=4
+ en subscription-accounting-office sim=0.68 H1=I run an accounting office: what client information must never go into a shared subscription account
+ en subscription-architect-design-office sim=0.65 H1=As an architect or design office, which project images can go on a public page and which plans stay 
+ en subscription-bailiff-office sim=0.75 H1=I run a bailiff office: how do I present the office online without exposing case documents?
+ en subscription-notary-office sim=0.68 H1=Notary office: what can a notaire publish about services without putting client deeds at risk?
+CAT gemini.webp n=3 bylang={'ar': 1, 'en': 2} sim70=3 img=0 faq=3
+ en cheap-gemini sim=0.81 H1=Cheap Gemini
+ en cheap-gemini-morocco sim=0.79 H1=Cheap Gemini in Morocco
+ ar gemini-gratuit-maroc sim=0.80 H1=كيفاش تاخذ Gemini مجاناً في المغرب؟
+CAT prime.webp n=2 bylang={'ar': 1, 'fr': 1} sim70=0 img=2 faq=2
+ ar abonnement-agence-marketing-imprimerie-maroc sim=0.58 H1=عندي وكالة تسويق ولا مطبعة، واش الاشتراكات تنفعنا لخدمة الزبناء؟
+ fr abonnement-agence-marketing-imprimerie-maroc sim=0.69 H1=J'ai une agence marketing ou une imprimerie, les abonnements peuvent-ils aider pour le travail clien
+blog_money_ar n=216 chatgpt=120 canva=121 both=116
+blog_money_fr n=167 chatgpt=0 canva=0 both=0
+blog_money_en n=168 chatgpt=0 canva=0 both=0
+SAMPLE /blog/ blog/index.html len=33470
+SAMPLE_VIS=مدونة Said Digital — أدلة الاشتراكات الرقمية في المغرب Said Digital جميع الاشتراكات كيفاش تخلص الأسئلة الشائعة واتساب مدونة Said Digital — أدلة الاشتراكات الرقمية في المغرب مقالات بالدارجة والفرنسية على شراء الاشتراكات الرقمية في المغرب بالدرهم: كيفاش تخلص بلا بطاقة دولية، الفرق بين الحساب الخاص والمشترك، وشنو يحتاج الطالب وصانع المحتوى والفريلانس وصاحب المحل بالصح. الأثمنة المنشورة هي المؤكدة فقط. بغيتي تشري؟ المنتوجين بالثمن المؤكد: ChatGPT Plus 120 درهم/شهر · Canva Pro 30 درهم/عام ChatGPT Plus 120 درهم/شهر · Canva Pro 30 درهم/عام الثمن والتوفر ونوع الحساب كيتأكدو في واتساب قبل الخلاص، بلا التزام. طلب في واتساب +212726634456 المقالات Canva المجاني ولا Pro في المغرب؟ إمتى المجاني كافي وإمتى Pro بـ30 درهم/عام على إيميلك يستاهل، بمقارنة صريحة. اشتراكات أصحاب المحلات والبيع أونلاين في المغرب صور المنتوجات والنصوص والردود بالدرهم: Canva Pro وChatGPT Plus حساب خاص. كيفاش ما تطيحش في النصب ملي تشري اشتراك رقمي في المغرب؟ علامات النصب في بيع الاشتراكات، و4 أسئلة تسول أي بائع قبل ما تخلص. حساب خاص ولا حساب مشترك في المغرب؟ علاش نفس الاشتراك ما عندوش نفس الثمن، و4 أسئلة تسول قبل ما تخلص. ChatGPT المجاني ولا Plus في المغرب؟ إمتى المجاني كافي وإمتى Plus يستاهل 120 درهم/شهر، بمقارنة صريحة. اشتراكات الخدمة الحرة في المغرب أدوات الفريلانس المغربي بالدرهم: ChatGPT Plus حساب خاص 120 درهم/شهر، وCanva Pro على إيميلك 30 درهم/عام. اشتراكات صانع المحتوى في المغرب شنو تحتاج للريلز والتصميم، بالأثمنة المؤكدة. اشتراكات الطلبة في المغرب بالدرهم أدوات الدراسة والبحث والعروض بلا بطاقة دولية. Compte privé ou compte partagé au Maroc ? الفرق بين الحساب المشترك والخاص والتفعيل على إيميلك، وعلاش الثمن كيتبدل. أدلة الخلاص والضمان كيفاش تخلص بلا كارطة دولية · Comment payer sans carte bancaire · الضمان والاستبدال · الأسئلة الشائعة · أثمنة الاشتراكات في المغرب · Blog en français أدلة جديدة: المجاني، الأثمنة والشراء ChatGPT Plus مجاناً؟ · Canva Pro مجاناً؟ · CapCut Pro مجاناً؟ · YouTube Premium مجاناً؟ · Spotify Premium مجاناً؟ · Netflix مجاناً؟ · Claude مجاناً؟ · Gemini مجاناً؟ اشتراك ChatGPT في المغرب · حساب Canva Pro · اشتراك Netflix · تفعيل YouTube Premium · حساب ChatGPT Plus خاص · شراء Canva Pro · اشتراكات رقمية في المغرب · مقارنة أثمنة الاشتراكات الخلاص والضمان والطلب الخلاص بـCIH · الخلاص بـCash Plus · الخلاص بـWafacash · الخلاص بالتحويل البنكي · ضمان الاشتراكات · الاسترجاع · الطلب في واتساب · مدة التفعيل · إلا وقف الاشتراك شنو تدير؟ · واش Said Digital موثوق؟ حسب المدينة والبلد أكادير · الدار البيضاء · الرباط · مراكش · طنجة · الجزائر · تونس · مصر · الخليج · Europe francophone · Worldwide (English) أثمنة الدول المتقدمة في الدول المتقدمة: ChatGPT Plus بـ15 USD/EUR/GBP في الشهر وCanva Pro بـ9 USD/EUR/GBP في العام حسب عملة السوق، واللائحة الكاملة فيها 46 منتوج و89 ثمن. الثمن النهائي وطريقة الدفع خارج المغرب كيتأكدو في واتساب قبل الخلاص، بلا وعد ببطاقات دولية أو PayPal. Subscription prices for developed countries (English) · Prix des abonnements pour les pays développés (Français) · Cheap subscriptions (English) · Abonnement pas cher (Français) أسئلة شائعة شنو الأثمنة المؤكدة؟ Ch
+SAMPLE_TAILHTML=a href="/blog/abonnement-sage-femme-maroc/">عندي عيادة قابلة، واش الاشتراكات تنفعني للعروض والردود؟</a></li> <li><a href="/blog/abonnement-magasin-meubles-maroc/">عندي محل أثاث، واش الاشتراكات تنفعني للعروض والردود؟</a></li> <li><a href="/blog/abonnement-dieteticien-maroc/">عندي عيادة أخصائي تغذية، واش الاشتراكات تنفعني للعروض والردود؟</a></li> <li><a href="/blog/abonnement-podologue-maroc/">عندي عيادة أخصائي أقدام، واش الاشتراكات تنفعني للعروض والردود؟</a></li> <li><a href="/blog/abonnement-magasin-jouets-maroc/">عندي محل ألعاب أطفال، واش الاشتراكات تنفعني للعروض والردود؟</a></li> <li><a href="/blog/abonnement-audioprothesiste-maroc/">عندي مركز سماعات طبية، واش الاشتراكات تنفعني للعروض والردود؟</a></li> <li><a href="/blog/abonnement-materiel-medical-orthopedie-maroc/">عندي محل معدات طبية وتقويم، واش الاشتراكات تنفعني للعروض والردود؟</a></li> <li><a href="/blog/abonnement-magasin-sport-maroc/">عندي محل رياضي، واش الاشتراكات تنفعني للعروض والردود؟</a></li> <li><a href="/blog/abonnement-droguerie-maroc/">عندي محل دروغري ومواد التنظيف والصباغة، واش الاشتراكات تنفعني للعروض والردود؟</a></li> <li><a href="/blog/abonnement-lavage-auto-maroc/">عندي محطة غسل السيارات، واش الاشتراكات تنفعني للعروض والردود؟</a></li> <li><a href="/blog/abonnement-desinsectisation-maroc/">عندي شركة مكافحة الحشرات والقوارض، واش الاشتراكات تنفعني للعروض والردود؟</a></li> <li><a href="/blog/abonnement-magasin-chaussures-maroc/">عندي محل الأحذية، واش الاشتراكات تنفعني للعروض والردود؟</a></li> <li><a href="/blog/abonnement-magasin-vetements-maroc/">عندي محل الملابس، واش الاشتراكات تنفعني للعروض والردود؟</a></li> <li><a href="/blog/abonnement-magasin-lingerie-maroc/">عندي محل الملابس الداخلية، واش الاشتراكات تنفعني للعروض والردود؟</a></li> <li><a href="/blog/abonnement-maroquinerie-maroc/">عندي محل الجلديات والحقائب، واش الاشتراكات تنفعني للعروض والردود؟</a></li> <li><a href="/blog/abonnement-magasin-instruments-musique-maroc/">عندي محل الآلات الموسيقية، واش الاشتراكات تنفعني للعروض والردود؟</a></li> <li><a href="/blog/abonnement-magasin-electronique-informatique-maroc/">عندي محل الإلكترونيك والمعلوماتية، واش الاشتراكات تنفعني للعروض والردود؟</a></li> <li><a href="/blog/abonnement-magasin-tapis-maroc/">عندي محل الزرابي، واش الاشتراكات تنفعني للعروض والردود؟</a></li> <li><a href="/blog/abonnement-magasin-literie-maroc/">عندي محل الفراش والأغطية، واش الاشتراكات تنفعني للعروض والردود؟</a></li> <li><a href="/blog/abonnement-supermarche-maroc/">عندي سوبرماركت، واش الاشتراكات تنفعني للعروض والردود؟</a></li> <li><a href="/blog/abonnement-materiaux-construction-maroc/">عندي محل مواد البناء، واش الاشتراكات تنفعني للعروض والردود؟</a></li> <li><a href="/blog/abonnement-jardinerie-maroc/">عندي محل الحديقة والنباتات، واش الاشتراكات تنفعني للعروض والردود؟</a></li> <li><a href="/blog/abonnement-herboristerie-maroc/">عندي محل الأعشاب، واش الاشتراكات تنفعني للعروض والردود؟</a></li> </ul></div> <p data-guide="related-openart">إلا كنتي كتخدم على الصور أو الفيديو بالذكاء الاصطناعي، شوف حتى <a href="/produits/openart-ai-maroc/">اشتراك OpenArt AI في المغرب</a> عند Said Digital وقارن الخطة مع طريقة استعمالك.</p> <footer><p>Said Digital متجر مستقل، ماشي موزع رسمي للشركات صاحبة المنتجات. الأسماء والعلامات ديال أصحابها.</p> <p>آخر تحديث: 30 دجنبر 2026 · الطلب والدعم: <a href="https://wa.me/212726634456?text=(from%20%2Fblog%2F)">واتساب +212726634456</a> · <a href="/garantie/">الضمان</a> · <a href="/contact/">تواصل معانا</a> · <a href="/faq/">الأسئلة الشائعة</a></p></footer> </div> </body> </html> 
+SAMPLE_JSONLD=['{"@context": "https://schema.org", "@type": "Article", "headline": "مدونة Said Digital — أدلة الاشتراكات الرقمية في المغرب", "description": "أدلة بالدارجة على الاشتراكات الرقمية في المغرب بالدرهم: Canva وChatGPT Plus، الحساب الخاص والمشترك، الخلاص بلا كارطة دولية، وتجنب النصب. أثمنة مؤكدة فقط.", "inLanguage": "ar", "dateModified": "2026-12-30", "author": {"@type": "Organization", "name": "Said Digital"}, "publisher": {"@type": "Organization", "name": "Said Digital", "logo": {"@type": "ImageObject", "url": "https://saiddigital.dpdns.org/favicon.png"}}, "image": "https://saiddigital.dpdns.org/assets/og/category-guides.png", "mainEntityOfPage": "https://saiddigital.dpdns.org/blog/"}', '\n{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "شنو الأثمنة المؤكدة؟", "acceptedAnswer": {"@type": "Answer", "text": "ChatGPT Plus حساب خاص جاهز 120 درهم/شهر، وCanva Pro على إيميلك 30 درهم/عام. أي ثمن آخر كيتأكد في واتساب قبل الخلاص."}}]}\n', '{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Said Digital", "item": "https://saiddigital.dpdns.org/"}, {"@type": "ListItem", "position": 2, "name": "المدونة", "item": "https://saiddigital.dpdns.org/blog/"}]}']
