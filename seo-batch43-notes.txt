@@ -1,7 +1,7 @@
 SEO batch 43 notes - 30 December 2026
 Tranche: services category (og category-services.png), 41 pages: 18 slugs ar + 18 fr + 5 en.
 Why: largest remaining undifferentiated sector family after health, regulated trades and retail/food; 33/41 pages in a >=0.70 similarity pair at audit; repeated H1 question pattern (fr pattern family n=37 across blog, en n=22+17).
-Audit before: sitemap 700 urls, titles unique 700, duplicate meta groups 0, JSON-LD 2099 blocks 0 invalid, img pages 662/700, EN ISO visible dates 0, blog 551 pages, blog sim>=0.70 289/551.
+Audit before: sitemap 700 urls, titles unique 700, duplicate meta groups 1 (2 pages), JSON-LD 2210 blocks 0 invalid, img pages 475/700, EN ISO visible dates 0, blog 551 pages, blog sim>=0.70 289/551.
 Frozen: 6 Apple TV+/Peacock pages untouched. Homepage untouched. No new pages, no deletions, no merges, sitemap unchanged.
 Cannibalisation proposals only (Said decides, nothing merged or deleted):
 1. Title-similar pair (0.78): /blog/abonnement-boulangerie-maroc/ vs /blog/abonnement-patisserie-maroc/ - proposal: keep both, retarget boulangerie to daily bread/viennoiserie orders and patisserie to celebration cakes; cross-link with distinct anchors.
