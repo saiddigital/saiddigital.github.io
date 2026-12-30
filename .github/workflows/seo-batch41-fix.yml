@@ -1,0 +1,243 @@
+name: seo-batch41-fix
+on:
+  push:
+    paths: ['.github/workflows/seo-batch41-fix.yml']
+permissions:
+  contents: write
+jobs:
+  fix:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          python3 - <<'PY'
+          import re,json,hashlib,collections,html
+          from pathlib import Path
+          from urllib.parse import urlparse,unquote
+          R=[]
+          def log(*a): R.append(' '.join(str(x) for x in a))
+          sm=Path('sitemap.xml').read_text(errors='ignore')
+          urls=re.findall(r'<loc>(.*?)</loc>',sm)
+          log('SITEMAP_BEFORE',len(urls),len(set(urls)),hashlib.sha256('\n'.join(urls).encode()).hexdigest())
+          F={}; ORIG={}
+          for u in urls:
+              rel=unquote(urlparse(u).path).strip('/')
+              f=Path(rel)/'index.html' if rel else Path('index.html')
+              F[u]=f; ORIG[u]=f.read_text(errors='ignore') if f.exists() else ''
+          NEW=dict(ORIG)
+          frozen=[u for u in urls if 'apple-tv' in u or 'peacock' in u]
+          log('FROZEN',len(frozen))
+          for u in frozen: log('FROZEN_BEFORE',u,len(ORIG[u].encode()),hashlib.sha256(ORIG[u].encode()).hexdigest())
+          def lang(u): return 'fr' if '/fr/' in u else 'en' if '/en/' in u else 'ar'
+          def grab(pat,s):
+              m=re.search(pat,s,re.I|re.S); return re.sub(r'\s+',' ',m.group(1)).strip() if m else ''
+          MONEY={'ar':('/produits/chatgpt-plus-maroc/','/produits/canva-pro-maroc/'),'fr':('/fr/produits/chatgpt-plus-maroc/','/fr/produits/canva-pro-maroc/'),'en':('/en/products/chatgpt-plus/','/en/products/canva-pro/')}
+          TRADES=[
+          ('accounting','regulated',('comptabilite','accounting-office'),{'en':('accounting office','I run an accounting office: what client information must never go into a shared subscription account?','your services, office hours, the documents a new client should bring to a first meeting and general deadline reminders that name no client','client ledgers, payroll lists, tax identifiers, bank statements and scanned invoices','Send appointment and document-list reminders from your own number, and draft the wording without pasting a client file into the chat.'),'fr':('cabinet de comptabilité',"Je tiens un cabinet de comptabilité : quelles informations clients ne doivent jamais entrer dans un compte partagé ?",'vos services, vos horaires, les pièces à apporter au premier rendez-vous et des rappels généraux sans nom de client','les journaux clients, les listes de paie, les identifiants fiscaux, les relevés bancaires et les factures scannées','Envoyez les rappels de rendez-vous et de pièces depuis votre propre numéro, en préparant le texte sans coller de dossier client.'),'ar':('مكتب محاسبة','عندي مكتب محاسبة: شنو هي معلومات الزبناء اللي ما خاصهاش تدخل أبداً لحساب مشترك؟','الخدمات، أوقات العمل، الوثائق اللي يجيبها الزبون الجديد فأول لقاء وتذكيرات عامة بلا أسماء','دفاتر الزبناء، لوائح الأجور، المعرفات الضريبية، كشوف البنك والفواتير الممسوحة','صيفط تذكيرات المواعيد والوثائق من نمرتك الخاصة، وحضّر النص بلا ما تلصق ملف أي زبون.')}),
+          ('architect','regulated',('architecte-bureau-etudes','architect-design-office'),{'en':('architect and design office','As an architect or design office, which project images can go on a public page and which plans stay private?','finished-project photos you have permission to publish, your service areas and the stages of a study explained in plain words','unbuilt client plans, land titles, site addresses before handover and fee proposals naming a client','Share progress photos with each client privately, and use a public card only for the portfolio pieces already cleared for publication.'),'fr':("bureau d'architecte et d'études","Bureau d'architecte et d'études : quelles images de projets publier, et quels plans garder privés ?",'les photos de projets terminés autorisées, vos zones de travail et les étapes d une étude expliquées simplement','les plans clients non construits, les titres fonciers, les adresses de chantier avant remise et les devis nominatifs','Partagez les photos de chantier en privé avec chaque client, et réservez la carte publique au portfolio déjà autorisé.'),'ar':('مكتب مهندس معماري ودراسات','أنا مهندس معماري وعندي مكتب دراسات: شنو هي صور المشاريع اللي تقدر تنشر، وشنو هي التصاميم اللي تبقى خاصة؟','صور المشاريع المنتهية المأذون بنشرها، مناطق العمل ومراحل الدراسة بشرح بسيط','تصاميم الزبناء غير المبنية، رسوم العقار، عناوين الورش قبل التسليم وعروض الأثمنة بالأسماء','شارك صور تقدم الورش مع كل زبون على انفراد، وخلي البطاقة العمومية غير للأعمال المأذون بنشرها.')}),
+          ('bailiff','regulated',('huissier','bailiff-office'),{'en':('bailiff office','I run a bailiff office: how do I present the office online without exposing case documents?','your office address, reception hours, the types of acts you handle and what a visitor should bring to identify a file','summonses, enforcement files, debtor names and addresses, and photos of served documents','Confirm appointments and file references one-to-one, never in a public post, and keep case wording out of shared tools.'),'fr':("cabinet d'huissier de justice","Je tiens un cabinet d'huissier de justice : comment présenter le cabinet sans exposer les dossiers ?",'l adresse du cabinet, les horaires de réception, les types d actes traités et les pièces à apporter pour identifier un dossier','les assignations, les dossiers d exécution, les noms et adresses des débiteurs et les photos d actes signifiés','Confirmez rendez-vous et références de dossier en privé, jamais en publication publique, et gardez le contenu des actes hors des outils partagés.'),'ar':('مكتب مفوض قضائي','عندي مكتب مفوض قضائي: كيفاش نقدم المكتب فالإنترنت بلا ما نعرض وثائق الملفات؟','عنوان المكتب، أوقات الاستقبال، أنواع الإجراءات والوثائق اللي يجيبها الزائر باش يعرف الملف','الاستدعاءات، ملفات التنفيذ، أسماء وعناوين المدينين وصور الوثائق المبلّغة','أكد المواعيد ومراجع الملفات على انفراد، ماشي فمنشور عمومي، وخلي مضمون الوثائق بعيد على الأدوات المشتركة.')}),
+          ('notary','regulated',('notaire','notary-office'),{'en':('notary office','Notary office: what can a notaire publish about services without putting client deeds at risk?','the services offered, office hours, a general checklist of documents for a first visit and how appointments are booked','draft deeds, identity papers, property titles, inheritance shares and any signed page','Book and confirm appointments privately, and prepare general checklists that contain no name, parcel number or amount.'),'fr':('étude de notaire',"Étude de notaire : que publier sur vos services sans exposer les actes des clients ?",'les services proposés, les horaires, une liste générale de pièces pour une première visite et la prise de rendez-vous','les projets d actes, les pièces d identité, les titres de propriété, les parts de succession et toute page signée','Prenez et confirmez les rendez-vous en privé, et préparez des listes générales sans nom, sans numéro de parcelle et sans montant.'),'ar':('مكتب موثق','مكتب موثق: شنو تقدر تنشر على الخدمات بلا ما تعرض عقود الزبناء للخطر؟','الخدمات المقدمة، أوقات العمل، لائحة عامة للوثائق فأول زيارة وكيفاش كيتحجز الموعد','مشاريع العقود، وثائق الهوية، رسوم الملكية، أنصبة الإرث وأي صفحة موقعة','احجز وأكد المواعيد على انفراد، وحضّر لوائح عامة بلا أسماء ولا أرقام عقارية ولا مبالغ.')}),
+          ('dental','health',('clinique-cabinet-dentaire','clinic-dental-practice'),{'en':('dental clinic','Dental clinic: which treatment photos and appointment details belong on a public card, and which stay in the patient file?','the clinic rooms, the team with their permission, services offered and how to book a check-up','before-and-after patient photos without clear permission, X-rays, treatment plans and phone numbers','Send appointment reminders privately with only the date and time, and keep diagnosis wording for the consultation itself.'),'fr':('clinique et cabinet dentaire','Clinique dentaire : quelles photos de soins et quels détails de rendez-vous publier, et que garder au dossier patient ?','les salles de soins, l équipe avec son accord, les soins proposés et la prise de rendez-vous','les photos avant-après sans accord clair, les radios, les plans de traitement et les numéros de téléphone','Envoyez les rappels de rendez-vous en privé avec la date et l heure seulement, et gardez le diagnostic pour la consultation.'),'ar':('عيادة طب الأسنان','عيادة أسنان: شنو هي صور العلاج وتفاصيل المواعيد اللي تقدر تنشر، وشنو يبقى فملف المريض؟','قاعات العلاج، الفريق بإذنه، الخدمات المقدمة وكيفاش كيتحجز الفحص','صور قبل وبعد بلا إذن واضح، الأشعة، خطط العلاج وأرقام الهاتف','صيفط تذكيرات المواعيد على انفراد غير بالتاريخ والساعة، وخلي التشخيص للاستشارة نفسها.')}),
+          ('pharmacy','health',('pharmacie-parapharmacie','pharmacy-parapharmacy'),{'en':('pharmacy and parapharmacy','Pharmacy and parapharmacy: how do I show products and opening hours without promising a medicine is in stock?','opening hours, parapharmacy ranges, services such as blood-pressure checks where offered and a note to call to confirm availability','prescriptions sent by customers, patient names, and stock promises for a specific medicine','Ask customers to confirm availability privately before travelling, and never copy a prescription into a shared account.'),'fr':('pharmacie et parapharmacie','Pharmacie et parapharmacie : comment montrer produits et horaires sans promettre qu un médicament est en stock ?','les horaires, les gammes de parapharmacie, les services proposés et une invitation à appeler pour confirmer la disponibilité','les ordonnances envoyées par les clients, les noms de patients et les promesses de stock sur un médicament précis','Demandez aux clients de confirmer la disponibilité en privé avant de se déplacer, et ne copiez jamais une ordonnance dans un compte partagé.'),'ar':('صيدلية وشبه صيدلية','صيدلية وشبه صيدلية: كيفاش تبين المنتجات وأوقات العمل بلا ما توعد بأن دواء معين موجود؟','أوقات العمل، منتجات شبه الصيدلية، الخدمات المقدمة ودعوة للاتصال للتأكد من التوفر','الوصفات الطبية اللي كيصيفطو الزبناء، أسماء المرضى والوعود بتوفر دواء معين','طلب من الزبناء يتأكدو من التوفر على انفراد قبل ما يجيو، وما تنسخش أبداً وصفة طبية فحساب مشترك.')}),
+          ('optician','health',('opticien-maroc','subscription-optician/'),{'en':('optician','Optician: can I publish frame photos and lens offers without sharing a customer prescription?','frame collections, lens types explained simply, fitting services and how long an order usually takes to prepare','prescriptions, pupillary measurements tied to a name, and photos of a customer wearing frames without permission','Tell each customer privately when glasses are ready, and keep the prescription details in the shop file only.'),'fr':('opticien',"Opticien : puis-je publier photos de montures et offres de verres sans partager l'ordonnance d'un client ?",'les collections de montures, les types de verres expliqués simplement, l ajustage et les délais habituels de préparation','les ordonnances, les mesures liées à un nom et les photos de clients portant des montures sans accord','Prévenez chaque client en privé quand ses lunettes sont prêtes, et gardez l ordonnance dans le dossier du magasin seulement.'),'ar':('محل بصريات','بصريات: واش نقدر ننشر صور الإطارات وعروض العدسات بلا ما نشارك وصفة الزبون؟','مجموعات الإطارات، أنواع العدسات بشرح بسيط، خدمة الضبط والمدة المعتادة للتحضير','الوصفات الطبية، القياسات المرتبطة باسم وصور الزبناء لابسين الإطارات بلا إذن','علم كل زبون على انفراد ملي توجد نظاراته، وخلي تفاصيل الوصفة فملف المحل فقط.')}),
+          ('physio','health',('kinesitherapeute','kinesitherapie','physiotherapist','physiotherapy'),{'en':('physiotherapist','Physiotherapist: what can I post about sessions and exercises without showing a patient health details?','the practice rooms, session types, general exercise guidance that is not a personal programme and booking information','patient assessments, injury photos, session notes and progress reports naming a person','Remind patients of sessions privately, and give personal exercise sheets directly to the patient rather than posting them.'),'fr':('masseur-kinésithérapeute','Kinésithérapeute : que publier sur les séances et les exercices sans montrer les détails de santé d un patient ?','les salles du cabinet, les types de séances, des conseils généraux d exercices et la prise de rendez-vous','les bilans patients, les photos de blessures, les notes de séance et les comptes rendus nominatifs','Rappelez les séances en privé, et remettez les fiches d exercices personnelles directement au patient.'),'ar':('أخصائي الترويض الطبي','أخصائي ترويض طبي: شنو نقدر ننشر على الحصص والتمارين بلا ما نبين تفاصيل صحة المريض؟','قاعات العيادة، أنواع الحصص، نصائح عامة للتمارين ومعلومات الحجز','تقييمات المرضى، صور الإصابات، ملاحظات الحصص والتقارير بالأسماء','ذكر المرضى بالحصص على انفراد، وعطي أوراق التمارين الشخصية للمريض مباشرة.')}),
+          ('speech','health',('orthophoniste','speech-therapist'),{'en':('speech therapist','Speech therapist: how do I explain assessments and sessions to parents without sharing a child file?','how a first assessment works, the age groups you work with, session length in general terms and booking steps','child assessment results, session recordings, school reports and family contact details','Share home-practice ideas with each family privately, and keep examples on public pages fully anonymous and general.'),'fr':('orthophoniste',"Orthophoniste : comment expliquer bilans et séances aux parents sans partager le dossier d'un enfant ?",'le déroulement d un premier bilan, les âges accompagnés, la durée générale des séances et les étapes de rendez-vous','les résultats de bilan des enfants, les enregistrements de séance, les rapports scolaires et les coordonnées des familles','Partagez les idées d entraînement à la maison en privé avec chaque famille, et gardez les exemples publics généraux et anonymes.'),'ar':('أخصائي النطق','أخصائي نطق: كيفاش نشرح التقييم والحصص للوالدين بلا ما نشارك ملف الطفل؟','كيفاش كيكون أول تقييم، الأعمار اللي كتخدم معها، مدة الحصص بصفة عامة وخطوات الحجز','نتائج تقييم الأطفال، تسجيلات الحصص، تقارير المدرسة وبيانات العائلات','شارك أفكار التدريب فالدار مع كل عائلة على انفراد، وخلي الأمثلة العمومية عامة وبلا أسماء.')}),
+          ('psychologist','health',('psychologue','psychologist-clinic'),{'en':('psychologist clinic','Psychologist clinic: what can be said publicly about sessions while keeping every patient story private?','the approach you use in general terms, who the practice is for, session format and how to request a first appointment','session notes, test results, patient stories even with names removed if details could identify someone, and contact lists','Confirm appointments with a neutral private message, and never draft case summaries in a shared account.'),'fr':('cabinet de psychologue','Cabinet de psychologue : que dire publiquement sur les séances en gardant chaque histoire de patient privée ?','votre approche en termes généraux, le public accompagné, le format des séances et la demande de premier rendez-vous','les notes de séance, les résultats de tests, les histoires de patients même sans nom si des détails peuvent identifier, et les listes de contacts','Confirmez les rendez-vous par un message privé neutre, et ne rédigez jamais de résumé de cas dans un compte partagé.'),'ar':('عيادة أخصائي نفساني','عيادة نفسانية: شنو تقدر تقول عمومياً على الحصص وتبقى قصة كل مريض خاصة؟','الطريقة اللي كتخدم بها بصفة عامة، شكون كتستقبل، شكل الحصص وكيفاش كيطلب أول موعد','ملاحظات الحصص، نتائج الاختبارات، قصص المرضى حتى بلا أسماء إذا كانت التفاصيل تعرف بهم ولوائح الاتصال','أكد المواعيد برسالة خاصة محايدة، وما تكتبش أبداً ملخصات الحالات فحساب مشترك.')}),
+          ('dietitian','health',('dieteticien','dietitian'),{'en':('dietitian','Dietitian: how do I share meal-plan ideas publicly without publishing a client weight or health history?','general plate ideas, how a first consultation works, follow-up rhythm in general terms and booking information','client weights, medical conditions, personal meal plans and before-and-after photos without clear permission','Send each personal plan directly to the client, and label public recipes as general ideas, not personal advice.'),'fr':('diététicien','Diététicien : comment partager des idées de repas sans publier le poids ou les antécédents de santé d un client ?','des idées générales d assiettes, le déroulement d une première consultation, le rythme de suivi en général et la prise de rendez-vous','les poids des clients, leurs pathologies, leurs plans repas personnels et les photos avant-après sans accord clair','Envoyez chaque plan personnel directement au client, et présentez les recettes publiques comme des idées générales.'),'ar':('أخصائي التغذية','أخصائي تغذية: كيفاش نشارك أفكار وجبات عمومياً بلا ما ننشر وزن الزبون ولا تاريخه الصحي؟','أفكار عامة للأطباق، كيفاش كتكون أول استشارة، إيقاع المتابعة بصفة عامة ومعلومات الحجز','أوزان الزبناء، حالاتهم الصحية، خطط وجباتهم الشخصية وصور قبل وبعد بلا إذن واضح','صيفط كل خطة شخصية للزبون مباشرة، وقدم الوصفات العمومية كأفكار عامة ماشي نصيحة شخصية.')}),
+          ('midwife','health',('sage-femme','midwife'),{'en':('midwife','Midwife: what pregnancy and postnatal services can I announce without exposing mothers private details?','the services offered, preparation classes in general terms, home-visit areas and how to make first contact','pregnancy records, due dates tied to names, birth stories and baby photos without clear permission','Arrange visits and reminders privately, and keep any health detail out of public posts and shared accounts.'),'fr':('sage-femme','Sage-femme : quels services de grossesse et de postnatal annoncer sans exposer la vie privée des mères ?','les services proposés, les cours de préparation en général, les zones de visite à domicile et le premier contact','les dossiers de grossesse, les dates de terme nominatives, les récits de naissance et les photos de bébés sans accord clair','Organisez visites et rappels en privé, et gardez tout détail de santé hors des publications et des comptes partagés.'),'ar':('قابلة','قابلة: شنو هي خدمات الحمل وما بعد الولادة اللي تقدر تعلن عليها بلا ما تعرض خصوصية الأمهات؟','الخدمات المقدمة، حصص التحضير بصفة عامة، مناطق الزيارات المنزلية وكيفاش كيكون أول اتصال','ملفات الحمل، تواريخ الولادة المتوقعة بالأسماء، قصص الولادة وصور الرضع بلا إذن واضح','نظم الزيارات والتذكيرات على انفراد، وخلي أي تفصيل صحي بعيد على المنشورات والحسابات المشتركة.')}),
+          ('laboratory','health',('laboratoire','laboratory'),{'en':('medical laboratory','Medical laboratory: how do I publish tests and turnaround information without sending results through a shared account?','the test families offered, sample reception hours, fasting guidance in general terms and how results are collected','patient results, request forms with names, sample labels and lists of people tested','Tell each patient privately when results are ready for collection, and never attach a result file to a shared tool.'),'fr':("laboratoire d'analyses médicales","Laboratoire d'analyses : comment publier examens et délais sans envoyer de résultats par un compte partagé ?",'les familles d analyses proposées, les horaires de réception des prélèvements, les consignes générales de jeûne et la remise des résultats','les résultats des patients, les demandes nominatives, les étiquettes de prélèvements et les listes de personnes testées','Prévenez chaque patient en privé quand ses résultats sont prêts, et ne joignez jamais un fichier de résultats à un outil partagé.'),'ar':('مختبر تحاليل طبية','مختبر تحاليل: كيفاش ننشر التحاليل وآجالها بلا ما نصيفط النتائج عبر حساب مشترك؟','أنواع التحاليل المقدمة، أوقات استقبال العينات، إرشادات الصيام بصفة عامة وكيفاش كتتسلم النتائج','نتائج المرضى، طلبات التحاليل بالأسماء، ملصقات العينات ولوائح الأشخاص المفحوصين','علم كل مريض على انفراد ملي توجد نتائجه للتسلم، وما ترفقش أبداً ملف نتائج بأداة مشتركة.')}),
+          ('veterinarian','health',('veterinaire','veterinarian','veterinary'),{'en':('veterinarian and pet shop','Veterinarian and pet shop: which animal photos and care offers can I post, and what owner details stay private?','the clinic and shop, vaccination and grooming services in general terms, pet-food ranges and opening hours','owner phone numbers, animal medical records, microchip numbers and photos that show a home address','Send vaccination and appointment reminders to each owner privately, with only the animal first name and date.'),'fr':('vétérinaire et animalerie','Vétérinaire et animalerie : quelles photos d animaux et offres de soins publier, et quelles données des propriétaires garder privées ?','la clinique et la boutique, les services de vaccination et de toilettage en général, les gammes d alimentation et les horaires','les numéros des propriétaires, les dossiers médicaux des animaux, les numéros de puce et les photos montrant une adresse','Envoyez les rappels de vaccination et de rendez-vous en privé à chaque propriétaire, avec le prénom de l animal et la date seulement.'),'ar':('طبيب بيطري ومحل حيوانات','بيطري ومحل حيوانات: شنو هي صور الحيوانات وعروض العناية اللي تقدر تنشر، وشنو هي بيانات المالكين اللي تبقى خاصة؟','العيادة والمحل، خدمات التلقيح والعناية بصفة عامة، منتجات أكل الحيوانات وأوقات العمل','أرقام هواتف المالكين، الملفات الطبية للحيوانات، أرقام الشرائح والصور اللي كتبين عنوان الدار','صيفط تذكيرات التلقيح والمواعيد لكل مالك على انفراد، غير باسم الحيوان والتاريخ.')}),
+          ('medical-equipment','health',('materiel-medical','medical-equipment'),{'en':('medical equipment and orthopaedic shop','Medical equipment and orthopaedic shop: how do I show devices and rental options without recording a customer condition publicly?','device categories, rental and delivery options in general terms, fitting help and shop hours','customer conditions, prescriptions for devices, home addresses for delivery and photos of a customer using equipment without permission','Confirm delivery and rental return dates privately, and keep the reason for the device in the shop file only.'),'fr':("magasin de matériel médical et d'orthopédie","Matériel médical et orthopédie : comment montrer appareils et location sans exposer l'état d'un client ?",'les catégories d appareils, la location et la livraison en général, l aide à l essayage et les horaires du magasin','l état de santé des clients, les ordonnances d appareils, les adresses de livraison et les photos de clients utilisant un appareil sans accord','Confirmez livraisons et retours de location en privé, et gardez la raison de l appareil dans le dossier du magasin seulement.'),'ar':('محل معدات طبية وتقويم','معدات طبية وتقويم: كيفاش تبين الأجهزة وخيارات الكراء بلا ما تسجل حالة الزبون عمومياً؟','أنواع الأجهزة، الكراء والتوصيل بصفة عامة، المساعدة فالتجربة وأوقات المحل','حالات الزبناء الصحية، وصفات الأجهزة، عناوين التوصيل وصور الزبناء كيستعملو جهاز بلا إذن','أكد التوصيل ومواعيد إرجاع الكراء على انفراد، وخلي سبب الجهاز فملف المحل فقط.')}),
+          ('hearing','health',('audioprothesiste','hearing-aid'),{'en':('hearing-aid clinic','Hearing-aid clinic: what can I publish about hearing tests and devices without sharing audiograms or patient names?','how a hearing test appointment works, device styles in general terms, aftercare and cleaning services and booking steps','audiograms, patient names with their hearing loss, device serial numbers tied to a person and test-room photos with patients','Remind each patient privately about fittings and check-ups, and hand test results to the patient directly.'),'fr':("centre d'audioprothèse","Centre d'audioprothèse : que publier sur tests auditifs et appareils sans partager audiogrammes ni noms de patients ?",'le déroulement d un rendez-vous de test auditif, les types d appareils en général, le suivi et le nettoyage et les étapes de rendez-vous','les audiogrammes, les noms de patients avec leur perte auditive, les numéros de série liés à une personne et les photos de patients en cabine','Rappelez en privé essayages et contrôles à chaque patient, et remettez les résultats du test directement au patient.'),'ar':('مركز السمعيات','مركز سمعيات: شنو نقدر ننشر على فحوص السمع والأجهزة بلا ما نشارك مخططات السمع ولا أسماء المرضى؟','كيفاش كيكون موعد فحص السمع، أنواع الأجهزة بصفة عامة، المتابعة والتنظيف وخطوات الحجز','مخططات السمع، أسماء المرضى مع ضعف سمعهم، الأرقام التسلسلية المرتبطة بشخص وصور المرضى فغرفة الفحص','ذكر كل مريض على انفراد بالتجربة والمراقبة، وعطي نتائج الفحص للمريض مباشرة.')}),
+          ]
+          edited={}; sector_urls={}; links_sector=0; links_money=0; img_pages=0; img_tags=0
+          def mark(u,group): edited.setdefault(u,set()).add(group)
+          def insert_before_faq(s,block,lg):
+              markers={'en':'Common questions','fr':'Questions fréquentes','ar':'أسئلة شائعة'}
+              i=s.find(markers[lg])
+              if i>0:
+                  j=s.rfind('<h2',0,i)
+                  if j>0: return s[:j]+block+s[j:]
+              for pat in ['Last updated:','Dernière mise à jour','آخر تحديث']:
+                  i=s.find(pat)
+                  if i>0:
+                      j=s.rfind('<p',0,i)
+                      if j>0: return s[:j]+block+s[j:]
+              i=s.rfind('</main>')
+              if i>0: return s[:i]+block+s[i:]
+              return s+block
+          LOGO={'en':('ChatGPT logo','Canva logo'),'fr':('Logo ChatGPT','Logo Canva'),'ar':('شعار ChatGPT','شعار Canva')}
+          def logos(lg):
+              a,b=LOGO[lg]
+              return f'<p><img src="/assets/logos/chatgpt.webp" alt="{a}" width="76" height="76" loading="lazy"> <img src="/assets/logos/canva.webp" alt="{b}" width="76" height="76" loading="lazy"></p>'
+          heads={'en':['What belongs on the public card, and what stays in the file','Public page or private file: drawing the line for a {n}','Showing your work without showing your clients: notes for a {n}'],'fr':['Ce qui va sur la carte publique, et ce qui reste au dossier','Page publique ou dossier privé : la limite pour un {n}','Montrer votre travail sans montrer vos clients : notes pour un {n}'],'ar':['شنو يمشي للبطاقة العمومية، وشنو يبقى فالملف','صفحة عمومية ولا ملف خاص: فين هو الحد عند {n}','بين خدمتك بلا ما تبين زبنائك: ملاحظات ل{n}']}
+          for idx,(key,group,pats,data) in enumerate(TRADES):
+              found={}
+              for u in urls:
+                  if '/blog/' in u and any(p in u for p in pats): found.setdefault(lang(u),[]).append(u)
+              for lg in ['ar','fr','en']:
+                  cands=sorted(found.get(lg,[]),key=len)
+                  if not cands: log('TRADE_MISSING',key,lg); continue
+                  u=cands[0]; sector_urls[(key,lg)]=u
+                  if len(cands)>1: log('TRADE_EXTRA_CANDIDATES',key,lg,cands)
+                  name,h1,show,priv,flow=data[lg]
+                  s=NEW[u]
+                  s2,n=re.subn(r'(<h1[^>]*>).*?(</h1>)',lambda m:m.group(1)+html.escape(h1)+m.group(2),s,count=1,flags=re.I|re.S)
+                  if n: s=s2
+                  else: log('H1_NOT_FOUND',u)
+                  cg,cv=MONEY[lg]
+                  if lg=='en':
+                      anchors=[(f'ChatGPT Plus for drafting {name} replies',f'Canva Pro for a {name} card'),('a private ChatGPT Plus account for general wording','Canva Pro on your own email for designs'),(f'ChatGPT Plus, kept away from {name} client details',f'designing a {name} price card with Canva Pro')]
+                      a1,a2=anchors[idx%3]
+                      link=f'For the wording, see <a href="{cg}">{a1}</a>; for the design, see <a href="{cv}">{a2}</a>.'
+                      body=f'<p>On a public page or card you can show {show}. Keep {priv} out of any shared account and off public pages.</p><p>{flow} {link}</p>'
+                  elif lg=='fr':
+                      anchors=[(f'ChatGPT Plus pour préparer les réponses du {name}',f'Canva Pro pour la carte du {name}'),('un compte ChatGPT Plus privé pour les textes généraux','Canva Pro sur votre propre e-mail pour les visuels'),(f'ChatGPT Plus, loin des données clients du {name}',f'créer une carte de prix du {name} avec Canva Pro')]
+                      a1,a2=anchors[idx%3]
+                      link=f'Pour les textes, voir <a href="{cg}">{a1}</a> ; pour le visuel, voir <a href="{cv}">{a2}</a>.'
+                      body=f'<p>Sur une page ou une carte publique, vous pouvez montrer {show}. Gardez {priv} hors de tout compte partagé et des pages publiques.</p><p>{flow} {link}</p>'
+                  else:
+                      anchors=[(f'ChatGPT Plus لتحضير ردود {name}',f'Canva Pro لبطاقة {name}'),('حساب ChatGPT Plus خاص للنصوص العامة','Canva Pro على إيميلك الخاص للتصاميم'),(f'ChatGPT Plus بعيد على بيانات زبناء {name}',f'تصميم بطاقة أثمنة {name} بـCanva Pro')]
+                      a1,a2=anchors[idx%3]
+                      link=f'بالنسبة للنصوص، شوف <a href="{cg}">{a1}</a>؛ وبالنسبة للتصميم، شوف <a href="{cv}">{a2}</a>.'
+                      body=f'<p>فصفحة ولا بطاقة عمومية تقدر تبين {show}. خلي {priv} بعيد على أي حساب مشترك وعلى الصفحات العمومية.</p><p>{flow} {link}</p>'
+                  head=heads[lg][idx%3].format(n=name)
+                  has_img=bool(re.search(r'<img[\s>]',s,re.I))
+                  block=f'<section><h2>{html.escape(head)}</h2>{body}'+('' if has_img else logos(lg))+'</section>'
+                  if not has_img: img_pages+=1; img_tags+=2
+                  NEW[u]=insert_before_faq(s,block,lg); mark(u,group); links_sector+=2
+                  log('SECTOR_EDITED',group,key,lg,u)
+          money_keys={'chatgpt':['accounting','notary','dental','pharmacy','psychologist','laboratory'],'canva':['architect','optician','physio','dietitian','midwife','medical-equipment']}
+          for lg in ['ar','fr','en']:
+              for prod,keys in money_keys.items():
+                  path=MONEY[lg][0 if prod=='chatgpt' else 1]
+                  u='https://saiddigital.dpdns.org'+path
+                  if u not in NEW: log('MONEY_MISSING',u); continue
+                  items=[]
+                  for k in keys:
+                      tu=sector_urls.get((k,lg))
+                      if not tu: continue
+                      data=[t for t in TRADES if t[0]==k][0][3][lg]
+                      items.append(f'<li><a href="{urlparse(tu).path}">{html.escape(data[1])}</a></li>')
+                  if not items: continue
+                  head={'en':'Guides for local services','fr':'Guides pour les services locaux','ar':'دلائل للخدمات المحلية'}[lg]
+                  block=f'<section><h2>{head}</h2><ul>'+''.join(items)+'</ul></section>'
+                  if head in NEW[u]: log('MONEY_SECTION_EXISTS',u); continue
+                  NEW[u]=insert_before_faq(NEW[u],block,lg); mark(u,'money-backlinks'); links_money+=len(items)
+                  log('MONEY_EDITED',u,'links',len(items))
+          dup_new={'https://saiddigital.dpdns.org/fr/blog/abonnement-magasin-instruments-musique-maroc/':"Abonnements pour un magasin d'instruments de musique au Maroc : cartes de prix, réponses aux clients et photos d'instruments, sans exposer les données des acheteurs.",'https://saiddigital.dpdns.org/fr/blog/abonnement-magasin-electronique-informatique-maroc/':"Abonnements pour un magasin d'électronique et d'informatique au Maroc : fiches produits, garanties et réponses sur les stocks, sans exposer les données des clients."}
+          for u,desc in dup_new.items():
+              s=NEW[u]; old=grab(r'name="description"[^>]*content="([^"]*)"',s) or grab(r'content="([^"]*)"[^>]*name="description"',s)
+              log('DUP_META_OLD',u,old)
+              s=re.sub(r'(name="description"[^>]*content=")[^"]*(")',lambda m:m.group(1)+desc+m.group(2),s,count=1)
+              s=re.sub(r'(property="og:description"[^>]*content=")[^"]*(")',lambda m:m.group(1)+desc+m.group(2),s,count=1)
+              s=re.sub(r'(name="twitter:description"[^>]*content=")[^"]*(")',lambda m:m.group(1)+desc+m.group(2),s,count=1)
+              if not re.search(r'<img[\s>]',s,re.I):
+                  s=re.sub(r'(</h1>)',r'\1'+logos('fr'),s,count=1); img_pages+=1; img_tags+=2
+              NEW[u]=s; mark(u,'dup-meta')
+          cheap='https://saiddigital.dpdns.org/en/blog/cheap-canva-pro-morocco/'
+          if cheap in NEW:
+              mark(cheap,'cheap-canva-date')
+              if not re.search(r'<img[\s>]',NEW[cheap],re.I):
+                  NEW[cheap]=re.sub(r'(</h1>)',r'\1'+logos('en'),NEW[cheap],count=1); img_pages+=1; img_tags+=2
+          stems=sorted([p.stem for p in Path('assets/logos').glob('*.webp')],key=len,reverse=True)
+          og_before=sum(1 for s in ORIG.values() if 'og-said-digital' in s)
+          og_changed=[]
+          for u in urls:
+              if u in frozen: continue
+              s=NEW[u]
+              if 'og-said-digital' not in s: continue
+              slug=urlparse(u).path.lower()
+              stem=next((x for x in stems if x in slug),None)
+              if not stem: continue
+              newog=f'https://saiddigital.dpdns.org/assets/logos/{stem}.webp'
+              s2=s.replace('https://saiddigital.dpdns.org/og-said-digital.jpg',newog)
+              if s2!=s:
+                  if not re.search(r'<img[\s>]',s2,re.I):
+                      alt={'en':f'{stem} logo','fr':f'Logo {stem}','ar':f'شعار {stem}'}[lang(u)]
+                      s2=re.sub(r'(</h1>)',r'\1'+f'<p><img src="/assets/logos/{stem}.webp" alt="{alt}" width="76" height="76" loading="lazy"></p>',s2,count=1)
+                      img_pages+=1; img_tags+=1
+                  NEW[u]=s2; og_changed.append(u); mark(u,'og-image')
+          log('OG_GENERIC_BEFORE',og_before,'OG_CHANGED',len(og_changed))
+          for u in og_changed: log('OG_EDITED',u)
+          MONTHS=['January','February','March','April','May','June','July','August','September','October','November','December']
+          def worded(iso):
+              y,m,d=iso.split('-'); return f'{int(d)} {MONTHS[int(m)-1]} {y}'
+          pure=[]; en_iso_before=[u for u in urls if lang(u)=='en' and re.search(r'Last updated:\s*20\d\d-\d\d-\d\d',ORIG[u])]
+          log('EN_ISO_BEFORE',len(en_iso_before),'EN_MISSING_LABEL_BEFORE',sum(1 for u in urls if lang(u)=='en' and 'Orders and support' not in ORIG[u]))
+          for u in urls:
+              if u in frozen: continue
+              s=NEW[u]; lg=lang(u); is_edited=u in edited
+              if is_edited:
+                  if lg=='en':
+                      s=re.sub(r'Last updated:\s*[^<·]*?2026(\s*·\s*Orders and support:)?','Last updated: 30 December 2026 · Orders and support:',s)
+                  elif lg=='fr':
+                      s=re.sub(r'(Dernière mise à jour\s*:\s*)[^<·]*?2026',r'\g<1>30 décembre 2026',s)
+                  else:
+                      s=re.sub(r'(آخر تحديث\s*:\s*)[^<·]*?2026',r'\g<1>30 ديسمبر 2026',s)
+                  s=re.sub(r'("dateModified"\s*:\s*")20\d\d-\d\d-\d\d',r'\g<1>2026-12-30',s)
+                  s=re.sub(r'(property="article:modified_time"[^>]*content=")20\d\d-\d\d-\d\d',r'\g<1>2026-12-30',s)
+              elif lg=='en':
+                  orig_s=s
+                  def repl(m): return 'Last updated: '+worded(m.group(1))
+                  s=re.sub(r'Last updated:\s*(20\d\d-\d\d-\d\d)',repl,s)
+                  s=re.sub(r'(Last updated:\s*\d{1,2} [A-Z][a-z]+ 2026)\s*·\s*WhatsApp',r'\1 · Orders and support: WhatsApp',s)
+                  s=re.sub(r'(Last updated:\s*\d{1,2} [A-Z][a-z]+ 2026)(\s*·)?(\s*<a)',r'\1 · Orders and support:\3',s)
+                  if s!=orig_s: pure.append(u); mark(u,'en-date-format-only')
+              NEW[u]=s
+          log('EN_DATE_FORMAT_ONLY_PAGES',len(pure))
+          for u in pure: log('PURE_DATE',u,grab(r'(Last updated:[^<]{0,80})',NEW[u]),re.findall(r'"dateModified"\s*:\s*"(20\d\d-\d\d-\d\d)"',NEW[u]))
+          log('EDITED_TOTAL',len(edited))
+          for g in ['regulated','health','money-backlinks','dup-meta','cheap-canva-date','og-image','en-date-format-only']:
+              log('EDITED_GROUP',g,sum(1 for v in edited.values() if g in v))
+          log('LINKS_SECTOR_TO_MONEY',links_sector,'LINKS_MONEY_TO_SECTOR',links_money,'IMG_PAGES_CHANGED',img_pages,'IMG_TAGS_ADDED',img_tags)
+          for u in frozen:
+              assert NEW[u]==ORIG[u],u
+          changed=[u for u in urls if NEW[u]!=ORIG[u]]
+          log('FILES_CHANGED',len(changed))
+          for u in changed: F[u].write_text(NEW[u],encoding='utf-8')
+          titles=[grab(r'<title[^>]*>(.*?)</title>',NEW[u]) for u in urls]
+          log('TITLES',len(titles),'UNIQUE',len(set(titles)))
+          metas=[]
+          for u in urls:
+              metas.append(grab(r'name="description"[^>]*content="([^"]*)"',NEW[u]) or grab(r'content="([^"]*)"[^>]*name="description"',NEW[u]))
+          mc=collections.Counter(x for x in metas if x)
+          log('META_MISSING',sum(1 for x in metas if not x),'META_DUP_GROUPS',sum(1 for v in mc.values() if v>1))
+          for d,c in mc.most_common():
+              if c>1: log('META_DUP_LEFT',c,d[:160])
+          bad=0; blocks=0
+          for u in urls:
+              for b in re.findall(r'<script[^>]+application/ld\+json[^>]*>(.*?)</script>',NEW[u],re.I|re.S):
+                  blocks+=1
+                  try: json.loads(b)
+                  except Exception: bad+=1
+          log('JSONLD_BLOCKS',blocks,'INVALID',bad)
+          log('OG_GENERIC_AFTER',sum(1 for s in NEW.values() if 'og-said-digital' in s))
+          log('IMG_PAGES_WITH_BEFORE',sum(1 for s in ORIG.values() if re.search(r'<img[\s>]',s,re.I)),'AFTER',sum(1 for s in NEW.values() if re.search(r'<img[\s>]',s,re.I)),'IMG_TAGS_BEFORE',sum(len(re.findall(r'<img[\s>]',s,re.I)) for s in ORIG.values()),'AFTER',sum(len(re.findall(r'<img[\s>]',s,re.I)) for s in NEW.values()))
+          en_iso_after=[u for u in urls if lang(u)=='en' and u not in frozen and re.search(r'Last updated:\s*20\d\d-\d\d-\d\d',NEW[u])]
+          log('EN_ISO_AFTER_NONFROZEN',len(en_iso_after),en_iso_after)
+          log('EN_MISSING_LABEL_AFTER',sum(1 for u in urls if lang(u)=='en' and 'Orders and support' not in NEW[u]))
+          for u in urls:
+              if lang(u)=='en' and 'Orders and support' not in NEW[u]: log('EN_NOLABEL_LEFT',u,grab(r'(Last updated:[^<]{0,80})',NEW[u]))
+          for u in frozen: log('FROZEN_AFTER',u,len(NEW[u].encode()),hashlib.sha256(NEW[u].encode()).hexdigest())
+          home='https://saiddigital.dpdns.org/'
+          log('HOME_CHANGED',NEW[home]!=ORIG[home],len(NEW[home].encode()),hashlib.sha256(NEW[home].encode()).hexdigest())
+          log('WA_PAGES_BEFORE',sum(1 for s in ORIG.values() if 'wa.me' in s),'AFTER',sum(1 for s in NEW.values() if 'wa.me' in s))
+          h1s=[grab(r'<h1[^>]*>(.*?)</h1>',NEW[u]) for u in sector_urls.values()]
+          log('SECTOR_H1_COUNT',len(h1s),'UNIQUE',len(set(h1s)))
+          notes=['SEO batch 41 cannibalisation proposals - documented only, nothing merged or deleted.','']
+          pairs=[('EN ChatGPT cheap intent','/en/blog/cheap-chatgpt-plus-morocco/','/en/blog/cheap-chatgpt-plus/','Keep the Morocco price page as the transactional target; reposition the second as free-vs-Plus comparison or merge later with a redirect.'),('EN Canva cheap intent','/en/blog/cheap-canva-pro-morocco/','/en/blog/cheap-canva-pro/','Keep the Morocco page for price/account type; reposition the second as free-vs-Pro limits or merge later with a redirect.'),('FR ChatGPT prix intent','/fr/blog/prix-chatgpt-plus-maroc/','/fr/blog/chatgpt-plus-pas-cher-maroc/','One page should own prix au Maroc; the pas-cher page should target buying safely / avoiding shared accounts, or merge later.'),('FR Canva prix intent','/fr/blog/prix-canva-pro-maroc/','/fr/blog/canva-pro-pas-cher-maroc/','One page should own prix au Maroc; the pas-cher page should target activation on the customer email, or merge later.')]
+          for name,a,b,proposal in pairs:
+              ua='https://saiddigital.dpdns.org'+a; ub='https://saiddigital.dpdns.org'+b
+              notes.append(f'{name}: {a} exists={ua in NEW} | {b} exists={ub in NEW}')
+              notes.append('Proposal: '+proposal); notes.append('')
+          Path('seo-batch41-notes.txt').write_text('\n'.join(notes),encoding='utf-8')
+          Path('seo-batch41-report.txt').write_text('\n'.join(R)+'\n',encoding='utf-8')
+          print('\n'.join(R))
+          PY
+      - run: |
+          git config user.name saiddigital
+          git config user.email saiddigital@users.noreply.github.com
+          git add -A
+          git commit -m 'seo batch41: dates, meta, regulated and health differentiation' || echo 'no changes'
+          git push
