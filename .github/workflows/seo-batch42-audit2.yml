@@ -1,0 +1,78 @@
+name: seo-batch42-audit2
+on:
+  push:
+    paths: ['.github/workflows/seo-batch42-audit2.yml']
+permissions:
+  contents: write
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Audit2 batch 42
+        run: |
+          python3 - <<'PY'
+          import re,collections,os
+          urls=re.findall(r'<loc>(.*?)</loc>',open('sitemap.xml',encoding='utf-8').read())
+          out=[]
+          def p(s=''): out.append(str(s))
+          def path(u):
+              x=u.split('saiddigital.dpdns.org',1)[1].lstrip('/')
+              return (x+'index.html') if (x=='' or x.endswith('/')) else x
+          H={u:open(path(u),encoding='utf-8').read() for u in urls}
+          def links(h): return re.findall(r'href=["\']([^"\']*)',h)
+          kw=['dentist','dental','medecin','medical','clinic','clinique','pharmacie','pharmacy','opticien','optique','optician','kine','physio','psycho','infirm','nurse','sage-femme','midwife','orthophon','speech','podiatr','veterin','radiolog','laboratoire','expert-comptable','accounting','architect','notaire','notary','huissier','bailiff','avocat','lawyer','sante','health','cabinet','osteo','dermato','pediatr','gyneco','cardio','ophtalmo','chirurg']
+          hr=[u for u in urls if any(k in u for k in kw)]
+          p('HR count=%d'%len(hr))
+          for u in hr:
+              L=links(H[u])
+              cg=sorted(set(h for h in L if 'chatgpt' in h));cv=sorted(set(h for h in L if 'canva' in h))
+              p('HR %s CG=%s CV=%s'%(u.replace('https://saiddigital.dpdns.org',''),cg,cv))
+          off=['blog/abonnement-architecte-maroc/','fr/blog/abonnement-opticien-maroc/','fr/blog/abonnement-optique-maroc/','fr/blog/abonnement-architecte-maroc/','en/blog/subscription-architect-design-office/','en/blog/subscription-accounting-office/','en/blog/subscription-notary-office/']
+          for s in off:
+              u='https://saiddigital.dpdns.org/'+s;h=H.get(u,'')
+              p('OFFPAGE '+s+' exists=%s'%bool(h))
+              for m in re.finditer(r'<a[^>]+href=["\']([^"\']*(?:figma|prime-video|capcut|grammarly|openart|microsoft-365)[^"\']*)["\'][^>]*>(.*?)</a>',h,re.I|re.S):
+                  ctx=re.sub(r'<[^>]+>',' ',h[max(0,m.start()-350):m.end()+350])
+                  p(' OFFLINK href=%s anchor=%s ctx=%s'%(m.group(1),re.sub(r'\s+',' ',m.group(2))[:120],re.sub(r'\s+',' ',ctx)[:700]))
+          for s in ['blog/abonnement-dentiste-maroc/','fr/blog/abonnement-magasin-jouets-maroc/','en/blog/subscription-toy-store/','blog/abonnement-magasin-jouets-maroc/']:
+              u='https://saiddigital.dpdns.org/'+s;h=H.get(u,'')
+              p('SAMPLE '+s+' len=%d'%len(h))
+              p(' HEADINGS '+repr(re.findall(r'<h[123][^>]*>(.*?)</h[123]>',h,re.S)[:40]))
+              p(' DATES dm=%s vis=%s'%(re.findall(r'dateModified[^0-9]*(20\d\d-\d\d-\d\d)',h)[:2],re.findall(r'(?:Last updated|Derni.re mise . jour|آخر تحديث)[^<]{0,40}',h)[:2]))
+              p(' TAIL '+h[-3000:].replace('\n',' '))
+          p('ENFOOTER sample')
+          for s in ['en/blog/subscription-dental-clinic/','en/products/']:
+              h=H.get('https://saiddigital.dpdns.org/'+s,'')
+              i=h.find('Orders and support');p(' '+s+' idx=%d ctx=%s'%(i,re.sub(r'\s+',' ',h[max(0,i-300):i+500]) if i>=0 else h[-1500:].replace('\n',' ')))
+          og=collections.Counter()
+          for u in urls:
+              m=re.search(r'property=["\']og:image["\'][^>]*content=["\']([^"\']*)',H[u]) or re.search(r'content=["\']([^"\']*)["\'][^>]*property=["\']og:image',H[u])
+              og[m.group(1) if m else '']+=1
+          p('OG2 '+repr(og.most_common(30)))
+          gen=[u for u in urls if 'og-cover.png' in H[u]]
+          p('GENERIC og-cover pages=%d'%len(gen))
+          fam=collections.Counter()
+          for u in gen:
+              x=u.replace('https://saiddigital.dpdns.org/','')
+              fam['/'.join(x.split('/')[:2])]+=1
+          p('GENERIC families '+repr(fam.most_common(40)))
+          p('ROOTTXT '+repr(sorted(f for f in os.listdir('.') if f.endswith(('.txt','.md')))))
+          p('ASSETS '+repr(sorted(os.listdir('assets'))) if os.path.isdir('assets') else 'no assets')
+          for d in ['assets','images','img','static']:
+              if os.path.isdir(d): p('DIR '+d+' '+repr(sorted(os.listdir(d))[:100]))
+          retail=[u for u in urls if 'magasin-' in u or '-store/' in u or '-shop/' in u]
+          p('RETAIL count=%d'%len(retail))
+          for u in retail:
+              h=H[u];m=re.search(r'<h1[^>]*>(.*?)</h1>',h,re.S)
+              p(' RET %s h1=%s'%(u.replace('https://saiddigital.dpdns.org',''),re.sub(r'<[^>]+>','',m.group(1)).strip() if m else ''))
+          open('seo-batch42-audit2.txt','w',encoding='utf-8').write('\n'.join(out)+'\n')
+          print('done',len(out))
+          PY
+      - name: Commit
+        run: |
+          git config user.name "seo-batch42"
+          git config user.email "seo-batch42@users.noreply.github.com"
+          git add seo-batch42-audit2.txt
+          git diff --cached --quiet || git commit -m "SEO batch 42: audit2"
+          git push
