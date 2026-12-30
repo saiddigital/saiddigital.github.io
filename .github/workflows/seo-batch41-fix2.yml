@@ -1,0 +1,102 @@
+name: seo-batch41-fix2
+on:
+  push:
+    paths: ['.github/workflows/seo-batch41-fix2.yml']
+permissions:
+  contents: write
+jobs:
+  fix2:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          python3 - <<'PY'
+          import re,json,hashlib,collections,html
+          from pathlib import Path
+          from urllib.parse import urlparse,unquote
+          R=[]
+          def log(*a): R.append(' '.join(str(x) for x in a))
+          urls=re.findall(r'<loc>(.*?)</loc>',Path('sitemap.xml').read_text(errors='ignore'))
+          log('SITEMAP',len(urls),hashlib.sha256('\n'.join(urls).encode()).hexdigest())
+          F={}; ORIG={}
+          for u in urls:
+              rel=unquote(urlparse(u).path).strip('/')
+              f=Path(rel)/'index.html' if rel else Path('index.html')
+              F[u]=f; ORIG[u]=f.read_text(errors='ignore') if f.exists() else ''
+          NEW=dict(ORIG)
+          frozen=[u for u in urls if 'apple-tv' in u or 'peacock' in u]
+          def lang(u): return 'fr' if '/fr/' in u else 'en' if '/en/' in u else 'ar'
+          def ctx(u,pat):
+              s=ORIG[u]; i=s.find(pat); return re.sub(r'\s+',' ',s[max(0,i-40):i+240]) if i>=0 else 'NOTFOUND'
+          for u,pat in [('https://saiddigital.dpdns.org/en/products/chatgpt-plus/','Last updated:'),('https://saiddigital.dpdns.org/en/products/claude-pro/','Last updated:'),('https://saiddigital.dpdns.org/en/','Last updated:'),('https://saiddigital.dpdns.org/en/blog/','Last updated:'),('https://saiddigital.dpdns.org/en/blog/cheap-canva-pro-morocco/','Last updated:'),('https://saiddigital.dpdns.org/fr/blog/abonnement-comptabilite-maroc/','Dernière mise à jour'),('https://saiddigital.dpdns.org/blog/abonnement-comptabilite-maroc/','آخر تحديث')]:
+              if u in ORIG: log('CONTEXT',u,ctx(u,pat),'DATEMOD',re.findall(r'dateModified.{0,30}',ORIG[u])[:3])
+          log('VET_CANDIDATES',[u for u in urls if 'vet' in u or 'pet-shop' in u or 'animal' in u])
+          log('POD_CANDIDATES',[u for u in urls if 'podolog' in u or 'pedicur' in u or 'podo' in u])
+          MONEY={'ar':('/produits/chatgpt-plus-maroc/','/produits/canva-pro-maroc/'),'fr':('/fr/produits/chatgpt-plus-maroc/','/fr/produits/canva-pro-maroc/'),'en':('/en/products/chatgpt-plus/','/en/products/canva-pro/')}
+          LOGO={'en':('ChatGPT logo','Canva logo'),'fr':('Logo ChatGPT','Logo Canva'),'ar':('شعار ChatGPT','شعار Canva')}
+          def logos(lg):
+              a,b=LOGO[lg]; return f'<p><img src="/assets/logos/chatgpt.webp" alt="{a}" width="76" height="76" loading="lazy"> <img src="/assets/logos/canva.webp" alt="{b}" width="76" height="76" loading="lazy"></p>'
+          def insert_faq(s,block,lg):
+              i=s.find({'en':'Common questions','fr':'Questions fréquentes','ar':'أسئلة شائعة'}[lg])
+              if i>0:
+                  j=s.rfind('<h2',0,i)
+                  if j>0: return s[:j]+block+s[j:]
+              for pat in ['Last updated:','Dernière mise à jour','آخر تحديث']:
+                  i=s.find(pat)
+                  if i>0:
+                      j=s.rfind('<p',0,i)
+                      if j>0: return s[:j]+block+s[j:]
+              return s+block
+          DATA={'podologist':(('podologue','podologist','pedicure-podologue'),{'en':('podologist','Podologist: which foot-care photos and services can go on a card, and what needs the patient permission first?','the treatment room, foot-care services in general terms, hygiene steps you follow and booking information','patient foot photos without clear permission, medical histories, orthotic prescriptions tied to a name and appointment lists','Remind patients privately and send aftercare advice directly to the person treated, not as a public post.'),'fr':('pédicure-podologue','Pédicure-podologue : quelles photos et quels soins du pied publier, et que faut-il demander au patient avant ?','la salle de soins, les soins du pied en général, vos étapes d hygiène et la prise de rendez-vous','les photos de pieds de patients sans accord clair, les antécédents médicaux, les ordonnances de semelles nominatives et les listes de rendez-vous','Rappelez les rendez-vous en privé et envoyez les conseils après soin directement à la personne soignée.'),'ar':('أخصائي العناية بالقدم','أخصائي أقدام: شنو هي صور وخدمات العناية بالقدم اللي تقدر تنشر، وشنو خاصك إذن المريض قبل؟','قاعة العلاج، خدمات العناية بالقدم بصفة عامة، خطوات النظافة ومعلومات الحجز','صور أقدام المرضى بلا إذن واضح، السوابق الطبية، وصفات النعال الطبية بالأسماء ولوائح المواعيد','ذكر المرضى على انفراد وصيفط نصائح ما بعد العلاج للشخص المعالج مباشرة.')}),'veterinarian-en':(('vet-clinic','veterinary-clinic','vet-pet','veterinarian'),{'en':('veterinarian and pet shop','Veterinarian and pet shop: which animal photos and care offers can I post, and what owner details stay private?','the clinic and shop, vaccination and grooming services in general terms, pet-food ranges and opening hours','owner phone numbers, animal medical records, microchip numbers and photos that show a home address','Send vaccination and appointment reminders to each owner privately, with only the animal first name and date.')} )}
+          edited=set(); links=0; img_pages=0
+          for key,(pats,data) in DATA.items():
+              for lg,vals in data.items():
+                  cands=[u for u in urls if '/blog/' in u and lang(u)==lg and any(p in u for p in pats)]
+                  if not cands: log('MISSING',key,lg); continue
+                  u=sorted(cands,key=len)[0]
+                  if 'What belongs on the public card' in NEW[u] or 'Public page or private file' in NEW[u] or 'Showing your work' in NEW[u]: log('ALREADY_EDITED',u); continue
+                  name,h1,show,priv,flow=vals; s=NEW[u]
+                  s=re.sub(r'(<h1[^>]*>).*?(</h1>)',lambda m:m.group(1)+html.escape(h1)+m.group(2),s,count=1,flags=re.I|re.S)
+                  cg,cv=MONEY[lg]
+                  if lg=='en': body=f'<p>On a public page or card you can show {show}. Keep {priv} out of any shared account and off public pages.</p><p>{flow} For the wording, see <a href="{cg}">ChatGPT Plus for drafting {name} replies</a>; for the design, see <a href="{cv}">Canva Pro for a {name} card</a>.</p>'; head=f'Public page or private file: drawing the line for a {name}'
+                  elif lg=='fr': body=f'<p>Sur une page ou une carte publique, vous pouvez montrer {show}. Gardez {priv} hors de tout compte partagé et des pages publiques.</p><p>{flow} Pour les textes, voir <a href="{cg}">ChatGPT Plus pour préparer les réponses du {name}</a> ; pour le visuel, voir <a href="{cv}">Canva Pro pour la carte du {name}</a>.</p>'; head=f'Page publique ou dossier privé : la limite pour un {name}'
+                  else: body=f'<p>فصفحة ولا بطاقة عمومية تقدر تبين {show}. خلي {priv} بعيد على أي حساب مشترك وعلى الصفحات العمومية.</p><p>{flow} بالنسبة للنصوص، شوف <a href="{cg}">ChatGPT Plus لتحضير ردود {name}</a>؛ وبالنسبة للتصميم، شوف <a href="{cv}">Canva Pro لبطاقة {name}</a>.</p>'; head=f'صفحة عمومية ولا ملف خاص: فين هو الحد عند {name}'
+                  has_img=bool(re.search(r'<img[\s>]',s,re.I))
+                  block=f'<section><h2>{html.escape(head)}</h2>{body}'+('' if has_img else logos(lg))+'</section>'
+                  if not has_img: img_pages+=1
+                  s=insert_faq(s,block,lg)
+                  if lg=='en': s=re.sub(r'Last updated:\s*[^<·]*?2026(\s*·\s*Orders and support:)?','Last updated: 30 December 2026 · Orders and support:',s)
+                  elif lg=='fr': s=re.sub(r'(Dernière mise à jour\s*:\s*)[^<·]*?2026',r'\g<1>30 décembre 2026',s)
+                  else: s=re.sub(r'(آخر تحديث\s*:\s*)[^<·]*?2026',r'\g<1>30 ديسمبر 2026',s)
+                  s=re.sub(r'("dateModified"\s*:\s*")20\d\d-\d\d-\d\d',r'\g<1>2026-12-30',s)
+                  NEW[u]=s; edited.add(u); links+=2; log('EDITED',key,lg,u)
+          label_fixed=[]; cleaned=[]
+          for u in urls:
+              if u in frozen or lang(u)!='en': continue
+              s=NEW[u]; o=s
+              s=s.replace('Orders and support: &middot;','Orders and support:').replace('Orders and support: ·','Orders and support:').replace('Orders and support:&middot;','Orders and support:')
+              if s!=o: cleaned.append(u)
+              if 'Orders and support' not in s:
+                  s2,n=re.subn(r'(Last updated:\s*\d{1,2} [A-Z][a-z]+ 2026)(\s*(?:·|&middot;)\s*)?(?=<a|WhatsApp)',r'\1 · Orders and support: ',s,count=1)
+                  if n: s=s2; label_fixed.append(u)
+              NEW[u]=s
+          log('LABEL_FIXED',len(label_fixed),label_fixed)
+          log('SEPARATOR_CLEANED',len(cleaned),cleaned)
+          log('EN_MISSING_LABEL_AFTER',sum(1 for u in urls if lang(u)=='en' and 'Orders and support' not in NEW[u]))
+          for u in urls:
+              if lang(u)=='en' and 'Orders and support' not in NEW[u]: log('NOLABEL_LEFT',u,ctx(u,'Last updated:'))
+          log('EN_ISO_AFTER',sum(1 for u in urls if lang(u)=='en' and u not in frozen and re.search(r'Last updated:\s*20\d\d-',NEW[u])))
+          log('OG_GENERIC',sum(1 for s in NEW.values() if 'og-said-digital' in s),'IMG_PAGES',sum(1 for s in NEW.values() if re.search(r'<img[\s>]',s,re.I)))
+          for u in frozen: assert NEW[u]==ORIG[u]
+          changed=[u for u in urls if NEW[u]!=ORIG[u]]
+          log('FILES_CHANGED_FIX2',len(changed),'LINKS_ADDED',links,'IMG_PAGES',img_pages)
+          for u in changed: F[u].write_text(NEW[u],encoding='utf-8')
+          Path('seo-batch41-report2.txt').write_text('\n'.join(R)+'\n',encoding='utf-8')
+          print('\n'.join(R))
+          PY
+      - run: |
+          git config user.name saiddigital
+          git config user.email saiddigital@users.noreply.github.com
+          git add -A
+          git commit -m 'seo batch41 fix2: podologist and EN label cleanup' || echo 'no changes'
+          git push
