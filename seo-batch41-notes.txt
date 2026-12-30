@@ -1,0 +1,13 @@
+SEO batch 41 cannibalisation proposals - documented only, nothing merged or deleted.
+
+EN ChatGPT cheap intent: /en/blog/cheap-chatgpt-plus-morocco/ exists=True | /en/blog/cheap-chatgpt-plus/ exists=True
+Proposal: Keep the Morocco price page as the transactional target; reposition the second as free-vs-Plus comparison or merge later with a redirect.
+
+EN Canva cheap intent: /en/blog/cheap-canva-pro-morocco/ exists=True | /en/blog/cheap-canva-pro/ exists=True
+Proposal: Keep the Morocco page for price/account type; reposition the second as free-vs-Pro limits or merge later with a redirect.
+
+FR ChatGPT prix intent: /fr/blog/prix-chatgpt-plus-maroc/ exists=True | /fr/blog/chatgpt-plus-pas-cher-maroc/ exists=True
+Proposal: One page should own prix au Maroc; the pas-cher page should target buying safely / avoiding shared accounts, or merge later.
+
+FR Canva prix intent: /fr/blog/prix-canva-pro-maroc/ exists=True | /fr/blog/canva-pro-pas-cher-maroc/ exists=True
+Proposal: One page should own prix au Maroc; the pas-cher page should target activation on the customer email, or merge later.

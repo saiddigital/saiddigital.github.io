@@ -1,0 +1,173 @@
+SITEMAP_BEFORE 700 700 e10c58482cef2cb21a756b01561cad2cbe21ad69c52f6bc8c57847da46161a07
+FROZEN 6
+FROZEN_BEFORE https://saiddigital.dpdns.org/produits/apple-tv-plus-maroc/ 10015 b11b1daff756069567ab2ad06953f0f26ea65139140d4b8f5d14ebdfe8df49be
+FROZEN_BEFORE https://saiddigital.dpdns.org/fr/produits/apple-tv-plus-maroc/ 8729 9ef7903c67a96b79f45de4eeb587ba348fc4b8f71b35a09bdec59e1f5c0cb0de
+FROZEN_BEFORE https://saiddigital.dpdns.org/en/products/apple-tv-plus/ 8510 525671480ae8c36a1feb9cc67447826895127224f291c0e428bd4327454c2921
+FROZEN_BEFORE https://saiddigital.dpdns.org/produits/peacock-maroc/ 9915 644b5945baf1b1108944145d2e81eea1d45c583b5c6f4a401f09991c5562a154
+FROZEN_BEFORE https://saiddigital.dpdns.org/fr/produits/peacock-maroc/ 8764 9a17d5c4694be48f52edd4a13103114fed416c7f55cd26694e0519f008496d24
+FROZEN_BEFORE https://saiddigital.dpdns.org/en/products/peacock/ 8544 30cab8c3389e81295a9389492a19aeab352b34559b09a628ddaf36d37e0e381b
+SECTOR_EDITED regulated accounting ar https://saiddigital.dpdns.org/blog/abonnement-comptabilite-maroc/
+SECTOR_EDITED regulated accounting fr https://saiddigital.dpdns.org/fr/blog/abonnement-comptabilite-maroc/
+SECTOR_EDITED regulated accounting en https://saiddigital.dpdns.org/en/blog/subscription-accounting-office/
+SECTOR_EDITED regulated architect ar https://saiddigital.dpdns.org/blog/abonnement-architecte-bureau-etudes-maroc/
+SECTOR_EDITED regulated architect fr https://saiddigital.dpdns.org/fr/blog/abonnement-architecte-bureau-etudes-maroc/
+SECTOR_EDITED regulated architect en https://saiddigital.dpdns.org/en/blog/subscription-architect-design-office/
+SECTOR_EDITED regulated bailiff ar https://saiddigital.dpdns.org/blog/abonnement-huissier-justice-maroc/
+SECTOR_EDITED regulated bailiff fr https://saiddigital.dpdns.org/fr/blog/abonnement-huissier-justice-maroc/
+SECTOR_EDITED regulated bailiff en https://saiddigital.dpdns.org/en/blog/subscription-bailiff-office/
+SECTOR_EDITED regulated notary ar https://saiddigital.dpdns.org/blog/abonnement-notaire-maroc/
+SECTOR_EDITED regulated notary fr https://saiddigital.dpdns.org/fr/blog/abonnement-notaire-maroc/
+SECTOR_EDITED regulated notary en https://saiddigital.dpdns.org/en/blog/subscription-notary-office/
+SECTOR_EDITED health dental ar https://saiddigital.dpdns.org/blog/abonnement-clinique-cabinet-dentaire-maroc/
+SECTOR_EDITED health dental fr https://saiddigital.dpdns.org/fr/blog/abonnement-clinique-cabinet-dentaire-maroc/
+SECTOR_EDITED health dental en https://saiddigital.dpdns.org/en/blog/subscription-clinic-dental-practice/
+SECTOR_EDITED health pharmacy ar https://saiddigital.dpdns.org/blog/abonnement-pharmacie-parapharmacie-maroc/
+SECTOR_EDITED health pharmacy fr https://saiddigital.dpdns.org/fr/blog/abonnement-pharmacie-parapharmacie-maroc/
+SECTOR_EDITED health pharmacy en https://saiddigital.dpdns.org/en/blog/subscription-pharmacy-parapharmacy/
+SECTOR_EDITED health optician ar https://saiddigital.dpdns.org/blog/abonnement-opticien-maroc/
+SECTOR_EDITED health optician fr https://saiddigital.dpdns.org/fr/blog/abonnement-opticien-maroc/
+SECTOR_EDITED health optician en https://saiddigital.dpdns.org/en/blog/subscription-optician/
+SECTOR_EDITED health physio ar https://saiddigital.dpdns.org/blog/abonnement-kinesitherapeute-maroc/
+SECTOR_EDITED health physio fr https://saiddigital.dpdns.org/fr/blog/abonnement-kinesitherapeute-maroc/
+SECTOR_EDITED health physio en https://saiddigital.dpdns.org/en/blog/subscription-physiotherapy-clinic/
+SECTOR_EDITED health speech ar https://saiddigital.dpdns.org/blog/abonnement-orthophoniste-maroc/
+SECTOR_EDITED health speech fr https://saiddigital.dpdns.org/fr/blog/abonnement-orthophoniste-maroc/
+SECTOR_EDITED health speech en https://saiddigital.dpdns.org/en/blog/subscription-speech-therapist/
+SECTOR_EDITED health psychologist ar https://saiddigital.dpdns.org/blog/abonnement-psychologue-maroc/
+SECTOR_EDITED health psychologist fr https://saiddigital.dpdns.org/fr/blog/abonnement-psychologue-maroc/
+SECTOR_EDITED health psychologist en https://saiddigital.dpdns.org/en/blog/subscription-psychologist-clinic/
+SECTOR_EDITED health dietitian ar https://saiddigital.dpdns.org/blog/abonnement-dieteticien-maroc/
+SECTOR_EDITED health dietitian fr https://saiddigital.dpdns.org/fr/blog/abonnement-dieteticien-maroc/
+SECTOR_EDITED health dietitian en https://saiddigital.dpdns.org/en/blog/subscription-dietitian/
+SECTOR_EDITED health midwife ar https://saiddigital.dpdns.org/blog/abonnement-sage-femme-maroc/
+SECTOR_EDITED health midwife fr https://saiddigital.dpdns.org/fr/blog/abonnement-sage-femme-maroc/
+SECTOR_EDITED health midwife en https://saiddigital.dpdns.org/en/blog/subscription-midwife/
+SECTOR_EDITED health laboratory ar https://saiddigital.dpdns.org/blog/abonnement-laboratoire-analyses-maroc/
+SECTOR_EDITED health laboratory fr https://saiddigital.dpdns.org/fr/blog/abonnement-laboratoire-analyses-maroc/
+SECTOR_EDITED health laboratory en https://saiddigital.dpdns.org/en/blog/subscription-medical-laboratory/
+SECTOR_EDITED health veterinarian ar https://saiddigital.dpdns.org/blog/abonnement-veterinaire-animalerie-maroc/
+SECTOR_EDITED health veterinarian fr https://saiddigital.dpdns.org/fr/blog/abonnement-veterinaire-animalerie-maroc/
+TRADE_MISSING veterinarian en
+SECTOR_EDITED health medical-equipment ar https://saiddigital.dpdns.org/blog/abonnement-materiel-medical-orthopedie-maroc/
+SECTOR_EDITED health medical-equipment fr https://saiddigital.dpdns.org/fr/blog/abonnement-materiel-medical-orthopedie-maroc/
+SECTOR_EDITED health medical-equipment en https://saiddigital.dpdns.org/en/blog/subscription-medical-equipment-shop/
+SECTOR_EDITED health hearing ar https://saiddigital.dpdns.org/blog/abonnement-audioprothesiste-maroc/
+SECTOR_EDITED health hearing fr https://saiddigital.dpdns.org/fr/blog/abonnement-audioprothesiste-maroc/
+SECTOR_EDITED health hearing en https://saiddigital.dpdns.org/en/blog/subscription-hearing-aid-clinic/
+MONEY_EDITED https://saiddigital.dpdns.org/produits/chatgpt-plus-maroc/ links 6
+MONEY_EDITED https://saiddigital.dpdns.org/produits/canva-pro-maroc/ links 6
+MONEY_EDITED https://saiddigital.dpdns.org/fr/produits/chatgpt-plus-maroc/ links 6
+MONEY_EDITED https://saiddigital.dpdns.org/fr/produits/canva-pro-maroc/ links 6
+MONEY_EDITED https://saiddigital.dpdns.org/en/products/chatgpt-plus/ links 6
+MONEY_EDITED https://saiddigital.dpdns.org/en/products/canva-pro/ links 6
+DUP_META_OLD https://saiddigital.dpdns.org/fr/blog/abonnement-magasin-instruments-musique-maroc/ magasin d'instruments de musique : Canva Pro et ChatGPT Plus pour offres et réponses ? Un compte par personne, sans partager. Maroc 30 MAD/an et 120 MAD/mois.
+DUP_META_OLD https://saiddigital.dpdns.org/fr/blog/abonnement-magasin-electronique-informatique-maroc/ magasin d'électronique et d'informatique : Canva Pro et ChatGPT Plus pour offres et réponses ? Un compte par personne, sans. Maroc 30 MAD/an et 120 MAD/mois.
+OG_GENERIC_BEFORE 519 OG_CHANGED 2
+OG_EDITED https://saiddigital.dpdns.org/blog/abonnement-agence-marketing-imprimerie-maroc/
+OG_EDITED https://saiddigital.dpdns.org/fr/blog/abonnement-agence-marketing-imprimerie-maroc/
+EN_ISO_BEFORE 64 EN_MISSING_LABEL_BEFORE 62
+EN_DATE_FORMAT_ONLY_PAGES 58
+PURE_DATE https://saiddigital.dpdns.org/en/blog/cheap-chatgpt-plus-morocco/ Last updated: 29 December 2026 ['2026-12-29']
+PURE_DATE https://saiddigital.dpdns.org/en/blog/cheap-chatgpt-plus/ Last updated: 29 December 2026 ['2026-12-29']
+PURE_DATE https://saiddigital.dpdns.org/en/blog/cheap-canva-pro/ Last updated: 29 December 2026 ['2026-12-29']
+PURE_DATE https://saiddigital.dpdns.org/en/blog/subscription-prices-developed-countries/ Last updated: 29 December 2026 · Orders and support: WhatsApp ['2026-12-29']
+PURE_DATE https://saiddigital.dpdns.org/en/ Last updated: 29 December 2026 []
+PURE_DATE https://saiddigital.dpdns.org/en/products/claude-pro/ Last updated: 29 December 2026 []
+PURE_DATE https://saiddigital.dpdns.org/en/products/netflix/ Last updated: 29 December 2026 []
+PURE_DATE https://saiddigital.dpdns.org/en/products/capcut-pro/ Last updated: 29 December 2026 []
+PURE_DATE https://saiddigital.dpdns.org/en/products/youtube-premium/ Last updated: 29 December 2026 []
+PURE_DATE https://saiddigital.dpdns.org/en/products/spotify-premium/ Last updated: 29 December 2026 []
+PURE_DATE https://saiddigital.dpdns.org/en/products/gemini/ Last updated: 29 December 2026 []
+PURE_DATE https://saiddigital.dpdns.org/en/products/perplexity-pro/ Last updated: 29 December 2026 []
+PURE_DATE https://saiddigital.dpdns.org/en/products/disney-plus/ Last updated: 29 December 2026 []
+PURE_DATE https://saiddigital.dpdns.org/en/products/duolingo-super/ Last updated: 29 December 2026 []
+PURE_DATE https://saiddigital.dpdns.org/en/products/shahid-vip/ Last updated: 29 December 2026 []
+PURE_DATE https://saiddigital.dpdns.org/en/products/prime-video/ Last updated: 29 December 2026 []
+PURE_DATE https://saiddigital.dpdns.org/en/products/surfshark-vpn/ Last updated: 29 December 2026 []
+PURE_DATE https://saiddigital.dpdns.org/en/products/osn-plus/ Last updated: 29 December 2026 · Orders and support: []
+PURE_DATE https://saiddigital.dpdns.org/en/products/crunchyroll-premium/ Last updated: 29 December 2026 · Orders and support: []
+PURE_DATE https://saiddigital.dpdns.org/en/products/apple-music/ Last updated: 29 December 2026 · Orders and support: []
+PURE_DATE https://saiddigital.dpdns.org/en/products/grok/ Last updated: 29 December 2026 · Orders and support: []
+PURE_DATE https://saiddigital.dpdns.org/en/products/adobe-creative-cloud/ Last updated: 29 December 2026 · Orders and support: []
+PURE_DATE https://saiddigital.dpdns.org/en/products/nordvpn/ Last updated: 29 December 2026 · Orders and support: []
+PURE_DATE https://saiddigital.dpdns.org/en/products/midjourney/ Last updated: 29 December 2026 · Orders and support: []
+PURE_DATE https://saiddigital.dpdns.org/en/products/leonardo-ai/ Last updated: 29 December 2026 · Orders and support: []
+PURE_DATE https://saiddigital.dpdns.org/en/products/microsoft-365/ Last updated: 29 December 2026 · Orders and support: []
+PURE_DATE https://saiddigital.dpdns.org/en/products/notion-plus/ Last updated: 29 December 2026 · Orders and support: []
+PURE_DATE https://saiddigital.dpdns.org/en/products/bitdefender/ Last updated: 29 December 2026 · Orders and support: []
+PURE_DATE https://saiddigital.dpdns.org/en/products/malwarebytes/ Last updated: 29 December 2026 · Orders and support: []
+PURE_DATE https://saiddigital.dpdns.org/en/products/chatgpt-pro/ Last updated: 29 December 2026 · Orders and support: []
+PURE_DATE https://saiddigital.dpdns.org/en/products/tod/ Last updated: 29 December 2026 · Orders and support: []
+PURE_DATE https://saiddigital.dpdns.org/en/products/google-ai-pro/ Last updated: 29 December 2026 · Orders and support: []
+PURE_DATE https://saiddigital.dpdns.org/en/products/google-ai-plus/ Last updated: 29 December 2026 · Orders and support: []
+PURE_DATE https://saiddigital.dpdns.org/en/products/claude-max-5x/ Last updated: 29 December 2026 · Orders and support: []
+PURE_DATE https://saiddigital.dpdns.org/en/products/edx/ Last updated: 29 December 2026 · Orders and support: []
+PURE_DATE https://saiddigital.dpdns.org/en/blog/netflix-profile-pin-vs-private-account/ Last updated: 29 December 2026 · Orders and support: ['2026-12-29']
+PURE_DATE https://saiddigital.dpdns.org/en/blog/spotify-shared-vs-own-account/ Last updated: 29 December 2026 · Orders and support: ['2026-12-29']
+PURE_DATE https://saiddigital.dpdns.org/en/blog/capcut-pro-account-vs-your-account/ Last updated: 29 December 2026 · Orders and support: ['2026-12-29']
+PURE_DATE https://saiddigital.dpdns.org/en/blog/chatgpt-plus-private-vs-shared-account/ Last updated: 29 December 2026 ['2026-12-29']
+PURE_DATE https://saiddigital.dpdns.org/en/blog/canva-pro-own-email-vs-team-invite/ Last updated: 29 December 2026 ['2026-12-29']
+PURE_DATE https://saiddigital.dpdns.org/en/blog/youtube-premium-family-place-vs-individual/ Last updated: 29 December 2026 · Orders and support: ['2026-12-29']
+PURE_DATE https://saiddigital.dpdns.org/en/blog/changing-phone-keeping-subscription/ Last updated: 29 December 2026 · Orders and support: ['2026-12-29']
+PURE_DATE https://saiddigital.dpdns.org/en/blog/subscription-fishmonger/ Last updated: 29 December 2026 · Orders and support: ['2026-12-29']
+PURE_DATE https://saiddigital.dpdns.org/en/blog/subscription-butcher/ Last updated: 29 December 2026 · Orders and support: ['2026-12-29']
+PURE_DATE https://saiddigital.dpdns.org/en/blog/subscription-haberdashery/ Last updated: 29 December 2026 · Orders and support: ['2026-12-29']
+PURE_DATE https://saiddigital.dpdns.org/en/blog/subscription-phone-shop/ Last updated: 29 December 2026 · Orders and support: ['2026-12-29']
+PURE_DATE https://saiddigital.dpdns.org/en/blog/subscription-event-hall/ Last updated: 29 December 2026 · Orders and support: ['2026-12-29']
+PURE_DATE https://saiddigital.dpdns.org/en/blog/subscription-dress-rental/ Last updated: 29 December 2026 · Orders and support: ['2026-12-29']
+PURE_DATE https://saiddigital.dpdns.org/en/blog/subscription-appliance-shop/ Last updated: 29 December 2026 · Orders and support: ['2026-12-29']
+PURE_DATE https://saiddigital.dpdns.org/en/blog/subscription-auto-parts-shop/ Last updated: 29 December 2026 · Orders and support: ['2026-12-29']
+PURE_DATE https://saiddigital.dpdns.org/en/blog/subscription-copy-shop/ Last updated: 29 December 2026 · Orders and support: ['2026-12-29']
+PURE_DATE https://saiddigital.dpdns.org/en/blog/subscription-internet-cafe/ Last updated: 29 December 2026 · Orders and support: ['2026-12-29']
+PURE_DATE https://saiddigital.dpdns.org/en/blog/subscription-air-conditioning-company/ Last updated: 29 December 2026 · Orders and support: ['2026-12-29']
+PURE_DATE https://saiddigital.dpdns.org/en/blog/subscription-aluminium-glazing-workshop/ Last updated: 29 December 2026 · Orders and support: ['2026-12-29']
+PURE_DATE https://saiddigital.dpdns.org/en/blog/subscription-building-painting-company/ Last updated: 29 December 2026 · Orders and support: ['2026-12-29']
+PURE_DATE https://saiddigital.dpdns.org/en/blog/subscription-marble-granite-workshop/ Last updated: 29 December 2026 · Orders and support: ['2026-12-29']
+PURE_DATE https://saiddigital.dpdns.org/en/blog/subscription-tiling-company/ Last updated: 29 December 2026 · Orders and support: ['2026-12-29']
+PURE_DATE https://saiddigital.dpdns.org/en/blog/subscription-landscaping-gardening-company/ Last updated: 29 December 2026 · Orders and support: ['2026-12-29']
+EDITED_TOTAL 116
+EDITED_GROUP regulated 12
+EDITED_GROUP health 35
+EDITED_GROUP money-backlinks 6
+EDITED_GROUP dup-meta 2
+EDITED_GROUP cheap-canva-date 1
+EDITED_GROUP og-image 2
+EDITED_GROUP en-date-format-only 58
+LINKS_SECTOR_TO_MONEY 94 LINKS_MONEY_TO_SECTOR 36 IMG_PAGES_CHANGED 52 IMG_TAGS_ADDED 102
+FILES_CHANGED 116
+TITLES 700 UNIQUE 700
+META_MISSING 0 META_DUP_GROUPS 0
+JSONLD_BLOCKS 2210 INVALID 0
+OG_GENERIC_AFTER 517
+IMG_PAGES_WITH_BEFORE 106 AFTER 158 IMG_TAGS_BEFORE 115 AFTER 217
+EN_ISO_AFTER_NONFROZEN 0 []
+EN_MISSING_LABEL_AFTER 20
+EN_NOLABEL_LEFT https://saiddigital.dpdns.org/en/blog/ Last updated: 29 December 2026
+EN_NOLABEL_LEFT https://saiddigital.dpdns.org/en/ Last updated: 29 December 2026
+EN_NOLABEL_LEFT https://saiddigital.dpdns.org/en/products/ 
+EN_NOLABEL_LEFT https://saiddigital.dpdns.org/en/prices/ 
+EN_NOLABEL_LEFT https://saiddigital.dpdns.org/en/how-to-pay/ 
+EN_NOLABEL_LEFT https://saiddigital.dpdns.org/en/guarantee/ 
+EN_NOLABEL_LEFT https://saiddigital.dpdns.org/en/faq/ 
+EN_NOLABEL_LEFT https://saiddigital.dpdns.org/en/products/claude-pro/ Last updated: 29 December 2026
+EN_NOLABEL_LEFT https://saiddigital.dpdns.org/en/products/netflix/ Last updated: 29 December 2026
+EN_NOLABEL_LEFT https://saiddigital.dpdns.org/en/products/capcut-pro/ Last updated: 29 December 2026
+EN_NOLABEL_LEFT https://saiddigital.dpdns.org/en/about/ 
+EN_NOLABEL_LEFT https://saiddigital.dpdns.org/en/products/youtube-premium/ Last updated: 29 December 2026
+EN_NOLABEL_LEFT https://saiddigital.dpdns.org/en/products/spotify-premium/ Last updated: 29 December 2026
+EN_NOLABEL_LEFT https://saiddigital.dpdns.org/en/products/gemini/ Last updated: 29 December 2026
+EN_NOLABEL_LEFT https://saiddigital.dpdns.org/en/products/perplexity-pro/ Last updated: 29 December 2026
+EN_NOLABEL_LEFT https://saiddigital.dpdns.org/en/products/disney-plus/ Last updated: 29 December 2026
+EN_NOLABEL_LEFT https://saiddigital.dpdns.org/en/products/duolingo-super/ Last updated: 29 December 2026
+EN_NOLABEL_LEFT https://saiddigital.dpdns.org/en/products/shahid-vip/ Last updated: 29 December 2026
+EN_NOLABEL_LEFT https://saiddigital.dpdns.org/en/products/prime-video/ Last updated: 29 December 2026
+EN_NOLABEL_LEFT https://saiddigital.dpdns.org/en/products/surfshark-vpn/ Last updated: 29 December 2026
+FROZEN_AFTER https://saiddigital.dpdns.org/produits/apple-tv-plus-maroc/ 10015 b11b1daff756069567ab2ad06953f0f26ea65139140d4b8f5d14ebdfe8df49be
+FROZEN_AFTER https://saiddigital.dpdns.org/fr/produits/apple-tv-plus-maroc/ 8729 9ef7903c67a96b79f45de4eeb587ba348fc4b8f71b35a09bdec59e1f5c0cb0de
+FROZEN_AFTER https://saiddigital.dpdns.org/en/products/apple-tv-plus/ 8510 525671480ae8c36a1feb9cc67447826895127224f291c0e428bd4327454c2921
+FROZEN_AFTER https://saiddigital.dpdns.org/produits/peacock-maroc/ 9915 644b5945baf1b1108944145d2e81eea1d45c583b5c6f4a401f09991c5562a154
+FROZEN_AFTER https://saiddigital.dpdns.org/fr/produits/peacock-maroc/ 8764 9a17d5c4694be48f52edd4a13103114fed416c7f55cd26694e0519f008496d24
+FROZEN_AFTER https://saiddigital.dpdns.org/en/products/peacock/ 8544 30cab8c3389e81295a9389492a19aeab352b34559b09a628ddaf36d37e0e381b
+HOME_CHANGED False 240602 4f13931f7c6e066244bb85b5fdc931e103ad3cd62407914726b2cb7b1baa65c6
+WA_PAGES_BEFORE 700 AFTER 700
+SECTOR_H1_COUNT 47 UNIQUE 47
