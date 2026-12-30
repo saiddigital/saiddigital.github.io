@@ -1,0 +1,157 @@
+name: seo-batch42b
+on:
+  push:
+    paths: ['.github/workflows/seo-batch42b.yml']
+permissions:
+  contents: write
+jobs:
+  batch42b:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Batch 42 part B
+        run: |
+          pip install -q pillow
+          python3 - <<'PY'
+          import re,os,hashlib,collections
+          urls=re.findall(r'<loc>(.*?)</loc>',open('sitemap.xml',encoding='utf-8').read())
+          assert len(urls)==700
+          def path(u):
+              x=u.split('saiddigital.dpdns.org',1)[1].lstrip('/')
+              return (x+'index.html') if (x=='' or x.endswith('/')) else x
+          F={u:path(u) for u in urls};H={u:open(F[u],encoding='utf-8').read() for u in urls}
+          frozen=[u for u in urls if 'apple-tv' in u or 'peacock' in u];home='https://saiddigital.dpdns.org/'
+          guard={u:hashlib.sha256(H[u].encode()).hexdigest() for u in frozen+[home]}
+          log=[];edited=set()
+          def lang(u):
+              x=u.replace('https://saiddigital.dpdns.org','')
+              return 'fr' if x.startswith('/fr/') else 'en' if x.startswith('/en/') else 'ar'
+          CG={'ar':'/produits/chatgpt-plus-maroc/','fr':'/fr/produits/chatgpt-plus-maroc/','en':'/en/products/chatgpt-plus-morocco/'}
+          CV={'ar':'/produits/canva-pro-maroc/','fr':'/fr/produits/canva-pro-maroc/','en':'/en/products/canva-pro-morocco/'}
+          def ins(u,html):
+              if '<footer' in H[u]: H[u]=H[u].replace('<footer',html+'<footer',1)
+              else: H[u]=H[u].replace('</body>',html+'</body>',1)
+              edited.add(u)
+          # complete retail tranche: find real slugs by keyword
+          RET=[
+          ('jouets',['toy'],"I run a toy store: how do I sort by age and prepare for gift seasons?",'For toys, sorting by age and occasion helps parents, noting batteries and small parts. Before gift seasons, prepare ready-to-send gift lists.'),
+          ('sport',['sport'],"I run a sports store: how do I present sizes and models by sport?",'In sport, every customer asks about size and use: running, football or training. Size guides and in-use photos reduce hesitation and returns.'),
+          ('chaussures',['shoe'],"I run a shoe store: how do I show available sizes without redoing the post daily?",'With shoes, sizes sell out fast: a clear photo, the size list in the first comment, updated as soon as a size is gone.'),
+          ('vetements',['clothing'],"I run a clothing store: how do I photograph styles and state colours and sizes?",'With clothing, light changes colour: daylight photos, fabric and sizes from S to XL help customers decide without travelling.'),
+          ('lingerie',['lingerie'],"I run a lingerie store: how do I present products respectfully and discreetly?",'In this category, discretion matters: product-only photos, clear sizes and private WhatsApp replies respect customers.'),
+          ('instruments',['music','instrument'],"I run a music instrument store: how do I advise beginners and experienced players?",'For instruments, beginners want a complete pack with case and accessories, plus a short sound video. Experienced players ask about wood, build and warranty.'),
+          ('electronique',['electronic','electronique'],"Je tiens un magasin d'électronique : comment expliquer caractéristiques et garantie sans exagérer ?","En électronique, les caractéristiques doivent être exactes : mémoire, batterie, durée et couverture de la garantie. Une comparaison honnête vend mieux que de grandes promesses."),
+          ('tapis',['rug','carpet'],"I run a rug store: how do I photograph patterns and true colours?",'A rug is judged on detail: top view, close-up of the weave, dimensions in metres. Stating handmade or machine-made explains the price gap.'),
+          ('literie',['bedding','mattress'],"I run a bedding store: how do I explain differences between mattresses and pillows?",'In bedding, customers try before buying: explained firmness, thickness and filling, with in-store trial, reduce returns.'),
+          ('boulangerie',['boulangerie','bakery'],"Je tiens une boulangerie-pâtisserie : comment annoncer les produits du jour et les commandes spéciales ?","En boulangerie, le timing compte : post du matin avec les produits du jour, et pour les gâteaux un délai de réservation, les tailles et le nombre de parts."),
+          ('boucherie',['butcher'],"I run a butcher shop: how do I present cuts and orders cleanly?",'In a butcher shop, hygiene and trust come before price: tidy photos, origin and storage, celebration orders by weight with the cut wanted.')]
+          done=0
+          for key,kws,h1,body in RET:
+              cands=[u for u in urls if any(k in u for k in kws) and ('subscription-' in u or 'abonnement-' in u)]
+              log.append('RETAILFIX %s cands=%s'%(key,cands))
+              for u in cands:
+                  if 'data-batch42-retail' in H[u]: continue
+                  lg=lang(u)
+                  # only rewrite H1 in the language the copy was written for; ar/fr boulangerie+electronique copy is fr, others en
+                  copy_lang='fr' if key in('electronique','boulangerie') else 'en'
+                  if lg!=copy_lang: continue
+                  H[u]=re.sub(r'<h1[^>]*>.*?</h1>','<h1>'+h1+'</h1>',H[u],count=1,flags=re.S);edited.add(u)
+                  head='Conseil propre à ce métier' if lg=='fr' else 'Advice specific to this trade'
+                  linktxt=("Pour préparer ce contenu, <a href='%s'>ChatGPT Plus</a> aide à rédiger et <a href='%s'>Canva Pro</a> à créer les visuels."%(CG[lg],CV[lg])) if lg=='fr' else ("To prepare this content, <a href='%s'>ChatGPT Plus</a> helps with wording and <a href='%s'>Canva Pro</a> with visuals."%(CG[lg],CV[lg]))
+                  ins(u,'<section data-batch42-retail="%s"><h2>%s</h2><p>%s</p><p>%s</p></section>'%(key,head,body,linktxt));done+=1
+          log.append('RETAILFIX done=%d'%done)
+          # EC ar/fr completion + medecin slug search (log only)
+          log.append('COMPTABLE pages=%s'%[u for u in urls if 'comptable' in u or 'accounting' in u])
+          log.append('MEDECIN pages=%s'%[u for u in urls if 'medecin' in u or 'doctor' in u or 'generaliste' in u])
+          for u in urls:
+              if ('cabinet-comptable' in u or 'expert-comptable' in u) and 'data-batch42-legal' not in H[u]:
+                  lg=lang(u)
+                  txt={'ar':('شنو يمكن تنشر كمكتب محاسبة؟',"المادة 17 من القانون 15-89 كتمنع الإشهار الشخصي على الخبير المحاسب، وكتسمح غير بذكر الألقاب والديبلومات المهنية."),'fr':("Que peut publier un cabinet d'expertise comptable ?","L'article 17 de la loi 15-89 interdit la publicité personnelle à l'expert-comptable et ne permet de mentionner que ses titres et diplômes professionnels."),'en':('What may an accounting office publish?',"Article 17 of Law 15-89 prohibits personal advertising by a chartered accountant and allows only professional titles and diplomas to be stated.")}[lg]
+                  disc={'ar':'معلومات عامة فقط، ماشي استشارة قانونية. المصدر الرسمي: ','fr':"Information générale, pas un avis juridique. Source officielle : ",'en':'General information only, not legal advice. Official source: '}[lg]
+                  ins(u,'<section data-batch42-legal="ec"><h2>%s</h2><p>%s</p><p>%s<a href="https://app.oec.ma/uploads/Loi_n_15_89_reglementant_la_profession_d_expert_comptable_et_instituant_un_ordre_des_experts_comptables_e5282e118b.pdf" rel="noopener">loi 15-89</a>.</p></section>'%(txt[0],txt[1],disc))
+                  log.append('EC legal added '+u)
+          # OG category images
+          from PIL import Image,ImageDraw,ImageFont
+          os.makedirs('assets/og',exist_ok=True)
+          CATS={'health':('Santé / Health',(14,116,144)),'regulated':('Professions réglementées',(88,28,135)),'retail':('Commerce / Retail',(194,65,12)),'food':('Alimentation / Food',(161,98,7)),'beauty':('Beauté / Beauty',(190,24,93)),'education':('Éducation / Education',(29,78,216)),'services':('Services',(4,120,87)),'products':('Produits / Products',(17,24,39)),'guides':('Guides',(55,65,81)),'info':('Said Digital',(15,23,42))}
+          def font(sz):
+              for p in ['/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf','/usr/share/fonts/truetype/dejavu/DejaVuSans.ttf']:
+                  if os.path.exists(p): return ImageFont.truetype(p,sz)
+              return ImageFont.load_default()
+          for cat,(label,col) in CATS.items():
+              im=Image.new('RGB',(1200,630),col);d=ImageDraw.Draw(im)
+              for i in range(6): d.ellipse([900-i*70,-120+i*40,1250-i*70,230+i*40],outline=(255,255,255))
+              d.rectangle([0,500,1200,630],fill=(255,255,255))
+              d.text((70,180),'Said Digital',font=font(92),fill=(255,255,255))
+              d.text((70,300),label,font=font(54),fill=(255,255,255))
+              d.text((70,545),'saiddigital.dpdns.org',font=font(40),fill=col)
+              im.save('assets/og/category-%s.png'%cat)
+          def category(u):
+              x=u.lower()
+              rules=[('health',['dent','medec','clinic','clinique','pharm','opti','kine','psycho','infirm','sage-femme','midwife','orthophon','speech','podiatr','veterin','radiolog','laboratoire','health','sante','hearing','orthopedie','medical']),
+              ('regulated',['notaire','notary','architect','avocat','lawyer','huissier','bailiff','comptable','accounting']),
+              ('food',['boulangerie','boucherie','poissonnerie','epicerie','restaurant','cafe','patisserie','traiteur','bakery','butcher','grocery']),
+              ('beauty',['coiffure','beaute','esthetique','parfumerie','cosmetique','onglerie','spa','salon','barber','beauty']),
+              ('education',['ecole','school','formation','cours','creche','universite','langue','training','academy']),
+              ('retail',['magasin','store','shop','boutique','commerce','vente','retail']),
+              ('services',['plomberie','electricien','menuiserie','peinture','nettoyage','reparation','garage','climatisation','serrurerie','cordonnerie','photocopie','cyber','location','transport','livraison','immobilier','agence','hotel','tourisme','voyage','plumbing','cleaning','repair']),
+              ('products',['/produits/','/products/','chatgpt','canva','netflix','spotify','youtube','disney','prime-video','figma','capcut','grammarly','microsoft','adobe','notion','zoom','duolingo','linkedin','crunchyroll','hbo'])]
+              for cat,kws in rules:
+                  if any(k in x for k in kws): return cat
+              if '/blog/' in x: return 'guides'
+              return 'info'
+          generic='https://saiddigital.dpdns.org/assets/og-said-digital.jpg'
+          before=sum(1 for u in urls if generic in H[u])
+          assigned=collections.Counter();img_added=0
+          ALT={'ar':'صورة تصنيف Said Digital','fr':'Image de catégorie Said Digital','en':'Said Digital category image'}
+          for u in urls:
+              if u in guard: continue
+              cat=category(u);new='https://saiddigital.dpdns.org/assets/og/category-%s.png'%cat
+              if generic in H[u]:
+                  H[u]=H[u].replace(generic,new);edited.add(u);assigned[cat]+=1
+              if ('abonnement-' in u or 'subscription-' in u) and '<img' not in H[u] and '</h1>' in H[u]:
+                  H[u]=H[u].replace('</h1>','</h1><p><img src="/assets/og/category-%s.png" alt="%s" width="1200" height="630" loading="lazy" style="max-width:100%%;height:auto;border-radius:12px"></p>'%(cat,ALT[lang(u)]),1)
+                  edited.add(u);img_added+=1
+          after=sum(1 for u in urls if generic in H[u])
+          log.append('OG generic before=%d after=%d assigned=%s distinct=%d inpage_img_added=%d'%(before,after,dict(assigned),len(CATS),img_added))
+          # EN6 label, no invented dateline
+          for s in ['en/products/','en/prices/','en/how-to-pay/','en/guarantee/','en/faq/','en/about/']:
+              u='https://saiddigital.dpdns.org/'+s
+              has_dm='dateModified' in H[u];has_label='Orders and support' in H[u]
+              log.append('EN6 %s dateModified=%s label_before=%s'%(s,has_dm,has_label))
+              if not has_label:
+                  new=re.sub(r'(Commande et support|Orders &amp; support|Orders & support)','Orders and support',H[u])
+                  if new==H[u]:
+                      new=re.sub(r'(<footer.*?<a href="https://wa\.me)','Orders and support: '+r'\1',H[u],count=1,flags=re.S)
+                  if new!=H[u]: H[u]=new;edited.add(u);log.append('EN6 label restored '+s)
+          # dates on edited
+          for u in edited:
+              H[u]=re.sub(r'("dateModified"\s*:\s*")20\d\d-\d\d-\d\d',r'\g<1>2026-12-30',H[u])
+              H[u]=re.sub(r'(Dernière mise à jour\s*:\s*)\d{1,2} décembre 2026',r'\g<1>30 décembre 2026',H[u])
+              H[u]=re.sub(r'(آخر تحديث:\s*)\d{1,2} دجنبر 2026',r'\g<1>30 دجنبر 2026',H[u])
+              H[u]=re.sub(r'(Last updated:?\s*)\d{1,2} December 2026',r'\g<1>30 December 2026',H[u])
+              H[u]=re.sub(r'(Last updated:?\s*)December \d{1,2}, 2026',r'\g<1>December 30, 2026',H[u])
+              open(F[u],'w',encoding='utf-8').write(H[u])
+          for u,h in guard.items(): assert hashlib.sha256(open(F[u],'rb').read()).hexdigest()==h,u
+          notes='''SEO batch 42 notes (2026-12-30)
+          Cannibalisation proposals only - no merge/delete/retarget without Said:
+          - optique vs opticien (ar/fr) and optician-shop vs optical shop (en): overlapping intent, propose one primary + supporting FAQ if Said approves.
+          - architecture-decoration vs architecte-bureau-etudes (ar/fr), architect-design-office vs architecture-interior-design (en): propose differentiating by project type.
+          - dentiste vs clinique/cabinet dentaire variants: propose dentist = solo practice, clinic = multi-chair.
+          - avocat-comptable vs accounting-office: different professions, keep separate; do not merge.
+          - magasin-vetements vs magasin-lingerie: keep separate (discretion angle), cross-link only.
+          - clinique medicale vs cabinet medical / medical-office variants if present: propose primary by facility size.
+          Next queue: confirm 47 unconfirmed card/pack prices; huissier legal source still unread (no claim added); medecin deontology official text unreadable from CNOM (cert/404) - only loi 09-08/CNDP section used where a medecin slug exists; GSC indexing quota - retry homepage request on a later day only with Said approval.
+          '''
+          open('seo-batch42-notes.txt','w',encoding='utf-8').write(notes)
+          log.append('EDITED files=%d'%len(edited))
+          open('seo-batch42-log-b.txt','w',encoding='utf-8').write('\n'.join(log)+'\n')
+          print('\n'.join(log))
+          PY
+      - name: Commit
+        run: |
+          git config user.name "seo-batch42"
+          git config user.email "seo-batch42@users.noreply.github.com"
+          git add -A
+          git diff --cached --quiet || git commit -m "SEO batch 42: category og images, EN label, notes"
+          git push
