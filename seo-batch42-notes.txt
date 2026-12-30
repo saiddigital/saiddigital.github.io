@@ -1,0 +1,9 @@
+SEO batch 42 notes (2026-12-30)
+Cannibalisation proposals only - no merge/delete/retarget without Said:
+- optique vs opticien (ar/fr) and optician-shop vs optical shop (en): overlapping intent, propose one primary + supporting FAQ if Said approves.
+- architecture-decoration vs architecte-bureau-etudes (ar/fr), architect-design-office vs architecture-interior-design (en): propose differentiating by project type.
+- dentiste vs clinique/cabinet dentaire variants: propose dentist = solo practice, clinic = multi-chair.
+- avocat-comptable vs accounting-office: different professions, keep separate; do not merge.
+- magasin-vetements vs magasin-lingerie: keep separate (discretion angle), cross-link only.
+- clinique medicale vs cabinet medical / medical-office variants if present: propose primary by facility size.
+Next queue: confirm 47 unconfirmed card/pack prices; huissier legal source still unread (no claim added); medecin deontology official text unreadable from CNOM (cert/404) - only loi 09-08/CNDP section used where a medecin slug exists; GSC indexing quota - retry homepage request on a later day only with Said approval.

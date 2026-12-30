@@ -1,0 +1,22 @@
+RETAILFIX jouets cands=['https://saiddigital.dpdns.org/blog/abonnement-nettoyage-entreprise-proprete-maroc/', 'https://saiddigital.dpdns.org/fr/blog/abonnement-nettoyage-entreprise-proprete-maroc/', 'https://saiddigital.dpdns.org/en/blog/subscription-toy-shop/']
+RETAILFIX sport cands=['https://saiddigital.dpdns.org/blog/abonnement-salle-sport-coach-maroc/', 'https://saiddigital.dpdns.org/fr/blog/abonnement-salle-sport-coach-maroc/', 'https://saiddigital.dpdns.org/blog/abonnement-agence-voyage-transport-maroc/', 'https://saiddigital.dpdns.org/fr/blog/abonnement-agence-voyage-transport-maroc/', 'https://saiddigital.dpdns.org/en/blog/subscription-travel-agency-transport/', 'https://saiddigital.dpdns.org/blog/abonnement-demenagement-transporteur-maroc/', 'https://saiddigital.dpdns.org/fr/blog/abonnement-demenagement-transporteur-maroc/', 'https://saiddigital.dpdns.org/blog/abonnement-magasin-sport-maroc/', 'https://saiddigital.dpdns.org/fr/blog/abonnement-magasin-sport-maroc/', 'https://saiddigital.dpdns.org/en/blog/subscription-sports-shop/']
+RETAILFIX chaussures cands=['https://saiddigital.dpdns.org/en/blog/subscription-shoe-repair/', 'https://saiddigital.dpdns.org/en/blog/subscription-shoe-shop/']
+RETAILFIX vetements cands=['https://saiddigital.dpdns.org/en/blog/subscription-clothing-shop/']
+RETAILFIX lingerie cands=['https://saiddigital.dpdns.org/blog/abonnement-magasin-lingerie-maroc/', 'https://saiddigital.dpdns.org/fr/blog/abonnement-magasin-lingerie-maroc/', 'https://saiddigital.dpdns.org/en/blog/subscription-lingerie-shop/']
+RETAILFIX instruments cands=['https://saiddigital.dpdns.org/blog/abonnement-magasin-instruments-musique-maroc/', 'https://saiddigital.dpdns.org/fr/blog/abonnement-magasin-instruments-musique-maroc/', 'https://saiddigital.dpdns.org/en/blog/subscription-music-instrument-shop/']
+RETAILFIX electronique cands=['https://saiddigital.dpdns.org/blog/abonnement-magasin-electronique-informatique-maroc/', 'https://saiddigital.dpdns.org/fr/blog/abonnement-magasin-electronique-informatique-maroc/', 'https://saiddigital.dpdns.org/en/blog/subscription-electronics-shop/']
+RETAILFIX tapis cands=['https://saiddigital.dpdns.org/en/blog/subscription-carpet-shop/']
+RETAILFIX literie cands=['https://saiddigital.dpdns.org/en/blog/subscription-bedding-shop/']
+RETAILFIX boulangerie cands=['https://saiddigital.dpdns.org/en/blog/subscription-catering-bakery/', 'https://saiddigital.dpdns.org/blog/abonnement-boulangerie-maroc/', 'https://saiddigital.dpdns.org/fr/blog/abonnement-boulangerie-maroc/', 'https://saiddigital.dpdns.org/en/blog/subscription-bakery/']
+RETAILFIX boucherie cands=['https://saiddigital.dpdns.org/en/blog/subscription-butcher/']
+RETAILFIX done=13
+COMPTABLE pages=['https://saiddigital.dpdns.org/blog/abonnement-avocat-comptable-cabinet-maroc/', 'https://saiddigital.dpdns.org/fr/blog/abonnement-avocat-comptable-cabinet-maroc/', 'https://saiddigital.dpdns.org/en/blog/subscription-accounting-office/']
+MEDECIN pages=[]
+OG generic before=0 after=0 assigned={} distinct=10 inpage_img_added=314
+EN6 en/products/ dateModified=False label_before=False
+EN6 en/prices/ dateModified=False label_before=False
+EN6 en/how-to-pay/ dateModified=False label_before=False
+EN6 en/guarantee/ dateModified=False label_before=False
+EN6 en/faq/ dateModified=False label_before=False
+EN6 en/about/ dateModified=False label_before=False
+EDITED files=315
