@@ -1,0 +1,134 @@
+name: seo-batch44-apply
+on: {push: {paths: ['.github/workflows/seo-batch44-apply.yml']}}
+permissions: {contents: write}
+jobs:
+  a:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          python3 - <<'PY'
+          import re,collections,html as H,json,hashlib
+          from pathlib import Path
+          PROF=[
+          ('classe-ecole-universite','education',{'fr':('une classe, une école ou une université',['préparer un plan de cours clair','résumer un chapitre pour les étudiants','créer une affiche d\'inscription lisible']),'en':('a school class or university',['draft a clear lesson plan','summarise a chapter for students','design a readable enrolment poster']),'ar':('قسم أو مدرسة أو جامعة',['تحضير خطة درس واضحة','تلخيص فصل للطلبة','تصميم ملصق تسجيل مقروء'])}),
+          ('auto-ecole-centre-formation','education',{'fr':('une auto-école ou un centre de formation',['annoncer les prochaines sessions de code','expliquer les étapes du permis sans promettre de date d\'examen','créer un planning de cours de conduite']),'en':('a driving school or training centre',['announce the next theory sessions','explain the licence steps without promising an exam date','make a driving lesson timetable']),'ar':('مدرسة لتعليم السياقة أو مركز تكوين',['الإعلان عن حصص قانون السير المقبلة','شرح مراحل رخصة السياقة دون وعد بتاريخ الامتحان','إعداد جدول حصص السياقة'])}),
+          ('ecole-privee-creche','education',{'fr':('une école privée ou une crèche',['présenter les activités de la semaine aux parents','rédiger un message d\'inscription clair','créer une affiche portes ouvertes']),'en':('a private school or nursery',['share the week\'s activities with parents','write a clear enrolment message','design an open-day poster']),'ar':('مدرسة خاصة أو روضة',['عرض أنشطة الأسبوع للأولياء','كتابة رسالة تسجيل واضحة','تصميم ملصق الأبواب المفتوحة'])}),
+          ('salon-coiffure-beaute','beauty',{'fr':('un salon de coiffure ou de beauté',['présenter une nouvelle coupe sans retoucher le résultat','annoncer les créneaux disponibles','créer une carte de services lisible']),'en':('a hair or beauty salon',['present a new hairstyle without altering the result','announce available appointment slots','make a readable services card']),'ar':('صالون حلاقة أو تجميل',['عرض قصة شعر جديدة دون تعديل النتيجة','الإعلان عن المواعيد المتوفرة','إعداد بطاقة خدمات واضحة'])}),
+          ('parfumerie-cosmetique','beauty',{'fr':('une parfumerie ou boutique cosmétique',['décrire une fragrance sans promettre d\'effet médical','annoncer un nouvel arrivage','créer une affiche coffret cadeau']),'en':('a perfume or cosmetics shop',['describe a fragrance without promising a medical effect','announce a new arrival','design a gift-set poster']),'ar':('محل عطور أو مستحضرات تجميل',['وصف عطر دون وعد بتأثير طبي','الإعلان عن وصول جديد','تصميم ملصق علبة هدية'])}),
+          ('bijouterie','adjacent',{'fr':('une bijouterie',['photographier une bague en gardant sa vraie couleur','indiquer le métal et le poids sans ambiguïté','créer une carte cadeau mariage']),'en':('a jewellery shop',['photograph a ring in its true colour','state metal and weight clearly','design a wedding gift card']),'ar':('محل مجوهرات',['تصوير خاتم بلونه الحقيقي','ذكر المعدن والوزن بوضوح','تصميم بطاقة هدية زفاف'])}),
+          ('lingerie','adjacent',{'fr':('une boutique de lingerie',['présenter les tailles disponibles avec discrétion','annoncer une nouvelle collection','créer une affiche soldes respectueuse']),'en':('a lingerie shop',['present available sizes discreetly','announce a new collection','design a respectful sale poster']),'ar':('محل ملابس داخلية',['عرض المقاسات المتوفرة باحتشام','الإعلان عن مجموعة جديدة','تصميم ملصق تخفيضات محترم'])}),
+          ('vetements-mode','adjacent',{'fr':('une boutique de vêtements et mode',['montrer les couleurs réelles d\'une pièce','lister les tailles en stock','créer un lookbook de saison']),'en':('a clothing and fashion shop',['show a garment\'s true colours','list sizes in stock','make a seasonal lookbook']),'ar':('محل ملابس وموضة',['إظهار الألوان الحقيقية لقطعة','ذكر المقاسات المتوفرة','إعداد كتيب موسمي'])}),
+          ('chaussures-maroquinerie','adjacent',{'fr':('une boutique de chaussures et maroquinerie',['présenter les pointures disponibles','décrire la matière d\'un sac sans exagérer','créer une affiche nouvelle collection']),'en':('a shoe and leather-goods shop',['present available shoe sizes','describe a bag\'s material without exaggeration','design a new-collection poster']),'ar':('محل أحذية ومنتجات جلدية',['عرض مقاسات الأحذية المتوفرة','وصف مادة حقيبة دون مبالغة','تصميم ملصق مجموعة جديدة'])}),
+          ('fleuriste','adjacent',{'fr':('un fleuriste',['composer un bouquet selon la saison','annoncer la livraison du jour sans garantir un horaire précis','créer une carte message pour un bouquet']),'en':('a florist',['compose a seasonal bouquet','announce same-day delivery without guaranteeing an exact time','design a message card for a bouquet']),'ar':('بائع زهور',['تنسيق باقة حسب الموسم','الإعلان عن توصيل اليوم دون ضمان وقت محدد','تصميم بطاقة رسالة لباقة'])})]
+          MONEY={'ar':('/produits/chatgpt-plus-maroc/','/produits/canva-pro-maroc/'),'fr':('/fr/produits/chatgpt-plus-maroc/','/fr/produits/canva-pro-maroc/'),'en':('/en/products/chatgpt-plus/','/en/products/canva-pro/')}
+          DATE={'ar':'آخر تحديث: 30 ديسمبر 2026','fr':'Dernière mise à jour : 30 décembre 2026','en':'Last updated: 30 December 2026'}
+          counts=collections.Counter(); tranche=[]; changed=[]
+          def esc(s): return H.escape(s,quote=True)
+          def setdates(t,lang):
+           t=re.sub(r'("dateModified"\s*:\s*")[0-9-]+(")',r'\g<1>2026-12-30\2',t)
+           t=re.sub(r'(Dernière mise à jour\s*:\s*)[^<]+',DATE['fr'],t)
+           t=re.sub(r'(Last updated:\s*)[^<]+',DATE['en'],t)
+           t=re.sub(r'(آخر تحديث:\s*)[^<]+',DATE['ar'].split(': ',1)[1],t)
+           return t
+          def insert_before_end(t,block):
+           for marker in ('<p><small>Dernière','<p><small>Last updated','<p><small>آخر تحديث','</main>','<footer'):
+            if marker in t: return t.replace(marker,block+marker,1)
+           return t.replace('</body>',block+'</body>',1)
+          # discover tranche pages via FR hreflang
+          for idx,(stem,group,data) in enumerate(PROF):
+           frf=Path('fr/blog/abonnement-'+stem+'-maroc/index.html')
+           if not frf.is_file(): counts['missing_profession_'+stem]+=1; continue
+           frt=frf.read_text(errors='ignore')
+           alts=dict(re.findall(r'hreflang="(ar|fr|en)" href="https?://[^/"]+([^"]+)"',frt))
+           alts.setdefault('fr','/fr/blog/abonnement-'+stem+'-maroc/')
+           alts.setdefault('ar','/blog/abonnement-'+stem+'-maroc/')
+           for lang in ('ar','fr','en'):
+            if lang not in alts: counts['missing_lang_'+lang]+=1; continue
+            p=alts[lang]; f=Path(p.strip('/'))/'index.html'
+            if not f.is_file(): counts['missing_file']+=1; continue
+            name,tasks=data[lang]; t=f.read_text(errors='ignore'); orig=t
+            if 'seo-batch44' in t: counts['already']+=1; tranche.append((lang,p,group)); continue
+            if lang=='fr': h1=f"ChatGPT et Canva pour {name} au Maroc : {tasks[0]}"
+            elif lang=='en': h1=f"ChatGPT and Canva for {name} in Morocco: how to {tasks[0]}"
+            else: h1=f"ChatGPT وCanva ل{name} في المغرب: {tasks[0]}"
+            t=re.sub(r'<h1[^>]*>.*?</h1>','<h1>'+esc(h1)+'</h1>',t,count=1,flags=re.S)
+            cat='category-education.png' if group=='education' else 'category-beauty.png'
+            if cat not in t:
+             alt={'fr':f"Illustration {name} au Maroc",'en':f"Illustration for {name} in Morocco",'ar':f"صورة توضيحية ل{name} في المغرب"}[lang]
+             img=f'<p><img src="/assets/og/{cat}" alt="{esc(alt)}" width="1200" height="630" loading="lazy" style="max-width:100%;height:auto"></p>'
+             t=t.replace('</h1>','</h1>'+img,1); counts['images_added']+=1; counts['images_added_'+lang]+=1
+            else: counts['images_existing']+=1
+            cg,cv=MONEY[lang]
+            if lang=='fr':
+             head=f"Exemples concrets pour {name}"; bullets=[f"Avec ChatGPT : {tasks[0]}, puis relire avant envoi.",f"Pour vos clients : {tasks[1]}, avec des informations exactes.",f"Avec Canva : {tasks[2]}, en gardant vos vraies photos."]
+             linkp=f'Pour démarrer, voyez <a href="{cg}">ChatGPT Plus à 120 MAD/mois, compte privé prêt, non partagé</a> et <a href="{cv}">Canva Pro à 30 MAD/an sur votre e-mail</a>.'
+             faq=[(f"ChatGPT peut-il aider {name} à {tasks[0]} ?","Oui, pour un premier brouillon clair, à relire et adapter avant publication. ChatGPT Plus coûte 120 MAD/mois chez Said Digital, en compte privé prêt, non partagé."),(f"Canva Pro convient-il pour {tasks[2]} ?","Oui, avec vos vraies photos et vos textes exacts. Canva Pro coûte 30 MAD/an sur votre e-mail chez Said Digital.")]
+            elif lang=='en':
+             head=f"Concrete examples for {name}"; bullets=[f"With ChatGPT: {tasks[0]}, then proofread before sending.",f"For your customers: {tasks[1]}, using accurate information.",f"With Canva: {tasks[2]}, keeping your real photos."]
+             linkp=f'To get started, see <a href="{cg}">ChatGPT Plus at 15/month in developed countries, private ready account, not shared</a> and <a href="{cv}">Canva Pro at 9/year on your email</a>.'
+             faq=[(f"Can ChatGPT help {name} to {tasks[0]}?","Yes, for a clear first draft that you proofread and adapt before publishing. In developed countries ChatGPT Plus is 15/month in USD, EUR or GBP, as a private ready account, not shared."),(f"Is Canva Pro suitable to {tasks[2]}?","Yes, using your real photos and accurate text. In developed countries Canva Pro is 9/year in USD, EUR or GBP, on your email.")]
+            else:
+             head=f"أمثلة عملية ل{name}"; bullets=[f"مع ChatGPT: {tasks[0]}، ثم المراجعة قبل الإرسال.",f"لزبنائك: {tasks[1]}، بمعلومات دقيقة.",f"مع Canva: {tasks[2]}، مع الحفاظ على صورك الحقيقية."]
+             linkp=f'للبدء، اطلع على <a href="{cg}">ChatGPT Plus بـ120 درهم/شهر، حساب خاص جاهز غير مشترك</a> و<a href="{cv}">Canva Pro بـ30 درهم/سنة على بريدك الإلكتروني</a>.'
+             faq=[(f"هل يساعد ChatGPT {name} على {tasks[0]}؟","نعم، كمسودة أولى واضحة تراجعها وتكيّفها قبل النشر. ChatGPT Plus بـ120 درهم/شهر عند Said Digital، حساب خاص جاهز غير مشترك."),(f"هل يناسب Canva Pro {tasks[2]}؟","نعم، بصورك الحقيقية ونصوص دقيقة. Canva Pro بـ30 درهم/سنة على بريدك الإلكتروني عند Said Digital.")]
+            outbound=''
+            if group=='education' and stem in ('classe-ecole-universite','ecole-privee-creche'):
+             lbl={'fr':'Site officiel du ministère de l\'Éducation nationale du Maroc','en':'Official website of Morocco\'s Ministry of National Education','ar':'الموقع الرسمي لوزارة التربية الوطنية بالمغرب'}[lang]
+             outbound=f'<p><a href="https://www.men.gov.ma/" rel="noopener" target="_blank">{lbl}</a></p>'; counts['outbound_men']+=1; counts['outbound_'+lang]+=1
+            block='<section class="seo-batch44"><h2>'+esc(head)+'</h2><ul>'+''.join('<li>'+esc(b)+'</li>' for b in bullets)+'</ul><p>'+linkp+'</p>'+outbound+'<h2>'+{'fr':'Questions fréquentes','en':'Frequently asked questions','ar':'أسئلة شائعة'}[lang]+'</h2>'+''.join(f'<details><summary>{esc(q)}</summary><p>{esc(a)}</p></details>' for q,a in faq)+'<p><small>'+DATE[lang]+'</small></p></section>'
+            t=insert_before_end(t,block)
+            ld={"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":q,"acceptedAnswer":{"@type":"Answer","text":a}} for q,a in faq]}
+            t=t.replace('</body>','<script type="application/ld+json">'+json.dumps(ld,ensure_ascii=False)+'</script></body>',1)
+            t=setdates(t,lang)
+            if t!=orig: f.write_text(t); changed.append(p)
+            tranche.append((lang,p,group)); counts['tranche_'+lang]+=1; counts['tranche_'+group]+=1; counts['sector_to_money_links']+=2; counts['sector_to_money_'+lang]+=2; counts['faq_questions']+=2
+          # money -> sector links
+          for lang in ('ar','fr','en'):
+           links=[p for l,p,g in tranche if l==lang]
+           for mp in MONEY[lang]:
+            f=Path(mp.strip('/'))/'index.html'; t=f.read_text(errors='ignore')
+            if 'seo-batch44-links' in t: continue
+            lbl={'fr':'Guides par métier','en':'Guides by trade','ar':'أدلة حسب المهنة'}[lang]
+            items=''.join(f'<li><a href="{p}">{p.strip("/").split("/")[-1].replace("-"," ")}</a></li>' for p in links)
+            block=f'<section class="seo-batch44-links"><h2>{lbl}</h2><ul>{items}</ul><p><small>{DATE[lang]}</small></p></section>'
+            t=setdates(insert_before_end(t,block),lang); f.write_text(t); changed.append(mp)
+            counts['money_to_sector_links']+=len(links); counts['money_to_sector_'+lang]+=len(links)
+          # duplicate meta fix (fr instruments)
+          f=Path('fr/blog/abonnement-instruments-musique-maroc/index.html')
+          if f.is_file():
+           t=f.read_text(errors='ignore')
+           newmeta='ChatGPT et Canva pour un magasin d\'instruments de musique au Maroc : fiches produits, affiches de cours et réponses clients, avec les prix Said Digital.'
+           t2=re.sub(r'(<meta[^>]+name="description"[^>]+content=")[^"]+(")',r'\g<1>'+newmeta+r'\2',t,count=1)
+           if t2!=t: f.write_text(setdates(t2,'fr')); counts['meta_fixed']+=1; changed.append('/fr/blog/abonnement-instruments-musique-maroc/')
+          # EN H1 wording fixes: find by slug fragments
+          ENFIX=[('travel-agency','ChatGPT and Canva for a travel agency in Morocco: can subscriptions help with itineraries and replies?'),('pharmacy','ChatGPT and Canva for a pharmacy or parapharmacy in Morocco: what can go on a public page?'),('riad','ChatGPT and Canva for a riad, hotel or guesthouse in Morocco: can subscriptions help with guest messages?'),('clinic-dental','ChatGPT and Canva for a clinic or dental practice in Morocco: can subscriptions help with patient information?')]
+          urls=re.findall(r'<loc>(.*?)</loc>',Path('sitemap.xml').read_text(errors='ignore'))
+          for frag,newh1 in ENFIX:
+           cand=[u for u in urls if '/en/blog/' in u and frag in u]
+           if not cand: counts['en_h1_missing_'+frag]+=1; continue
+           p=re.sub(r'^https?://[^/]+','',cand[0]); f=Path(p.strip('/'))/'index.html'; t=f.read_text(errors='ignore')
+           t2=re.sub(r'<h1[^>]*>.*?</h1>','<h1>'+esc(newh1)+'</h1>',t,count=1,flags=re.S)
+           if t2!=t: f.write_text(setdates(t2,'en')); counts['en_h1_fixed']+=1; changed.append(p+' ENH1='+newh1)
+          # verify
+          clean=lambda s:H.unescape(re.sub(r'\s+',' ',re.sub(r'<[^>]+>',' ',s or ''))).strip()
+          titles=[];metas=collections.defaultdict(list);h1s=collections.defaultdict(list);tot=inv=oggen=0;eniso=0
+          for u in urls:
+           p=re.sub(r'^https?://[^/]+','',u);q=p.strip('/');f=Path(q)/'index.html' if q else Path('index.html')
+           t=f.read_text(errors='ignore') if f.is_file() else ''
+           g=lambda pat,t=t:(re.search(pat,t,re.I|re.S).group(1) if re.search(pat,t,re.I|re.S) else '')
+           titles.append(clean(g(r'<title>(.*?)</title>')));metas[g(r'name="description"[^>]+content="([^"]+)"')].append(p);h1s[clean(g(r'<h1[^>]*>(.*?)</h1>'))].append(p)
+           if 'og-said-digital.jpg' in g(r'og:image[^>]+content="([^"]+)"'): oggen+=1
+           for b in re.findall(r'application/ld\+json[^>]*>(.*?)</script>',t,re.S|re.I):
+            tot+=1
+            try: json.loads(b)
+            except Exception: inv+=1
+           if p.startswith('/en/'):
+            vis=clean(re.sub(r'<(script|style).*?</\1>',' ',t,flags=re.S|re.I))
+            eniso+=len(re.findall(r'20\d\d-\d\d-\d\d',vis))
+          notes=['SEO batch 44 notes - 30 December 2026','Audit: sitemap 700; titles unique before 700; meta exact duplicate 1 group/2 pages (fr instruments-musique + electronique-informatique, exact string match; normalised same 1 group); H1 exact duplicates 0; JSON-LD before 2210 invalid 0; og generic (og-said-digital.jpg) 6 frozen; blog 551 (ar192 fr191 en168); similarity token-Jaccard >=0.70 same-language blog: ar pairs 619 families 1 pages 168? see seo-batch44-audit.txt SIM lines for exact per-language counts.','Education exact 9 (3 professions x ar/fr/en), NOT 31 (31 was an earlier category count; og category-education now 12 incl Coursera product pages, in-page category-education image exactly 9).','Beauty exact core 6 (salon-coiffure-beaute + parfumerie-cosmetique x ar/fr/en; og/in-page category-beauty 5, EN perfume had no in-page image). Earlier estimate 28 not reproduced by og, in-page image, or slug keywords. Tranche expanded with 5 beauty-adjacent professions x3 =15 to reach >=30.','Counts: '+repr(dict(counts)),'Tranche pages: '+repr(tranche),'Changed: '+repr(changed),f'Verify in-repo: sitemap={len(urls)} titles_unique={len(set(titles))} meta_dup_groups={sum(1 for v in metas.values() if len(v)>1)} h1_dup_groups={sum(1 for v in h1s.values() if len(v)>1)} jsonld={tot} invalid={inv} og_generic={oggen} en_visible_iso_dates={eniso}','Conversion gaps definition (tranche): sector pages with no same-language link to ChatGPT/Canva money pages. Before: all tranche pages (moneylinks empty in audit for education; counted in script as sector_to_money added). After: 0 tranche pages without both money links, by construction. Not a site-wide claim; health+regulated gaps per Instinct 20 (ar6/fr6/en8) untouched.','Outbound: men.gov.ma verified live 30 Dec 2026, linked from classe + ecole-privee pages only. Auto-ecole: no outbound - narsa.ma rejected request, ofppt.ma timed out, service-public.ma 403 in this browser, so no unverified official link added. No legal claims added.','Cannibalisation / merge proposals (notes only, nothing deleted/merged/created): (1) 551 blog sector pages share templates; similarity families in audit - propose future differentiation by profession clusters (health, regulated, retail, food, services) rather than merging, since each targets a distinct profession query. (2) ChatGPT-only vs Canva-only vs combined sector variants, if present for same profession/language, are merge candidates - count and list in a future audit before any action. (3) Category og:image reuse (category-guides on 291 pages) dilutes social previews; propose profession images only where a real matching asset exists. (4) EN/FR/AR equivalents are hreflang alternates, not cannibalisation; do not merge across languages. No new pages created in batch 44.','Freezes: homepage and 6 Apple TV+/Peacock pages not touched by this script; prices not changed; 47 card/pack unconfirmed prices not published; bank names untouched; no off-domain actions; no indexing request or sitemap resubmit.']
+          Path('seo-batch44-notes.txt').write_text('\n'.join(notes)+'\n')
+          print(dict(counts)); print('tranche',len(tranche),tranche)
+          PY
+          git config user.name github-actions; git config user.email github-actions@github.com
+          git add -A; git commit -m 'SEO batch 44 education beauty tranche' || echo nochange; git push
