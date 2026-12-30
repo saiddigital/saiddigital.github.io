@@ -1,0 +1,104 @@
+name: seo-batch43-audit
+on: {push: {paths: ['.github/workflows/seo-batch43-audit.yml']}}
+permissions: {contents: write}
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Audit
+        run: |
+          python3 - <<'PY'
+          import re,json,hashlib,collections,html as H
+          from pathlib import Path
+          sm=Path('sitemap.xml').read_text(encoding='utf-8',errors='ignore')
+          urls=re.findall(r'<loc>(.*?)</loc>',sm)
+          def fpath(u):
+           p=re.sub(r'^https?://[^/]+','',u).strip('/')
+           for c in [Path(p)/'index.html' if p else Path('index.html'),Path(p+'.html') if p else Path('index.html'),Path(p)]:
+            if c.is_file(): return c
+          pages=[];missing=[]
+          clean=lambda s: H.unescape(re.sub(r'\s+',' ',re.sub(r'<[^>]+>',' ',s or '')).strip())
+          for u in urls:
+           f=fpath(u)
+           if not f: missing.append(u);continue
+           t=f.read_text(encoding='utf-8',errors='ignore')
+           lang='fr' if '/fr/' in u else 'en' if '/en/' in u else 'ar'
+           g=lambda pat: (re.search(pat,t,re.S|re.I).group(1) if re.search(pat,t,re.S|re.I) else '')
+           blocks=re.findall(r'<script[^>]+type=["\']application/ld\+json["\'][^>]*>(.*?)</script>',t,re.S|re.I)
+           inv=sum(1 for b in blocks if not _ok(b)) if False else 0
+           for b in blocks:
+            try: json.loads(b)
+            except: inv+=1
+           vis=clean(re.sub(r'<script.*?</script>|<style.*?</style>',' ',t,flags=re.S|re.I))
+           pages.append(dict(u=u,f=str(f),t=t,lang=lang,title=clean(g(r'<title>(.*?)</title>')),meta=clean(g(r'<meta[^>]+name=["\']description["\'][^>]+content=["\'](.*?)["\']') or g(r'<meta[^>]+content=["\'](.*?)["\'][^>]+name=["\']description["\']')),h1=clean(g(r'<h1[^>]*>(.*?)</h1>')),blocks=len(blocks),inv=inv,og=g(r'property=["\']og:image["\'][^>]+content=["\'](.*?)["\']') or g(r'content=["\'](.*?)["\'][^>]+property=["\']og:image["\']'),img=bool(re.search(r'<img\b',t,re.I)),vis=vis,faq='FAQPage' in t))
+          out=[f"sitemap_urls={len(urls)} missing={len(missing)} {missing[:5]}",'sitemap_order_sha256='+hashlib.sha256('\n'.join(urls).encode()).hexdigest(),'sitemap_file_sha256='+hashlib.sha256(Path('sitemap.xml').read_bytes()).hexdigest()]
+          tc=collections.Counter(p['title'] for p in pages);out.append(f"titles_unique={len(tc)} dup_title_groups={sum(1 for v in tc.values() if v>1)}")
+          mc=collections.Counter(p['meta'] for p in pages if p['meta']);out.append(f"meta_present={sum(1 for p in pages if p['meta'])} dup_meta_groups={sum(1 for v in mc.values() if v>1)} dup_meta_pages={sum(v for v in mc.values() if v>1)}")
+          out += [f" dupmeta x{c}: {m[:120]}" for m,c in mc.most_common(10) if c>1]
+          out.append(f"jsonld_blocks={sum(p['blocks'] for p in pages)} invalid={sum(p['inv'] for p in pages)} faq_pages={sum(p['faq'] for p in pages)}")
+          out.append('og_top='+repr(collections.Counter(p['og'] for p in pages).most_common(15)))
+          gen=[p['u'] for p in pages if p['og'].endswith('og-image.png')];out.append(f"og_generic={len(gen)} {gen}")
+          out.append(f"img_pages={sum(p['img'] for p in pages)} bylang="+repr({l:sum(p['img'] for p in pages if p['lang']==l) for l in ('ar','fr','en')}))
+          eniso=[p['u'] for p in pages if p['lang']=='en' and re.search(r'20\d\d-\d\d-\d\d',p['vis'])];out.append(f"en_iso_visible={len(eniso)} {eniso[:10]}")
+          frozen=[p for p in pages if 'apple-tv' in p['u'] or 'peacock' in p['u']];out.append(f"frozen_candidates={len(frozen)}")
+          out += [' FROZEN '+p['u']+' '+p['f']+' '+hashlib.sha256(Path(p['f']).read_bytes()).hexdigest() for p in frozen]
+          out.append('homepage_sha256='+hashlib.sha256(Path('index.html').read_bytes()).hexdigest())
+          hrefs=collections.Counter(h for p in pages for h in re.findall(r'href=["\']([^"\'#]+)',p['t']) if 'chatgpt-plus' in h or 'canva-pro' in h)
+          out.append('money_hrefs='+repr(hrefs.most_common(30)))
+          assets=sorted(str(x) for x in Path('.').rglob('*') if x.suffix.lower() in ('.png','.jpg','.jpeg','.webp','.svg') and '.git' not in str(x))
+          out.append(f"image_assets={len(assets)}");out += [' ASSET '+a+' '+str(Path(a).stat().st_size) for a in assets]
+          sector=[p for p in pages if 'chatgpt' in p['u'] and 'canva' in p['u']]
+          out.append(f"chatgpt_canva_pages={len(sector)} bylang="+repr(collections.Counter(p['lang'] for p in sector)))
+          def slug(p):
+           s=p['u'].rstrip('/').split('/')[-1]
+           for pre in ('chatgpt-canva-pour-','chatgpt-canva-for-','chatgpt-canva-'):
+            if s.startswith(pre): return s[len(pre):]
+           return s
+          groups=collections.defaultdict(list)
+          for p in sector: groups[slug(p)].append(p)
+          out.append(f"sector_slug_groups={len(groups)}")
+          for p in sector: p['words']=set(re.findall(r'[^\W_]+',p['vis'].lower(),flags=re.UNICODE))
+          sim=collections.Counter();maxsim={}
+          for l in ('ar','fr','en'):
+           ps=[p for p in sector if p['lang']==l]
+           for i,a in enumerate(ps):
+            for b in ps[i+1:]:
+             j=len(a['words']&b['words'])/max(1,len(a['words']|b['words']))
+             if j>=0.70: sim[a['u']]+=1;sim[b['u']]+=1
+             maxsim[a['u']]=max(maxsim.get(a['u'],0),j);maxsim[b['u']]=max(maxsim.get(b['u'],0),j)
+          out.append(f"sector_sim70={sum(1 for p in sector if sim[p['u']]>0)}/{len(sector)} bylang="+repr({l:sum(1 for p in sector if p['lang']==l and sim[p['u']]>0) for l in ('ar','fr','en')}))
+          for s,ps in sorted(groups.items()):
+           out.append(f"SLUG {s} langs={''.join(sorted(set(p['lang'][0] for p in ps)))} n={len(ps)} maxsim={max([maxsim.get(p['u'],0) for p in ps]+[0]):.2f} img={sum(p['img'] for p in ps)} faq={sum(p['faq'] for p in ps)} H1 "+' || '.join(p['lang']+':'+p['h1'][:90] for p in sorted(ps,key=lambda x:x['lang'])))
+          for l in ('ar','fr','en'):
+           gap=[]
+           for p in sector:
+            if p['lang']!=l: continue
+            hs=re.findall(r'href=["\']([^"\']+)',p['t'])
+            if not(any('chatgpt-plus' in h for h in hs) and any('canva-pro' in h for h in hs)): gap.append(p['u'])
+           out.append(f"sector_money_gap_{l}={len(gap)} {gap[:15]}")
+          for l in ('ar','fr','en'):
+           ex=[]
+           for p in sector:
+            if p['lang']!=l: continue
+            m=re.search(r'(.{0,40}(?:2026|décembre|December|دجنبر|ديسمبر).{0,20})',p['vis']);dm=re.search(r'dateModified[^0-9]*(20\d\d-\d\d-\d\d)',p['t'])
+            ex.append(slug(p)+' dm='+(dm.group(1) if dm else '-')+' vis='+(m.group(1) if m else '-'))
+            if len(ex)>=4: break
+           out.append(f"date_examples_{l}="+repr(ex))
+          samp=next((p for p in sector if p['lang']=='fr'),None)
+          if samp:
+           out.append('sample_fr='+samp['u']+' file='+samp['f']+' len='+str(len(samp['t'])))
+           out.append('sample_markers='+repr({k:samp['t'].count(k) for k in ['<footer','</main>','<section','FAQPage','dateModified','og:image','<img','wa.me']}))
+           out.append('sample_tail='+re.sub(r'\s+',' ',samp['t'][-1500:]))
+          pairs=[]
+          for i,a in enumerate(pages):
+           aw=set(re.findall(r'[^\W_]+',a['title'].lower()))
+           for b in pages[i+1:]:
+            if a['lang']!=b['lang']: continue
+            bw=set(re.findall(r'[^\W_]+',b['title'].lower()));j=len(aw&bw)/max(1,len(aw|bw))
+            if j>=0.75: pairs.append((round(j,2),a['u'],b['u']))
+          out.append(f"title_cannibal_pairs75={len(pairs)}");out += [' CANN '+repr(x) for x in sorted(pairs,reverse=True)[:40]]
+          Path('seo-batch43-audit.txt').write_text('\n'.join(out)+'\n',encoding='utf-8');print('\n'.join(out[:25]))
+          PY
+          git config user.name github-actions; git config user.email github-actions@github.com
+          git add seo-batch43-audit.txt; git commit -m 'SEO batch 43 audit' || echo nochange; git push
