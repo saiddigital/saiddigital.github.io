@@ -1,0 +1,13 @@
+SEO batch 43 notes - 30 December 2026
+Tranche: services category (og category-services.png), 41 pages: 18 slugs ar + 18 fr + 5 en.
+Why: largest remaining undifferentiated sector family after health, regulated trades and retail/food; 33/41 pages in a >=0.70 similarity pair at audit; repeated H1 question pattern (fr pattern family n=37 across blog, en n=22+17).
+Audit before: sitemap 700 urls, titles unique 700, duplicate meta groups 0, JSON-LD 2099 blocks 0 invalid, img pages 662/700, EN ISO visible dates 0, blog 551 pages, blog sim>=0.70 289/551.
+Frozen: 6 Apple TV+/Peacock pages untouched. Homepage untouched. No new pages, no deletions, no merges, sitemap unchanged.
+Cannibalisation proposals only (Said decides, nothing merged or deleted):
+1. Title-similar pair (0.78): /blog/abonnement-boulangerie-maroc/ vs /blog/abonnement-patisserie-maroc/ - proposal: keep both, retarget boulangerie to daily bread/viennoiserie orders and patisserie to celebration cakes; cross-link with distinct anchors.
+2. Title-similar pair (0.76): /fr/blog/abonnement-boulangerie-maroc/ vs /fr/blog/abonnement-patisserie-maroc/ - same retargeting in French.
+3. Title-similar pair (0.75): /en/blog/subscription-cafe-coffee-shop-morocco/ vs /en/blog/subscription-tea-house-cafe-morocco/ - proposal: cafe page targets coffee-shop menus/loyalty, tea-house page targets mint-tea service and terrace; avoid identical H1 question pattern in a later batch.
+4. Repeated H1 pattern remains outside services (fr pattern family, en pattern families) - proposal: next batches take education (31 pages) then beauty (28), then office (20), same method.
+5. en services sports-store page carries category-services og image - proposal: Said to confirm its category in a later batch; not changed here.
+Prices: no price added or changed; only confirmed 120 MAD/month ChatGPT Plus private account and 30 MAD/year Canva Pro on customer email used in new link text.
+GSC read-only 30 Dec 2026: 0 indexed, 41 not indexed, 0 clicks, 0 impressions; sitemap last read 24 Dec 2026, status Success, 293 discovered pages. No indexing request (quota refused today), no sitemap resubmit.
