@@ -82,3 +82,4 @@ jobs:
           PY
           git config user.name github-actions; git config user.email github-actions@github.com
           git add seo-batch43-verify.txt seo-batch43-notes.txt; git commit -m 'SEO batch 43 live verification' || echo nochange; git push
+# rerun after EN fix
