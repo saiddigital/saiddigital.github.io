@@ -1,0 +1,24 @@
+name: seo-batch44-fix3
+on: {push: {paths: ['.github/workflows/seo-batch44-fix3.yml']}}
+permissions: {contents: write}
+jobs:
+  a:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          python3 - <<'PY'
+          import re
+          from pathlib import Path
+          f=Path('blog/abonnement-magasin-instruments-musique-maroc/index.html')
+          t=f.read_text(errors='ignore')
+          new='ChatGPT وCanva لمحل آلات موسيقية في المغرب: وصف المنتجات وملصقات الدروس وردود الزبناء، مع أثمنة Said Digital.'
+          t=re.sub(r'(<meta[^>]+name="description"[^>]+content=")[^"]+(")',lambda m:m.group(1)+new+m.group(2),t,count=1)
+          t=re.sub(r'(<meta[^>]+content=")[^"]+("[^>]+name="description")',lambda m:m.group(1)+new+m.group(2),t,count=1)
+          t=re.sub(r'("dateModified"\s*:\s*")[0-9-]+(")',r'\g<1>2026-12-30\2',t)
+          f.write_text(t)
+          with open('seo-batch44-notes.txt','a') as fh: fh.write('Fix3: AR instruments-musique meta corrected to unique Arabic (fix2 had applied FR meta to AR+FR).\n')
+          print('ok')
+          PY
+          git config user.name github-actions; git config user.email github-actions@github.com
+          git add -A; git commit -m 'SEO batch 44 AR meta fix' || echo nochange; git push
