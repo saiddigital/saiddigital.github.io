@@ -1,0 +1,81 @@
+name: seo-batch42c
+on:
+  push:
+    paths: ['.github/workflows/seo-batch42c.yml']
+permissions:
+  contents: write
+jobs:
+  batch42c:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Batch 42 part C og fix and retail completion
+        run: |
+          python3 - <<'PY'
+          import re,hashlib,collections
+          urls=re.findall(r'<loc>(.*?)</loc>',open('sitemap.xml',encoding='utf-8').read())
+          def path(u):
+              x=u.split('saiddigital.dpdns.org',1)[1].lstrip('/')
+              return (x+'index.html') if (x=='' or x.endswith('/')) else x
+          F={u:path(u) for u in urls};H={u:open(F[u],encoding='utf-8').read() for u in urls}
+          frozen=[u for u in urls if 'apple-tv' in u or 'peacock' in u];home='https://saiddigital.dpdns.org/'
+          guard={u:hashlib.sha256(H[u].encode()).hexdigest() for u in frozen+[home]}
+          log=[];edited=set()
+          def lang(u):
+              x=u.replace('https://saiddigital.dpdns.org','')
+              return 'fr' if x.startswith('/fr/') else 'en' if x.startswith('/en/') else 'ar'
+          CG={'ar':'/produits/chatgpt-plus-maroc/','fr':'/fr/produits/chatgpt-plus-maroc/','en':'/en/products/chatgpt-plus-morocco/'}
+          CV={'ar':'/produits/canva-pro-maroc/','fr':'/fr/produits/canva-pro-maroc/','en':'/en/products/canva-pro-morocco/'}
+          def ins(u,html):
+              H[u]=H[u].replace('<footer',html+'<footer',1) if '<footer' in H[u] else H[u].replace('</body>',html+'</body>',1);edited.add(u)
+          def category(u):
+              x=u.lower()
+              rules=[('health',['dent','medec','clinic','clinique','pharm','opti','kine','psycho','infirm','sage-femme','midwife','orthophon','speech','podiatr','veterin','radiolog','laboratoire','health','sante','hearing','orthopedie','medical']),('regulated',['notaire','notary','architect','avocat','lawyer','huissier','bailiff','comptable','accounting']),('food',['boulangerie','boucherie','poissonnerie','epicerie','restaurant','cafe','patisserie','traiteur','bakery','butcher','grocery']),('beauty',['coiffure','beaute','esthetique','parfumerie','cosmetique','onglerie','spa','salon','barber','beauty']),('education',['ecole','school','formation','cours','creche','universite','langue','training','academy']),('retail',['magasin','store','shop','boutique','commerce','vente','retail']),('services',['plomberie','electricien','menuiserie','peinture','nettoyage','reparation','garage','climatisation','serrurerie','cordonnerie','photocopie','cyber','location','transport','livraison','immobilier','agence','hotel','tourisme','voyage','plumbing','cleaning','repair']),('products',['/produits/','/products/','chatgpt','canva','netflix','spotify','youtube','disney','prime-video','figma','capcut','grammarly','microsoft','adobe','notion','zoom','duolingo','linkedin','crunchyroll','hbo'])]
+              for cat,kws in rules:
+                  if any(k in x for k in kws): return cat
+              return 'guides' if '/blog/' in x else 'info'
+          generic='https://saiddigital.dpdns.org/og-said-digital.jpg'
+          before=sum(1 for u in urls if generic in H[u]);assigned=collections.Counter()
+          for u in urls:
+              if u in guard: continue
+              if generic in H[u]:
+                  cat=category(u);H[u]=H[u].replace(generic,'https://saiddigital.dpdns.org/assets/og/category-%s.png'%cat);edited.add(u);assigned[cat]+=1
+          after=sum(1 for u in urls if generic in H[u])
+          log.append('OG generic before=%d after=%d assigned=%s'%(before,after,dict(assigned)))
+          # retail completion extra professions, search real slugs
+          EXTRA=[
+          ('mercerie',['mercerie','haberdashery','sewing'],{'ar':("عندي محل خياطة ولوازم، كيفاش نرتب الألوان والقياسات للزبونات؟","في اللوازم، الصورة المرتبة بالألوان وأرقام الخيوط كتنقص الأسئلة، والطلبات الصغيرة خاصها حد أدنى واضح للتوصيل."),'fr':("Je tiens une mercerie : comment présenter couleurs et références sans tout photographier ?","En mercerie, une photo rangée par couleurs avec les références de fils réduit les questions ; précisez un minimum pour la livraison des petits articles."),'en':('I run a haberdashery: how do I show colours and references without photographing everything?','In a haberdashery, a tidy photo sorted by colour with thread references reduces questions; state a minimum for delivering small items.')}),
+          ('telephonie',['telephonie','phone-shop','mobile'],{'ar':("عندي محل هواتف، كيفاش نقدم الإكسسوارات والإصلاح بلا وعود خاطئة؟","في الهواتف، وضح واش القطعة أصلية أو متوافقة، ومدة الإصلاح والضمان على الخدمة، بلا ما توعد بنتيجة قبل التشخيص."),'fr':("Je tiens un magasin de téléphonie : comment présenter accessoires et réparations sans fausses promesses ?","En téléphonie, précisez pièce d'origine ou compatible, délai de réparation et garantie du service, sans promettre un résultat avant diagnostic."),'en':('I run a phone shop: how do I present accessories and repairs without false promises?','In a phone shop, state original or compatible parts, repair time and service warranty, without promising a result before diagnosis.')}),
+          ('papeterie',['papeterie','stationery'],{'ar':("عندي مكتبة ولوازم مدرسية، كيفاش نحضر لموسم الدخول المدرسي؟","قبل الدخول المدرسي، حضر باقات حسب المستوى الدراسي ولائحة اللوازم، مع إمكانية الطلب المسبق في واتساب لتفادي الازدحام."),'fr':("Je tiens une papeterie : comment préparer la rentrée scolaire ?","Avant la rentrée, préparez des packs par niveau et la liste des fournitures, avec commande anticipée sur WhatsApp pour éviter la foule."),'en':('I run a stationery shop: how do I prepare for the school season?','Before term starts, prepare packs by school level and the supplies list, with WhatsApp pre-orders to avoid the rush.')}),
+          ('bijouterie',['bijouterie','jewellery','jewelry','bijoux'],{'ar':("عندي محل مجوهرات، كيفاش نصور القطع ونوضح العيار والوزن؟","في المجوهرات، الصورة القريبة مع العيار والوزن وشهادة الضمان كتبني الثقة، والثمن خاصو يتأكد في المحل حيث كيتبدل مع الذهب."),'fr':("Je tiens une bijouterie : comment photographier les pièces et préciser carat et poids ?","En bijouterie, gros plan, carat, poids et certificat de garantie créent la confiance ; le prix se confirme en boutique car il suit le cours de l'or."),'en':('I run a jewellery shop: how do I photograph pieces and state carat and weight?','In jewellery, a close-up with carat, weight and warranty certificate builds trust; price is confirmed in store as it follows the gold rate.')})]
+          done=0
+          for key,kws,copy in EXTRA:
+              cands=[u for u in urls if any(k in u for k in kws) and ('abonnement-' in u or 'subscription-' in u)]
+              log.append('RETAILX %s cands=%s'%(key,cands))
+              for u in cands:
+                  if 'data-batch42-retail' in H[u]: continue
+                  lg=lang(u);h1,body=copy[lg]
+                  H[u]=re.sub(r'<h1[^>]*>.*?</h1>','<h1>'+h1+'</h1>',H[u],count=1,flags=re.S);edited.add(u)
+                  head={'ar':'نصيحة خاصة بهاد الحرفة','fr':'Conseil propre à ce métier','en':'Advice specific to this trade'}[lg]
+                  linktxt={'ar':"لتحضير هاد المحتوى، <a href='%s'>ChatGPT Plus</a> كيعاون في الصياغة و<a href='%s'>Canva Pro</a> في التصاميم."%(CG[lg],CV[lg]),'fr':"Pour préparer ce contenu, <a href='%s'>ChatGPT Plus</a> aide à rédiger et <a href='%s'>Canva Pro</a> à créer les visuels."%(CG[lg],CV[lg]),'en':"To prepare this content, <a href='%s'>ChatGPT Plus</a> helps with wording and <a href='%s'>Canva Pro</a> with visuals."%(CG[lg],CV[lg])}[lg]
+                  ins(u,'<section data-batch42-retail="%s"><h2>%s</h2><p>%s</p><p>%s</p></section>'%(key,head,body,linktxt));done+=1
+          log.append('RETAILX done=%d retail_total_pages=%d'%(done,sum(1 for u in urls if 'data-batch42-retail' in H[u])))
+          for u in edited:
+              H[u]=re.sub(r'("dateModified"\s*:\s*")20\d\d-\d\d-\d\d',r'\g<1>2026-12-30',H[u])
+              H[u]=re.sub(r'(Dernière mise à jour\s*:\s*)\d{1,2} décembre 2026',r'\g<1>30 décembre 2026',H[u])
+              H[u]=re.sub(r'(آخر تحديث:\s*)\d{1,2} دجنبر 2026',r'\g<1>30 دجنبر 2026',H[u])
+              H[u]=re.sub(r'(Last updated:?\s*)\d{1,2} December 2026',r'\g<1>30 December 2026',H[u])
+              H[u]=re.sub(r'(Last updated:?\s*)December \d{1,2}, 2026',r'\g<1>December 30, 2026',H[u])
+              open(F[u],'w',encoding='utf-8').write(H[u])
+          for u,h in guard.items(): assert hashlib.sha256(open(F[u],'rb').read()).hexdigest()==h,u
+          log.append('EDITED files=%d'%len(edited))
+          open('seo-batch42-log-c.txt','w',encoding='utf-8').write('\n'.join(log)+'\n')
+          print('\n'.join(log))
+          PY
+      - name: Commit
+        run: |
+          git config user.name "seo-batch42"
+          git config user.email "seo-batch42@users.noreply.github.com"
+          git add -A
+          git diff --cached --quiet || git commit -m "SEO batch 42: og assignment fix, retail completion"
+          git push
