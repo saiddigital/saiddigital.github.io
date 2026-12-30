@@ -1,0 +1,99 @@
+name: seo-batch42-verify
+on:
+  push:
+    paths: ['.github/workflows/seo-batch42-verify.yml']
+permissions:
+  contents: write
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Live verify batch 42
+        run: |
+          python3 - <<'PY'
+          import re,json,hashlib,collections,urllib.request,concurrent.futures
+          from html.parser import HTMLParser
+          def fetch(u):
+              try:
+                  req=urllib.request.Request(u,headers={'User-Agent':'Mozilla/5.0 seo-batch42-verify'})
+                  with urllib.request.urlopen(req,timeout=30) as r: return u,r.status,r.read()
+              except Exception as e: return u,0,str(e).encode()
+          sm=fetch('https://saiddigital.dpdns.org/sitemap.xml')[2].decode()
+          urls=re.findall(r'<loc>(.*?)</loc>',sm)
+          out=['LIVE sitemap=%d orderhash=%s'%(len(urls),hashlib.sha256('\n'.join(urls).encode()).hexdigest())]
+          with concurrent.futures.ThreadPoolExecutor(24) as ex: res=list(ex.map(fetch,urls))
+          codes=collections.Counter(c for _,c,_ in res);out.append('HTTP %s'%dict(codes))
+          for u,c,_ in res:
+              if c!=200: out.append(' NON200 %s %s'%(c,u))
+          class P(HTMLParser):
+              def __init__(self):
+                  super().__init__(convert_charrefs=True);self.title='';self.metas={};self.links=[];self.imgs=0;self.ld=[];self.cur=None;self.buf=''
+              def handle_starttag(self,t,a):
+                  d=dict(a)
+                  if t=='meta':
+                      k=d.get('name') or d.get('property')
+                      if k: self.metas[k]=d.get('content','')
+                  elif t=='a': self.links.append(d.get('href',''))
+                  elif t=='img': self.imgs+=1
+                  elif t=='title': self.cur='t';self.buf=''
+                  elif t=='script' and d.get('type')=='application/ld+json': self.cur='ld';self.buf=''
+              def handle_data(self,d):
+                  if self.cur: self.buf+=d
+              def handle_endtag(self,t):
+                  if t=='title' and self.cur=='t': self.title=self.buf.strip();self.cur=None
+                  elif t=='script' and self.cur=='ld': self.ld.append(self.buf);self.cur=None
+          pages={}
+          for u,c,b in res:
+              h=b.decode('utf-8','replace');q=P();q.feed(h);pages[u]=(b,h,q)
+          titles=collections.Counter(v[2].title for v in pages.values())
+          out.append('TITLES unique=%d dupgroups=%d'%(len(titles),sum(1 for c in titles.values() if c>1)))
+          metas=collections.Counter(v[2].metas.get('description','') for v in pages.values())
+          out.append('META unique=%d dupgroups=%d'%(len(metas),sum(1 for c in metas.values() if c>1)))
+          ld=sum(len(v[2].ld) for v in pages.values());bad=0
+          for v in pages.values():
+              for b in v[2].ld:
+                  try: json.loads(b)
+                  except: bad+=1
+          out.append('JSONLD blocks=%d invalid=%d'%(ld,bad))
+          home=pages['https://saiddigital.dpdns.org/']
+          out.append('HOMEPAGE sha256=%s has120=%s has30=%s'%(hashlib.sha256(home[0]).hexdigest(),'120' in home[1],'30' in home[1]))
+          for u in urls:
+              if 'apple-tv' in u or 'peacock' in u: out.append('FROZEN %s %s'%(u,hashlib.sha256(pages[u][0]).hexdigest()))
+          def wasrc(v): return any('from%20%2F' in h or '(from /' in h or 'from /' in h for h in v[2].links if 'wa.me' in h)
+          out.append('WA source_tag=%d nosrc=%s'%(sum(1 for v in pages.values() if wasrc(v)),[u for u,v in pages.items() if not wasrc(v)]))
+          kw=['dentist','dental','medecin','medical','clinic','clinique','pharmacie','pharmacy','opticien','optique','optician','kine','physio','psycho','infirm','nurse','sage-femme','midwife','orthophon','speech','podiatr','veterin','radiolog','laboratoire','expert-comptable','accounting','architect','notaire','notary','huissier','bailiff','avocat','lawyer','sante','health','cabinet','osteo','dermato','pediatr','gyneco','cardio','ophtalmo','chirurg','comptable']
+          CG={'ar':'/produits/chatgpt-plus-maroc/','fr':'/fr/produits/chatgpt-plus-maroc/','en':'/en/products/chatgpt-plus-morocco/'}
+          CV={'ar':'/produits/canva-pro-maroc/','fr':'/fr/produits/canva-pro-maroc/','en':'/en/products/canva-pro-morocco/'}
+          def lang(u):
+              x=u.replace('https://saiddigital.dpdns.org','')
+              return 'fr' if x.startswith('/fr/') else 'en' if x.startswith('/en/') else 'ar'
+          hr=[u for u in urls if any(k in u for k in kw)];gaps=collections.Counter()
+          for u in hr:
+              body=pages[u][1].split('<footer')[0]
+              if CG[lang(u)] not in body or CV[lang(u)] not in body: gaps[lang(u)]+=1;out.append(' GAP '+u)
+          out.append('HR pages=%d gaps=%s'%(len(hr),dict(gaps)))
+          out.append('LEGAL sections=%d bytrade=%s'%(sum(v[1].count('data-batch42-legal') for v in pages.values()),{t:sum(v[1].count('data-batch42-legal="'+t+'"') for v in pages.values()) for t in ['ec','arch','not','dent','med']}))
+          out.append('HUISSIER legal=%d'%sum(pages[u][1].count('data-batch42-legal') for u in urls if 'huissier' in u or 'bailiff' in u))
+          out.append('RETAIL pages=%d'%sum(1 for v in pages.values() if 'data-batch42-retail' in v[1]))
+          og=collections.Counter(v[2].metas.get('og:image','') for v in pages.values())
+          out.append('OG distinct=%d generic=%d top=%s'%(len(og),og.get('https://saiddigital.dpdns.org/og-said-digital.jpg',0),og.most_common(12)))
+          out.append('IMG pages=%d'%sum(1 for v in pages.values() if v[2].imgs))
+          marked=[u for u,v in pages.items() if 'data-batch42' in v[1]]
+          dm_bad=[u for u in marked if re.findall(r'"dateModified"\s*:\s*"(20\d\d-\d\d-\d\d)',pages[u][1]) and '2026-12-30' not in re.findall(r'"dateModified"\s*:\s*"(20\d\d-\d\d-\d\d)',pages[u][1])]
+          out.append('MARKED pages=%d dateModified_not_2026-12-30=%s'%(len(marked),dm_bad[:20]))
+          for s in ['en/products/','en/prices/','en/how-to-pay/','en/guarantee/','en/faq/','en/about/']:
+              h=pages['https://saiddigital.dpdns.org/'+s][1]
+              out.append('EN6 %s label=%s dateModified=%s'%(s,'Orders and support' in h,'dateModified' in h))
+          for u in ['https://saiddigital.dpdns.org/assets/og/category-health.png','https://saiddigital.dpdns.org/assets/og/category-retail.png']:
+              out.append('ASSET %s status=%d'%(u,fetch(u)[1]))
+          open('seo-batch42-verify.txt','w',encoding='utf-8').write('\n'.join(out)+'\n')
+          print('\n'.join(out))
+          PY
+      - name: Commit
+        run: |
+          git config user.name "seo-batch42"
+          git config user.email "seo-batch42@users.noreply.github.com"
+          git add seo-batch42-verify.txt
+          git diff --cached --quiet || git commit -m "SEO batch 42: live verify"
+          git push
