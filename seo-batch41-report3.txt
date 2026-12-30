@@ -1,0 +1,25 @@
+TAIL_CLEANED 7 ['https://saiddigital.dpdns.org/en/blog/cheap-canva-pro-morocco/', 'https://saiddigital.dpdns.org/en/products/chatgpt-plus/', 'https://saiddigital.dpdns.org/en/products/canva-pro/', 'https://saiddigital.dpdns.org/en/blog/subscription-architect-design-office/', 'https://saiddigital.dpdns.org/en/blog/subscription-accounting-office/', 'https://saiddigital.dpdns.org/en/blog/subscription-notary-office/', 'https://saiddigital.dpdns.org/en/blog/subscription-bailiff-office/']
+LABEL_ADDED_DATELINE 14 ['https://saiddigital.dpdns.org/en/blog/', 'https://saiddigital.dpdns.org/en/', 'https://saiddigital.dpdns.org/en/products/claude-pro/', 'https://saiddigital.dpdns.org/en/products/netflix/', 'https://saiddigital.dpdns.org/en/products/capcut-pro/', 'https://saiddigital.dpdns.org/en/products/youtube-premium/', 'https://saiddigital.dpdns.org/en/products/spotify-premium/', 'https://saiddigital.dpdns.org/en/products/gemini/', 'https://saiddigital.dpdns.org/en/products/perplexity-pro/', 'https://saiddigital.dpdns.org/en/products/disney-plus/', 'https://saiddigital.dpdns.org/en/products/duolingo-super/', 'https://saiddigital.dpdns.org/en/products/shahid-vip/', 'https://saiddigital.dpdns.org/en/products/prime-video/', 'https://saiddigital.dpdns.org/en/products/surfshark-vpn/']
+EN_MISSING_LABEL_AFTER 6
+NOLABEL_LEFT https://saiddigital.dpdns.org/en/products/ has_dateline False footer_ordering True
+NOLABEL_LEFT https://saiddigital.dpdns.org/en/prices/ has_dateline False footer_ordering True
+NOLABEL_LEFT https://saiddigital.dpdns.org/en/how-to-pay/ has_dateline False footer_ordering True
+NOLABEL_LEFT https://saiddigital.dpdns.org/en/guarantee/ has_dateline False footer_ordering True
+NOLABEL_LEFT https://saiddigital.dpdns.org/en/faq/ has_dateline False footer_ordering True
+NOLABEL_LEFT https://saiddigital.dpdns.org/en/about/ has_dateline False footer_ordering True
+EN_ISO_AFTER 0
+SITEMAP 700 700 e10c58482cef2cb21a756b01561cad2cbe21ad69c52f6bc8c57847da46161a07 TITLES_UNIQUE 700
+META_DUP_GROUPS 0 META_MISSING 0
+JSONLD 2210 INVALID 0
+OG_GENERIC_AFTER 517 IMG_PAGES_WITH 161 IMG_TAGS 223
+FROZEN https://saiddigital.dpdns.org/produits/apple-tv-plus-maroc/ 10015 b11b1daff756069567ab2ad06953f0f26ea65139140d4b8f5d14ebdfe8df49be
+FROZEN https://saiddigital.dpdns.org/fr/produits/apple-tv-plus-maroc/ 8729 9ef7903c67a96b79f45de4eeb587ba348fc4b8f71b35a09bdec59e1f5c0cb0de
+FROZEN https://saiddigital.dpdns.org/en/products/apple-tv-plus/ 8510 525671480ae8c36a1feb9cc67447826895127224f291c0e428bd4327454c2921
+FROZEN https://saiddigital.dpdns.org/produits/peacock-maroc/ 9915 644b5945baf1b1108944145d2e81eea1d45c583b5c6f4a401f09991c5562a154
+FROZEN https://saiddigital.dpdns.org/fr/produits/peacock-maroc/ 8764 9a17d5c4694be48f52edd4a13103114fed416c7f55cd26694e0519f008496d24
+FROZEN https://saiddigital.dpdns.org/en/products/peacock/ 8544 30cab8c3389e81295a9389492a19aeab352b34559b09a628ddaf36d37e0e381b
+HOME 240602 4f13931f7c6e066244bb85b5fdc931e103ad3cd62407914726b2cb7b1baa65c6 HAS_120_MAD True HAS_30_MAD True
+WA_PAGES 700 WA_SOURCE_TAG_PAGES 700
+NOTES_EXISTS True
+NOTES SEO batch 41 cannibalisation proposals - documented only, nothing merged or deleted. |  | EN ChatGPT cheap intent: /en/blog/cheap-chatgpt-plus-morocco/ exists=True | /en/blog/cheap-chatgpt-plus/ exists=True | Proposal: Keep the Morocco price page as the transactional target; reposition the second as free-vs-Plus comparison or merge later with a redirect. |  | EN Canva cheap intent: /en/blog/cheap-canva-pro-morocco/ exists=True | /en/blog/cheap-canva-pro/ exists=True | Proposal: Keep the Morocco page for price/account type; reposition the second as free-vs-Pro limits or merge later with a redirect. |  | FR ChatGPT prix intent: /fr/blog/prix-chatgpt-plus-maroc/ exists=True | /fr/blog/chatgpt-plus-pas-cher-maroc/ exists=True | Proposal: One page should own prix au Maroc; the pas-cher page should target buying safely / avoiding shared accounts, or merge later. |  | FR Canva prix intent: /fr/blog/prix-canva-pro-maroc/ exists=True | /fr/blog/canva-pro-pas-cher-maroc/ exists=True | Proposal: One page should own prix au Maroc; the pas-cher page should target activation on the customer email, or merge later. | 
+FILES_CHANGED_FIX3 21
