@@ -1,0 +1,569 @@
+segments2=[('en/blog', 168), ('fr/blog', 167), ('fr/produits', 42), ('en/products', 42), ('', 1), ('produits', 1), ('produits/chatgpt-plus-maroc', 1), ('produits/canva-pro-maroc', 1), ('produits/capcut-pro-maroc', 1), ('comment-payer', 1), ('fr/comment-payer', 1), ('garantie', 1), ('fr/garantie', 1), ('contact', 1), ('fr/contact', 1), ('faq', 1), ('fr/faq', 1), ('prix-abonnements-maroc', 1), ('fr/prix-abonnements-maroc', 1), ('blog', 1), ('blog/abonnements-createur-contenu-maroc', 1), ('blog/abonnements-etudiants-maroc', 1), ('blog/compte-prive-vs-compte-partage-maroc', 1), ('blog/abonnements-freelances-maroc', 1), ('blog/chatgpt-gratuit-ou-plus-maroc', 1), ('blog/hisab-khas-ou-moshtarak-maroc', 1), ('blog/eviter-arnaque-abonnement-maroc', 1), ('blog/canva-gratuit-ou-pro-maroc', 1), ('blog/abonnements-boutiques-vente-en-ligne-maroc', 1), ('a-propos', 1), ('fr/a-propos', 1), ('abonnements-ia-maroc', 1), ('fr/abonnements-ia-maroc', 1), ('blog/chatgpt-plus-gratuit-maroc', 1), ('blog/canva-pro-gratuit-maroc', 1), ('blog/capcut-pro-gratuit-maroc', 1), ('blog/youtube-premium-gratuit-maroc', 1), ('blog/spotify-premium-gratuit-maroc', 1), ('blog/netflix-gratuit-maroc', 1), ('blog/claude-gratuit-maroc', 1)]
+segments1=[('fr', 217), ('en', 217), ('blog', 216), ('produits', 42), ('(root)', 1), ('comment-payer', 1), ('garantie', 1), ('contact', 1), ('faq', 1), ('prix-abonnements-maroc', 1), ('a-propos', 1), ('abonnements-ia-maroc', 1)]
+og_all=[('https://saiddigital.dpdns.org/assets/og/category-guides.png', 291), ('https://saiddigital.dpdns.org/assets/og/category-retail.png', 53), ('https://saiddigital.dpdns.org/assets/og/category-services.png', 41), ('https://saiddigital.dpdns.org/assets/og/category-health.png', 38), ('https://saiddigital.dpdns.org/assets/logos/chatgpt.webp', 34), ('https://saiddigital.dpdns.org/assets/og/category-products.png', 21), ('https://saiddigital.dpdns.org/assets/logos/canva.webp', 20), ('https://saiddigital.dpdns.org/assets/og/category-info.png', 20), ('https://saiddigital.dpdns.org/assets/og/category-food.png', 18), ('https://saiddigital.dpdns.org/assets/og/category-education.png', 12), ('https://saiddigital.dpdns.org/assets/og/category-regulated.png', 12), ('https://saiddigital.dpdns.org/assets/logos/netflix.webp', 11), ('https://saiddigital.dpdns.org/assets/logos/claude.webp', 11), ('https://saiddigital.dpdns.org/assets/logos/capcut.webp', 10), ('https://saiddigital.dpdns.org/assets/logos/youtube.webp', 10), ('https://saiddigital.dpdns.org/assets/logos/spotify.webp', 9), ('https://saiddigital.dpdns.org/assets/logos/gemini.webp', 6), ('https://saiddigital.dpdns.org/assets/logos/google-ai.webp', 6), ('https://saiddigital.dpdns.org/og-said-digital.jpg', 6), ('https://saiddigital.dpdns.org/assets/logos/prime.webp', 5), ('https://saiddigital.dpdns.org/assets/og/category-beauty.png', 5), ('https://saiddigital.dpdns.org/assets/logos/office.webp', 4), ('https://saiddigital.dpdns.org/assets/logos/perplexity.webp', 3), ('https://saiddigital.dpdns.org/assets/logos/disney.webp', 3), ('https://saiddigital.dpdns.org/assets/logos/duolingo.webp', 3), ('https://saiddigital.dpdns.org/assets/logos/shahid.webp', 3), ('https://saiddigital.dpdns.org/assets/logos/surfshark.webp', 3), ('https://saiddigital.dpdns.org/assets/logos/osn.webp', 3), ('https://saiddigital.dpdns.org/assets/logos/crunchyroll.webp', 3), ('https://saiddigital.dpdns.org/assets/logos/applemusic.webp', 3), ('https://saiddigital.dpdns.org/assets/logos/grok.webp', 3), ('https://saiddigital.dpdns.org/assets/logos/adobe.webp', 3), ('https://saiddigital.dpdns.org/assets/logos/nordvpn.webp', 3), ('https://saiddigital.dpdns.org/assets/logos/midjourney.webp', 3), ('https://saiddigital.dpdns.org/assets/logos/leonardo.webp', 3), ('https://saiddigital.dpdns.org/assets/logos/microsoft365.webp', 3), ('https://saiddigital.dpdns.org/assets/logos/notion.webp', 3), ('https://saiddigital.dpdns.org/assets/logos/bitdefender.webp', 3), ('https://saiddigital.dpdns.org/assets/logos/malwarebytes.webp', 3), ('https://saiddigital.dpdns.org/assets/logos/tod.webp', 3)]
+FROZENOG /produits/apple-tv-plus-maroc/ https://saiddigital.dpdns.org/og-said-digital.jpg
+FROZENOG /fr/produits/apple-tv-plus-maroc/ https://saiddigital.dpdns.org/og-said-digital.jpg
+FROZENOG /en/products/apple-tv-plus/ https://saiddigital.dpdns.org/og-said-digital.jpg
+FROZENOG /produits/peacock-maroc/ https://saiddigital.dpdns.org/og-said-digital.jpg
+FROZENOG /fr/produits/peacock-maroc/ https://saiddigital.dpdns.org/og-said-digital.jpg
+FROZENOG /en/products/peacock/ https://saiddigital.dpdns.org/og-said-digital.jpg
+money_paths=['/produits/chatgpt-plus-maroc/', '/produits/canva-pro-maroc/', '/fr/produits/chatgpt-plus-maroc/', '/fr/produits/canva-pro-maroc/', '/blog/chatgpt-plus-gratuit-maroc/', '/en/blog/cheap-chatgpt-plus-morocco/', '/en/blog/cheap-chatgpt-plus/', '/blog/canva-pro-gratuit-maroc/', '/en/blog/cheap-canva-pro-morocco/', '/en/blog/cheap-canva-pro/', '/fr/blog/prix-chatgpt-plus-maroc/', '/fr/blog/prix-canva-pro-maroc/', '/fr/blog/acheter-chatgpt-plus-maroc/', '/blog/acheter-canva-pro-maroc/', '/fr/blog/chatgpt-plus-pas-cher-maroc/', '/fr/blog/canva-pro-pas-cher-maroc/', '/fr/blog/acheter-chatgpt-plus/', '/fr/blog/compte-prive-chatgpt-plus/', '/blog/compte-chatgpt-plus-prive-maroc/', '/blog/activer-canva-pro-email-maroc/', '/blog/hisab-canva-pro-maroc/', '/blog/canva-pro-design-maroc/', '/blog/alternatives-canva-pro/', '/blog/ichtirak-chatgpt-plus/', '/blog/hisab-canva-pro/', '/en/products/chatgpt-plus/', '/en/products/canva-pro/', '/blog/chatgpt-plus-compte-prive-vs-partage-maroc/', '/fr/blog/chatgpt-plus-compte-prive-vs-partage-maroc/', '/en/blog/chatgpt-plus-private-vs-shared-account/', '/blog/canva-pro-email-vs-invitation-equipe-maroc/', '/fr/blog/canva-pro-email-vs-invitation-equipe-maroc/', '/en/blog/canva-pro-own-email-vs-team-invite/', '/blog/prix-chatgpt-plus-maroc/', '/blog/prix-canva-pro-maroc/']
+blog=551 bylang=Counter({'ar': 216, 'en': 168, 'fr': 167})
+blog_sim70=289/551 bylang={'ar': 77, 'fr': 102, 'en': 110}
+blog_slug_prefix3=[('blog', 3), ('abonnements-createur-contenu', 2), ('abonnements-etudiants-maroc', 2), ('abonnements-freelances-maroc', 2), ('chatgpt-gratuit-ou', 2), ('eviter-arnaque-abonnement', 2), ('canva-gratuit-ou', 2), ('abonnements-boutiques-vente', 2), ('cheap-chatgpt-plus', 2), ('cheap-canva-pro', 2), ('cheap-capcut-pro', 2), ('cheap-youtube-premium', 2), ('cheap-spotify-premium', 2), ('prix-chatgpt-plus', 2), ('prix-canva-pro', 2), ('acheter-chatgpt-plus', 2), ('abonnement-pas-cher', 2), ('hisab-canva-pro', 2), ('netflix-profil-pin', 2), ('spotify-partage-vs', 2), ('capcut-pro-compte', 2), ('chatgpt-plus-compte', 2), ('canva-pro-email', 2), ('youtube-premium-place', 2), ('renouvellement-abonnement-chatgpt', 2), ('fin-abonnement-que', 2), ('comment-commander-said', 2), ('acheter-sans-mot', 2), ('abonnement-sans-renouvellement', 2), ('offrir-abonnement-cadeau', 2), ('abonnement-plusieurs-appareils', 2), ('activation-email-incorrect', 2), ('abonnement-voyage-etranger', 2), ('abonnement-hors-ligne', 2), ('perdre-conversations-designs', 2), ('changer-telephone-garder', 2), ('mot-de-passe', 2), ('abonnement-un-mois', 2), ('vendeur-peut-voir', 2), ('paye-mais-pas', 2), ('verification-plan-famille', 2), ('facture-recu-abonnement', 2), ('annuler-commande-avant', 2), ('abonnement-deuxieme-personne', 2), ('changer-plan-milieu', 2), ('renouveler-abonnement-avant', 2), ('abonnement-etudiant-enseignant', 2), ('prix-renouvellement-change', 2), ('paiement-en-plusieurs', 2), ('changer-email-apres', 2)]
+BLOG ar /blog/ maxsim=0.18 img=0 faq=1 og=category-guides.png H1=مدونة Said Digital — أدلة الاشتراكات الرقمية في المغرب
+BLOG ar /blog/abonnement-agence-bancaire-maroc/ maxsim=0.79 img=1 faq=1 og=category-services.png H1=عندي وكالة بنكية، واش الاشتراكات تنفعني للعروض والردود؟
+BLOG ar /blog/abonnement-agence-immobiliere-maroc/ maxsim=0.58 img=1 faq=1 og=category-services.png H1=حنا وكالة عقارية، واش الاشتراكات تنفعنا للإعلانات والعروض؟
+BLOG ar /blog/abonnement-agence-marketing-imprimerie-maroc/ maxsim=0.58 img=1 faq=1 og=prime.webp H1=عندي وكالة تسويق ولا مطبعة، واش الاشتراكات تنفعنا لخدمة الزبناء؟
+BLOG ar /blog/abonnement-agence-voyage-transport-maroc/ maxsim=0.63 img=1 faq=1 og=category-services.png H1=عندي وكالة أسفار ولا شركة نقل، واش الاشتراكات تنفعنا للعروض والردود؟
+BLOG ar /blog/abonnement-agriculture-maroc/ maxsim=0.75 img=1 faq=1 og=category-guides.png H1=عندي ضيعة فلاحية ولا مشروع زراعي، واش الاشتراكات تنفعني للعروض والردود؟
+BLOG ar /blog/abonnement-aluminium-vitrerie-maroc/ maxsim=0.74 img=1 faq=1 og=category-guides.png H1=عندي ورشة الألمنيوم والزجاج، واش الاشتراكات تنفعني للعروض والردود؟
+BLOG ar /blog/abonnement-architecte-bureau-etudes-maroc/ maxsim=0.58 img=1 faq=1 og=category-regulated.png H1=أنا مهندس معماري وعندي مكتب دراسات: شنو هي صور المشاريع اللي تقدر تنشر، وشنو هي التصاميم اللي تبقى خاصة؟
+BLOG ar /blog/abonnement-architecture-decoration-maroc/ maxsim=0.67 img=1 faq=1 og=category-regulated.png H1=عندي استوديو الهندسة والديكور الداخلي، واش الاشتراكات تنفعني للعروض والردود؟
+BLOG ar /blog/abonnement-association-ong-maroc/ maxsim=0.52 img=1 faq=1 og=category-guides.png H1=حنا جمعية صغيرة، واش نقدرو ناخدو اشتراكات للفريق ولا المتطوعين؟
+BLOG ar /blog/abonnement-assurance-maroc/ maxsim=0.79 img=1 faq=1 og=category-guides.png H1=عندي وكالة تأمين، واش الاشتراكات تنفعني للعروض والردود؟
+BLOG ar /blog/abonnement-audioprothesiste-maroc/ maxsim=0.73 img=1 faq=1 og=category-guides.png H1=مركز سمعيات: شنو نقدر ننشر على فحوص السمع والأجهزة بلا ما نشارك مخططات السمع ولا أسماء المرضى؟
+BLOG ar /blog/abonnement-auto-ecole-centre-formation-maroc/ maxsim=0.59 img=1 faq=1 og=category-education.png H1=عندي مدرسة سياقة ولا مركز تكوين، واش الاشتراكات تنفعنا للإعلانات والدروس؟
+BLOG ar /blog/abonnement-avocat-comptable-cabinet-maroc/ maxsim=0.62 img=1 faq=1 og=category-regulated.png H1=أنا محامي ولا محاسب ولا عندي مكتب استشارة، واش الاشتراكات تنفعنا؟
+BLOG ar /blog/abonnement-bijouterie-horlogerie-maroc/ maxsim=0.66 img=1 faq=1 og=category-guides.png H1=عندي محل مجوهرات، كيفاش نصور القطع ونوضح العيار والوزن؟
+BLOG ar /blog/abonnement-boucherie-maroc/ maxsim=0.67 img=1 faq=1 og=category-food.png H1=عندي جزارة، كيفاش نقدم القطع والطلبات بلا ما نعرض اللحم بطريقة خاطئة؟
+BLOG ar /blog/abonnement-boulangerie-maroc/ maxsim=0.80 img=1 faq=1 og=category-food.png H1=عندي مخبزة، واش الاشتراكات تنفعني للعروض والردود؟
+BLOG ar /blog/abonnement-carrelage-maroc/ maxsim=0.72 img=1 faq=1 og=category-guides.png H1=عندي شركة تركيب الزليج والسيراميك، واش الاشتراكات تنفعني للعروض والردود؟
+BLOG ar /blog/abonnement-classe-ecole-universite-maroc/ maxsim=0.68 img=1 faq=1 og=category-education.png H1=واش نقدر نشري اشتراكات لقسم مدرسي ولا طلبة جامعة؟
+BLOG ar /blog/abonnement-climatisation-maroc/ maxsim=0.75 img=1 faq=1 og=category-services.png H1=عندي شركة التكييف والتبريد، واش الاشتراكات تنفعني للعروض والردود؟
+BLOG ar /blog/abonnement-clinique-cabinet-dentaire-maroc/ maxsim=0.67 img=1 faq=1 og=category-health.png H1=عيادة أسنان: شنو هي صور العلاج وتفاصيل المواعيد اللي تقدر تنشر، وشنو يبقى فملف المريض؟
+BLOG ar /blog/abonnement-comptabilite-maroc/ maxsim=0.66 img=1 faq=1 og=category-guides.png H1=عندي مكتب محاسبة: شنو هي معلومات الزبناء اللي ما خاصهاش تدخل أبداً لحساب مشترك؟
+BLOG ar /blog/abonnement-cordonnerie-maroc/ maxsim=0.79 img=1 faq=1 og=category-services.png H1=عندي محل إصلاح أحذية، واش الاشتراكات تنفعني للعروض والردود؟
+BLOG ar /blog/abonnement-cyber-maroc/ maxsim=0.73 img=1 faq=1 og=category-services.png H1=عندي السيبر ومقهى الإنترنت، واش الاشتراكات تنفعني للعروض والردود؟
+BLOG ar /blog/abonnement-demenagement-transporteur-maroc/ maxsim=0.67 img=1 faq=1 og=category-services.png H1=عندي شركة رحيل ونقل، واش الاشتراكات تنفعني للعروض والردود؟
+BLOG ar /blog/abonnement-dentiste-maroc/ maxsim=0.69 img=1 faq=1 og=category-health.png H1=عندي عيادة أسنان، واش الاشتراكات تنفعني للعروض والردود؟
+BLOG ar /blog/abonnement-desinsectisation-maroc/ maxsim=0.84 img=1 faq=1 og=category-guides.png H1=عندي شركة مكافحة الحشرات والقوارض، واش الاشتراكات تنفعني للعروض والردود؟
+BLOG ar /blog/abonnement-deuxieme-personne-appareil-maroc/ maxsim=0.57 img=1 faq=1 og=category-guides.png H1=واش نقدر نشارك الاشتراك مع شخص ثاني ولا جهاز ثاني؟
+BLOG ar /blog/abonnement-dieteticien-maroc/ maxsim=0.76 img=1 faq=1 og=category-guides.png H1=أخصائي تغذية: كيفاش نشارك أفكار وجبات عمومياً بلا ما ننشر وزن الزبون ولا تاريخه الصحي؟
+BLOG ar /blog/abonnement-droguerie-maroc/ maxsim=0.82 img=1 faq=1 og=category-guides.png H1=عندي محل دروغري ومواد التنظيف والصباغة، واش الاشتراكات تنفعني للعروض والردود؟
+BLOG ar /blog/abonnement-ecole-privee-creche-maroc/ maxsim=0.64 img=1 faq=1 og=category-education.png H1=عندي مدرسة خاصة ولا حضانة، واش الاشتراكات تنفعنا للإعلانات والتواصل مع الآباء؟
+BLOG ar /blog/abonnement-electromenager-maroc/ maxsim=0.72 img=1 faq=1 og=category-guides.png H1=عندي محل الأجهزة المنزلية، واش الاشتراكات تنفعني للعروض والردود؟
+BLOG ar /blog/abonnement-entreprise-petite-equipe-maroc/ maxsim=0.68 img=1 faq=1 og=category-guides.png H1=واش نقدر نشري اشتراكات لشركة ولا فريق صغير؟
+BLOG ar /blog/abonnement-epicerie-maroc/ maxsim=0.80 img=1 faq=1 og=category-food.png H1=عندي حانوت، واش الاشتراكات تنفعني للعروض والردود؟
+BLOG ar /blog/abonnement-etudiant-enseignant-maroc/ maxsim=0.58 img=1 faq=1 og=category-guides.png H1=واش كاين ثمن خاص بالطلبة والأساتذة؟
+BLOG ar /blog/abonnement-ferronnerie-maroc/ maxsim=0.79 img=1 faq=1 og=category-guides.png H1=عندي ورشة الحدادة والفيرونري، واش الاشتراكات تنفعني للعروض والردود؟
+BLOG ar /blog/abonnement-fleuriste-maroc/ maxsim=0.68 img=1 faq=1 og=category-guides.png H1=عندي محل ورد، واش الاشتراكات تنفعنا للعروض والردود؟
+BLOG ar /blog/abonnement-freelance-travailleur-independant-maroc/ maxsim=0.55 img=1 faq=1 og=category-guides.png H1=واش الاشتراك يناسب فريلانس ولا واحد خدام بوحدو؟
+BLOG ar /blog/abonnement-garage-reparation-auto-maroc/ maxsim=0.68 img=1 faq=1 og=category-services.png H1=عندي گاراج، واش الاشتراكات تنفعنا للعروض والردود بلا ما نعرضو الزبناء للخطر؟
+BLOG ar /blog/abonnement-herboristerie-maroc/ maxsim=0.83 img=1 faq=1 og=category-guides.png H1=عندي محل الأعشاب، واش الاشتراكات تنفعني للعروض والردود؟
+BLOG ar /blog/abonnement-hors-ligne-maroc/ maxsim=0.52 img=1 faq=1 og=category-guides.png H1=واش الاشتراك كيخدم بلا أنترنت؟
+BLOG ar /blog/abonnement-huissier-justice-maroc/ maxsim=0.69 img=1 faq=1 og=category-regulated.png H1=عندي مكتب مفوض قضائي: كيفاش نقدم المكتب فالإنترنت بلا ما نعرض وثائق الملفات؟
+BLOG ar /blog/abonnement-jardinage-paysagiste-maroc/ maxsim=0.72 img=1 faq=1 og=category-guides.png H1=عندي شركة البستنة وتنسيق الحدائق، واش الاشتراكات تنفعني للعروض والردود؟
+BLOG ar /blog/abonnement-jardinerie-maroc/ maxsim=0.83 img=1 faq=1 og=category-guides.png H1=عندي محل الحديقة والنباتات، واش الاشتراكات تنفعني للعروض والردود؟
+BLOG ar /blog/abonnement-kinesitherapeute-maroc/ maxsim=0.73 img=1 faq=1 og=category-health.png H1=أخصائي ترويض طبي: شنو نقدر ننشر على الحصص والتمارين بلا ما نبين تفاصيل صحة المريض؟
+BLOG ar /blog/abonnement-laboratoire-analyses-maroc/ maxsim=0.73 img=1 faq=1 og=category-health.png H1=مختبر تحاليل: كيفاش ننشر التحاليل وآجالها بلا ما نصيفط النتائج عبر حساب مشترك؟
+BLOG ar /blog/abonnement-lavage-auto-maroc/ maxsim=0.84 img=1 faq=1 og=category-guides.png H1=عندي محطة غسل السيارات، واش الاشتراكات تنفعني للعروض والردود؟
+BLOG ar /blog/abonnement-librairie-papeterie-maroc/ maxsim=0.62 img=1 faq=1 og=category-guides.png H1=عندي مكتبة ولوازم مدرسية، كيفاش نحضر لموسم الدخول المدرسي؟
+BLOG ar /blog/abonnement-location-robes-maroc/ maxsim=0.72 img=1 faq=1 og=category-services.png H1=عندي كراء القفطان والفساتين، واش الاشتراكات تنفعني للعروض والردود؟
+BLOG ar /blog/abonnement-location-voitures-maroc/ maxsim=0.64 img=1 faq=1 og=category-services.png H1=عندي وكالة كراء سيارات، واش الاشتراكات تنفعنا للعروض والردود؟
+BLOG ar /blog/abonnement-logistique-maroc/ maxsim=0.75 img=1 faq=1 og=category-guides.png H1=عندي شركة اللوجستيك والنقل، واش الاشتراكات تنفعني للعروض والردود؟
+BLOG ar /blog/abonnement-magasin-chaussures-maroc/ maxsim=0.80 img=1 faq=1 og=category-retail.png H1=عندي محل أحذية، كيفاش نوضح المقاسات المتوفرة بلا ما نبدل المنشور كل نهار؟
+BLOG ar /blog/abonnement-magasin-electronique-informatique-maroc/ maxsim=0.85 img=1 faq=1 og=category-retail.png H1=عندي محل الإلكترونيك والمعلوماتية، واش الاشتراكات تنفعني للعروض والردود؟
+BLOG ar /blog/abonnement-magasin-instruments-musique-maroc/ maxsim=0.72 img=1 faq=1 og=category-retail.png H1=عندي محل آلات موسيقية، كيفاش نقدم الآلات للمبتدئين والمحترفين؟
+BLOG ar /blog/abonnement-magasin-jouets-maroc/ maxsim=0.76 img=1 faq=1 og=category-retail.png H1=عندي محل ألعاب، كيفاش نرتب الألعاب حسب العمر ونحضر لمواسم الهدايا؟
+BLOG ar /blog/abonnement-magasin-lingerie-maroc/ maxsim=0.76 img=1 faq=1 og=category-retail.png H1=عندي محل ملابس داخلية، كيفاش نقدم المنتجات باحترام وخصوصية؟
+BLOG ar /blog/abonnement-magasin-literie-maroc/ maxsim=0.76 img=1 faq=1 og=category-retail.png H1=عندي محل أفرشة، كيفاش نشرح الفرق بين أنواع الماطلات والوسائد؟
+BLOG ar /blog/abonnement-magasin-meubles-maroc/ maxsim=0.76 img=1 faq=1 og=category-retail.png H1=عندي محل أثاث، كيفاش نصور الصالونات ونجاوب على أسئلة المقاسات والتوصيل؟
+BLOG ar /blog/abonnement-magasin-sport-maroc/ maxsim=0.76 img=1 faq=1 og=category-retail.png H1=عندي محل رياضة، كيفاش نقدم المقاسات والموديلات ديال كل رياضة؟
+BLOG ar /blog/abonnement-magasin-tapis-maroc/ maxsim=0.77 img=1 faq=1 og=category-retail.png H1=عندي محل زربية، كيفاش نصور النقوش والألوان الحقيقية؟
+BLOG ar /blog/abonnement-magasin-vetements-maroc/ maxsim=0.80 img=1 faq=1 og=category-retail.png H1=عندي محل ملابس، كيفاش نصور الموديلات ونوضح الألوان والمقاسات؟
+BLOG ar /blog/abonnement-marbre-granit-maroc/ maxsim=0.74 img=1 faq=1 og=category-guides.png H1=عندي ورشة الرخام والغرانيت، واش الاشتراكات تنفعني للعروض والردود؟
+BLOG ar /blog/abonnement-maroquinerie-maroc/ maxsim=0.85 img=1 faq=1 og=category-guides.png H1=عندي محل الجلديات والحقائب، واش الاشتراكات تنفعني للعروض والردود؟
+BLOG ar /blog/abonnement-materiaux-construction-maroc/ maxsim=0.83 img=1 faq=1 og=category-guides.png H1=عندي محل مواد البناء، واش الاشتراكات تنفعني للعروض والردود؟
+BLOG ar /blog/abonnement-materiel-medical-orthopedie-maroc/ maxsim=0.68 img=1 faq=1 og=category-health.png H1=معدات طبية وتقويم: كيفاش تبين الأجهزة وخيارات الكراء بلا ما تسجل حالة الزبون عمومياً؟
+BLOG ar /blog/abonnement-menuiserie-atelier-maroc/ maxsim=0.75 img=1 faq=1 og=category-services.png H1=عندي ورشة نجارة، واش الاشتراكات تنفعنا للعروض والردود؟
+BLOG ar /blog/abonnement-mercerie-couture-maroc/ maxsim=0.67 img=1 faq=1 og=category-guides.png H1=عندي محل خياطة ولوازم، كيفاش نرتب الألوان والقياسات للزبونات؟
+BLOG ar /blog/abonnement-mineur-consentement-parental-maroc/ maxsim=0.50 img=1 faq=1 og=category-guides.png H1=واش يقدر قاصر يشري اشتراك بموافقة الوالدين؟
+BLOG ar /blog/abonnement-nettoyage-entreprise-proprete-maroc/ maxsim=0.69 img=1 faq=1 og=category-services.png H1=عندي شركة تنظيف، واش الاشتراكات تنفعنا للعروض والتنظيم؟
+BLOG ar /blog/abonnement-notaire-maroc/ maxsim=0.65 img=1 faq=1 og=category-regulated.png H1=مكتب موثق: شنو تقدر تنشر على الخدمات بلا ما تعرض عقود الزبناء للخطر؟
+BLOG ar /blog/abonnement-opticien-maroc/ maxsim=0.67 img=1 faq=1 og=category-health.png H1=بصريات: واش نقدر ننشر صور الإطارات وعروض العدسات بلا ما نشارك وصفة الزبون؟
+BLOG ar /blog/abonnement-optique-maroc/ maxsim=0.76 img=1 faq=1 og=category-health.png H1=عندي محل النظارات والبصريات، واش الاشتراكات تنفعني للعروض والردود؟
+BLOG ar /blog/abonnement-orthophoniste-maroc/ maxsim=0.75 img=1 faq=1 og=category-health.png H1=أخصائي نطق: كيفاش نشرح التقييم والحصص للوالدين بلا ما نشارك ملف الطفل؟
+BLOG ar /blog/abonnement-parfumerie-cosmetique-maroc/ maxsim=0.69 img=1 faq=1 og=category-beauty.png H1=عندي parfumerie ولا محل تجميل، واش الاشتراكات تنفعني للعروض؟
+BLOG ar /blog/abonnement-peinture-batiment-maroc/ maxsim=0.75 img=1 faq=1 og=category-services.png H1=عندي شركة صباغة البنايات، واش الاشتراكات تنفعني للعروض والردود؟
+BLOG ar /blog/abonnement-pharmacie-parapharmacie-maroc/ maxsim=0.64 img=1 faq=1 og=category-health.png H1=صيدلية وشبه صيدلية: كيفاش تبين المنتجات وأوقات العمل بلا ما توعد بأن دواء معين موجود؟
+BLOG ar /blog/abonnement-photocopie-maroc/ maxsim=0.73 img=1 faq=1 og=category-services.png H1=عندي محل الفوطوكوبي والطباعة، واش الاشتراكات تنفعني للعروض والردود؟
+BLOG ar /blog/abonnement-photographe-mariage-evenement-maroc/ maxsim=0.79 img=1 faq=1 og=category-guides.png H1=أنا مصور ولا منظم أعراس ومناسبات، واش الاشتراكات تنفعني؟
+BLOG ar /blog/abonnement-pieces-detachees-maroc/ maxsim=0.72 img=1 faq=1 og=category-guides.png H1=عندي محل قطع غيار السيارات، واش الاشتراكات تنفعني للعروض والردود؟
+BLOG ar /blog/abonnement-piscine-maroc/ maxsim=0.79 img=1 faq=1 og=category-guides.png H1=عندي شركة المسابح، واش الاشتراكات تنفعني للعروض والردود؟
+BLOG ar /blog/abonnement-plomberie-electricien-maroc/ maxsim=0.75 img=1 faq=1 og=category-services.png H1=أنا سباك ولا كهربائي، واش الاشتراكات تنفعني للعروض والردود؟
+BLOG ar /blog/abonnement-plusieurs-appareils-maroc/ maxsim=0.55 img=1 faq=1 og=category-guides.png H1=شحال من جهاز يقدر يخدم بحساب واحد؟
+BLOG ar /blog/abonnement-podologue-maroc/ maxsim=0.76 img=1 faq=1 og=category-guides.png H1=أخصائي أقدام: شنو هي صور وخدمات العناية بالقدم اللي تقدر تنشر، وشنو خاصك إذن المريض قبل؟
+BLOG ar /blog/abonnement-poissonnerie-maroc/ maxsim=0.68 img=1 faq=1 og=category-food.png H1=عندي محل سمك، واش الاشتراكات تنفعني للعروض والردود؟
+BLOG ar /blog/abonnement-pour-parent-personne-agee-maroc/ maxsim=0.49 img=1 faq=1 og=category-guides.png H1=بغيت نشري اشتراك لوالديا ولا شخص كبير في السن، شنو خاصني نعرف؟
+BLOG ar /blog/abonnement-pressing-laverie-maroc/ maxsim=0.71 img=1 faq=1 og=category-guides.png H1=عندي pressing ولا laverie، واش الاشتراكات تنفعني للعروض والردود؟
+BLOG ar /blog/abonnement-psychologue-maroc/ maxsim=0.73 img=1 faq=1 og=category-health.png H1=عيادة نفسانية: شنو تقدر تقول عمومياً على الحصص وتبقى قصة كل مريض خاصة؟
+BLOG ar /blog/abonnement-quincaillerie-outillage-maroc/ maxsim=0.71 img=1 faq=1 og=category-guides.png H1=عندي quincaillerie ولا محل أدوات، واش الاشتراكات تنفعني للعروض والردود؟
+BLOG ar /blog/abonnement-ramadan-aid-maroc/ maxsim=0.51 img=1 faq=1 og=category-guides.png H1=بغيت نشري اشتراك في رمضان ولا نهديه في العيد، شنو خاصني نعرف؟
+BLOG ar /blog/abonnement-recherche-emploi-cv-entretien-maroc/ maxsim=0.48 img=1 faq=1 og=category-guides.png H1=كنقلب على خدمة، واش الاشتراك غادي يعاوني في CV والمقابلة؟
+BLOG ar /blog/abonnement-restaurant-cafe-maroc/ maxsim=0.72 img=1 faq=1 og=category-food.png H1=عندي مطعم ولا مقهى، واش الاشتراكات تنفعني للمينيو والمنشورات؟
+BLOG ar /blog/abonnement-riad-hotel-maison-hotes-maroc/ maxsim=0.71 img=1 faq=1 og=category-services.png H1=عندي رياض ولا فندق ولا دار ضيافة، واش الاشتراكات تنفعنا للعروض والردود؟
+BLOG ar /blog/abonnement-rideaux-stores-maroc/ maxsim=0.78 img=1 faq=1 og=category-retail.png H1=عندي محل الستائر والستور، واش الاشتراكات تنفعني للعروض والردود؟
+BLOG ar /blog/abonnement-sage-femme-maroc/ maxsim=0.75 img=1 faq=1 og=category-health.png H1=قابلة: شنو هي خدمات الحمل وما بعد الولادة اللي تقدر تعلن عليها بلا ما تعرض خصوصية الأمهات؟
+BLOG ar /blog/abonnement-salle-des-fetes-maroc/ maxsim=0.72 img=1 faq=1 og=category-guides.png H1=عندي قاعة الحفلات، واش الاشتراكات تنفعني للعروض والردود؟
+BLOG ar /blog/abonnement-salle-sport-coach-maroc/ maxsim=0.64 img=1 faq=1 og=category-guides.png H1=عندي قاعة رياضة ولا أنا مدرب، واش الاشتراكات تنفعنا للعروض والمحتوى؟
+BLOG ar /blog/abonnement-salon-coiffure-beaute-maroc/ maxsim=0.79 img=1 faq=1 og=category-beauty.png H1=عندي صالون حلاقة ولا تجميل، واش الاشتراكات تنفعني للعروض والمنشورات؟
+BLOG ar /blog/abonnement-sans-renouvellement-automatique-maroc/ maxsim=0.58 img=1 faq=1 og=category-guides.png H1=اشتراك بلا تجديد تلقائي: نتا اللي كتقرر
+BLOG ar /blog/abonnement-sarrete-que-faire-maroc/ maxsim=0.39 img=1 faq=1 og=category-guides.png H1=ماذا يحدث إذا توقف الاشتراك؟
+BLOG ar /blog/abonnement-securite-gardiennage-maroc/ maxsim=0.69 img=1 faq=1 og=category-guides.png H1=عندي شركة حراسة، واش الاشتراكات تنفعنا للعروض والتنظيم بلا ما نعرضو المواقع للخطر؟
+BLOG ar /blog/abonnement-serrurerie-maroc/ maxsim=0.70 img=1 faq=1 og=category-services.png H1=عندي محل مفاتيح وأقفال، واش الاشتراكات تنفعني للعروض والردود؟
+BLOG ar /blog/abonnement-solaire-maroc/ maxsim=0.76 img=1 faq=1 og=category-guides.png H1=عندي شركة الطاقة الشمسية والألواح، واش الاشتراكات تنفعني للعروض والردود؟
+BLOG ar /blog/abonnement-supermarche-maroc/ maxsim=0.82 img=1 faq=1 og=category-guides.png H1=عندي سوبرماركت، واش الاشتراكات تنفعني للعروض والردود؟
+BLOG ar /blog/abonnement-tabac-presse-maroc/ maxsim=0.80 img=1 faq=1 og=category-guides.png H1=عندي محل تبغ وجرائد، واش الاشتراكات تنفعني للعروض والردود؟
+BLOG ar /blog/abonnement-telephonie-accessoires-maroc/ maxsim=0.69 img=1 faq=1 og=category-guides.png H1=عندي محل هواتف، كيفاش نقدم الإكسسوارات والإصلاح بلا وعود خاطئة؟
+BLOG ar /blog/abonnement-traducteur-assermente-maroc/ maxsim=0.75 img=1 faq=1 og=category-guides.png H1=عندي مكتب ترجمان محلف، واش الاشتراكات تنفعني للعروض والردود؟
+BLOG ar /blog/abonnement-traiteur-patisserie-maroc/ maxsim=0.69 img=1 faq=1 og=category-food.png H1=عندي ترايتور ولا محل حلويات، واش الاشتراكات تنفعنا للمنيوهات والعروض؟
+BLOG ar /blog/abonnement-un-mois-seulement-pause-maroc/ maxsim=0.55 img=1 faq=1 og=category-guides.png H1=بغيت غير شهر واحد، ونقدر نوقف الاشتراك؟
+BLOG ar /blog/abonnement-veterinaire-animalerie-maroc/ maxsim=0.67 img=1 faq=1 og=category-health.png H1=بيطري ومحل حيوانات: شنو هي صور الحيوانات وعروض العناية اللي تقدر تنشر، وشنو هي بيانات المالكين اللي تبقى خاصة؟
+BLOG ar /blog/abonnement-voyage-etranger-maroc/ maxsim=0.55 img=1 faq=1 og=category-services.png H1=واش الاشتراك كيبقى خدام إلا سافرت ولا بدلت البلاد؟
+BLOG ar /blog/abonnements-algerie/ maxsim=0.69 img=0 faq=1 og=category-guides.png H1=اشتراكات رقمية — الجزائر
+BLOG ar /blog/abonnements-boutiques-vente-en-ligne-maroc/ maxsim=0.47 img=1 faq=1 og=category-retail.png H1=اشتراكات أصحاب المحلات والبيع أونلاين في المغرب بالدرهم
+BLOG ar /blog/abonnements-createur-contenu-maroc/ maxsim=0.47 img=0 faq=1 og=category-guides.png H1=اشتراكات صانع المحتوى في المغرب: شنو تحتاج بالصح للريلز والتصميم؟
+BLOG ar /blog/abonnements-digitaux-agadir/ maxsim=0.97 img=0 faq=1 og=category-guides.png H1=اشتراكات رقمية في أكادير
+BLOG ar /blog/abonnements-digitaux-casablanca/ maxsim=0.96 img=0 faq=1 og=category-guides.png H1=اشتراكات رقمية في الدار البيضاء
+BLOG ar /blog/abonnements-digitaux-maroc/ maxsim=0.46 img=0 faq=1 og=category-guides.png H1=اشتراكات رقمية في المغرب
+BLOG ar /blog/abonnements-digitaux-marrakech/ maxsim=0.97 img=0 faq=1 og=category-guides.png H1=اشتراكات رقمية في مراكش
+BLOG ar /blog/abonnements-digitaux-rabat/ maxsim=0.97 img=0 faq=1 og=category-guides.png H1=اشتراكات رقمية في الرباط
+BLOG ar /blog/abonnements-digitaux-tanger/ maxsim=0.97 img=0 faq=1 og=category-guides.png H1=اشتراكات رقمية في طنجة
+BLOG ar /blog/abonnements-digitaux/ maxsim=0.37 img=0 faq=1 og=category-guides.png H1=اشتراكات رقمية
+BLOG ar /blog/abonnements-egypte/ maxsim=0.99 img=0 faq=1 og=category-guides.png H1=اشتراكات رقمية — مصر
+BLOG ar /blog/abonnements-enseignants-maroc/ maxsim=0.34 img=0 faq=1 og=category-guides.png H1=اشتراكات للأساتذة في المغرب
+BLOG ar /blog/abonnements-entreprise-equipe-maroc/ maxsim=0.55 img=0 faq=1 og=category-guides.png H1=بغيت اشتراكات لشركة ولا فريق صغير، شنو الحل؟
+BLOG ar /blog/abonnements-etudiants-maroc/ maxsim=0.53 img=0 faq=1 og=category-guides.png H1=اشتراكات الطلبة في المغرب بالدرهم — شنو تحتاج للدراسة بلا بطاقة دولية؟
+BLOG ar /blog/abonnements-freelances-maroc/ maxsim=0.53 img=0 faq=1 og=category-guides.png H1=اشتراكات الخدمة الحرة في المغرب بالدرهم — أدوات الفريلانس بلا بطاقة دولية
+BLOG ar /blog/abonnements-golfe/ maxsim=0.69 img=0 faq=1 og=category-guides.png H1=اشتراكات رقمية — الخليج
+BLOG ar /blog/abonnements-maroc/ maxsim=0.59 img=0 faq=1 og=category-guides.png H1=اشتراكات رقمية — المغرب
+BLOG ar /blog/abonnements-tunisie/ maxsim=0.99 img=0 faq=1 og=category-guides.png H1=اشتراكات رقمية — تونس
+BLOG ar /blog/achat-promo-soldes-abonnement-maroc/ maxsim=0.54 img=1 faq=1 og=category-guides.png H1=إلا شريت وقت التخفيضات، واش الثمن كيبقى ثابت في التجديد؟
+BLOG ar /blog/acheter-canva-pro-maroc/ maxsim=0.43 img=0 faq=1 og=canva.webp H1=شراء اشتراك Canva Pro في المغرب
+BLOG ar /blog/acheter-maroc-utiliser-autre-pays/ maxsim=0.53 img=0 faq=1 og=category-guides.png H1=واش نقدر نشري الاشتراك من بلاد ونستعملو في بلاد أخرى؟
+BLOG ar /blog/acheter-sans-mot-de-passe-maroc/ maxsim=0.57 img=0 faq=1 og=category-guides.png H1=واش خاصك تعطي كلمة السر باش تشري الاشتراك؟ لا أبداً
+BLOG ar /blog/activation-email-incorrect-maroc/ maxsim=0.52 img=0 faq=1 og=category-guides.png H1=شنو كيوقع إلا غلطت في إيميل التفعيل؟
+BLOG ar /blog/activer-canva-pro-email-maroc/ maxsim=0.36 img=0 faq=1 og=canva.webp H1=كيفاش تفعل Canva Pro على الإيميل ديالك
+BLOG ar /blog/alternatives-canva-pro/ maxsim=0.43 img=0 faq=1 og=canva.webp H1=بدائل Canva Pro — المجاني وEducation
+BLOG ar /blog/alternatives-chatgpt-gratuit/ maxsim=0.52 img=0 faq=1 og=chatgpt.webp H1=بدائل ChatGPT المجانية — Claude وGemini وChatGPT Free
+BLOG ar /blog/annuler-commande-avant-activation-maroc/ maxsim=0.61 img=0 faq=1 og=category-guides.png H1=واش نقدر نلغي الطلب قبل التفعيل؟
+BLOG ar /blog/annuler-rembourser-apres-activation-maroc/ maxsim=0.57 img=0 faq=1 og=category-guides.png H1=واش نقدر نلغي ولا نسترجع من بعد ما تفعل الاشتراك؟
+BLOG ar /blog/canva-gratuit-ou-pro-maroc/ maxsim=0.36 img=1 faq=1 og=canva.webp H1=Canva المجاني ولا Pro في المغرب؟ إمتى يستاهل 30 درهم/عام
+BLOG ar /blog/canva-pro-design-maroc/ maxsim=0.43 img=0 faq=1 og=canva.webp H1=Canva Pro للتصميم — شنو كيزيد بالصح؟
+BLOG ar /blog/canva-pro-email-vs-invitation-equipe-maroc/ maxsim=0.53 img=0 faq=1 og=canva.webp H1=Canva Pro: على إيميلك نتا ولا دعوة فريق؟ شنو الفرق
+BLOG ar /blog/canva-pro-gratuit-maroc/ maxsim=0.78 img=0 faq=1 og=canva.webp H1=كيفاش تاخذ Canva Pro مجاناً في المغرب؟
+BLOG ar /blog/capcut-pro-compte-vs-votre-compte-maroc/ maxsim=0.50 img=0 faq=1 og=capcut.webp H1=CapCut Pro: حساب جاهز ولا التفعيل على حسابك نتا؟
+BLOG ar /blog/capcut-pro-gratuit-maroc/ maxsim=0.78 img=0 faq=1 og=capcut.webp H1=كيفاش تاخذ CapCut Pro مجاناً في المغرب؟
+BLOG ar /blog/capcut-pro-montage-maroc/ maxsim=0.43 img=0 faq=1 og=capcut.webp H1=CapCut Pro للمونتاج — إمتى تحتاجو؟
+BLOG ar /blog/capture-preuve-paiement-securite-maroc/ maxsim=0.53 img=0 faq=1 og=category-guides.png H1=تصويرة إثبات الخلاص: شنو خاصني نبين وشنو خاصني نخبي؟
+BLOG ar /blog/carte-marocaine-refusee-en-ligne-abonnement/ maxsim=0.47 img=0 faq=1 og=category-guides.png H1=بطاقتي المغربية ترفضات أونلاين ملي بغيت نشري اشتراك، شنو الحل؟
+BLOG ar /blog/changement-numero-whatsapp-abonnement-maroc/ maxsim=0.56 img=1 faq=1 og=category-guides.png H1=إلا بدلت رقم واتساب، كيفاش نكمل الاشتراك والدعم؟
+BLOG ar /blog/changer-email-apres-activation-maroc/ maxsim=0.55 img=0 faq=1 og=category-guides.png H1=واش نقدر نبدل الإيميل بعد التفعيل؟
+BLOG ar /blog/changer-email-telephone-compte-maroc/ maxsim=0.61 img=0 faq=1 og=category-guides.png H1=واش نقدر نبدل الإيميل ولا رقم الهاتف المرتبط بالحساب؟
+BLOG ar /blog/changer-plan-milieu-periode-maroc/ maxsim=0.61 img=0 faq=1 og=category-guides.png H1=واش نقدر نبدل الخطة في وسط المدة؟
+BLOG ar /blog/changer-telephone-garder-abonnement-maroc/ maxsim=0.56 img=1 faq=1 og=category-guides.png H1=بدلت التلفون، واش الاشتراك غادي يبقى خدام؟
+BLOG ar /blog/chatgpt-claude-pack-maroc/ maxsim=0.35 img=0 faq=1 og=chatgpt.webp H1=ChatGPT + Claude — واش تحتاج بجوج؟
+BLOG ar /blog/chatgpt-etudes-maroc/ maxsim=0.34 img=0 faq=1 og=chatgpt.webp H1=ChatGPT في الدراسة — كيفاش تستعملو بلا ما يضرك
+BLOG ar /blog/chatgpt-gratuit-ou-plus-maroc/ maxsim=0.35 img=0 faq=1 og=chatgpt.webp H1=ChatGPT المجاني ولا Plus في المغرب — واش يستاهل 120 درهم/شهر؟
+BLOG ar /blog/chatgpt-kiwqef-f-nass-maroc/ maxsim=0.38 img=0 faq=1 og=chatgpt.webp H1=ChatGPT كيوقف في النص؟ علاش وشنو الحل
+BLOG ar /blog/chatgpt-plus-compte-prive-vs-partage-maroc/ maxsim=0.51 img=0 faq=1 og=chatgpt.webp H1=ChatGPT Plus: حساب خاص ولا حساب مشترك؟ شنو الفرق
+BLOG ar /blog/chatgpt-plus-gratuit-maroc/ maxsim=0.80 img=0 faq=1 og=chatgpt.webp H1=كيفاش تاخذ ChatGPT Plus مجاناً في المغرب؟
+BLOG ar /blog/claude-gratuit-maroc/ maxsim=0.80 img=0 faq=1 og=claude.webp H1=كيفاش تاخذ Claude مجاناً في المغرب؟
+BLOG ar /blog/claude-travail-maroc/ maxsim=0.34 img=0 faq=1 og=claude.webp H1=Claude في الخدمة — الكتابة والملفات
+BLOG ar /blog/claude-vs-chatgpt-maroc/ maxsim=0.52 img=0 faq=1 og=claude.webp H1=Claude ضد ChatGPT — شنو تختار؟
+BLOG ar /blog/commander-whatsapp-maroc/ maxsim=0.41 img=0 faq=1 og=category-guides.png H1=كيفاش كيتم الطلب في واتساب؟
+BLOG ar /blog/comment-commander-said-digital-maroc/ maxsim=0.55 img=0 faq=1 og=category-guides.png H1=كيفاش كتطلب من Said Digital؟ خطوة بخطوة
+BLOG ar /blog/comparatif-prix-abonnements-maroc/ maxsim=0.44 img=0 faq=1 og=category-guides.png H1=مقارنة أثمنة الاشتراكات الرقمية في المغرب
+BLOG ar /blog/compte-chatgpt-plus-prive-maroc/ maxsim=0.40 img=0 faq=1 og=chatgpt.webp H1=حساب ChatGPT Plus خاص ماشي مشترك
+BLOG ar /blog/compte-prive-abonnement-maroc/ maxsim=0.44 img=1 faq=1 og=category-guides.png H1=الحساب الخاص — شنو كيعني بالضبط؟
+BLOG ar /blog/compte-prive-vs-compte-partage-maroc/ maxsim=0.21 img=0 faq=1 og=category-guides.png H1=Compte privé ou compte partagé au Maroc : pourquoi le même abonnement n'a pas le même prix
+BLOG ar /blog/delai-activation-abonnement-maroc/ maxsim=0.41 img=1 faq=1 og=category-guides.png H1=مدة التفعيل — شحال كتاخد؟
+BLOG ar /blog/eviter-arnaque-abonnement-maroc/ maxsim=0.40 img=1 faq=1 og=category-guides.png H1=كيفاش ما تطيحش في النصب ملي تشري اشتراك رقمي في المغرب؟
+BLOG ar /blog/facture-recu-abonnement-maroc/ maxsim=0.53 img=1 faq=1 og=category-guides.png H1=واش تعطيوني فاتورة ولا وصل على الاشتراك؟
+BLOG ar /blog/fin-abonnement-que-se-passe-t-il-maroc/ maxsim=0.52 img=1 faq=1 og=category-guides.png H1=ملي كيسالي الاشتراك، شنو كيوقع للمحادثات والتصاميم؟
+BLOG ar /blog/garantie-abonnements-maroc/ maxsim=0.40 img=0 faq=1 og=category-guides.png H1=الضمان في الاشتراكات الرقمية — شنو كيوقع إلا وقف؟
+BLOG ar /blog/gemini-gratuit-maroc/ maxsim=0.80 img=0 faq=1 og=gemini.webp H1=كيفاش تاخذ Gemini مجاناً في المغرب؟
+BLOG ar /blog/hisab-canva-pro-maroc/ maxsim=0.51 img=0 faq=1 og=canva.webp H1=حساب كانفا برو
+BLOG ar /blog/hisab-canva-pro/ maxsim=0.47 img=0 faq=1 og=canva.webp H1=حساب Canva Pro
+BLOG ar /blog/hisab-khas-ou-moshtarak-maroc/ maxsim=0.41 img=0 faq=1 og=category-guides.png H1=حساب خاص ولا حساب مشترك في المغرب — علاش نفس الاشتراك ما عندوش نفس الثمن؟
+BLOG ar /blog/ichtirak-chatgpt-maroc/ maxsim=0.51 img=0 faq=1 og=chatgpt.webp H1=اشتراك شات جي بي تي المغرب
+BLOG ar /blog/ichtirak-chatgpt-plus/ maxsim=0.47 img=0 faq=1 og=chatgpt.webp H1=اشتراك ChatGPT Plus
+BLOG ar /blog/ichtirak-netflix-maroc/ maxsim=0.45 img=0 faq=1 og=netflix.webp H1=اشتراك نتفليكس المغرب
+BLOG ar /blog/limites-chatgpt-gratuit-maroc/ maxsim=0.32 img=0 faq=1 og=chatgpt.webp H1=حدود ChatGPT المجاني — شنو كيوقف وإمتى
+BLOG ar /blog/meilleurs-outils-ia-maroc/ maxsim=0.50 img=0 faq=1 og=category-guides.png H1=أفضل أدوات الذكاء الاصطناعي في المغرب — حسب الخدمة
+BLOG ar /blog/montant-paye-erreur-trop-ou-pas-assez-maroc/ maxsim=0.52 img=0 faq=1 og=category-guides.png H1=خلصتي مبلغ غلط، زايد ولا ناقص، شنو تدير؟
+BLOG ar /blog/mot-de-passe-oublie-compte-bloque-maroc/ maxsim=0.57 img=0 faq=1 og=category-guides.png H1=نسيت كلمة السر ولا تسد عليك الحساب؟
+BLOG ar /blog/netflix-gratuit-maroc/ maxsim=0.69 img=0 faq=1 og=netflix.webp H1=كيفاش تاخذ Netflix مجاناً في المغرب؟
+BLOG ar /blog/netflix-profil-pin-vs-compte-prive-maroc/ maxsim=0.50 img=0 faq=1 og=netflix.webp H1=بروفايل Netflix بـ PIN ولا حساب خاص؟ شنو الفرق
+BLOG ar /blog/offres-abonnements-maroc/ maxsim=0.44 img=0 faq=1 og=category-guides.png H1=عروض الاشتراكات في المغرب
+BLOG ar /blog/offrir-abonnement-cadeau-maroc/ maxsim=0.58 img=1 faq=1 og=category-guides.png H1=تهدي اشتراك لشخص آخر: على إيميل شكون كيتفعل؟
+BLOG ar /blog/offrir-abonnement-date-choisie-maroc/ maxsim=0.57 img=1 faq=1 og=category-guides.png H1=واش نقدر نهدي اشتراك يبدا في نهار معين؟
+BLOG ar /blog/outils-createur-contenu-maroc/ maxsim=0.39 img=0 faq=1 og=category-guides.png H1=أدوات صناع المحتوى في المغرب
+BLOG ar /blog/packs-ia-maroc/ maxsim=0.43 img=0 faq=1 og=category-guides.png H1=باقات الذكاء الاصطناعي في المغرب
+BLOG ar /blog/paiement-en-plusieurs-fois-maroc/ maxsim=0.60 img=0 faq=1 og=category-guides.png H1=واش نقدر نخلص الاشتراك على دفعات؟
+BLOG ar /blog/pause-abonnement-vacances-maroc/ maxsim=0.54 img=1 faq=1 og=category-guides.png H1=واش نقدر نوقف الاشتراك في العطلة ونكمل من بعد؟
+BLOG ar /blog/paye-mais-pas-active-maroc/ maxsim=0.53 img=0 faq=1 og=category-guides.png H1=خلصت وما تفعلش الاشتراك؟ شنو تدير
+BLOG ar /blog/payer-abonnement-cash-plus-maroc/ maxsim=0.65 img=1 faq=1 og=category-guides.png H1=كيفاش تخلص اشتراك بـCash Plus؟
+BLOG ar /blog/payer-abonnement-cih-maroc/ maxsim=0.73 img=1 faq=1 og=category-guides.png H1=كيفاش تخلص اشتراك بـCIH؟
+BLOG ar /blog/payer-abonnement-virement-maroc/ maxsim=0.73 img=1 faq=1 og=category-guides.png H1=كيفاش تخلص اشتراك بـتحويل بنكي؟
+BLOG ar /blog/payer-abonnement-wafacash-maroc/ maxsim=0.65 img=1 faq=1 og=category-guides.png H1=كيفاش تخلص اشتراك بـWafacash؟
+BLOG ar /blog/payer-cash-plus-abonnement-maroc/ maxsim=0.43 img=1 faq=1 og=category-guides.png H1=الدفع بـCash Plus — كيفاش؟
+BLOG ar /blog/payer-depuis-compte-autre-personne-maroc/ maxsim=0.52 img=0 faq=1 og=category-guides.png H1=واش يقدر شخص آخر يخلص عليا من حسابو؟
+BLOG ar /blog/payer-mauvais-beneficiaire-abonnement-maroc/ maxsim=0.49 img=1 faq=1 og=category-guides.png H1=صيفطت الفلوس لمستفيد غلط ملي كنت كنشري اشتراك، شنو ندير؟
+BLOG ar /blog/perdre-conversations-designs-abonnement-maroc/ maxsim=0.56 img=1 faq=1 og=category-guides.png H1=واش غادي نضيع المحادثات والتصاميم إلا سالى الاشتراك؟
+BLOG ar /blog/prix-canva-pro-maroc/ maxsim=0.55 img=0 faq=1 og=canva.webp H1=ثمن Canva Pro في المغرب
+BLOG ar /blog/prix-chatgpt-plus-maroc/ maxsim=0.55 img=0 faq=1 og=chatgpt.webp H1=ثمن ChatGPT Plus في المغرب
+BLOG ar /blog/prix-renouvellement-change-maroc/ maxsim=0.64 img=0 faq=1 og=category-guides.png H1=واش ثمن التجديد يقدر يتبدل؟
+BLOG ar /blog/remboursement-abonnements-maroc/ maxsim=0.38 img=0 faq=1 og=category-guides.png H1=استرجاع الفلوس في الاشتراكات الرقمية
+BLOG ar /blog/renouveler-abonnement-avant-fin-maroc/ maxsim=0.64 img=1 faq=1 og=category-guides.png H1=واش نقدر نجدد الاشتراك قبل ما يسالي؟
+BLOG ar /blog/renouvellement-abonnement-chatgpt-canva-maroc/ maxsim=0.54 img=1 faq=1 og=chatgpt.webp H1=تجديد الاشتراك: واش غادي تضيع المحادثات والتصاميم ديالك؟
+BLOG ar /blog/said-digital-mowthouq/ maxsim=0.43 img=0 faq=1 og=category-guides.png H1=واش Said Digital موثوق؟
+BLOG ar /blog/spotify-partage-vs-compte-maroc/ maxsim=0.50 img=0 faq=1 og=spotify.webp H1=Spotify Premium مشترك ولا حساب خاص بيك؟ شنو الفرق
+BLOG ar /blog/spotify-premium-gratuit-maroc/ maxsim=0.81 img=0 faq=1 og=spotify.webp H1=كيفاش تاخذ Spotify Premium مجاناً في المغرب؟
+BLOG ar /blog/tafil-youtube-premium-maroc/ maxsim=0.48 img=0 faq=1 og=youtube.webp H1=تفعيل يوتيوب بريميوم
+BLOG ar /blog/telephone-perdu-vole-abonnement-maroc/ maxsim=0.61 img=1 faq=1 og=category-guides.png H1=إلا ضاع ليا الهاتف ولا تسرق، شنو يوقع للاشتراك ديالي؟
+BLOG ar /blog/vendeur-peut-voir-compte-maroc/ maxsim=0.57 img=0 faq=1 og=category-guides.png H1=شنو يقدر البائع يشوف في حسابي؟
+BLOG ar /blog/verification-plan-famille-maroc/ maxsim=0.53 img=0 faq=1 og=category-guides.png H1=التحقق من الخطة العائلية: واش البلاصة آمنة؟
+BLOG ar /blog/youtube-premium-gratuit-maroc/ maxsim=0.81 img=0 faq=1 og=youtube.webp H1=كيفاش تاخذ YouTube Premium مجاناً في المغرب؟
+BLOG ar /blog/youtube-premium-place-famille-vs-individuel-maroc/ maxsim=0.53 img=0 faq=1 og=youtube.webp H1=YouTube Premium: بلاصة عائلية ولا حساب فردي؟ شنو الفرق
+BLOG en /en/blog/ maxsim=0.29 img=0 faq=1 og=category-guides.png H1=Cheap digital subscriptions — honest guides, prices by country
+BLOG en /en/blog/buy-in-one-country-use-in-another/ maxsim=0.63 img=0 faq=1 og=category-guides.png H1=Can I buy a subscription in one country and use it in another?
+BLOG en /en/blog/buy-without-sharing-password/ maxsim=0.61 img=0 faq=1 og=category-guides.png H1=Do you have to give your password to buy? Never
+BLOG en /en/blog/buying-subscription-during-sale-promo/ maxsim=0.61 img=1 faq=1 og=category-guides.png H1=If I buy during a sale, does the price stay fixed at renewal?
+BLOG en /en/blog/cancel-order-before-activation/ maxsim=0.65 img=0 faq=1 og=category-guides.png H1=Can I cancel my order before activation?
+BLOG en /en/blog/cancel-refund-after-activation/ maxsim=0.64 img=0 faq=1 og=category-guides.png H1=Can I cancel or get a refund after activation?
+BLOG en /en/blog/canva-pro-own-email-vs-team-invite/ maxsim=0.65 img=0 faq=1 og=canva.webp H1=Canva Pro: on your own email or a team invite — what is the difference?
+BLOG en /en/blog/capcut-pro-account-vs-your-account/ maxsim=0.62 img=0 faq=1 og=capcut.webp H1=CapCut Pro: ready account or activation on your account?
+BLOG en /en/blog/change-email-after-activation/ maxsim=0.66 img=0 faq=1 og=category-guides.png H1=Can I change the email after activation?
+BLOG en /en/blog/change-email-phone-on-account/ maxsim=0.66 img=0 faq=1 og=category-guides.png H1=Can I change the email or phone number linked to the account?
+BLOG en /en/blog/changing-phone-keeping-subscription/ maxsim=0.59 img=0 faq=1 og=category-guides.png H1=I changed my phone, will my subscription keep working?
+BLOG en /en/blog/chatgpt-canva-subscription-renewal/ maxsim=0.64 img=1 faq=1 og=chatgpt.webp H1=Renewal: will you lose your conversations and designs?
+BLOG en /en/blog/chatgpt-plus-private-vs-shared-account/ maxsim=0.64 img=0 faq=1 og=chatgpt.webp H1=ChatGPT Plus: private account or shared account — what is the difference?
+BLOG en /en/blog/cheap-canva-pro-morocco/ maxsim=0.73 img=1 faq=1 og=canva.webp H1=Cheap Canva Pro in Morocco
+BLOG en /en/blog/cheap-canva-pro/ maxsim=0.71 img=0 faq=1 og=canva.webp H1=Cheap Canva Pro
+BLOG en /en/blog/cheap-capcut-pro-morocco/ maxsim=0.83 img=0 faq=1 og=capcut.webp H1=Cheap CapCut Pro in Morocco
+BLOG en /en/blog/cheap-capcut-pro/ maxsim=0.82 img=0 faq=1 og=capcut.webp H1=Cheap CapCut Pro
+BLOG en /en/blog/cheap-chatgpt-plus-morocco/ maxsim=0.78 img=0 faq=1 og=chatgpt.webp H1=Cheap ChatGPT Plus in Morocco
+BLOG en /en/blog/cheap-chatgpt-plus/ maxsim=0.73 img=0 faq=1 og=chatgpt.webp H1=Cheap ChatGPT Plus
+BLOG en /en/blog/cheap-claude-morocco/ maxsim=0.79 img=0 faq=1 og=claude.webp H1=Cheap Claude in Morocco
+BLOG en /en/blog/cheap-claude/ maxsim=0.81 img=0 faq=1 og=claude.webp H1=Cheap Claude
+BLOG en /en/blog/cheap-gemini-morocco/ maxsim=0.79 img=0 faq=1 og=gemini.webp H1=Cheap Gemini in Morocco
+BLOG en /en/blog/cheap-gemini/ maxsim=0.81 img=0 faq=1 og=gemini.webp H1=Cheap Gemini
+BLOG en /en/blog/cheap-netflix-morocco/ maxsim=0.72 img=0 faq=1 og=netflix.webp H1=Cheap Netflix in Morocco
+BLOG en /en/blog/cheap-netflix/ maxsim=0.72 img=0 faq=1 og=netflix.webp H1=Cheap Netflix
+BLOG en /en/blog/cheap-spotify-premium-morocco/ maxsim=0.83 img=0 faq=1 og=spotify.webp H1=Cheap Spotify Premium in Morocco
+BLOG en /en/blog/cheap-spotify-premium/ maxsim=0.82 img=0 faq=1 og=spotify.webp H1=Cheap Spotify Premium
+BLOG en /en/blog/cheap-subscriptions-morocco/ maxsim=0.63 img=0 faq=1 og=category-guides.png H1=Cheap subscriptions in Morocco
+BLOG en /en/blog/cheap-subscriptions/ maxsim=0.63 img=0 faq=1 og=category-guides.png H1=Cheap digital subscriptions
+BLOG en /en/blog/cheap-youtube-premium-morocco/ maxsim=0.81 img=0 faq=1 og=youtube.webp H1=Cheap YouTube Premium in Morocco
+BLOG en /en/blog/cheap-youtube-premium/ maxsim=0.82 img=0 faq=1 og=youtube.webp H1=Cheap YouTube Premium
+BLOG en /en/blog/company-team-subscriptions/ maxsim=0.66 img=0 faq=1 og=category-guides.png H1=I want subscriptions for a company or small team, what is the solution?
+BLOG en /en/blog/family-plan-verification-subscription/ maxsim=0.60 img=0 faq=1 og=category-guides.png H1=Family plan verification: is the seat safe?
+BLOG en /en/blog/forgot-password-locked-out-subscription/ maxsim=0.61 img=0 faq=1 og=category-guides.png H1=Forgot your password or locked out of your account?
+BLOG en /en/blog/gift-a-subscription/ maxsim=0.74 img=0 faq=1 og=category-guides.png H1=Gifting a subscription: whose email is it activated on?
+BLOG en /en/blog/gift-subscription-chosen-date/ maxsim=0.65 img=1 faq=1 og=category-guides.png H1=Can I gift a subscription that starts on a chosen date?
+BLOG en /en/blog/how-to-order-said-digital/ maxsim=0.70 img=0 faq=1 og=category-guides.png H1=How to order from Said Digital, step by step
+BLOG en /en/blog/invoice-receipt-for-subscription/ maxsim=0.60 img=0 faq=1 og=category-guides.png H1=Do you provide an invoice or receipt for the subscription?
+BLOG en /en/blog/losing-conversations-designs-subscription/ maxsim=0.61 img=0 faq=1 og=category-guides.png H1=Will I lose my conversations and designs if the subscription ends?
+BLOG en /en/blog/moroccan-card-declined-online-subscription/ maxsim=0.59 img=0 faq=1 og=category-guides.png H1=My Moroccan card was declined online for a subscription, what is the solution?
+BLOG en /en/blog/netflix-profile-pin-vs-private-account/ maxsim=0.59 img=0 faq=1 og=netflix.webp H1=Netflix PIN profile vs private account — what is the difference?
+BLOG en /en/blog/one-month-only-pause-subscription/ maxsim=0.65 img=0 faq=1 og=category-guides.png H1=One month only, and can I pause the subscription?
+BLOG en /en/blog/paid-but-subscription-not-activated/ maxsim=0.60 img=1 faq=1 og=category-guides.png H1=Paid but your subscription is not activated? What to do
+BLOG en /en/blog/paid-wrong-amount-overpaid-underpaid/ maxsim=0.60 img=0 faq=1 og=category-guides.png H1=Paid the wrong amount, too much or too little?
+BLOG en /en/blog/paid-wrong-beneficiary-subscription/ maxsim=0.58 img=0 faq=1 og=category-guides.png H1=I sent the money to the wrong beneficiary for a subscription, what do I do?
+BLOG en /en/blog/pause-subscription-holiday/ maxsim=0.63 img=1 faq=1 og=category-guides.png H1=Can I pause my subscription during a holiday and continue later?
+BLOG en /en/blog/pay-from-someone-elses-account/ maxsim=0.61 img=0 faq=1 og=category-guides.png H1=Can someone else pay for me from their account?
+BLOG en /en/blog/pay-in-installments/ maxsim=0.67 img=0 faq=1 og=category-guides.png H1=Can I pay for the subscription in installments?
+BLOG en /en/blog/payment-proof-screenshot-safety/ maxsim=0.59 img=0 faq=1 og=category-guides.png H1=Payment-proof screenshot: what should I show and what should I hide?
+BLOG en /en/blog/phone-lost-stolen-subscription/ maxsim=0.67 img=0 faq=1 og=category-guides.png H1=If my phone is lost or stolen, what happens to my subscription?
+BLOG en /en/blog/price-change-at-renewal/ maxsim=0.70 img=0 faq=1 og=category-guides.png H1=Can the renewal price change?
+BLOG en /en/blog/renew-subscription-before-it-ends/ maxsim=0.70 img=1 faq=1 og=category-guides.png H1=Can I renew my subscription before it ends?
+BLOG en /en/blog/spotify-shared-vs-own-account/ maxsim=0.62 img=0 faq=1 og=spotify.webp H1=Spotify Premium shared vs your own account — what is the difference?
+BLOG en /en/blog/student-teacher-subscription/ maxsim=0.63 img=0 faq=1 og=category-health.png H1=Is there a special student or teacher price?
+BLOG en /en/blog/subscription-accounting-office/ maxsim=0.68 img=1 faq=1 og=office.webp H1=I run an accounting office: what client information must never go into a shared subscription account?
+BLOG en /en/blog/subscription-activated-wrong-email/ maxsim=0.63 img=1 faq=1 og=category-guides.png H1=What if I type the wrong activation email?
+BLOG en /en/blog/subscription-air-conditioning-company/ maxsim=0.72 img=1 faq=1 og=category-guides.png H1=I run a air conditioning company, are subscriptions useful for my offers and replies?
+BLOG en /en/blog/subscription-aluminium-glazing-workshop/ maxsim=0.74 img=1 faq=1 og=category-retail.png H1=I run a aluminium and glazing workshop, are subscriptions useful for my offers and replies?
+BLOG en /en/blog/subscription-appliance-shop/ maxsim=0.74 img=1 faq=1 og=category-retail.png H1=I run a appliance shop, are subscriptions useful for my offers and replies?
+BLOG en /en/blog/subscription-architect-design-office/ maxsim=0.65 img=1 faq=1 og=office.webp H1=As an architect or design office, which project images can go on a public page and which plans stay private?
+BLOG en /en/blog/subscription-architecture-interior-design/ maxsim=0.68 img=1 faq=1 og=category-regulated.png H1=I run a architecture and interior decoration studio, do subscriptions help with my offers and replies?
+BLOG en /en/blog/subscription-auto-parts-shop/ maxsim=0.75 img=1 faq=1 og=category-retail.png H1=I run a auto parts shop, are subscriptions useful for my offers and replies?
+BLOG en /en/blog/subscription-bailiff-office/ maxsim=0.75 img=1 faq=1 og=office.webp H1=I run a bailiff office: how do I present the office online without exposing case documents?
+BLOG en /en/blog/subscription-bakery/ maxsim=0.89 img=1 faq=1 og=category-food.png H1=I run a bakery, are subscriptions useful for my offers and replies?
+BLOG en /en/blog/subscription-bank-branch/ maxsim=0.88 img=1 faq=1 og=category-guides.png H1=I run a bank branch, do subscriptions help with my offers and replies?
+BLOG en /en/blog/subscription-bedding-shop/ maxsim=0.79 img=1 faq=1 og=category-retail.png H1=I run a bedding store: how do I explain differences between mattresses and pillows?
+BLOG en /en/blog/subscription-bookshop-stationery/ maxsim=0.71 img=1 faq=1 og=category-retail.png H1=I run a stationery shop: how do I prepare for the school season?
+BLOG en /en/blog/subscription-building-material-shop/ maxsim=0.84 img=1 faq=1 og=category-retail.png H1=I run a building-material shop, do subscriptions help with my offers and replies?
+BLOG en /en/blog/subscription-building-painting-company/ maxsim=0.73 img=1 faq=1 og=category-guides.png H1=I run a building painting company, are subscriptions useful for my offers and replies?
+BLOG en /en/blog/subscription-butcher/ maxsim=0.75 img=1 faq=1 og=category-food.png H1=I run a butcher shop: how do I present cuts and orders cleanly?
+BLOG en /en/blog/subscription-car-rental/ maxsim=0.71 img=1 faq=1 og=category-guides.png H1=I run a car rental agency, can subscriptions help with offers and replies?
+BLOG en /en/blog/subscription-car-wash/ maxsim=0.88 img=1 faq=1 og=category-guides.png H1=I run a car wash, do subscriptions help with my offers and replies?
+BLOG en /en/blog/subscription-carpentry-workshop/ maxsim=0.78 img=1 faq=1 og=category-retail.png H1=I run a carpentry workshop, can subscriptions help with offers and replies?
+BLOG en /en/blog/subscription-carpet-shop/ maxsim=0.80 img=1 faq=1 og=category-retail.png H1=I run a rug store: how do I photograph patterns and true colours?
+BLOG en /en/blog/subscription-catering-bakery/ maxsim=0.78 img=1 faq=1 og=category-food.png H1=I run a catering service or bakery, can subscriptions help with menus and offers?
+BLOG en /en/blog/subscription-cleaning-company/ maxsim=0.79 img=1 faq=1 og=category-services.png H1=I run a cleaning company, can subscriptions help with offers and organisation?
+BLOG en /en/blog/subscription-clinic-dental-practice/ maxsim=0.72 img=1 faq=1 og=category-health.png H1=Dental clinic: which treatment photos and appointment details belong on a public card, and which stay in the p
+BLOG en /en/blog/subscription-clothing-shop/ maxsim=0.85 img=1 faq=1 og=category-retail.png H1=I run a clothing store: how do I photograph styles and state colours and sizes?
+BLOG en /en/blog/subscription-copy-shop/ maxsim=0.78 img=1 faq=1 og=category-retail.png H1=I run a copy and print shop, are subscriptions useful for my offers and replies?
+BLOG en /en/blog/subscription-curtains-blinds-shop/ maxsim=0.82 img=1 faq=1 og=category-retail.png H1=I run a curtains and blinds shop, do subscriptions help with my offers and replies?
+BLOG en /en/blog/subscription-dental-clinic/ maxsim=0.73 img=1 faq=1 og=category-health.png H1=I run a dental clinic, do subscriptions help with my offers and replies?
+BLOG en /en/blog/subscription-dietitian/ maxsim=0.76 img=1 faq=1 og=category-guides.png H1=Dietitian: how do I share meal-plan ideas publicly without publishing a client weight or health history?
+BLOG en /en/blog/subscription-dress-rental/ maxsim=0.76 img=1 faq=1 og=category-guides.png H1=I run a dress and caftan rental, are subscriptions useful for my offers and replies?
+BLOG en /en/blog/subscription-driving-school-training-centre/ maxsim=0.73 img=1 faq=1 og=category-education.png H1=I run a driving school or training centre, can subscriptions help with announcements and lessons?
+BLOG en /en/blog/subscription-droguerie-shop/ maxsim=0.87 img=1 faq=1 og=category-retail.png H1=I run a droguerie (cleaning and paint shop), do subscriptions help with my offers and replies?
+BLOG en /en/blog/subscription-dry-cleaner-laundry/ maxsim=0.78 img=1 faq=1 og=category-guides.png H1=I run a dry cleaner or laundry, do subscriptions help with offers and replies?
+BLOG en /en/blog/subscription-electronics-shop/ maxsim=0.89 img=1 faq=1 og=category-retail.png H1=I run a electronics shop, do subscriptions help with my offers and replies?
+BLOG en /en/blog/subscription-event-hall/ maxsim=0.76 img=1 faq=1 og=category-guides.png H1=I run a event hall, are subscriptions useful for my offers and replies?
+BLOG en /en/blog/subscription-farm-agriculture/ maxsim=0.83 img=1 faq=1 og=category-guides.png H1=I run a farm or agricultural business, do subscriptions help with my offers and replies?
+BLOG en /en/blog/subscription-fishmonger/ maxsim=0.75 img=1 faq=1 og=category-guides.png H1=I run a fish shop, are subscriptions useful for my offers and replies?
+BLOG en /en/blog/subscription-florist/ maxsim=0.76 img=1 faq=1 og=category-guides.png H1=I run a flower shop, can subscriptions help with offers and replies?
+BLOG en /en/blog/subscription-for-company-small-team/ maxsim=0.80 img=1 faq=1 og=category-guides.png H1=Can I buy subscriptions for a company or a small team?
+BLOG en /en/blog/subscription-for-freelancer-solo-worker/ maxsim=0.63 img=1 faq=1 og=category-guides.png H1=Does a subscription suit a freelancer or someone working solo?
+BLOG en /en/blog/subscription-for-parent-elderly-relative/ maxsim=0.58 img=1 faq=1 og=category-guides.png H1=Buying a subscription for a parent or elderly relative, what should I know?
+BLOG en /en/blog/subscription-for-school-university-class/ maxsim=0.80 img=1 faq=1 og=category-education.png H1=Can I buy subscriptions for a school class or university students?
+BLOG en /en/blog/subscription-furniture-store/ maxsim=0.82 img=1 faq=1 og=category-retail.png H1=I run a furniture store: how do I show sofas, sizes and delivery options clearly?
+BLOG en /en/blog/subscription-garage-car-repair/ maxsim=0.76 img=1 faq=1 og=category-services.png H1=I run a garage, can subscriptions help without putting customers at risk?
+BLOG en /en/blog/subscription-garden-centre/ maxsim=0.84 img=1 faq=1 og=category-guides.png H1=I run a garden centre, do subscriptions help with my offers and replies?
+BLOG en /en/blog/subscription-grocery/ maxsim=0.89 img=1 faq=1 og=category-food.png H1=I run a grocery shop, are subscriptions useful for my offers and replies?
+BLOG en /en/blog/subscription-gym-fitness-coach/ maxsim=0.73 img=1 faq=1 og=category-guides.png H1=I run a gym or I am a fitness coach, can subscriptions help with offers and content?
+BLOG en /en/blog/subscription-haberdashery/ maxsim=0.73 img=1 faq=1 og=category-guides.png H1=I run a haberdashery: how do I show colours and references without photographing everything?
+BLOG en /en/blog/subscription-hair-beauty-salon/ maxsim=0.78 img=1 faq=1 og=category-beauty.png H1=I run a hair or beauty salon, can subscriptions help with offers and posts?
+BLOG en /en/blog/subscription-hardware-tool-shop/ maxsim=0.77 img=1 faq=1 og=category-retail.png H1=I run a hardware or tool shop, do subscriptions help with offers and replies?
+BLOG en /en/blog/subscription-hearing-aid-clinic/ maxsim=0.77 img=1 faq=1 og=category-health.png H1=Hearing-aid clinic: what can I publish about hearing tests and devices without sharing audiograms or patient n
+BLOG en /en/blog/subscription-herbalist-shop/ maxsim=0.85 img=1 faq=1 og=category-retail.png H1=I run a herbalist shop, do subscriptions help with my offers and replies?
+BLOG en /en/blog/subscription-insurance-agency/ maxsim=0.88 img=1 faq=1 og=category-guides.png H1=I run an insurance agency, do subscriptions help with my offers and replies?
+BLOG en /en/blog/subscription-internet-cafe/ maxsim=0.78 img=1 faq=1 og=category-food.png H1=I run a internet cafe, are subscriptions useful for my offers and replies?
+BLOG en /en/blog/subscription-jewellery-watch-shop/ maxsim=0.71 img=1 faq=1 og=category-retail.png H1=I run a jewellery shop: how do I photograph pieces and state carat and weight?
+BLOG en /en/blog/subscription-job-search-cv-interview/ maxsim=0.58 img=1 faq=1 og=category-guides.png H1=I am looking for a job, will a subscription help with my CV and interviews?
+BLOG en /en/blog/subscription-landscaping-gardening-company/ maxsim=0.72 img=1 faq=1 og=category-guides.png H1=I run a landscaping and gardening company, are subscriptions useful for my offers and replies?
+BLOG en /en/blog/subscription-lawyer-accountant-firm/ maxsim=0.73 img=1 faq=1 og=category-regulated.png H1=I am a lawyer, accountant or run an advisory firm, can subscriptions help us?
+BLOG en /en/blog/subscription-leather-goods-shop/ maxsim=0.89 img=1 faq=1 og=category-retail.png H1=I run a leather goods shop, do subscriptions help with my offers and replies?
+BLOG en /en/blog/subscription-lingerie-shop/ maxsim=0.83 img=1 faq=1 og=category-retail.png H1=I run a lingerie store: how do I present products respectfully and discreetly?
+BLOG en /en/blog/subscription-locksmith/ maxsim=0.79 img=1 faq=1 og=category-guides.png H1=I run a locksmith shop, are subscriptions useful for my offers and replies?
+BLOG en /en/blog/subscription-logistics-company/ maxsim=0.83 img=1 faq=1 og=category-guides.png H1=I run a logistics and transport company, do subscriptions help with my offers and replies?
+BLOG en /en/blog/subscription-marble-granite-workshop/ maxsim=0.74 img=1 faq=1 og=category-retail.png H1=I run a marble and granite workshop, are subscriptions useful for my offers and replies?
+BLOG en /en/blog/subscription-marketing-agency-print-shop/ maxsim=0.68 img=1 faq=1 og=category-retail.png H1=I run a marketing agency or print shop, can subscriptions help with client work?
+BLOG en /en/blog/subscription-medical-equipment-shop/ maxsim=0.77 img=1 faq=1 og=category-health.png H1=Medical equipment and orthopaedic shop: how do I show devices and rental options without recording a customer 
+BLOG en /en/blog/subscription-medical-laboratory/ maxsim=0.75 img=1 faq=1 og=category-health.png H1=Medical laboratory: how do I publish tests and turnaround information without sending results through a shared
+BLOG en /en/blog/subscription-metalwork-workshop/ maxsim=0.82 img=1 faq=1 og=category-retail.png H1=I run a metalwork and ironwork workshop, do subscriptions help with my offers and replies?
+BLOG en /en/blog/subscription-midwife/ maxsim=0.77 img=1 faq=1 og=category-health.png H1=Midwife: what pregnancy and postnatal services can I announce without exposing mothers private details?
+BLOG en /en/blog/subscription-minor-parental-consent/ maxsim=0.59 img=1 faq=1 og=category-guides.png H1=Can a minor buy a subscription with parental consent?
+BLOG en /en/blog/subscription-moving-company/ maxsim=0.71 img=1 faq=1 og=category-guides.png H1=I run a moving company, do subscriptions help with quotes and replies?
+BLOG en /en/blog/subscription-multiple-devices/ maxsim=0.67 img=1 faq=1 og=category-guides.png H1=How many devices can one account cover?
+BLOG en /en/blog/subscription-music-instrument-shop/ maxsim=0.76 img=1 faq=1 og=category-retail.png H1=I run a music instrument store: how do I advise beginners and experienced players?
+BLOG en /en/blog/subscription-no-auto-renewal/ maxsim=0.74 img=1 faq=1 og=category-guides.png H1=No auto-renewal: you decide
+BLOG en /en/blog/subscription-notary-office/ maxsim=0.68 img=1 faq=1 og=office.webp H1=Notary office: what can a notaire publish about services without putting client deeds at risk?
+BLOG en /en/blog/subscription-offline-without-internet/ maxsim=0.61 img=1 faq=1 og=category-guides.png H1=Does the subscription work without internet?
+BLOG en /en/blog/subscription-optician-shop/ maxsim=0.81 img=1 faq=1 og=category-health.png H1=I run a optician and optical shop, do subscriptions help with my offers and replies?
+BLOG en /en/blog/subscription-optician/ maxsim=0.75 img=1 faq=1 og=category-health.png H1=Optician: can I publish frame photos and lens offers without sharing a customer prescription?
+BLOG en /en/blog/subscription-perfume-cosmetics-shop/ maxsim=0.78 img=1 faq=1 og=category-retail.png H1=I run a perfume or cosmetics shop, do subscriptions help with offers?
+BLOG en /en/blog/subscription-pest-control/ maxsim=0.88 img=1 faq=1 og=category-guides.png H1=I run a pest control company, do subscriptions help with my offers and replies?
+BLOG en /en/blog/subscription-pharmacy-parapharmacy/ maxsim=0.72 img=1 faq=1 og=category-health.png H1=Pharmacy and parapharmacy: how do I show products and opening hours without promising a medicine is in stock?
+BLOG en /en/blog/subscription-phone-shop/ maxsim=0.73 img=1 faq=1 og=category-retail.png H1=I run a phone shop: how do I present accessories and repairs without false promises?
+BLOG en /en/blog/subscription-physiotherapy-clinic/ maxsim=0.77 img=1 faq=1 og=category-health.png H1=Physiotherapist: what can I post about sessions and exercises without showing a patient health details?
+BLOG en /en/blog/subscription-plumber-electrician/ maxsim=0.78 img=1 faq=1 og=category-guides.png H1=I am a plumber or electrician, can subscriptions help with offers and replies?
+BLOG en /en/blog/subscription-podiatrist/ maxsim=0.80 img=1 faq=1 og=category-health.png H1=I run a podiatrist clinic, do subscriptions help with my offers and replies?
+BLOG en /en/blog/subscription-prices-developed-countries/ maxsim=0.39 img=1 faq=1 og=category-guides.png H1=Subscription prices for developed countries
+BLOG en /en/blog/subscription-private-school-nursery/ maxsim=0.67 img=1 faq=1 og=category-education.png H1=I run a private school or nursery, can subscriptions help?
+BLOG en /en/blog/subscription-psychologist-clinic/ maxsim=0.77 img=1 faq=1 og=category-health.png H1=Psychologist clinic: what can be said publicly about sessions while keeping every patient story private?
+BLOG en /en/blog/subscription-ramadan-eid/ maxsim=0.64 img=1 faq=1 og=category-guides.png H1=Buying a subscription in Ramadan or gifting it for Eid, what should I know?
+BLOG en /en/blog/subscription-real-estate-agency/ maxsim=0.75 img=1 faq=1 og=category-guides.png H1=We are a real-estate agency, can subscriptions help with listings and presentations?
+BLOG en /en/blog/subscription-restaurant-cafe/ maxsim=0.76 img=1 faq=1 og=category-food.png H1=I run a restaurant or cafe, can subscriptions help with the menu and posts?
+BLOG en /en/blog/subscription-riad-hotel-guesthouse/ maxsim=0.76 img=1 faq=1 og=category-services.png H1=I run a riad, hotel or guesthouse, can subscriptions help with offers and replies?
+BLOG en /en/blog/subscription-second-person-second-device/ maxsim=0.66 img=1 faq=1 og=category-guides.png H1=Can a second person or a second device use it?
+BLOG en /en/blog/subscription-security-guard-company/ maxsim=0.79 img=1 faq=1 og=category-guides.png H1=I run a security guard company, can subscriptions help without exposing sites?
+BLOG en /en/blog/subscription-shoe-repair/ maxsim=0.77 img=1 faq=1 og=category-services.png H1=I run a shoe store: how do I show available sizes without redoing the post daily?
+BLOG en /en/blog/subscription-shoe-shop/ maxsim=0.85 img=1 faq=1 og=category-retail.png H1=I run a shoe store: how do I show available sizes without redoing the post daily?
+BLOG en /en/blog/subscription-small-association-ngo/ maxsim=0.65 img=1 faq=1 og=category-guides.png H1=We are a small association, can we get subscriptions for staff or volunteers?
+BLOG en /en/blog/subscription-solar-panel-company/ maxsim=0.81 img=1 faq=1 og=category-guides.png H1=I run a solar panel company, do subscriptions help with my offers and replies?
+BLOG en /en/blog/subscription-speech-therapist/ maxsim=0.77 img=1 faq=1 og=category-health.png H1=Speech therapist: how do I explain assessments and sessions to parents without sharing a child file?
+BLOG en /en/blog/subscription-sports-shop/ maxsim=0.81 img=1 faq=1 og=category-retail.png H1=I run a sports store: how do I present sizes and models by sport?
+BLOG en /en/blog/subscription-supermarket/ maxsim=0.85 img=1 faq=1 og=category-guides.png H1=I run a supermarket, do subscriptions help with my offers and replies?
+BLOG en /en/blog/subscription-swimming-pool-company/ maxsim=0.79 img=1 faq=1 og=category-guides.png H1=I run a swimming-pool company, do subscriptions help with my offers and replies?
+BLOG en /en/blog/subscription-sworn-translator/ maxsim=0.84 img=1 faq=1 og=category-guides.png H1=I run a sworn translator office, do subscriptions help with my offers and replies?
+BLOG en /en/blog/subscription-tiling-company/ maxsim=0.72 img=1 faq=1 og=category-guides.png H1=I run a tiling company, are subscriptions useful for my offers and replies?
+BLOG en /en/blog/subscription-tobacco-newsagent/ maxsim=0.88 img=1 faq=1 og=category-guides.png H1=I run a tobacco and news shop, are subscriptions useful for my offers and replies?
+BLOG en /en/blog/subscription-toy-shop/ maxsim=0.82 img=1 faq=1 og=category-retail.png H1=I run a toy store: how do I sort by age and prepare for gift seasons?
+BLOG en /en/blog/subscription-travel-agency-transport/ maxsim=0.71 img=1 faq=1 og=category-services.png H1=I run a sports store: how do I present sizes and models by sport?
+BLOG en /en/blog/subscription-travel-moving-country/ maxsim=0.67 img=1 faq=1 og=category-guides.png H1=Does it keep working if I travel or move country?
+BLOG en /en/blog/subscription-vet-pet-shop/ maxsim=0.75 img=1 faq=1 og=category-retail.png H1=Veterinarian and pet shop: which animal photos and care offers can I post, and what owner details stay private
+BLOG en /en/blog/subscription-wedding-event-photographer/ maxsim=0.78 img=1 faq=1 og=category-guides.png H1=I am a wedding or event photographer or organiser, can subscriptions help me?
+BLOG en /en/blog/subscriptions-international/ maxsim=0.63 img=0 faq=1 og=category-guides.png H1=Digital subscriptions — worldwide
+BLOG en /en/blog/upgrade-downgrade-mid-period/ maxsim=0.66 img=0 faq=1 og=category-guides.png H1=Can I upgrade or downgrade mid-period?
+BLOG en /en/blog/what-can-seller-see-in-my-account/ maxsim=0.61 img=0 faq=1 og=category-guides.png H1=What can the seller see in my account?
+BLOG en /en/blog/what-happens-when-subscription-ends/ maxsim=0.60 img=1 faq=1 og=category-guides.png H1=When the subscription ends, what happens to your conversations and designs?
+BLOG en /en/blog/whatsapp-number-change-subscription/ maxsim=0.67 img=0 faq=1 og=category-guides.png H1=If I change my WhatsApp number, how do I continue my subscription and support?
+BLOG en /en/blog/youtube-premium-family-place-vs-individual/ maxsim=0.65 img=0 faq=1 og=youtube.webp H1=YouTube Premium: family place or individual account — what is the difference?
+BLOG fr /fr/blog/ maxsim=0.25 img=0 faq=1 og=category-guides.png H1=Blog Said Digital — guides des abonnements digitaux au Maroc
+BLOG fr /fr/blog/abonnement-agence-bancaire-maroc/ maxsim=0.84 img=1 faq=1 og=category-services.png H1=Je tiens un agence bancaire, les abonnements servent-ils pour mes offres et réponses ?
+BLOG fr /fr/blog/abonnement-agence-immobiliere-maroc/ maxsim=0.71 img=1 faq=1 og=category-services.png H1=Nous sommes une agence immobilière, les abonnements peuvent-ils aider pour les annonces et présentations ?
+BLOG fr /fr/blog/abonnement-agence-marketing-imprimerie-maroc/ maxsim=0.69 img=1 faq=1 og=prime.webp H1=J'ai une agence marketing ou une imprimerie, les abonnements peuvent-ils aider pour le travail client ?
+BLOG fr /fr/blog/abonnement-agence-voyage-transport-maroc/ maxsim=0.73 img=1 faq=1 og=category-services.png H1=J'ai une agence de voyage ou une société de transport, les abonnements peuvent-ils aider pour les offres et le
+BLOG fr /fr/blog/abonnement-agriculture-maroc/ maxsim=0.83 img=1 faq=1 og=category-guides.png H1=Je tiens un ferme ou projet agricole, les abonnements servent-ils pour mes offres et réponses ?
+BLOG fr /fr/blog/abonnement-aluminium-vitrerie-maroc/ maxsim=0.77 img=1 faq=1 og=category-guides.png H1=Je tiens aluminium et vitrerie, les abonnements servent-ils pour mes offres et réponses ?
+BLOG fr /fr/blog/abonnement-architecte-bureau-etudes-maroc/ maxsim=0.62 img=1 faq=1 og=category-regulated.png H1=Bureau d'architecte et d'études : quelles images de projets publier, et quels plans garder privés ?
+BLOG fr /fr/blog/abonnement-architecture-decoration-maroc/ maxsim=0.72 img=1 faq=1 og=category-regulated.png H1=Je tiens un studio d'architecture et décoration intérieure, les abonnements servent-ils pour mes offres et rép
+BLOG fr /fr/blog/abonnement-association-ong-maroc/ maxsim=0.63 img=1 faq=1 og=category-guides.png H1=Nous sommes une petite association, pouvons-nous prendre des abonnements pour l'équipe ou les bénévoles ?
+BLOG fr /fr/blog/abonnement-assurance-maroc/ maxsim=0.84 img=1 faq=1 og=category-guides.png H1=Je tiens un bureau d'assurance, les abonnements servent-ils pour mes offres et réponses ?
+BLOG fr /fr/blog/abonnement-audioprothesiste-maroc/ maxsim=0.80 img=1 faq=1 og=category-guides.png H1=Centre d'audioprothèse : que publier sur tests auditifs et appareils sans partager audiogrammes ni noms de pat
+BLOG fr /fr/blog/abonnement-auto-ecole-centre-formation-maroc/ maxsim=0.70 img=1 faq=1 og=category-education.png H1=J'ai une auto-école ou un centre de formation, les abonnements peuvent-ils aider pour les annonces et les cour
+BLOG fr /fr/blog/abonnement-avocat-comptable-cabinet-maroc/ maxsim=0.72 img=1 faq=1 og=category-regulated.png H1=Je suis avocat, comptable ou j'ai un cabinet de conseil, les abonnements peuvent-ils nous aider ?
+BLOG fr /fr/blog/abonnement-bijouterie-horlogerie-maroc/ maxsim=0.73 img=1 faq=1 og=category-guides.png H1=Je tiens une bijouterie : comment photographier les pièces et préciser carat et poids ?
+BLOG fr /fr/blog/abonnement-boucherie-maroc/ maxsim=0.74 img=1 faq=1 og=category-food.png H1=Je tiens une boucherie : comment présenter les pièces et les commandes proprement ?
+BLOG fr /fr/blog/abonnement-boulangerie-maroc/ maxsim=0.80 img=1 faq=1 og=category-food.png H1=Je tiens une boulangerie-pâtisserie : comment annoncer les produits du jour et les commandes spéciales ?
+BLOG fr /fr/blog/abonnement-carrelage-maroc/ maxsim=0.76 img=1 faq=1 og=category-guides.png H1=Je tiens pose de carrelage, les abonnements servent-ils pour mes offres et réponses ?
+BLOG fr /fr/blog/abonnement-classe-ecole-universite-maroc/ maxsim=0.76 img=1 faq=1 og=category-education.png H1=Puis-je acheter des abonnements pour une classe ou des étudiants d'université ?
+BLOG fr /fr/blog/abonnement-climatisation-maroc/ maxsim=0.78 img=1 faq=1 og=category-services.png H1=Je tiens climatisation et froid, les abonnements servent-ils pour mes offres et réponses ?
+BLOG fr /fr/blog/abonnement-clinique-cabinet-dentaire-maroc/ maxsim=0.72 img=1 faq=1 og=category-health.png H1=Clinique dentaire : quelles photos de soins et quels détails de rendez-vous publier, et que garder au dossier 
+BLOG fr /fr/blog/abonnement-comptabilite-maroc/ maxsim=0.75 img=1 faq=1 og=category-guides.png H1=Je tiens un cabinet de comptabilité : quelles informations clients ne doivent jamais entrer dans un compte par
+BLOG fr /fr/blog/abonnement-cordonnerie-maroc/ maxsim=0.86 img=1 faq=1 og=category-services.png H1=Je tiens une cordonnerie, les abonnements servent-ils pour mes offres et réponses ?
+BLOG fr /fr/blog/abonnement-cyber-maroc/ maxsim=0.81 img=1 faq=1 og=category-services.png H1=Je tiens cybercafé, les abonnements servent-ils pour mes offres et réponses ?
+BLOG fr /fr/blog/abonnement-demenagement-transporteur-maroc/ maxsim=0.74 img=1 faq=1 og=category-services.png H1=J’ai une entreprise de déménagement, les abonnements m’aident-ils pour les devis ?
+BLOG fr /fr/blog/abonnement-dentiste-maroc/ maxsim=0.76 img=1 faq=1 og=category-health.png H1=Je tiens un cabinet dentaire, les abonnements servent-ils pour mes offres et réponses ?
+BLOG fr /fr/blog/abonnement-desinsectisation-maroc/ maxsim=0.87 img=1 faq=1 og=category-guides.png H1=Je tiens un entreprise de désinsectisation et dératisation, les abonnements servent-ils pour mes offres et rép
+BLOG fr /fr/blog/abonnement-deuxieme-personne-appareil-maroc/ maxsim=0.68 img=1 faq=1 og=category-guides.png H1=Puis-je partager l'abonnement avec une 2e personne ou un 2e appareil ?
+BLOG fr /fr/blog/abonnement-dieteticien-maroc/ maxsim=0.82 img=1 faq=1 og=category-guides.png H1=Diététicien : comment partager des idées de repas sans publier le poids ou les antécédents de santé d un clien
+BLOG fr /fr/blog/abonnement-droguerie-maroc/ maxsim=0.87 img=1 faq=1 og=category-guides.png H1=Je tiens un droguerie (nettoyage et peinture), les abonnements servent-ils pour mes offres et réponses ?
+BLOG fr /fr/blog/abonnement-ecole-privee-creche-maroc/ maxsim=0.68 img=1 faq=1 og=category-education.png H1=J'ai une école privée ou une crèche, les abonnements peuvent-ils aider ?
+BLOG fr /fr/blog/abonnement-electromenager-maroc/ maxsim=0.80 img=1 faq=1 og=category-guides.png H1=Je tiens électroménager, les abonnements servent-ils pour mes offres et réponses ?
+BLOG fr /fr/blog/abonnement-entreprise-petite-equipe-maroc/ maxsim=0.76 img=1 faq=1 og=category-guides.png H1=Puis-je acheter des abonnements pour une entreprise ou une petite équipe ?
+BLOG fr /fr/blog/abonnement-epicerie-maroc/ maxsim=0.88 img=1 faq=1 og=category-food.png H1=Je tiens une épicerie, les abonnements servent-ils pour mes offres et réponses ?
+BLOG fr /fr/blog/abonnement-etudiant-enseignant-maroc/ maxsim=0.63 img=1 faq=1 og=category-guides.png H1=Existe-t-il un prix spécial étudiants et enseignants ?
+BLOG fr /fr/blog/abonnement-ferronnerie-maroc/ maxsim=0.84 img=1 faq=1 og=category-guides.png H1=Je tiens un atelier de ferronnerie, les abonnements servent-ils pour mes offres et réponses ?
+BLOG fr /fr/blog/abonnement-fleuriste-maroc/ maxsim=0.76 img=1 faq=1 og=category-guides.png H1=J'ai un magasin de fleurs, les abonnements peuvent-ils aider ?
+BLOG fr /fr/blog/abonnement-freelance-travailleur-independant-maroc/ maxsim=0.63 img=1 faq=1 og=category-guides.png H1=L'abonnement convient-il à un freelance ou à quelqu'un qui travaille seul ?
+BLOG fr /fr/blog/abonnement-garage-reparation-auto-maroc/ maxsim=0.79 img=1 faq=1 og=category-services.png H1=J'ai un garage, les abonnements peuvent-ils aider sans exposer nos clients ?
+BLOG fr /fr/blog/abonnement-herboristerie-maroc/ maxsim=0.86 img=1 faq=1 og=category-guides.png H1=Je tiens un herboristerie, les abonnements servent-ils pour mes offres et réponses ?
+BLOG fr /fr/blog/abonnement-hors-ligne-maroc/ maxsim=0.59 img=1 faq=1 og=category-guides.png H1=L'abonnement marche-t-il sans internet ?
+BLOG fr /fr/blog/abonnement-huissier-justice-maroc/ maxsim=0.79 img=1 faq=1 og=category-regulated.png H1=Je tiens un cabinet d'huissier de justice : comment présenter le cabinet sans exposer les dossiers ?
+BLOG fr /fr/blog/abonnement-jardinage-paysagiste-maroc/ maxsim=0.76 img=1 faq=1 og=category-guides.png H1=Je tiens jardinage et paysagisme, les abonnements servent-ils pour mes offres et réponses ?
+BLOG fr /fr/blog/abonnement-jardinerie-maroc/ maxsim=0.84 img=1 faq=1 og=category-guides.png H1=Je tiens un jardinerie, les abonnements servent-ils pour mes offres et réponses ?
+BLOG fr /fr/blog/abonnement-kinesitherapeute-maroc/ maxsim=0.80 img=1 faq=1 og=category-health.png H1=Kinésithérapeute : que publier sur les séances et les exercices sans montrer les détails de santé d un patient
+BLOG fr /fr/blog/abonnement-laboratoire-analyses-maroc/ maxsim=0.79 img=1 faq=1 og=category-health.png H1=Laboratoire d'analyses : comment publier examens et délais sans envoyer de résultats par un compte partagé ?
+BLOG fr /fr/blog/abonnement-lavage-auto-maroc/ maxsim=0.87 img=1 faq=1 og=category-guides.png H1=Je tiens un station de lavage auto, les abonnements servent-ils pour mes offres et réponses ?
+BLOG fr /fr/blog/abonnement-librairie-papeterie-maroc/ maxsim=0.71 img=1 faq=1 og=category-guides.png H1=Je tiens une papeterie : comment préparer la rentrée scolaire ?
+BLOG fr /fr/blog/abonnement-location-robes-maroc/ maxsim=0.79 img=1 faq=1 og=category-services.png H1=Je tiens location de robes et caftans, les abonnements servent-ils pour mes offres et réponses ?
+BLOG fr /fr/blog/abonnement-location-voitures-maroc/ maxsim=0.73 img=1 faq=1 og=category-services.png H1=J'ai une agence de location de voitures, les abonnements peuvent-ils aider ?
+BLOG fr /fr/blog/abonnement-logistique-maroc/ maxsim=0.83 img=1 faq=1 og=category-guides.png H1=Je tiens un entreprise de logistique et transport, les abonnements servent-ils pour mes offres et réponses ?
+BLOG fr /fr/blog/abonnement-magasin-chaussures-maroc/ maxsim=0.84 img=1 faq=1 og=category-retail.png H1=Je tiens un magasin de chaussures : comment indiquer les pointures disponibles sans refaire le post chaque jou
+BLOG fr /fr/blog/abonnement-magasin-electronique-informatique-maroc/ maxsim=0.82 img=1 faq=1 og=category-retail.png H1=Je tiens un magasin d'électronique : comment expliquer caractéristiques et garantie sans exagérer ?
+BLOG fr /fr/blog/abonnement-magasin-instruments-musique-maroc/ maxsim=0.78 img=1 faq=1 og=category-retail.png H1=Je tiens un magasin d'instruments de musique : comment conseiller débutants et musiciens confirmés ?
+BLOG fr /fr/blog/abonnement-magasin-jouets-maroc/ maxsim=0.81 img=1 faq=1 og=category-retail.png H1=Je tiens un magasin de jouets : comment classer par âge et préparer les périodes de cadeaux ?
+BLOG fr /fr/blog/abonnement-magasin-lingerie-maroc/ maxsim=0.81 img=1 faq=1 og=category-retail.png H1=Je tiens un magasin de lingerie : comment présenter les produits avec respect et discrétion ?
+BLOG fr /fr/blog/abonnement-magasin-literie-maroc/ maxsim=0.80 img=1 faq=1 og=category-retail.png H1=Je tiens un magasin de literie : comment expliquer les différences entre matelas et oreillers ?
+BLOG fr /fr/blog/abonnement-magasin-meubles-maroc/ maxsim=0.81 img=1 faq=1 og=category-retail.png H1=Je tiens un magasin de meubles : comment présenter canapés et dimensions sans promettre de délais intenables ?
+BLOG fr /fr/blog/abonnement-magasin-sport-maroc/ maxsim=0.81 img=1 faq=1 og=category-retail.png H1=Je tiens un magasin de sport : comment présenter tailles et modèles par discipline ?
+BLOG fr /fr/blog/abonnement-magasin-tapis-maroc/ maxsim=0.82 img=1 faq=1 og=category-retail.png H1=Je tiens un magasin de tapis : comment photographier motifs et vraies couleurs ?
+BLOG fr /fr/blog/abonnement-magasin-vetements-maroc/ maxsim=0.84 img=1 faq=1 og=category-retail.png H1=Je tiens un magasin de vêtements : comment photographier les modèles et préciser couleurs et tailles ?
+BLOG fr /fr/blog/abonnement-marbre-granit-maroc/ maxsim=0.77 img=1 faq=1 og=category-guides.png H1=Je tiens marbre et granit, les abonnements servent-ils pour mes offres et réponses ?
+BLOG fr /fr/blog/abonnement-maroquinerie-maroc/ maxsim=0.85 img=1 faq=1 og=category-guides.png H1=Je tiens un magasin de maroquinerie, les abonnements servent-ils pour mes offres et réponses ?
+BLOG fr /fr/blog/abonnement-materiaux-construction-maroc/ maxsim=0.85 img=1 faq=1 og=category-guides.png H1=Je tiens un magasin de matériaux de construction, les abonnements servent-ils pour mes offres et réponses ?
+BLOG fr /fr/blog/abonnement-materiel-medical-orthopedie-maroc/ maxsim=0.80 img=1 faq=1 og=category-health.png H1=Matériel médical et orthopédie : comment montrer appareils et location sans exposer l'état d'un client ?
+BLOG fr /fr/blog/abonnement-menuiserie-atelier-maroc/ maxsim=0.81 img=1 faq=1 og=category-services.png H1=J'ai un atelier de menuiserie, les abonnements peuvent-ils aider ?
+BLOG fr /fr/blog/abonnement-mercerie-couture-maroc/ maxsim=0.76 img=1 faq=1 og=category-guides.png H1=Je tiens une mercerie : comment présenter couleurs et références sans tout photographier ?
+BLOG fr /fr/blog/abonnement-mineur-consentement-parental-maroc/ maxsim=0.60 img=1 faq=1 og=category-guides.png H1=Un mineur peut-il acheter un abonnement avec l'accord des parents ?
+BLOG fr /fr/blog/abonnement-nettoyage-entreprise-proprete-maroc/ maxsim=0.80 img=1 faq=1 og=category-services.png H1=J'ai une entreprise de nettoyage, les abonnements peuvent-ils aider ?
+BLOG fr /fr/blog/abonnement-notaire-maroc/ maxsim=0.72 img=1 faq=1 og=category-regulated.png H1=Étude de notaire : que publier sur vos services sans exposer les actes des clients ?
+BLOG fr /fr/blog/abonnement-opticien-maroc/ maxsim=0.74 img=1 faq=1 og=category-health.png H1=Opticien : puis-je publier photos de montures et offres de verres sans partager l'ordonnance d'un client ?
+BLOG fr /fr/blog/abonnement-optique-maroc/ maxsim=0.80 img=1 faq=1 og=category-health.png H1=Je tiens un boutique d'optique, les abonnements servent-ils pour mes offres et réponses ?
+BLOG fr /fr/blog/abonnement-orthophoniste-maroc/ maxsim=0.78 img=1 faq=1 og=category-health.png H1=Orthophoniste : comment expliquer bilans et séances aux parents sans partager le dossier d'un enfant ?
+BLOG fr /fr/blog/abonnement-parfumerie-cosmetique-maroc/ maxsim=0.79 img=1 faq=1 og=category-beauty.png H1=J’ai une parfumerie ou une boutique cosmétique, les abonnements m’aident-ils ?
+BLOG fr /fr/blog/abonnement-pas-cher-maroc/ maxsim=0.80 img=1 faq=1 og=category-guides.png H1=Abonnement pas cher au Maroc
+BLOG fr /fr/blog/abonnement-pas-cher/ maxsim=0.88 img=1 faq=1 og=category-guides.png H1=Abonnement pas cher — guides honnêtes par produit
+BLOG fr /fr/blog/abonnement-peinture-batiment-maroc/ maxsim=0.78 img=1 faq=1 og=category-services.png H1=Je tiens peinture en bâtiment, les abonnements servent-ils pour mes offres et réponses ?
+BLOG fr /fr/blog/abonnement-pharmacie-parapharmacie-maroc/ maxsim=0.71 img=1 faq=1 og=category-health.png H1=Pharmacie et parapharmacie : comment montrer produits et horaires sans promettre qu un médicament est en stock
+BLOG fr /fr/blog/abonnement-photocopie-maroc/ maxsim=0.81 img=1 faq=1 og=category-services.png H1=Je tiens photocopie et impression, les abonnements servent-ils pour mes offres et réponses ?
+BLOG fr /fr/blog/abonnement-photographe-mariage-evenement-maroc/ maxsim=0.80 img=1 faq=1 og=category-guides.png H1=Je suis photographe ou organisateur de mariages et événements, les abonnements peuvent-ils m'aider ?
+BLOG fr /fr/blog/abonnement-pieces-detachees-maroc/ maxsim=0.80 img=1 faq=1 og=category-guides.png H1=Je tiens pièces détachées auto, les abonnements servent-ils pour mes offres et réponses ?
+BLOG fr /fr/blog/abonnement-piscine-maroc/ maxsim=0.84 img=1 faq=1 og=category-guides.png H1=Je tiens un entreprise de piscine, les abonnements servent-ils pour mes offres et réponses ?
+BLOG fr /fr/blog/abonnement-plomberie-electricien-maroc/ maxsim=0.81 img=1 faq=1 og=category-services.png H1=Je suis plombier ou électricien, les abonnements peuvent-ils aider ?
+BLOG fr /fr/blog/abonnement-plusieurs-appareils-maroc/ maxsim=0.65 img=1 faq=1 og=category-guides.png H1=Combien d'appareils avec un seul compte ?
+BLOG fr /fr/blog/abonnement-podologue-maroc/ maxsim=0.82 img=1 faq=1 og=category-guides.png H1=Pédicure-podologue : quelles photos et quels soins du pied publier, et que faut-il demander au patient avant ?
+BLOG fr /fr/blog/abonnement-poissonnerie-maroc/ maxsim=0.74 img=1 faq=1 og=category-food.png H1=Je tiens une poissonnerie, les abonnements servent-ils pour mes offres et réponses ?
+BLOG fr /fr/blog/abonnement-pour-parent-personne-agee-maroc/ maxsim=0.58 img=1 faq=1 og=category-guides.png H1=Acheter un abonnement pour un parent âgé, que faut-il savoir ?
+BLOG fr /fr/blog/abonnement-pressing-laverie-maroc/ maxsim=0.79 img=1 faq=1 og=category-guides.png H1=J’ai un pressing ou une laverie, les abonnements m’aident-ils ?
+BLOG fr /fr/blog/abonnement-psychologue-maroc/ maxsim=0.78 img=1 faq=1 og=category-health.png H1=Cabinet de psychologue : que dire publiquement sur les séances en gardant chaque histoire de patient privée ?
+BLOG fr /fr/blog/abonnement-quincaillerie-outillage-maroc/ maxsim=0.79 img=1 faq=1 og=category-guides.png H1=J’ai une quincaillerie ou un magasin d’outillage, les abonnements m’aident-ils ?
+BLOG fr /fr/blog/abonnement-ramadan-aid-maroc/ maxsim=0.63 img=1 faq=1 og=category-guides.png H1=Acheter un abonnement pendant le Ramadan ou l'offrir pour l'Aïd, que faut-il savoir ?
+BLOG fr /fr/blog/abonnement-recherche-emploi-cv-entretien-maroc/ maxsim=0.58 img=1 faq=1 og=category-guides.png H1=Je cherche un emploi, un abonnement aide-t-il pour le CV et l'entretien ?
+BLOG fr /fr/blog/abonnement-restaurant-cafe-maroc/ maxsim=0.78 img=1 faq=1 og=category-food.png H1=J'ai un restaurant ou un café, les abonnements peuvent-ils aider pour le menu et les publications ?
+BLOG fr /fr/blog/abonnement-riad-hotel-maison-hotes-maroc/ maxsim=0.78 img=1 faq=1 og=category-services.png H1=J'ai un riad, un hôtel ou une maison d'hôtes, les abonnements peuvent-ils aider pour les offres et les réponse
+BLOG fr /fr/blog/abonnement-rideaux-stores-maroc/ maxsim=0.84 img=1 faq=1 og=category-retail.png H1=Je tiens un boutique de rideaux et stores, les abonnements servent-ils pour mes offres et réponses ?
+BLOG fr /fr/blog/abonnement-sage-femme-maroc/ maxsim=0.75 img=1 faq=1 og=category-health.png H1=Sage-femme : quels services de grossesse et de postnatal annoncer sans exposer la vie privée des mères ?
+BLOG fr /fr/blog/abonnement-salle-des-fetes-maroc/ maxsim=0.80 img=1 faq=1 og=category-guides.png H1=Je tiens salle des fêtes, les abonnements servent-ils pour mes offres et réponses ?
+BLOG fr /fr/blog/abonnement-salle-sport-coach-maroc/ maxsim=0.72 img=1 faq=1 og=category-guides.png H1=J'ai une salle de sport ou je suis coach, les abonnements peuvent-ils aider pour les offres et le contenu ?
+BLOG fr /fr/blog/abonnement-salon-coiffure-beaute-maroc/ maxsim=0.80 img=1 faq=1 og=category-beauty.png H1=J'ai un salon de coiffure ou de beauté, les abonnements peuvent-ils aider pour les offres et publications ?
+BLOG fr /fr/blog/abonnement-sans-renouvellement-automatique-maroc/ maxsim=0.71 img=1 faq=1 og=category-guides.png H1=Sans renouvellement automatique : c'est vous qui décidez
+BLOG fr /fr/blog/abonnement-securite-gardiennage-maroc/ maxsim=0.80 img=1 faq=1 og=category-guides.png H1=J'ai une entreprise de gardiennage, les abonnements peuvent-ils aider sans exposer les sites ?
+BLOG fr /fr/blog/abonnement-serrurerie-maroc/ maxsim=0.77 img=1 faq=1 og=category-services.png H1=Je tiens une serrurerie, les abonnements servent-ils pour mes offres et réponses ?
+BLOG fr /fr/blog/abonnement-solaire-maroc/ maxsim=0.80 img=1 faq=1 og=category-guides.png H1=Je tiens un entreprise de panneaux solaires, les abonnements servent-ils pour mes offres et réponses ?
+BLOG fr /fr/blog/abonnement-supermarche-maroc/ maxsim=0.86 img=1 faq=1 og=category-guides.png H1=Je tiens un supermarché, les abonnements servent-ils pour mes offres et réponses ?
+BLOG fr /fr/blog/abonnement-tabac-presse-maroc/ maxsim=0.88 img=1 faq=1 og=category-guides.png H1=Je tiens un tabac-presse, les abonnements servent-ils pour mes offres et réponses ?
+BLOG fr /fr/blog/abonnement-telephonie-accessoires-maroc/ maxsim=0.76 img=1 faq=1 og=category-guides.png H1=Je tiens un magasin de téléphonie : comment présenter accessoires et réparations sans fausses promesses ?
+BLOG fr /fr/blog/abonnement-traducteur-assermente-maroc/ maxsim=0.84 img=1 faq=1 og=category-guides.png H1=Je tiens un cabinet de traducteur assermenté, les abonnements servent-ils pour mes offres et réponses ?
+BLOG fr /fr/blog/abonnement-traiteur-patisserie-maroc/ maxsim=0.77 img=1 faq=1 og=category-food.png H1=J'ai un service traiteur ou une pâtisserie, les abonnements peuvent-ils aider ?
+BLOG fr /fr/blog/abonnement-un-mois-seulement-pause-maroc/ maxsim=0.67 img=1 faq=1 og=category-guides.png H1=Un mois seulement, et puis-je mettre l'abonnement en pause ?
+BLOG fr /fr/blog/abonnement-veterinaire-animalerie-maroc/ maxsim=0.74 img=1 faq=1 og=category-health.png H1=Vétérinaire et animalerie : quelles photos d animaux et offres de soins publier, et quelles données des propri
+BLOG fr /fr/blog/abonnement-voyage-etranger-maroc/ maxsim=0.65 img=1 faq=1 og=category-services.png H1=L'abonnement reste-t-il actif si je voyage ou je change de pays ?
+BLOG fr /fr/blog/abonnements-boutiques-vente-en-ligne-maroc/ maxsim=0.55 img=1 faq=1 og=category-retail.png H1=Abonnements pour boutiques et vente en ligne au Maroc en dirhams
+BLOG fr /fr/blog/abonnements-createur-contenu-maroc/ maxsim=0.55 img=1 faq=1 og=category-guides.png H1=Abonnements pour créateur de contenu au Maroc : reels et design en dirhams
+BLOG fr /fr/blog/abonnements-entreprise-equipe-maroc/ maxsim=0.65 img=0 faq=1 og=category-guides.png H1=Je veux des abonnements pour une entreprise ou une petite équipe, quelle solution ?
+BLOG fr /fr/blog/abonnements-etudiants-maroc/ maxsim=0.58 img=0 faq=1 og=category-guides.png H1=Abonnements pour étudiants au Maroc en dirhams — étudier sans carte bancaire
+BLOG fr /fr/blog/abonnements-europe-francophone/ maxsim=0.73 img=0 faq=1 og=category-guides.png H1=Abonnements digitaux — Europe francophone
+BLOG fr /fr/blog/abonnements-freelances-maroc/ maxsim=0.58 img=1 faq=1 og=category-guides.png H1=Abonnements pour freelance au Maroc : travailler en dirhams, sans carte internationale
+BLOG fr /fr/blog/achat-promo-soldes-abonnement-maroc/ maxsim=0.64 img=1 faq=1 og=category-guides.png H1=Si j'achète pendant les soldes, le prix reste-t-il fixe au renouvellement ?
+BLOG fr /fr/blog/acheter-chatgpt-plus-maroc/ maxsim=0.62 img=0 faq=1 og=chatgpt.webp H1=Acheter ChatGPT Plus au Maroc
+BLOG fr /fr/blog/acheter-chatgpt-plus/ maxsim=0.88 img=0 faq=1 og=chatgpt.webp H1=Acheter ChatGPT Plus — compte privé, prix par pays
+BLOG fr /fr/blog/acheter-maroc-utiliser-autre-pays/ maxsim=0.62 img=0 faq=1 og=category-guides.png H1=Puis-je acheter un abonnement dans un pays et l'utiliser dans un autre ?
+BLOG fr /fr/blog/acheter-sans-mot-de-passe-maroc/ maxsim=0.63 img=0 faq=1 og=category-guides.png H1=Faut-il donner son mot de passe pour acheter ? Jamais
+BLOG fr /fr/blog/activation-email-incorrect-maroc/ maxsim=0.61 img=0 faq=1 og=category-guides.png H1=Que se passe-t-il si je me trompe d'e-mail d'activation ?
+BLOG fr /fr/blog/annuler-commande-avant-activation-maroc/ maxsim=0.68 img=0 faq=1 og=category-guides.png H1=Puis-je annuler la commande avant l'activation ?
+BLOG fr /fr/blog/annuler-rembourser-apres-activation-maroc/ maxsim=0.65 img=0 faq=1 og=category-guides.png H1=Puis-je annuler ou être remboursé après l'activation ?
+BLOG fr /fr/blog/canva-gratuit-ou-pro-maroc/ maxsim=0.46 img=1 faq=1 og=canva.webp H1=Canva gratuit ou Pro au Maroc ? Quand les 30 DH/an valent le coup
+BLOG fr /fr/blog/canva-pro-email-vs-invitation-equipe-maroc/ maxsim=0.63 img=0 faq=1 og=canva.webp H1=Canva Pro : sur votre e-mail ou invitation d'équipe ? La différence
+BLOG fr /fr/blog/canva-pro-pas-cher-maroc/ maxsim=0.60 img=0 faq=1 og=canva.webp H1=Canva Pro pas cher au Maroc
+BLOG fr /fr/blog/capcut-pro-compte-vs-votre-compte-maroc/ maxsim=0.56 img=0 faq=1 og=capcut.webp H1=CapCut Pro : compte prêt ou activation sur votre compte ?
+BLOG fr /fr/blog/capture-preuve-paiement-securite-maroc/ maxsim=0.60 img=0 faq=1 og=category-guides.png H1=Capture de preuve de paiement : que montrer et que cacher ?
+BLOG fr /fr/blog/carte-marocaine-refusee-en-ligne-abonnement/ maxsim=0.60 img=0 faq=1 og=category-guides.png H1=Ma carte marocaine a été refusée en ligne pour un abonnement, quelle solution ?
+BLOG fr /fr/blog/changement-numero-whatsapp-abonnement-maroc/ maxsim=0.65 img=1 faq=1 og=category-guides.png H1=Si je change de numéro WhatsApp, comment continuer l'abonnement et le support ?
+BLOG fr /fr/blog/changer-email-apres-activation-maroc/ maxsim=0.63 img=0 faq=1 og=category-guides.png H1=Puis-je changer d'e-mail après l'activation ?
+BLOG fr /fr/blog/changer-email-telephone-compte-maroc/ maxsim=0.65 img=0 faq=1 og=category-guides.png H1=Puis-je changer l'e-mail ou le numéro de téléphone lié au compte ?
+BLOG fr /fr/blog/changer-plan-milieu-periode-maroc/ maxsim=0.67 img=0 faq=1 og=category-guides.png H1=Puis-je changer de forfait en cours de période ?
+BLOG fr /fr/blog/changer-telephone-garder-abonnement-maroc/ maxsim=0.60 img=1 faq=1 og=category-guides.png H1=J'ai changé de téléphone, mon abonnement reste-t-il actif ?
+BLOG fr /fr/blog/chatgpt-gratuit-ou-plus-maroc/ maxsim=0.48 img=1 faq=1 og=chatgpt.webp H1=ChatGPT gratuit ou Plus au Maroc ? Quand la version gratuite suffit, et quand Plus vaut 120 DH
+BLOG fr /fr/blog/chatgpt-plus-compte-prive-vs-partage-maroc/ maxsim=0.63 img=0 faq=1 og=chatgpt.webp H1=ChatGPT Plus : compte privé ou compte partagé ? La différence
+BLOG fr /fr/blog/chatgpt-plus-pas-cher-maroc/ maxsim=0.62 img=0 faq=1 og=chatgpt.webp H1=ChatGPT Plus pas cher au Maroc
+BLOG fr /fr/blog/comment-commander-said-digital-maroc/ maxsim=0.63 img=0 faq=1 og=category-guides.png H1=Comment commander chez Said Digital ? Étape par étape
+BLOG fr /fr/blog/compte-prive-chatgpt-plus/ maxsim=0.84 img=0 faq=1 og=chatgpt.webp H1=Compte ChatGPT Plus privé — pas partagé
+BLOG fr /fr/blog/eviter-arnaque-abonnement-maroc/ maxsim=0.43 img=1 faq=1 og=category-guides.png H1=Éviter les arnaques d'abonnements digitaux au Maroc : les signaux et les 4 questions
+BLOG fr /fr/blog/facture-recu-abonnement-maroc/ maxsim=0.61 img=1 faq=1 og=category-guides.png H1=Fournissez-vous une facture ou un reçu pour l'abonnement ?
+BLOG fr /fr/blog/fin-abonnement-que-se-passe-t-il-maroc/ maxsim=0.55 img=1 faq=1 og=category-guides.png H1=Quand l'abonnement se termine, que deviennent vos conversations et designs ?
+BLOG fr /fr/blog/montant-paye-erreur-trop-ou-pas-assez-maroc/ maxsim=0.62 img=0 faq=1 og=category-guides.png H1=Vous avez payé un mauvais montant, trop ou pas assez ?
+BLOG fr /fr/blog/mot-de-passe-oublie-compte-bloque-maroc/ maxsim=0.64 img=0 faq=1 og=category-guides.png H1=Mot de passe oublié ou compte bloqué ?
+BLOG fr /fr/blog/netflix-profil-pin-vs-compte-prive-maroc/ maxsim=0.58 img=0 faq=1 og=netflix.webp H1=Profil Netflix PIN ou compte privé ? La différence
+BLOG fr /fr/blog/offrir-abonnement-cadeau-maroc/ maxsim=0.71 img=1 faq=1 og=category-guides.png H1=Offrir un abonnement : sur l'e-mail de qui est-il activé ?
+BLOG fr /fr/blog/offrir-abonnement-date-choisie-maroc/ maxsim=0.65 img=1 faq=1 og=category-guides.png H1=Puis-je offrir un abonnement qui commence à une date précise ?
+BLOG fr /fr/blog/paiement-en-plusieurs-fois-maroc/ maxsim=0.70 img=0 faq=1 og=category-guides.png H1=Puis-je payer l'abonnement en plusieurs fois ?
+BLOG fr /fr/blog/pause-abonnement-vacances-maroc/ maxsim=0.61 img=1 faq=1 og=category-guides.png H1=Puis-je mettre mon abonnement en pause pendant les vacances ?
+BLOG fr /fr/blog/paye-mais-pas-active-maroc/ maxsim=0.59 img=0 faq=1 og=category-guides.png H1=Payé mais abonnement non activé ? Que faire
+BLOG fr /fr/blog/payer-depuis-compte-autre-personne-maroc/ maxsim=0.63 img=0 faq=1 og=category-guides.png H1=Quelqu'un d'autre peut-il payer depuis son compte pour moi ?
+BLOG fr /fr/blog/payer-mauvais-beneficiaire-abonnement-maroc/ maxsim=0.60 img=1 faq=1 og=category-guides.png H1=J'ai envoyé l'argent au mauvais bénéficiaire pour un abonnement, que faire ?
+BLOG fr /fr/blog/perdre-conversations-designs-abonnement-maroc/ maxsim=0.59 img=1 faq=1 og=category-guides.png H1=Vais-je perdre mes conversations et designs si l'abonnement se termine ?
+BLOG fr /fr/blog/prix-abonnements-pays-developpes/ maxsim=0.33 img=0 faq=1 og=category-guides.png H1=Prix des abonnements pour les pays développés
+BLOG fr /fr/blog/prix-canva-pro-maroc/ maxsim=0.77 img=0 faq=1 og=canva.webp H1=Prix Canva Pro au Maroc
+BLOG fr /fr/blog/prix-chatgpt-plus-maroc/ maxsim=0.77 img=0 faq=1 og=chatgpt.webp H1=Prix ChatGPT Plus au Maroc
+BLOG fr /fr/blog/prix-netflix-maroc/ maxsim=0.67 img=0 faq=1 og=netflix.webp H1=Prix Netflix au Maroc
+BLOG fr /fr/blog/prix-renouvellement-change-maroc/ maxsim=0.71 img=0 faq=1 og=category-guides.png H1=Le prix du renouvellement peut-il changer ?
+BLOG fr /fr/blog/renouveler-abonnement-avant-fin-maroc/ maxsim=0.71 img=1 faq=1 og=category-guides.png H1=Puis-je renouveler l'abonnement avant la fin ?
+BLOG fr /fr/blog/renouvellement-abonnement-chatgpt-canva-maroc/ maxsim=0.63 img=1 faq=1 og=chatgpt.webp H1=Renouvellement : allez-vous perdre vos conversations et designs ?
+BLOG fr /fr/blog/spotify-partage-vs-compte-maroc/ maxsim=0.58 img=0 faq=1 og=spotify.webp H1=Spotify Premium partagé ou compte personnel ? La différence
+BLOG fr /fr/blog/telephone-perdu-vole-abonnement-maroc/ maxsim=0.65 img=1 faq=1 og=category-guides.png H1=Si je perds mon téléphone ou qu'il est volé, que devient mon abonnement ?
+BLOG fr /fr/blog/vendeur-peut-voir-compte-maroc/ maxsim=0.64 img=0 faq=1 og=category-guides.png H1=Que peut voir le vendeur dans mon compte ?
+BLOG fr /fr/blog/verification-plan-famille-maroc/ maxsim=0.61 img=0 faq=1 og=category-guides.png H1=Vérification du plan famille : la place est-elle sûre ?
+BLOG fr /fr/blog/youtube-premium-place-famille-vs-individuel-maroc/ maxsim=0.60 img=0 faq=1 og=youtube.webp H1=YouTube Premium : place familiale ou compte individuel ? La différence
+NONBLOG_PATHS=['/', '/produits/', '/fr/produits/', '/produits/chatgpt-plus-maroc/', '/produits/canva-pro-maroc/', '/fr/produits/chatgpt-plus-maroc/', '/fr/produits/canva-pro-maroc/', '/produits/capcut-pro-maroc/', '/fr/produits/capcut-pro-maroc/', '/comment-payer/', '/fr/comment-payer/', '/garantie/', '/fr/garantie/', '/contact/', '/fr/contact/', '/faq/', '/fr/faq/', '/prix-abonnements-maroc/', '/fr/prix-abonnements-maroc/', '/a-propos/', '/fr/a-propos/', '/abonnements-ia-maroc/', '/fr/abonnements-ia-maroc/', '/fr/', '/en/', '/en/products/', '/en/products/chatgpt-plus/', '/en/products/canva-pro/', '/en/prices/', '/en/how-to-pay/', '/en/guarantee/', '/en/faq/', '/en/contact/', '/produits/claude-pro-maroc/', '/fr/produits/claude-pro-maroc/', '/en/products/claude-pro/', '/produits/netflix-maroc/', '/fr/produits/netflix-maroc/', '/en/products/netflix/', '/en/products/capcut-pro/', '/en/about/', '/produits/youtube-premium-maroc/', '/fr/produits/youtube-premium-maroc/', '/en/products/youtube-premium/', '/produits/spotify-premium-maroc/', '/fr/produits/spotify-premium-maroc/', '/en/products/spotify-premium/', '/produits/gemini-maroc/', '/fr/produits/gemini-maroc/', '/en/products/gemini/', '/produits/perplexity-pro-maroc/', '/fr/produits/perplexity-pro-maroc/', '/en/products/perplexity-pro/', '/produits/disney-plus-maroc/', '/fr/produits/disney-plus-maroc/', '/en/products/disney-plus/', '/produits/duolingo-super-maroc/', '/fr/produits/duolingo-super-maroc/', '/en/products/duolingo-super/', '/produits/shahid-vip-maroc/', '/fr/produits/shahid-vip-maroc/', '/en/products/shahid-vip/', '/produits/prime-video-maroc/', '/fr/produits/prime-video-maroc/', '/en/products/prime-video/', '/produits/surfshark-vpn-maroc/', '/fr/produits/surfshark-vpn-maroc/', '/en/products/surfshark-vpn/', '/produits/osn-plus-maroc/', '/fr/produits/osn-plus-maroc/', '/en/products/osn-plus/', '/produits/crunchyroll-premium-maroc/', '/fr/produits/crunchyroll-premium-maroc/', '/en/products/crunchyroll-premium/', '/produits/apple-music-maroc/', '/fr/produits/apple-music-maroc/', '/en/products/apple-music/', '/produits/cursor-pro-maroc/', '/fr/produits/cursor-pro-maroc/', '/en/products/cursor-pro/', '/produits/grok-maroc/', '/fr/produits/grok-maroc/', '/en/products/grok/', '/produits/adobe-creative-cloud-maroc/', '/fr/produits/adobe-creative-cloud-maroc/', '/en/products/adobe-creative-cloud/', '/produits/lovable-pro-maroc/', '/fr/produits/lovable-pro-maroc/', '/en/products/lovable-pro/', '/produits/openart-ai-maroc/', '/fr/produits/openart-ai-maroc/', '/en/products/openart-ai/', '/produits/nordvpn-maroc/', '/fr/produits/nordvpn-maroc/', '/en/products/nordvpn/', '/produits/midjourney-maroc/', '/fr/produits/midjourney-maroc/', '/en/products/midjourney/', '/produits/leonardo-ai-maroc/', '/fr/produits/leonardo-ai-maroc/', '/en/products/leonardo-ai/', '/produits/microsoft-365-maroc/', '/fr/produits/microsoft-365-maroc/', '/en/products/microsoft-365/', '/produits/notion-plus-maroc/', '/fr/produits/notion-plus-maroc/', '/en/products/notion-plus/', '/produits/bitdefender-maroc/', '/fr/produits/bitdefender-maroc/', '/en/products/bitdefender/', '/produits/malwarebytes-maroc/', '/fr/produits/malwarebytes-maroc/', '/en/products/malwarebytes/', '/produits/chatgpt-pro-maroc/', '/fr/produits/chatgpt-pro-maroc/', '/en/products/chatgpt-pro/', '/produits/tod-maroc/', '/fr/produits/tod-maroc/', '/en/products/tod/', '/produits/google-ai-pro-maroc/', '/fr/produits/google-ai-pro-maroc/', '/en/products/google-ai-pro/', '/produits/google-ai-plus-maroc/', '/fr/produits/google-ai-plus-maroc/', '/en/products/google-ai-plus/', '/produits/claude-max-5x-maroc/', '/fr/produits/claude-max-5x-maroc/', '/en/products/claude-max-5x/', '/produits/apple-tv-plus-maroc/', '/fr/produits/apple-tv-plus-maroc/', '/en/products/apple-tv-plus/', '/produits/peacock-maroc/', '/fr/produits/peacock-maroc/', '/en/products/peacock/', '/produits/edx-maroc/', '/fr/produits/edx-maroc/', '/en/products/edx/', '/produits/packs-abonnements-maroc/', '/fr/produits/packs-abonnements-maroc/', '/en/products/subscription-bundles/', '/produits/grammarly-maroc/', '/fr/produits/grammarly-maroc/', '/en/products/grammarly/', '/produits/figma-maroc/', '/fr/produits/figma-maroc/', '/en/products/figma/', '/produits/coursera-maroc/', '/fr/produits/coursera-maroc/', '/en/products/coursera/']
+sample=/fr/blog/ file=fr/blog/index.html
+sample_head=<!doctype html> <html lang="fr"> <head> <meta charset="utf-8" /> <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" /> <meta name="color-scheme" content="light" /> <title>Blog Said Digital — guides des abonnements digitaux au Maroc</title> <meta name="description" content="Guides sur les abonnements digitaux au Maroc en dirhams : ChatGPT Plus, Canva Pro, paiement sans carte internationale, éviter les arnaques." /> <link rel="canonical" href="https://saiddigital.dpdns.org/fr/blog/" /> <link rel="alternate" hreflang="ar-MA" href="https://saiddigital.dpdns.org/blog/" /> <link rel="alternate" hreflang="fr" href="https://saiddigital.dpdns.org/fr/blog/" /> <link rel="alternate" hreflang="en" href="https://saiddigital.dpdns.org/en/blog/" /> <link rel="alternate" hreflang="x-default" href="https://saiddigital.dpdns.org/blog/" /> <link rel="icon" href="/favicon.ico" sizes="any" /> <link rel="icon" type="image/png" href="/favicon.png" /> <meta property="og:type" content="article" /> <meta property="og:title" content="Blog Said Digital — guides des abonnements digitaux au Maroc" /> <meta property="og:description" content="Guides sur les abonnements digitaux au Maroc en dirhams : ChatGPT Plus, Canva Pro, paiement sans carte internationale, éviter les arnaques." /> <meta property="og:url" content="https://saiddigital.dpdns.org/fr/blog/" /> <meta property="og:image" content="https://saiddigital.dpdns.org/assets/og/category-guides.png" /> <meta name="twitter:card" content="summary_large_image" /> <meta name="twitter:image" content="https://saiddigital.dpdns.org/assets/og/category-guides.png" /> <meta name="twitter:title" content="Blog Said Digital — guides des abonnements digitaux au Maroc"> <meta name="twitter:description" content="Guides sur les abonnements digitaux au Maroc en dirhams : ChatGPT Plus, Canva Pro, paiement sans carte internationale, éviter les arnaques."> <script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "Blog Said Digital — guides des abonnements digitaux au Maroc", "description": "Guides en français sur les abonnements digitaux au Maroc en dirhams : Canva et ChatGPT Plus, compte privé ou partagé, paiement sans carte internationale, éviter les arnaques. Prix confirmés uniquement.", "inLanguage": "fr", "dateModified": "2026-12-30", "author": {"@type": "Organization", "name": "Said Digital"}, "publisher": {"@type": "Organization", "name": "Said Digital", "logo": {"@ty
+sample_mid=pe": "ImageObject", "url": "https://saiddigital.dpdns.org/favicon.png"}}, "image": "https://saiddigital.dpdns.org/assets/og/category-guides.png", "mainEntityOfPage": "https://saiddigital.dpdns.org/fr/blog/"}</script> <script type="application/ld+json"> {"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Quels sont les prix confirmés ?", "acceptedAnswer": {"@type": "Answer", "text": "ChatGPT Plus compte privé prêt à l'emploi 120 DH/mois, et Canva Pro sur votre e-mail 30 DH/an. Tout autre prix est confirmé sur WhatsApp avant le paiement."}}]} </script> <style> :root{--ink:#14142b;--muted:#5a5a72;--accent:#5b3df5;--accent2:#8b5cf6;--bg:#f7f7fc;--card:#fff;--line:#e6e6f2;--wa:#1faa55} *{box-sizing:border-box}body{margin:0;font-family:system-ui,"Segoe UI",Tahoma,Arial,sans-serif;background:var(--bg);color:var(--ink);line-height:1.75} .wrap{max-width:760px;margin:0 auto;padding:20px 16px 56px}header{display:flex;justify-content:space-between;align-items:center;padding:6px 0 18px;flex-wrap:wrap;gap:8px} .logo{font-weight:800;font-size:1.15rem;color:var(--ink);text-decoration:none}.logo span{color:var(--accent)} nav a{color:var(--muted);text-decoration:none;font-size:.95rem;margin-inline-start:14px} h1{font-size:1.7rem;line-height:1.45;margin:.4em 0 .3em}h2{font-size:1.25rem;margin:1.6em 0 .4em}.lead{color:var(--muted);font-size:1.05rem} .hero{width:100%;height:auto;border-radius:18px;display:block;margin:18px 0 4px} .price-card{background:linear-gradient(135deg,var(--accent),var(--accent2));color:#fff;border-radius:18px;padding:22px;margin:20px 0} .price-card .big{font-size:1.5rem;font-weight:800}.btn{display:block;text-align:center;background:var(--wa);color:#fff;font-weight:700;font-size:1.1rem;padding:15px;border-radius:14px;text-decoration:none;margin-top:14px} .card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px 20px;margin:14px 0} ul{padding-inline-start:20px;margin:.4em 0}li{margin:.35em 0}ol{padding-inline-start:20px}ol li{margin:.5em 0} details{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px 18px;margin:10px 0}summary{font-weight:700;cursor:pointer} table{width:100%;border-collapse:collapse;background:var(--card);border:1px solid var(--line)}th,td{padding:12px 14px;text-align:start;border-bottom:1px solid var(--line)}th{background:#efeaff} footer{color:var(--muted);font-size:.9rem;margin-top:36px;border-top:1px solid var(--line);padding-top:16px}a{color:var(--accent)} </style> <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Said Digital", "item": "https://saiddigital.dpdns.org/fr/"}, {"@type": "ListItem", "position": 2, "name": "Blog", "item": "https://saiddigital.dpdns.org/fr/blog/"}]}</script><link rel="alternate" type="application/rss+xml" title="Said Digital RSS" href="/feed.xml"><meta name="theme-color" content="#5b3df5"><link rel="manifest" href="/site.webmanifest"><link rel="apple-touch-icon" href="/favicon.png"></head> <body> <div class="wrap"> <header><a class="logo" href="/fr/">Said <span>Digital</span></a><nav><a href="/fr/produits/">Tous les abonnements</a><a href="/fr/comment-payer/">Comment payer</a><a href="/fr/faq/">FAQ</a><a href="https://wa.me/212726634456?text=(from%20%2Ffr%2Fblog%2F)">WhatsApp</a></nav></header> <h1>Blog Said Digital — guides des abonnements digitaux au Maroc</h1> <p class="lead">Guides en français et en darija sur l'achat d'abonnements digitaux au Maroc en dirhams : payer sans carte internationale, compte privé ou partagé, et ce qu'il faut vraiment aux étudiants, créateurs, freelances et boutiques. Seuls les prix confirmés sont publiés.</p> <p class="lead">Vous voulez acheter ? Les deux produits aux prix confirmés : <a href="/fr/produits/chatgpt-plus-maroc/">ChatGPT Plus 120 DH/mois</a> · <a href="/fr/produits/canva-pro-maroc/">Canva Pro 30 DH/an</a></p><
+sample_tail=ils pour mes offres et réponses ?</a></li> <li><a href="/fr/blog/abonnement-magasin-lingerie-maroc/">Je tiens un magasin de lingerie, les abonnements servent-ils pour mes offres et réponses ?</a></li> <li><a href="/fr/blog/abonnement-maroquinerie-maroc/">Je tiens un magasin de maroquinerie, les abonnements servent-ils pour mes offres et réponses ?</a></li> <li><a href="/fr/blog/abonnement-magasin-instruments-musique-maroc/">Je tiens un magasin d'instruments de musique, les abonnements servent-ils pour mes offres et réponses ?</a></li> <li><a href="/fr/blog/abonnement-magasin-electronique-informatique-maroc/">Je tiens un magasin d'électronique et d'informatique, les abonnements servent-ils pour mes offres et réponses ?</a></li> <li><a href="/fr/blog/abonnement-magasin-tapis-maroc/">Je tiens un magasin de tapis, les abonnements servent-ils pour mes offres et réponses ?</a></li> <li><a href="/fr/blog/abonnement-magasin-literie-maroc/">Je tiens un magasin de literie, les abonnements servent-ils pour mes offres et réponses ?</a></li> <li><a href="/fr/blog/abonnement-supermarche-maroc/">Je tiens un supermarché, les abonnements servent-ils pour mes offres et réponses ?</a></li> <li><a href="/fr/blog/abonnement-materiaux-construction-maroc/">Je tiens un magasin de matériaux de construction, les abonnements servent-ils pour mes offres et réponses ?</a></li> <li><a href="/fr/blog/abonnement-jardinerie-maroc/">Je tiens un jardinerie, les abonnements servent-ils pour mes offres et réponses ?</a></li> <li><a href="/fr/blog/abonnement-herboristerie-maroc/">Je tiens un herboristerie, les abonnements servent-ils pour mes offres et réponses ?</a></li> </ul></div> <p data-guide="related-openart">Si vous travaillez sur l image ou la vidéo par intelligence artificielle, voyez aussi <a href="/fr/produits/openart-ai-maroc/">l abonnement OpenArt AI au Maroc</a> chez Said Digital et comparez le plan avec votre usage.</p> <footer><p>Said Digital est une boutique indépendante, pas un distributeur officiel des entreprises propriétaires des produits. Les noms et marques appartiennent à leurs propriétaires.</p> <p>Dernière mise à jour : 30 décembre 2026 · Commande et support : <a href="https://wa.me/212726634456?text=(from%20%2Ffr%2Fblog%2F)">WhatsApp +212726634456</a> · <a href="/fr/garantie/">Garantie</a> · <a href="/fr/contact/">Contact</a> · <a href="/fr/faq/">FAQ</a> · <a href="/fr/">Accueil en français</a> · <a href="/en/">Home in English</a></p></footer> </div> </body> </html> 
