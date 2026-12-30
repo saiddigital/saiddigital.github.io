@@ -1,0 +1,99 @@
+name: seo-batch44-audit
+on: {push: {paths: ['.github/workflows/seo-batch44-audit.yml']}}
+permissions: {contents: write}
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Audit44
+        run: |
+          python3 - <<'PY'
+          import re,collections,html as H,json,hashlib,unicodedata
+          from pathlib import Path
+          urls=re.findall(r'<loc>(.*?)</loc>',Path('sitemap.xml').read_text(errors='ignore'))
+          clean=lambda s:H.unescape(re.sub(r'\s+',' ',re.sub(r'<[^>]+>',' ',s or ''))).strip()
+          pages=[]
+          for u in urls:
+           p=re.sub(r'^https?://[^/]+','',u);q=p.strip('/')
+           f=Path(q)/'index.html' if q else Path('index.html')
+           if not f.is_file(): f=Path(q+'.html')
+           t=f.read_text(errors='ignore') if f.is_file() else ''
+           lang='fr' if p.startswith('/fr/') else 'en' if p.startswith('/en/') else 'ar'
+           def m(pat,t=t):
+            x=re.search(pat,t,re.I|re.S);return x.group(1) if x else ''
+           meta=m(r'<meta[^>]+name=["\']description["\'][^>]+content=["\'](.*?)["\']') or m(r'<meta[^>]+content=["\'](.*?)["\'][^>]+name=["\']description')
+           vis=clean(re.sub(r'<(script|style).*?</\1>',' ',t,flags=re.S|re.I))
+           pages.append(dict(p=p,f=str(f),t=t,lang=lang,title=clean(m(r'<title>(.*?)</title>')),meta=H.unescape(meta).strip(),h1=clean(m(r'<h1[^>]*>(.*?)</h1>')),og=m(r'og:image[^>]+content=["\'](.*?)["\']'),vis=vis,slug=q.split('/')[-1]))
+          out=[]
+          out.append(f"sitemap={len(urls)} orderhash={hashlib.sha256(chr(10).join(urls).encode()).hexdigest()}")
+          out.append(f"titles_unique={len(set(x['title'] for x in pages))} empty_title={sum(not x['title'] for x in pages)}")
+          for label,key in [('meta_exact',lambda x:x['meta']),('meta_norm',lambda x:re.sub(r'[^a-z0-9\u0600-\u06ff]+',' ',unicodedata.normalize('NFKD',x['meta'].lower())).strip()),('h1_exact',lambda x:x['h1']),('title_exact',lambda x:x['title'])]:
+           c=collections.defaultdict(list)
+           for x in pages:
+            if key(x): c[key(x)].append(x['p'])
+           d={k:v for k,v in c.items() if len(v)>1}
+           out.append(f"{label}_dup_groups={len(d)} dup_pages={sum(len(v) for v in d.values())}")
+           for k,v in list(d.items())[:20]: out.append(f" DUP {label} {v} :: {k[:160]}")
+          tot=inv=0
+          for x in pages:
+           for b in re.findall(r'application/ld\+json[^>]*>(.*?)</script>',x['t'],re.S|re.I):
+            tot+=1
+            try: json.loads(b)
+            except Exception: inv+=1;out.append(' BADJSON '+x['p'])
+          out.append(f"jsonld={tot} invalid={inv} og_generic={sum('og-image' in x['og'] for x in pages)} og_values={collections.Counter(x['og'].split('/')[-1] for x in pages).most_common(8)}")
+          blog=[x for x in pages if '/blog/' in x['p'] and x['slug']]
+          out.append(f"blog={len(blog)} bylang={collections.Counter(x['lang'] for x in blog)}")
+          pref=collections.defaultdict(list)
+          for x in blog:
+           s=re.split(r'-(chatgpt|canva|ia|ai|intelligence)-',x['slug'])[0]
+           pref[s].append(x['lang'])
+          out.append('PREFIXES '+repr(sorted((k,collections.Counter(v)) for k,v in pref.items())))
+          edu=['classe-ecole-universite','auto-ecole-centre-formation','ecole-privee-creche']
+          for e in edu:
+           hits=[x for x in pages if e in x['p']]
+           out.append(f"EDU {e} n={len(hits)} "+repr([(x['lang'],x['p'],x['h1']) for x in hits]))
+          bk=['beaute','beauty','salon','coiff','spa','ongle','nail','estheti','barb','maquill','makeup','parfum','cosmet','institut','hammam','massage','tatou','tattoo','sourcils','cils','lash','brow','skin','peau']
+          bh=[x for x in blog if any(k in x['slug'] for k in bk)]
+          out.append(f"BEAUTYKW n={len(bh)} bylang={collections.Counter(x['lang'] for x in bh)}")
+          for x in sorted(bh,key=lambda z:(z['slug'],z['lang'])): out.append(f" BEAUTY {x['lang']} {x['p']} H1={x['h1']}")
+          out.append('EN_BLOG_H1')
+          for x in blog:
+           if x['lang']=='en': out.append(f" ENH1 {x['p']} :: {x['h1']}")
+          for lang in ('ar','fr','en'):
+           xs=[x for x in blog if x['lang']==lang]
+           toks=[set(re.findall(r'[^\W_]+',x['vis'].lower())) for x in xs]
+           parent=list(range(len(xs)))
+           def find(a):
+            while parent[a]!=a: parent[a]=parent[parent[a]];a=parent[a]
+            return a
+           pairs=0
+           for i in range(len(xs)):
+            for j in range(i+1,len(xs)):
+             u=toks[i]|toks[j]
+             if u and len(toks[i]&toks[j])/len(u)>=0.70:
+              pairs+=1;parent[find(i)]=find(j)
+           cl=collections.defaultdict(list)
+           for i,x in enumerate(xs): cl[find(i)].append(x['slug'])
+           fams=[v for v in cl.values() if len(v)>1]
+           out.append(f"SIM {lang} pages={len(xs)} pairs_ge070={pairs} families={len(fams)} pages_in_families={sum(len(v) for v in fams)} sizes={sorted((len(v) for v in fams),reverse=True)}")
+           for v in sorted(fams,key=len,reverse=True)[:15]: out.append(f" SIMFAM {lang} {len(v)} {v[:12]}")
+          out.append('MONEY '+repr([x['p'] for x in pages if ('chatgpt' in x['p'] or 'canva' in x['p']) and '/blog/' not in x['p']]))
+          out.append('ASSETS '+repr(sorted(str(p) for p in Path('.').rglob('*.png') if any(k in p.name for k in ('categor','sector','beaut','educ','ecole')))[:80]))
+          out.append('IMG_SRCS_BLOG '+repr(collections.Counter(s.split('/')[-1] for x in blog for s in re.findall(r'<img[^>]+src=["\']([^"\']+)',x['t'])).most_common(20)))
+          for x in pages:
+           if any(e in x['p'] for e in edu):
+            hrefs=re.findall(r'href=["\']([^"\']+)',x['t'])
+            out.append(f"PAGE {x['lang']} {x['p']} len={len(x['t'])} faq={'FAQPage' in x['t']} img={len(re.findall(r'<img',x['t']))} dm={re.findall(r'dateModified[^,]*',x['t'])[:2]} moneylinks={[h for h in hrefs if 'chatgpt' in h or 'canva' in h]} wa={sum('wa.me' in h for h in hrefs)}")
+          s=next((x for x in pages if 'classe-ecole-universite' in x['p'] and x['lang']=='fr'),None)
+          if s:
+           out.append('SAMPLE_EDU_FR_HEAD '+repr(s['t'][:1800]))
+           out.append('SAMPLE_EDU_FR_TAIL '+repr(s['t'][-3500:]))
+          for x in pages:
+           if 'apple-tv' in x['p'] or 'peacock' in x['p'] or x['p']=='/':
+            out.append(f"HASH {x['p']} {hashlib.sha256(x['t'].encode()).hexdigest()} len={len(x['t'])}")
+          Path('seo-batch44-audit.txt').write_text('\n'.join(out)+'\n')
+          print('\n'.join(out[:15]))
+          PY
+          git config user.name github-actions; git config user.email github-actions@github.com
+          git add seo-batch44-audit.txt; git commit -m 'SEO batch 44 audit' || echo nochange; git push
