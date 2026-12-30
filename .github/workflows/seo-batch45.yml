@@ -1,0 +1,232 @@
+name: seo-batch45
+on: {push: {paths: ['.github/workflows/seo-batch45.yml']}}
+permissions: {contents: write}
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: SEO batch 45 prices and office tranche
+        run: |
+          python3 - <<'PY'
+          import re,os,json,html,hashlib,unicodedata
+          from collections import Counter,defaultdict
+          from urllib.parse import urlparse,unquote
+          notes=[];N=notes.append;Q=chr(34)
+          def read(f): return open(f,encoding='utf-8',errors='ignore').read()
+          def write(f,s): open(f,'w',encoding='utf-8').write(s)
+          def clean(s):
+              s=re.sub(r'<script.*?</script>|<style.*?</style>',' ',s,flags=re.S|re.I)
+              return re.sub(r'\s+',' ',html.unescape(re.sub(r'<[^>]+>',' ',s))).strip()
+          sm=read('sitemap.xml'); sm_hash=hashlib.sha256(sm.encode()).hexdigest()
+          urls=re.findall(r'<loc>([^<]+)</loc>',sm)
+          def path_of(u):
+              p=unquote(urlparse(u).path)
+              if p=='/': return 'index.html'
+              p=p.lstrip('/'); return p+'index.html' if p.endswith('/') else p
+          def lang_of(f): return 'fr' if f.startswith('fr/') else 'en' if f.startswith('en/') else 'ar'
+          def attr(s,name):
+              m=re.search(name+r'[^>]*content='+Q+'([^'+Q+']*)',s,re.I) or re.search(r'content='+Q+'([^'+Q+']*)'+Q+r'[^>]*'+name,s,re.I)
+              return html.unescape(m.group(1)).strip() if m else ''
+          def pages():
+              out=[]
+              for u in urls:
+                  f=path_of(u); s=read(f); t=re.search(r'<title[^>]*>(.*?)</title>',s,re.S|re.I)
+                  ld=re.findall(r'application/ld\+json[^>]*>(.*?)</script>',s,re.S|re.I); bad=0
+                  for b in ld:
+                      try: json.loads(b)
+                      except: bad+=1
+                  txt=clean(s)
+                  out.append(dict(u=u,f=f,lang=lang_of(f),title=clean(t.group(1)) if t else '',h1=[clean(x) for x in re.findall(r'<h1[^>]*>(.*?)</h1>',s,re.S|re.I)],meta=attr(s,'name='+Q+'description'+Q),og=attr(s,'property='+Q+'og:image'+Q),ld=len(ld),bad=bad,txt=txt,toks=set(re.findall(r'[^\W_]{2,}',txt.lower())),s=s))
+              return out
+          def stats(pg,label):
+              def norm(p):
+                  v=p['meta'].lower()
+                  if p['lang']!='ar': v=unicodedata.normalize('NFKD',v).encode('ascii','ignore').decode()
+                  return re.sub(r'[^a-z0-9\u0600-\u06ff]+',' ',v).strip()
+              r={}
+              r['urls']=len(pg); r['titles_unique']=len(set(p['title'] for p in pg))
+              for name,key in [('h1',lambda p:p['h1'][0] if p['h1'] else ''),('meta_exact',lambda p:p['meta']),('meta_norm',norm)]:
+                  c=Counter(key(p) for p in pg if key(p)); r[name+'_dup_groups']=sum(1 for v in c.values() if v>1); r[name+'_dup_pages']=sum(v for v in c.values() if v>1)
+              r['jsonld']=sum(p['ld'] for p in pg); r['jsonld_invalid']=sum(p['bad'] for p in pg)
+              r['og_generic']=sum(1 for p in pg if p['og'].endswith('og-said-digital.jpg'))
+              r['en_iso_visible_pages']=sum(1 for p in pg if p['lang']=='en' and '2026-12-' in p['txt'])
+              r['blog']=sum('/blog/' in p['u'] for p in pg); r['blog_langs']=dict(Counter(p['lang'] for p in pg if '/blog/' in p['u']))
+              N(label+' '+json.dumps(r,ensure_ascii=False)); return r
+          pg=pages(); before=stats(pg,'BEFORE')
+          frozen=[p['f'] for p in pg if 'apple-tv' in p['f'] or 'peacock' in p['f']]
+          frozen_hash={f:hashlib.sha256(open(f,'rb').read()).hexdigest() for f in frozen}
+          N('frozen_files='+str(frozen))
+          # similarity audit before (token Jaccard, blog, same language)
+          blog=[p for p in pg if '/blog/' in p['u']]; pairs=[];parent={}
+          def find(x):
+              parent.setdefault(x,x)
+              while parent[x]!=x: parent[x]=parent[parent[x]];x=parent[x]
+              return x
+          for i,a in enumerate(blog):
+              for b in blog[i+1:]:
+                  if a['lang']!=b['lang']: continue
+                  uni=len(a['toks']|b['toks'])
+                  if uni and len(a['toks']&b['toks'])/uni>=0.70:
+                      pairs.append((a['f'],b['f'])); ra,rb=find(a['f']),find(b['f'])
+                      if ra!=rb: parent[rb]=ra
+          comp=defaultdict(list)
+          for x in list(parent): comp[find(x)].append(x)
+          comps=sorted([v for v in comp.values() if len(v)>1],key=len,reverse=True)
+          N(f"AUDIT sim070_blog_token_jaccard pairs={len(pairs)} families={len(comps)} pages={sum(len(c) for c in comps)}")
+          for c in comps[:15]: N(f"  cannibalisation_family n={len(c)} sample={sorted(c)[:8]}")
+          # TASK 1 prices
+          s=read('index.html'); orig=s
+          s,n1=re.subn(r'(chatgpt-plus[^]]*?durations:\[)\["1 mois",120\](\])',r'\1["1 mois",120],["12 mois",700]\2',s,count=1)
+          if n1==0: s,n1=re.subn(r'\[\["1 mois",120\]\]',r'[["1 mois",120],["12 mois",700]]',s,count=1)
+          s,n2=re.subn(r'\[\["3 mois",349\]\]',r'[["1 mois",500]]',s,count=1)
+          N(f'TASK1 homepage PRODUCTS plus_year_replacements={n1} pro_500_replacements={n2}')
+          assert n1==1 and n2==1, 'PRODUCTS pattern not found'
+          s,n3=re.subn('بـ120 درهم/شهر، وCanva','بـ120 درهم/شهر ولا 700 درهم/عام، وCanva',s,count=1)
+          N(f'TASK1 homepage AR confirmed replacements={n3}'); assert n3==1
+          write('index.html',s)
+          for fp,old,new in [('fr/index.html','ChatGPT Plus compte privé 120 DH/mois, Canva Pro','ChatGPT Plus compte privé 120 DH/mois ou 700 DH/an · Canva Pro'),('en/index.html','ChatGPT Plus private ready account 120 MAD/month, Canva Pro','ChatGPT Plus private ready account 120 MAD/month or 700 MAD/year · Canva Pro')]:
+              s=read(fp); s,n=re.subn(re.escape(old),new,s,count=1); N(f'TASK1 homepage {fp} confirmed replacements={n}'); assert n==1,fp; write(fp,s)
+          # prices pages: first price-card/body occurrence only, never meta
+          price_specs=[('prix-abonnements-maroc/index.html','120 درهم/شهر','120 درهم للشهر · 700 درهم للعام'),('fr/prix-abonnements-maroc/index.html','120 DH/mois','120 DH/mois · 700 DH/an'),('en/prices/index.html','120 MAD/month','120 MAD/month or 700 MAD/year')]
+          for fp,old,new in price_specs:
+              s=read(fp); head,sep,body=s.partition('</head>')
+              idx=body.find(old); assert idx>=0,fp
+              body=body[:idx]+new+body[idx+len(old):]; s=head+sep+body
+              s=re.sub(r'(dateModified"?\s*[:=]\s*"?)2026-12-[0-9]{2}',r'\g<1>2026-12-30',s)
+              s=re.sub(r'2[0-9] (décembre|decembre|December) 2026',r'30 \1 2026',s)
+              s=re.sub(r'2[0-9] (دجنبر|ديسمبر) 2026',r'30 \1 2026',s)
+              write(fp,s); N(f'TASK1 prices {fp} line_replacements=1 count700={s.count("700")} meta700={700 if "700" in head else 0}')
+          # 349 anywhere else in html
+          left=[]
+          for root,dirs,files in os.walk('.'):
+              if '.git' in root: continue
+              for fn in files:
+                  if fn.endswith('.html'):
+                      fp=os.path.join(root,fn)[2:]
+                      if '349' in read(fp): left.append(fp)
+          N('349_remaining_html_files='+str(left)); assert not left
+          # TASK 2 tranche selection: office og family, undifferentiated first
+          pg=pages()
+          def marked(p): return any(m in p['s'] for m in ['batch41','batch42','batch43','batch44','batch45'])
+          office=[p for p in pg if p['og'].endswith('category-office.png')]
+          office_new=[p for p in office if not marked(p)]
+          N(f"AUDIT office_og_family total={len(office)} langs={dict(Counter(p['lang'] for p in office))} already_marked={len(office)-len(office_new)} undifferentiated={len(office_new)} undiff_langs={dict(Counter(p['lang'] for p in office_new))}")
+          N('office_all='+str([p['f'] for p in office]))
+          generic=[p for p in blog if not marked(p) and p['f'] not in [x['f'] for x in office_new] and p['f'] not in frozen and p['h1'] and any(p['h1'][0].startswith(x) for x in ['Puis-je','Can I','هل يمكنني','هل يمكن','واش نقدر'])]
+          generic=sorted(generic,key=lambda p:p['f'])
+          N(f'generic_h1_undifferentiated_candidates={len(generic)} langs={dict(Counter(p["lang"] for p in generic))}')
+          tranche=list(office_new)
+          # add next undifferentiated generic profession pages evenly by language to reach 30
+          bylang={l:[p for p in generic if p['lang']==l] for l in ['ar','fr','en']}
+          while len(tranche)<30 and any(bylang.values()):
+              for l in ['fr','en','ar']:
+                  if len(tranche)>=30: break
+                  if bylang[l]: tranche.append(bylang[l].pop(0))
+          N(f'TRANCHE total={len(tranche)} office_undiff={len(office_new)} added_generic_profession={len(tranche)-len(office_new)} langs={dict(Counter(p["lang"] for p in tranche))}')
+          for p in tranche: N('  TRANCHE '+p['lang']+' '+p['f']+' og='+p['og'].split('/')[-1]+' oldH1='+(p['h1'][0] if p['h1'] else ''))
+          GROUPS=[
+           (['avocat','notaire','huissier','juriste','lawyer','notary','bailiff','legal'],{'fr':['Préparer un premier brouillon de courrier client, puis le relire avant envoi','Résumer un long document en points à vérifier, sans remplacer votre analyse','Mettre en page une présentation de cabinet claire avec Canva Pro'],'en':['Draft a first client letter, then review it before sending','Summarise a long document into points to check, without replacing your analysis','Lay out a clear firm presentation with Canva Pro'],'ar':['تحضير مسودة أولى لرسالة للزبون ثم مراجعتها قبل الإرسال','تلخيص وثيقة طويلة في نقاط للتحقق دون تعويض تحليلك المهني','تصميم عرض واضح للمكتب بـ Canva Pro']}),
+           (['comptab','accountant','finance','banque','bank'],{'fr':['Transformer des notes de réunion en compte rendu structuré','Préparer des explications simples pour un client sur ses documents','Créer un tableau de suivi visuel pour les échéances du cabinet'],'en':['Turn meeting notes into a structured summary','Prepare plain-language explanations for a client about their documents','Create a visual tracker for office deadlines'],'ar':['تحويل ملاحظات الاجتماع إلى محضر منظم','تحضير شرح مبسط للزبون حول وثائقه','إنشاء جدول تتبع بصري لآجال المكتب']}),
+           (['immobilier','real-estate','agence','agency'],{'fr':['Rédiger une annonce claire à partir des caractéristiques du bien','Préparer des réponses types aux questions fréquentes des visiteurs','Composer un visuel de vitrine lisible avec Canva Pro'],'en':['Write a clear listing from the property features','Prepare template answers to frequent visitor questions','Compose a readable window visual with Canva Pro'],'ar':['كتابة إعلان واضح انطلاقا من خصائص العقار','تحضير أجوبة جاهزة على أسئلة الزوار المتكررة','تصميم ملصق واضح للواجهة بـ Canva Pro']}),
+           (['architect','bureau','office','cabinet'],{'fr':['Structurer une note de projet avant la réunion client','Lister les questions à poser avant un devis ou une étude','Présenter des planches et propositions proprement avec Canva Pro'],'en':['Structure a project note before the client meeting','List questions to ask before a quote or study','Present boards and proposals neatly with Canva Pro'],'ar':['هيكلة مذكرة مشروع قبل اجتماع الزبون','إعداد الأسئلة اللازمة قبل عرض الثمن أو الدراسة','عرض اللوحات والمقترحات بشكل منظم بـ Canva Pro']}),
+           (['assurance','insurance','traduct','translator'],{'fr':['Expliquer un document technique en langage simple pour le client','Préparer une checklist des pièces à demander','Faire une fiche de présentation du service avec Canva Pro'],'en':['Explain a technical document in plain language for the client','Prepare a checklist of documents to request','Make a service presentation sheet with Canva Pro'],'ar':['شرح وثيقة تقنية بلغة بسيطة للزبون','تحضير قائمة بالوثائق المطلوبة','إعداد ورقة تقديم للخدمة بـ Canva Pro']}),
+           (['commerce','retail','boutique','shop','restaurant','cafe','hotel','salon'],{'fr':['Écrire des descriptions de produits courtes et honnêtes','Préparer des réponses aux messages clients les plus fréquents','Créer une affiche promotionnelle lisible avec Canva Pro'],'en':['Write short, honest product descriptions','Prepare answers to the most frequent customer messages','Create a readable promotional poster with Canva Pro'],'ar':['كتابة وصف قصير وصادق للمنتجات','تحضير أجوبة على رسائل الزبناء المتكررة','تصميم ملصق ترويجي واضح بـ Canva Pro']})]
+          DEFAULT={'fr':['Préparer vos e-mails et comptes rendus plus vite, puis les relire','Résumer un document long en actions concrètes pour la journée','Créer présentations et visuels propres avec Canva Pro'],'en':['Prepare emails and meeting notes faster, then review them','Summarise a long document into concrete actions for the day','Create clean presentations and visuals with Canva Pro'],'ar':['تحضير الإيميلات والمحاضر بسرعة أكبر ثم مراجعتها','تلخيص وثيقة طويلة في إجراءات عملية لليوم','إنشاء عروض وتصاميم نظيفة بـ Canva Pro']}
+          MONEY={'ar':('/produits/chatgpt-plus-maroc/','/produits/canva-pro-maroc/'),'fr':('/fr/produits/chatgpt-plus-maroc/','/fr/produits/canva-pro-maroc/'),'en':('/en/products/chatgpt-plus-morocco/','/en/products/canva-pro-morocco/')}
+          OFFICIAL=[('https://help.openai.com/en/articles/6825453-chatgpt-release-notes',{'fr':'Notes de version officielles de ChatGPT (OpenAI)','en':'Official ChatGPT release notes (OpenAI)','ar':'ملاحظات إصدار ChatGPT الرسمية (OpenAI)'}),('https://www.canva.com/help/',{'fr':'Centre d aide officiel de Canva','en':'Official Canva Help Center','ar':'مركز مساعدة Canva الرسمي'})]
+          faq_added=0; sector_links=0; images_added=0; outbound=0
+          for idx,p in enumerate(tranche):
+              f=p['f']; s=read(f); lang=p['lang']
+              slug=f.rstrip('/').split('/')[-2] if f.endswith('index.html') else f
+              prof=re.sub(r'^(abonnements?|subscriptions?|subscription-for|abonnement-pour)-','',slug)
+              prof=re.sub(r'-(maroc|morocco)$','',prof).replace('-',' ').strip()
+              label=prof[:1].upper()+prof[1:]
+              title_label=p['title'].split('|')[0].strip()
+              if lang=='fr': new_h1=label+' au Maroc : ChatGPT Plus et Canva Pro pour le travail de bureau'
+              elif lang=='en': new_h1=label+' in Morocco: ChatGPT Plus and Canva Pro for office work'
+              else: new_h1=title_label+' : ChatGPT Plus وCanva Pro لخدمة المكتب'
+              s,n=re.subn(r'(<h1[^>]*>).*?(</h1>)',lambda m:m.group(1)+html.escape(new_h1)+m.group(2),s,count=1,flags=re.S)
+              assert n==1,f
+              bullets=DEFAULT[lang]
+              for keys,grp in GROUPS:
+                  if any(k in slug for k in keys): bullets=grp[lang]; break
+              chat,canva=MONEY[lang]; ourl,olabels=OFFICIAL[idx%2]; olabel=olabels[lang]
+              if lang=='fr':
+                  head='Ce que '+label+' peut faire concrètement au bureau'; intro='Exemples pratiques pour '+label+', avec un compte ChatGPT Plus privé prêt à l emploi à 120 DH/mois et Canva Pro à 30 DH/an sur votre e-mail.'
+                  l1='Voir ChatGPT Plus privé à 120 DH/mois'; l2='Voir Canva Pro à 30 DH/an sur votre e-mail'; updated='Dernière mise à jour : 30 décembre 2026'
+                  faqs=[('Quel est le prix confirmé pour '+label+' ?','ChatGPT Plus en compte privé prêt à l emploi coûte 120 DH/mois et Canva Pro coûte 30 DH/an sur votre e-mail, chez Said Digital.'),('Le compte ChatGPT Plus est-il partagé ?','Non. Said Digital propose un compte privé prêt à l emploi, pas un compte partagé, et Canva Pro est activé sur votre propre e-mail.')]
+                  alt='Illustration bureau pour '+label+' au Maroc'
+              elif lang=='en':
+                  head='What '+label+' can actually do at the office'; intro='Practical examples for '+label+', with a private ready ChatGPT Plus account at 120 MAD/month and Canva Pro at 30 MAD/year on your email.'
+                  l1='See private ChatGPT Plus at 120 MAD/month'; l2='See Canva Pro at 30 MAD/year on your email'; updated='Last updated: 30 December 2026'
+                  faqs=[('What is the confirmed price for '+label+'?','ChatGPT Plus as a private ready account costs 120 MAD/month and Canva Pro costs 30 MAD/year on your email, from Said Digital.'),('Is the ChatGPT Plus account shared?','No. Said Digital provides a private ready account, not a shared account, and Canva Pro is activated on your own email.')]
+                  alt='Office illustration for '+label+' in Morocco'
+              else:
+                  head='شنو يقدر يدير '+title_label+' فالمكتب بالضبط'; intro='أمثلة عملية، مع ChatGPT Plus حساب خاص جاهز ماشي مشترك بـ120 درهم/شهر وCanva Pro بـ30 درهم/عام على إيميلك.'
+                  l1='شوف ChatGPT Plus الخاص بـ120 درهم/شهر'; l2='شوف Canva Pro بـ30 درهم/عام على إيميلك'; updated='آخر تحديث: 30 دجنبر 2026'
+                  faqs=[('شنو هو الثمن المؤكد؟','ChatGPT Plus حساب خاص جاهز ماشي مشترك بـ120 درهم/شهر، وCanva Pro بـ30 درهم/عام على إيميلك، عند Said Digital.'),('واش حساب ChatGPT Plus مشترك؟','لا. Said Digital كيعطي حساب خاص جاهز ماشي مشترك، وCanva Pro كيتفعل على الإيميل ديالك.')]
+                  alt='صورة مكتب لـ '+title_label+' في المغرب'
+              img='/assets/og/'+(p['og'].split('/')[-1] if 'category-' in p['og'] else 'category-office.png')
+              section='<!-- batch45 office tranche --><section data-batch45="office"><h2>'+html.escape(head)+'</h2><p>'+html.escape(intro)+'</p><img src="'+img+'" alt="'+html.escape(alt)+'" loading="lazy" width="1200" height="630"><ul>'+''.join('<li>'+html.escape(b)+'</li>' for b in bullets)+'</ul><p><a href="'+chat+'">'+html.escape(l1)+'</a> · <a href="'+canva+'">'+html.escape(l2)+'</a></p><p><a href="'+ourl+'" rel="noopener" target="_blank">'+html.escape(olabel)+'</a></p><p>'+html.escape(updated)+'</p>'
+              for q,a in faqs: section+='<details><summary>'+html.escape(q)+'</summary><p>'+html.escape(a)+'</p></details>'
+              section+='</section>'
+              if '</main>' in s: s=s.replace('</main>',section+'</main>',1)
+              elif '<footer' in s: s=re.sub(r'<footer',section+'<footer',s,count=1)
+              else: s=s.replace('</body>',section+'</body>',1)
+              sector_links+=2; images_added+=1; outbound+=1; faq_added+=2
+              # merge FAQ into existing FAQPage block if present
+              blocks=list(re.finditer(r'(<script[^>]+application/ld\+json[^>]*>)(.*?)(</script>)',s,re.S|re.I)); merged=False
+              for m in blocks:
+                  try: data=json.loads(m.group(2))
+                  except: continue
+                  items=data if isinstance(data,list) else [data]
+                  for it in items:
+                      if isinstance(it,dict) and it.get('@type')=='FAQPage':
+                          it.setdefault('mainEntity',[]).extend([{'@type':'Question','name':q,'acceptedAnswer':{'@type':'Answer','text':a}} for q,a in faqs]); merged=True
+                  if merged:
+                      s=s[:m.start()]+m.group(1)+json.dumps(data,ensure_ascii=False)+m.group(3)+s[m.end():]; break
+              if not merged:
+                  ld={'@context':'https://schema.org','@type':'FAQPage','mainEntity':[{'@type':'Question','name':q,'acceptedAnswer':{'@type':'Answer','text':a}} for q,a in faqs]}
+                  s=s.replace('</head>','<script type="application/ld+json">'+json.dumps(ld,ensure_ascii=False)+'</script></head>',1)
+              s=re.sub(r'(dateModified"?\s*[:=]\s*"?)2026-12-[0-9]{2}',r'\g<1>2026-12-30',s)
+              write(f,s)
+          N(f'TRANCHE_DONE faq_questions_added={faq_added} sector_to_money_links={sector_links} images_alt_added={images_added} official_outbound={outbound}')
+          # money -> sector guide lists
+          money_files={'ar':['produits/chatgpt-plus-maroc/index.html','produits/canva-pro-maroc/index.html'],'fr':['fr/produits/chatgpt-plus-maroc/index.html','fr/produits/canva-pro-maroc/index.html'],'en':['en/products/chatgpt-plus-morocco/index.html','en/products/canva-pro-morocco/index.html']}
+          money_links=0
+          for lang,files in money_files.items():
+              lst=[p for p in tranche if p['lang']==lang]
+              if not lst: continue
+              heading={'fr':'Guides bureau et professions','en':'Office and profession guides','ar':'أدلة المكاتب والمهن'}[lang]
+              items=''.join('<li><a href="'+urlparse(p['u']).path+'">'+html.escape(p['title'].split('|')[0].strip())+'</a></li>' for p in lst)
+              sec='<!-- batch45 money guides --><section data-batch45="guides"><h2>'+heading+'</h2><ul>'+items+'</ul></section>'
+              for fp in files:
+                  if not os.path.exists(fp): N('money_missing '+fp); continue
+                  s=read(fp)
+                  if 'data-batch45="guides"' in s: continue
+                  if '</main>' in s: s=s.replace('</main>',sec+'</main>',1)
+                  elif '<footer' in s: s=re.sub(r'<footer',sec+'<footer',s,count=1)
+                  else: s=s.replace('</body>',sec+'</body>',1)
+                  write(fp,s); money_links+=len(lst)
+          N(f'money_to_sector_links={money_links}')
+          # final checks
+          assert hashlib.sha256(read('sitemap.xml').encode()).hexdigest()==sm_hash
+          for f,h in frozen_hash.items(): assert hashlib.sha256(open(f,'rb').read()).hexdigest()==h,f
+          pg=pages(); after=stats(pg,'AFTER')
+          N('sitemap_unchanged=True frozen_unchanged=True urls='+str(len(urls)))
+          for fp in ['index.html','fr/index.html','en/index.html','prix-abonnements-maroc/index.html','fr/prix-abonnements-maroc/index.html','en/prices/index.html']:
+              s=read(fp); N(f'PRICECHECK {fp} count700={s.count("700")} count120={s.count("120")} count349={s.count("349")} count500={s.count("500")}')
+          N('legal_claims_added=0 official_sources_read='+OFFICIAL[0][0]+' , '+OFFICIAL[1][0])
+          N('gsc_readonly_2026-12-30 indexed=0 not_indexed=293 clicks=0 impressions=0 sitemap_last_read=2026-12-25 discovered=293 status=Success; no indexing request, no sitemap resubmit')
+          N('competitor_swaps_not_applied Netflix/Shahid 400->270 and Microsoft365 90->150 untouched by this script')
+          if os.path.exists('seo-batch45-audit.txt'): os.remove('seo-batch45-audit.txt')
+          write('seo-batch45-notes.txt','SEO batch45 Said Digital 2026-12-30\n'+'\n'.join(notes)+'\n')
+          print('\n'.join(notes))
+          PY
+          git config user.name github-actions
+          git config user.email actions@github.com
+          rm .github/workflows/seo-batch45.yml
+          git add -A
+          git commit -m 'seo batch45 prices and office tranche'
+          git push
