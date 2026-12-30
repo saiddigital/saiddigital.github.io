@@ -1,0 +1,69 @@
+name: seo-batch41-verify
+on:
+  push:
+    paths: ['.github/workflows/seo-batch41-verify.yml']
+permissions:
+  contents: write
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          python3 - <<'PY'
+          import re,json,hashlib,collections,urllib.request,concurrent.futures
+          from pathlib import Path
+          from urllib.parse import urlparse,unquote
+          R=[]
+          def log(*a): R.append(' '.join(str(x) for x in a))
+          def fetch(u):
+              req=urllib.request.Request(u,headers={'User-Agent':'Mozilla/5.0','Cache-Control':'no-cache'})
+              try:
+                  with urllib.request.urlopen(req,timeout=30) as r: return u,r.status,r.read()
+              except Exception as e: return u,0,str(e).encode()
+          _,st,smb=fetch('https://saiddigital.dpdns.org/sitemap.xml')
+          live_urls=re.findall(r'<loc>(.*?)</loc>',smb.decode(errors='ignore'))
+          repo_urls=re.findall(r'<loc>(.*?)</loc>',Path('sitemap.xml').read_text(errors='ignore'))
+          log('LIVE_SITEMAP_STATUS',st,'COUNT',len(live_urls),'UNIQUE',len(set(live_urls)),'SHA256',hashlib.sha256('\n'.join(live_urls).encode()).hexdigest(),'IDENTICAL_SET_ORDER',live_urls==repo_urls)
+          pages={}; status={}
+          with concurrent.futures.ThreadPoolExecutor(max_workers=20) as ex:
+              for u,st,b in ex.map(fetch,live_urls): status[u]=st; pages[u]=b
+          log('STATUS_COUNTS',dict(collections.Counter(status.values())))
+          txt={u:b.decode(errors='ignore') for u,b in pages.items()}
+          def grab(pat,s):
+              m=re.search(pat,s,re.I|re.S); return re.sub(r'\s+',' ',m.group(1)).strip() if m else ''
+          titles=[grab(r'<title[^>]*>(.*?)</title>',txt[u]) for u in live_urls]
+          log('LIVE_TITLES',len(titles),'UNIQUE',len(set(titles)))
+          metas=[grab(r'name="description"[^>]*content="([^"]*)"',txt[u]) for u in live_urls]
+          mc=collections.Counter(x for x in metas if x)
+          log('LIVE_META_DUP_GROUPS',sum(1 for v in mc.values() if v>1))
+          bad=0; blocks=0
+          for u in live_urls:
+              for b in re.findall(r'<script[^>]+application/ld\+json[^>]*>(.*?)</script>',txt[u],re.I|re.S):
+                  blocks+=1
+                  try: json.loads(b)
+                  except Exception: bad+=1
+          log('LIVE_JSONLD',blocks,'INVALID',bad)
+          frozen=[u for u in live_urls if 'apple-tv' in u or 'peacock' in u]
+          for u in frozen:
+              rel=unquote(urlparse(u).path).strip('/'); repo=(Path(rel)/'index.html').read_bytes()
+              log('LIVE_FROZEN',u,status[u],len(pages[u]),hashlib.sha256(pages[u]).hexdigest(),'REPO_IDENTICAL',pages[u]==repo)
+          home='https://saiddigital.dpdns.org/'
+          log('LIVE_HOME',status[home],len(pages[home]),hashlib.sha256(pages[home]).hexdigest(),'REPO_IDENTICAL',pages[home]==Path('index.html').read_bytes(),'HAS120','120' in txt[home],'HAS30','30' in txt[home])
+          en=[u for u in live_urls if '/en/' in u]
+          log('LIVE_EN_ISO',sum(1 for u in en if re.search(r'Last updated:\s*20\d\d-',txt[u])),'EN_MISSING_LABEL',sum(1 for u in en if 'Orders and support' not in txt[u]))
+          log('LIVE_OG_GENERIC',sum(1 for s in txt.values() if 'og-said-digital' in s),'IMG_PAGES',sum(1 for s in txt.values() if re.search(r'<img[\s>]',s,re.I)),'IMG_TAGS',sum(len(re.findall(r'<img[\s>]',s,re.I)) for s in txt.values()))
+          log('LIVE_WA_PAGES',sum(1 for s in txt.values() if 'wa.me' in s),'WA_SOURCE_PAGES',sum(1 for s in txt.values() if 'from%20' in s or '(from' in s))
+          samples=[('/en/blog/subscription-clinic-dental-practice/','Dental clinic: which treatment photos'),('/fr/blog/abonnement-comptabilite-maroc/','ne doivent jamais entrer dans un compte partagé'),('/en/blog/cheap-canva-pro-morocco/','Last updated: 30 December 2026 · Orders and support:'),('/fr/blog/abonnement-magasin-instruments-musique-maroc/',"magasin d'instruments de musique"),('/fr/blog/abonnement-magasin-electronique-informatique-maroc/',"magasin d'électronique"),('/en/products/chatgpt-plus/','Guides for local services'),('/en/blog/subscription-veterinarian-pet-shop/','Veterinarian and pet shop: which animal photos'),('/fr/blog/abonnement-podologue-maroc/','Pédicure-podologue : quelles photos'),('/en/blog/subscription-architect-design-office/','Last updated: 30 December 2026 · Orders and support:')]
+          for path,needle in samples:
+              u='https://saiddigital.dpdns.org'+path
+              log('SAMPLE',path,'STATUS',status.get(u),'NEEDLE_FOUND',needle in txt.get(u,''),'H1',grab(r'<h1[^>]*>(.*?)</h1>',txt.get(u,''))[:140])
+          Path('seo-batch41-verify.txt').write_text('\n'.join(R)+'\n',encoding='utf-8')
+          print('\n'.join(R))
+          PY
+      - run: |
+          git config user.name saiddigital
+          git config user.email saiddigital@users.noreply.github.com
+          git add seo-batch41-verify.txt
+          git commit -m 'seo batch41 live verify' || echo 'no changes'
+          git push
