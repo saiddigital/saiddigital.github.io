@@ -1,0 +1,65 @@
+SEO BATCH 52 NOTES - 2026-12-31
+
+Changed files (7):
+fr/blog/abonnements-europe-francophone/index.html
+blog/eviter-arnaque-abonnement-maroc/index.html
+produits/adobe-creative-cloud-maroc/index.html
+produits/gemini-maroc/index.html
+produits/leonardo-ai-maroc/index.html
+produits/cursor-pro-maroc/index.html
+produits/osn-plus-maroc/index.html
+
+Grok untouched: produits/grok-maroc/index.html
+
+Fix 1 europe-francophone BEFORE title: Abonnements en Europe francophone : prix en euros confirmés | Said Digital
+BEFORE meta: Abonnements numériques pour la France, la Belgique et la Suisse : prix en euros confirmé sur WhatsApp avant de payer, sans surprise de conversion.
+AFTER title: Abonnements en Europe francophone : devise confirmée sur WhatsApp | Said Digital
+AFTER meta: France, Belgique, Suisse, Luxembourg : abonnements activés à distance, devise et moyen de paiement confirmés sur WhatsApp avant de payer, sans carte internationale.
+No euro/USD/MAD prices added.
+
+Fix 2 eviter-arnaque BEFORE title: كيفاش ما تطيحش في نصب الاشتراكات في المغرب؟ | Said Digital
+BEFORE meta: علامات النصب في بيع الاشتراكات الرقمية في المغرب، و4 أسئلة تسول أي بائع قبل الخلاص. ضمان طوال المدة المدفوعة.
+Visible text contained digit 4 before: True; after: True (sentence added before the four questions).
+
+AR 6-page similarity BEFORE (unigram content words >2 chars, stopwords removed, visible text, 15 pairs; overlap=|intersection|/min set size, jaccard=|intersection|/union):
+word counts (content tokens >2 chars, stopwords removed): adobe=492, gemini=431, leonardo=488, cursor=441, osn=487, grok=437
+adobe vs gemini: overlap=0.8287 jaccard=0.6136
+adobe vs leonardo: overlap=0.7669 jaccard=0.5881
+adobe vs cursor: overlap=0.7897 jaccard=0.5702
+adobe vs osn: overlap=0.7601 jaccard=0.5921
+adobe vs grok: overlap=0.8178 jaccard=0.6152
+gemini vs leonardo: overlap=0.8406 jaccard=0.5910
+gemini vs cursor: overlap=0.8127 jaccard=0.6823
+gemini vs osn: overlap=0.8327 jaccard=0.5954
+gemini vs grok: overlap=0.8765 jaccard=0.7612
+leonardo vs cursor: overlap=0.8294 jaccard=0.5806
+leonardo vs osn: overlap=0.8350 jaccard=0.7011
+leonardo vs grok: overlap=0.8450 jaccard=0.6106
+cursor vs osn: overlap=0.7897 jaccard=0.5497
+cursor vs grok: overlap=0.8611 jaccard=0.7406
+osn vs grok: overlap=0.8217 jaccard=0.5972
+overlap mean=0.8205 min=0.7601 max=0.8765 max pair=gemini vs grok
+jaccard mean=0.6259 min=0.5497 max=0.7612
+
+AR 6-page similarity AFTER (same definition, repo files):
+word counts (content tokens >2 chars, stopwords removed): adobe=714, gemini=592, leonardo=584, cursor=578, osn=572, grok=437
+adobe vs gemini: overlap=0.4631 jaccard=0.2848
+adobe vs leonardo: overlap=0.5136 jaccard=0.3317
+adobe vs cursor: overlap=0.4907 jaccard=0.2973
+adobe vs osn: overlap=0.5580 jaccard=0.3435
+adobe vs grok: overlap=0.5814 jaccard=0.2799
+gemini vs leonardo: overlap=0.4580 jaccard=0.2922
+gemini vs cursor: overlap=0.5280 jaccard=0.3474
+gemini vs osn: overlap=0.5055 jaccard=0.3199
+gemini vs grok: overlap=0.6008 jaccard=0.3125
+leonardo vs cursor: overlap=0.4240 jaccard=0.2569
+leonardo vs osn: overlap=0.5276 jaccard=0.3328
+leonardo vs grok: overlap=0.5659 jaccard=0.2835
+cursor vs osn: overlap=0.4613 jaccard=0.2930
+cursor vs grok: overlap=0.5620 jaccard=0.2971
+osn vs grok: overlap=0.5581 jaccard=0.3025
+overlap mean=0.5199 min=0.4240 max=0.6008 max pair=gemini vs grok
+jaccard mean=0.3050 min=0.2569 max=0.3474
+
+Each rewritten page: distinct intent/H2/examples/FAQ, price confirmed on WhatsApp (no invented price), official outbound link, internal links, WhatsApp CTA with existing source tag, FAQ visible = JSON-LD, dateModified 2026-12-31.
+Frozen areas untouched by this script. Sitemap untouched. No indexing request, no sitemap resubmission.
