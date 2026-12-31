@@ -1,0 +1,10 @@
+dataset_url https://data.gov.ma/data/fr/dataset/etablissements-de-l-enseignement-superieur-universitaire-public-ouverts
+JACCARD_BEFORE_ALL (10, 0.9414, 0.959, 0.9505, [0.952, 0.941, 0.955, 0.956, 0.945, 0.959, 0.952, 0.948, 0.941, 0.955], [264, 263, 266, 262, 264])
+JACCARD_BEFORE_ARTICLE (10, 0.9414, 0.959, 0.9505, [0.952, 0.941, 0.955, 0.956, 0.945, 0.959, 0.952, 0.948, 0.941, 0.955], [264, 263, 266, 262, 264])
+CITY agadir bytes 18881 700count 3 faq 6 wa https://wa.me/212726634456?text=%D8%B3%D9%84%D8%A7%D9%85%20Said%20Digital%20(from%20/blog/abonnements-digitaux-agadir/)
+CITY rabat bytes 16712 700count 3 faq 6 wa https://wa.me/212726634456?text=%D8%B3%D9%84%D8%A7%D9%85%20Said%20Digital%20(from%20/blog/abonnements-digitaux-rabat/)
+CITY casablanca bytes 16432 700count 5 faq 6 wa https://wa.me/212726634456?text=%D8%B3%D9%84%D8%A7%D9%85%20Said%20Digital%20(from%20/blog/abonnements-digitaux-casablanca/)
+CITY marrakech bytes 15701 700count 3 faq 6 wa https://wa.me/212726634456?text=%D8%B3%D9%84%D8%A7%D9%85%20Said%20Digital%20(from%20/blog/abonnements-digitaux-marrakech/)
+CITY tanger bytes 15781 700count 3 faq 6 wa https://wa.me/212726634456?text=%D8%B3%D9%84%D8%A7%D9%85%20Said%20Digital%20(from%20/blog/abonnements-digitaux-tanger/)
+JACCARD_AFTER_ALL (10, 0.3184, 0.4, 0.3589, [0.328, 0.374, 0.318, 0.369, 0.32, 0.38, 0.368, 0.354, 0.4, 0.378], [446, 392, 363, 349, 351])
+JACCARD_AFTER_ARTICLE (10, 0.3184, 0.4, 0.3589, [0.328, 0.374, 0.318, 0.369, 0.32, 0.38, 0.368, 0.354, 0.4, 0.378], [446, 392, 363, 349, 351])
