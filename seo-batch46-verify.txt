@@ -4,7 +4,8 @@ titles_unique=700 title_dups=0
 h1_unique=700 h1_dup_groups=0 []
 meta_unique=700 meta_dup_groups=0
 jsonld_blocks=2240 invalid=0
-og_generic=0 []
+og_counts=[('category-guides.png', 294), ('NONE', 183), ('category-retail.png', 53), ('category-services.png', 41), ('category-health.png', 38), ('category-products.png', 24), ('category-info.png', 20), ('category-food.png', 18), ('category-education.png', 12), ('category-regulated.png', 12), ('category-beauty.png', 5)]
+og_small=[('category-beauty.png', 5, ['https://saiddigital.dpdns.org/blog/abonnement-salon-coiffure-beaute-maroc/', 'https://saiddigital.dpdns.org/fr/blog/abonnement-salon-coiffure-beaute-maroc/', 'https://saiddigital.dpdns.org/en/blog/subscription-hair-beauty-salon/', 'https://saiddigital.dpdns.org/blog/abonnement-parfumerie-cosmetique-maroc/', 'https://saiddigital.dpdns.org/fr/blog/abonnement-parfumerie-cosmetique-maroc/'])]
 occurrences_349=0
 whatsapp_links=2624 with_text_param=2612
 batch46_marker_pages_live=39
@@ -13,8 +14,8 @@ frozen fr/produits/apple-tv-plus-maroc/index.html repo_sha=9ef7903c67a96b79f45de
 frozen fr/produits/peacock-maroc/index.html repo_sha=9a17d5c4694be48f52edd4a13103114fed416c7f55cd26694e0519f008496d24 live_matches_repo=True
 frozen produits/apple-tv-plus-maroc/index.html repo_sha=b11b1daff756069567ab2ad06953f0f26ea65139140d4b8f5d14ebdfe8df49be live_matches_repo=True
 frozen produits/peacock-maroc/index.html repo_sha=644b5945baf1b1108944145d2e81eea1d45c583b5c6f4a401f09991c5562a154 live_matches_repo=True
-frozen en/products/peacock/index.html repo_sha=30cab8c3389e81295a9389492a19aeab352b34559b09a628ddaf36d37e0e381b live_matches_repo=True
 frozen en/products/apple-tv-plus/index.html repo_sha=525671480ae8c36a1feb9cc67447826895127224f291c0e428bd4327454c2921 live_matches_repo=True
+frozen en/products/peacock/index.html repo_sha=30cab8c3389e81295a9389492a19aeab352b34559b09a628ddaf36d37e0e381b live_matches_repo=True
 prices /prix-abonnements-maroc/ chatgpt_rows=['   ChatGPT Plus   حساب خاص جاهز، ماشي مشترك  شهر   120 درهم / شهر أو 700 درهم / سنة   '] has700=True table=True
   Netflix: []
   Shahid: []
