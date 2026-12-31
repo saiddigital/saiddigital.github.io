@@ -1,0 +1,58 @@
+skip_marked architecture-decoration
+missing nettoyage-entretien
+missing promotion-immobiliere
+missing syndic-copropriete
+missing demenagement
+missing plomberie
+missing electricite
+missing menuiserie
+missing maconnerie
+missing etancheite
+missing ascenseur
+missing domotique
+missing cuisines-equipees
+missing sanitaires-salle-de-bain
+missing pieces-detachees-auto
+missing transport
+missing logistique-transport
+missing garage-auto
+missing hotel-riad
+missing imprimerie
+missing photographe
+missing restaurant
+missing agence-voyage
+missing auto-ecole
+skip_marked bijouterie-horlogerie
+skip_marked telephonie-accessoires
+skip_marked librairie-papeterie
+skip_marked mercerie-couture
+chosen 26 ['carrelage', 'climatisation', 'desinsectisation', 'droguerie', 'electromenager', 'ferronnerie', 'jardinage-paysagiste', 'marbre-granit', 'materiaux-construction', 'piscine', 'quincaillerie-outillage', 'rideaux-stores', 'securite-gardiennage', 'solaire', 'agence-immobiliere', 'peinture-batiment', 'lavage-auto', 'agriculture', 'location-voitures', 'salle-des-fetes', 'traiteur-patisserie', 'maroquinerie', 'location-robes', 'supermarche', 'epicerie', 'herboristerie']
+page carrelage faq_visible 8 outbound https://faq.whatsapp.com/
+page climatisation faq_visible 8 outbound https://faq.whatsapp.com/
+page desinsectisation faq_visible 8 outbound https://support.google.com/business/
+page droguerie faq_visible 8 outbound https://support.google.com/merchants/
+page electromenager faq_visible 8 outbound https://support.google.com/merchants/
+page ferronnerie faq_visible 8 outbound https://www.facebook.com/business/help
+page jardinage-paysagiste faq_visible 8 outbound https://support.google.com/business/
+page marbre-granit faq_visible 6 outbound https://www.facebook.com/business/help
+page materiaux-construction faq_visible 6 outbound https://woocommerce.com/documentation/
+page piscine faq_visible 6 outbound https://support.google.com/business/
+page quincaillerie-outillage faq_visible 6 outbound https://support.google.com/merchants/
+page rideaux-stores faq_visible 6 outbound https://www.facebook.com/business/help
+page securite-gardiennage faq_visible 7 outbound https://faq.whatsapp.com/
+page solaire faq_visible 6 outbound https://support.google.com/business/
+page agence-immobiliere faq_visible 9 outbound https://www.facebook.com/business/help
+page peinture-batiment faq_visible 8 outbound https://www.facebook.com/business/help
+page lavage-auto faq_visible 8 outbound https://support.google.com/business/
+page agriculture faq_visible 6 outbound https://faq.whatsapp.com/
+page location-voitures faq_visible 9 outbound https://faq.whatsapp.com/
+page salle-des-fetes faq_visible 6 outbound https://www.facebook.com/business/help
+page traiteur-patisserie faq_visible 7 outbound https://www.facebook.com/business/help
+page maroquinerie faq_visible 6 outbound https://help.shopify.com/en/manual
+page location-robes faq_visible 8 outbound https://www.facebook.com/business/help
+page supermarche faq_visible 6 outbound https://support.google.com/merchants/
+page epicerie faq_visible 6 outbound https://faq.whatsapp.com/
+page herboristerie faq_visible 6 outbound https://support.google.com/business/
+money produits/chatgpt-plus-maroc/index.html links 13
+money produits/canva-pro-maroc/index.html links 13
+sector_to_money_links 104 money_to_sector_links 26

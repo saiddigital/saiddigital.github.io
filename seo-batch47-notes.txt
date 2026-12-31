@@ -1,0 +1,8 @@
+SEO batch47 notes - cannibalisation observations (notes only, nothing merged/deleted/created)
+
+City pages vs product pages: city pages target local intent with verified HCP/data.gov.ma figures; product pages target transactional product intent. Watch overlap on ChatGPT Plus price queries.
+Cheap pages (en) vs product pages (ar): language and intent differ; cheap pages explain free vs paid and private vs shared, product pages remain transactional.
+Tranche family chosen: construction, home and property sector pages (largest remaining cluster after earlier families), 26 pages: carrelage, climatisation, desinsectisation, droguerie, electromenager, ferronnerie, jardinage-paysagiste, marbre-granit, materiaux-construction, piscine, quincaillerie-outillage, rideaux-stores, securite-gardiennage, solaire, agence-immobiliere, peinture-batiment, lavage-auto, agriculture, location-voitures, salle-des-fetes, traiteur-patisserie, maroquinerie, location-robes, supermarche, epicerie, herboristerie.
+Retail pages already carry data-batch42-retail sections and legal pages data-batch42-legal; they were skipped in this tranche to avoid overlap.
+Sector pages vs money pages: sector pages link to money pages with varied anchors; money pages link back to sector guides. Monitor whether sector pages start competing with money pages for generic subscription queries.
+No pages created, merged or deleted. Sitemap unchanged.
