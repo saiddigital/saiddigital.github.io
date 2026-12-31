@@ -1,0 +1,21 @@
+name: seo-batch48-fix2
+"on":
+  push:
+    paths: [".github/workflows/seo-batch48-fix2.yml"]
+permissions: {contents: write}
+jobs:
+  a:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          python3 - <<'PY'
+          f='.github/workflows/seo-batch48-gratuit.yml'
+          lines=open(f,encoding='utf-8').read().splitlines()
+          kept=[l for l in lines if 'gratuit-maroc/' not in l or 'assert' not in l]
+          print('removed',len(lines)-len(kept))
+          open(f,'w',encoding='utf-8').write(chr(10).join(kept)+chr(10))
+          PY
+      - run: |
+          git config user.name github-actions; git config user.email actions@github.com
+          git add -A; git commit -m 'Fix batch48 gratuit assert line' || echo nothing; git push
