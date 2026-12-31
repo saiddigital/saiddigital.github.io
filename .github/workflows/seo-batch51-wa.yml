@@ -1,0 +1,19 @@
+name: seo-batch51-wa
+on:
+  push:
+    paths: ['.github/workflows/seo-batch51-wa.yml']
+permissions:
+  contents: write
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: python3 seo-batch51-wa.py
+      - run: |
+          git config user.name saiddigital
+          git config user.email saiddigital@users.noreply.github.com
+          rm -f seo-batch51-wa.py .github/workflows/seo-batch51-wa.yml
+          git add -A
+          git commit -m "SEO batch 51: correct WhatsApp CTA number on 6 FR pages" || exit 0
+          git push
