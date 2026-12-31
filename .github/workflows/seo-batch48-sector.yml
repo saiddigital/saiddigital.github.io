@@ -1,0 +1,112 @@
+name: seo-batch48-sector
+"on":
+  push:
+    paths: [".github/workflows/seo-batch48-sector.yml"]
+permissions: {contents: write}
+jobs:
+  a:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          python3 - <<'PY'
+          import os,re,json,html,glob
+          # slug,label,category,tasks,caution
+          S=[
+          ('subscription-accounting-office','an accounting office','office','client reminder letters, invoice follow-ups, payroll checklists and plain-language summaries of tax deadlines','never paste identifiable client ledgers into any AI tool; anonymise figures first'),
+          ('subscription-architecture-interior-design','an architecture and interior design studio','services','moodboard captions, client presentation notes, material comparison tables and social posts for finished rooms','check dimensions and building rules yourself; AI text does not replace site measurement'),
+          ('subscription-auto-parts-shop','an auto parts shop','retail','compatibility notes for parts, WhatsApp replies about stock, delivery updates and simple fitting guides','verify part references against the catalogue before promising a customer a match'),
+          ('subscription-bakery','a bakery','food','daily menu boards, Ramadan and Eid order posts, allergen notices and loyalty offers for regulars','state ingredients accurately; customers with allergies rely on your wording'),
+          ('subscription-bank-branch','a bank branch','regulated','appointment reminders, document checklists for account opening and clear explanations of branch services','never handle account numbers or credentials in chat tools; follow compliance rules'),
+          ('subscription-bedding-shop','a bedding shop','retail','size guides for sheets and duvets, fabric care cards, seasonal sale posts and delivery reassurance messages','measure mattresses before quoting sizes; returns of bedding are awkward for everyone'),
+          ('subscription-building-material-shop','a building material shop','retail','quotation templates, delivery scheduling messages, product comparisons for cement, tiles and paint','confirm stock and transport costs before sending any quotation as final'),
+          ('subscription-building-painting-company','a building painting company','services','before-and-after captions, colour consultation notes, site safety checklists and handover messages','photograph existing damage before work starts so expectations stay documented'),
+          ('subscription-butcher','a butcher','food','weekly cut promotions, marinade ideas, holiday pre-order reminders and hygiene notices for the counter','keep cold-chain and freshness claims strictly truthful'),
+          ('subscription-carpet-shop','a carpet shop','retail','room-size guides, care instructions for wool and synthetic piles, and posts for new arrivals','photograph colours in daylight; screens shift tones and disappoint buyers'),
+          ('subscription-copy-shop','a copy shop','services','price-list posters, thesis binding announcements, turnaround notices and templates for student offers','respect copyright when reproducing documents for customers'),
+          ('subscription-curtains-blinds-shop','a curtains and blinds shop','retail','measurement guides for windows, fabric comparison cards and installation appointment messages','measure twice before cutting fabric; made-to-measure errors are costly'),
+          ('subscription-dental-clinic','a dental clinic','health','appointment reminders, aftercare instructions in plain language and posts explaining hygiene visits','never diagnose from a chat description; examinations belong in the chair'),
+          ('subscription-dietitian','a dietitian practice','health','meal-plan explanations, shopping list templates, follow-up reminders and educational posts on balanced eating','personalise advice to medical history; generic plans can harm some clients'),
+          ('subscription-dress-rental','a dress rental boutique','beauty','occasion lookbooks, fitting appointment messages, deposit and return-condition cards','photograph garment condition at handover to avoid disputes'),
+          ('subscription-dry-cleaner-laundry','a dry cleaner and laundry','services','turnaround notices, delicate-fabric care labels, collection reminders and subscription offers for households','test delicate fabrics first and record existing stains at intake'),
+          ('subscription-electronics-shop','an electronics shop','retail','spec comparison cards, warranty explanations, accessory bundles and repair-status messages','state warranty terms exactly as the supplier honours them'),
+          ('subscription-event-hall','an event hall','services','wedding package brochures, capacity and layout notes, tasting invitations and booking reminders','confirm capacity and noise rules with the venue licence before selling dates'),
+          ('subscription-farm-agriculture','a farm business','services','seasonal produce lists, wholesale buyer messages, irrigation reminders and posts from the fields','check weather and market prices locally; AI summaries can lag reality'),
+          ('subscription-fishmonger','a fishmonger','food','catch-of-the-day posts, cleaning and filleting service notes, and pre-order messages for weekends','freshness and origin claims must match what actually arrived that morning'),
+          ('subscription-furniture-store','a furniture store','retail','room-set captions, dimension cards, delivery and assembly messages and seasonal catalogue posts','publish exact dimensions; a sofa that cannot enter the flat helps nobody'),
+          ('subscription-garden-centre','a garden centre','retail','planting calendars for Moroccan climates, watering guides, pot-size labels and workshop announcements','match advice to local heat and water restrictions'),
+          ('subscription-grocery','a grocery shop','food','weekly offers, delivery slot messages, stock alerts for staples and loyalty reminders','update prices on the shelf and online together to avoid disputes'),
+          ('subscription-haberdashery','a haberdashery','retail','fabric and notions catalogues, sewing class announcements, colour-matching notes and restock alerts','keep dye-lot information with fabrics so customers can match shades'),
+          ]
+          def read(f): return open(f,encoding='utf-8').read()
+          def strip(s): return html.unescape(re.sub(r'<[^>]+>','',s)).strip()
+          money={'chatgpt':('/en/products/chatgpt-plus/','ChatGPT Plus for your team in Morocco','https://openai.com/index/introducing-chatgpt-go/','official OpenAI ChatGPT Go announcement'),'canva':('/en/products/canva-pro/','Canva Pro on your own email in Morocco','https://www.canva.com/education/','official Canva page')}
+          for k,(u,_,_,_) in money.items(): print(k,u,os.path.exists(u.strip('/')+'/index.html'))
+          changed=[]; sector_links=0; faq_added=0; imgs=0; outbound=0
+          assignments={}
+          for i,(slug,label,cat,tasks,caution) in enumerate(S):
+           f=f'en/blog/{slug}/index.html'
+           if not os.path.exists(f): print('MISSING',f); continue
+           s=read(f)
+           if 'data-batch48-sector' in s: print('SKIP done',slug); continue
+           kind='chatgpt' if i%2==0 else 'canva'; assignments[slug]=(label,kind)
+           murl,manchor,off,offlabel=money[kind]
+           img=f'/assets/category-{cat}.svg'
+           if not os.path.exists(img.strip('/')): img='/assets/category-info.svg'
+           alt=f'Illustration for subscriptions used by {label} in Morocco'
+           if img not in s:
+            s=re.sub(r'(</h1>)',r'\g<1>'+f"<p><img src='{img}' alt=\"{alt}\" width='640' height='360' loading='lazy'></p>",s,count=1); imgs+=1
+           h2=[f'How {label} in Morocco uses these tools week to week',f'The weekly admin and marketing load inside {label}',f'Practical subscription wins for {label}',f'Where digital tools save hours in {label}'][i%4]
+           section=(f"<section data-batch48-sector='1'><h2>{h2}</h2>"
+           f"<p>For {label}, the recurring work is rarely glamorous: {tasks}. A private subscription account turns those repeated jobs into templates the team can reuse, instead of starting from a blank page while customers wait. The saving is not magic; it is the accumulation of small drafts, notices and replies produced consistently and checked by a person who knows the business.</p>"
+           f"<p>Two rules keep the benefit honest. First, {caution}. Second, keep the account private and in the business name where possible, so templates, brand files and customer wording do not walk away with a borrowed login. Start from our <a href='{murl}'>{manchor}</a>, and compare the current terms on the <a href='{off}' rel='noopener' target='_blank'>{offlabel}</a> before subscribing.</p></section>")
+           m=re.search(r'<h2[^>]*>[^<]*(?:Common questions|Frequently asked|Questions|FAQ)',s,re.I)
+           if m: s=s[:m.start()]+section+s[m.start():]
+           else:
+            j=s.find('<details'); s=s[:j]+section+s[j:]
+           sector_links+=1; outbound+=1
+           faqs=[(f'What should {label} automate first with a subscription?',f'Start with the most repeated writing: {tasks.split(",")[0]}. Templates for that single job usually repay the effort within weeks.'),
+           (f'Is a shared account safe for {label}?','No. Shared logins expose customer wording, templates and files, and access can be withdrawn without notice. A private account keeps the business assets under your control.'),
+           (f'What must {label} still check by hand?',f'Anything factual or regulated: {caution}. Treat AI output as a draft that a knowledgeable person approves before it reaches a customer.')]
+           faqhtml=''.join(f'<details><summary>{q}</summary><p>{a}</p></details>' for q,a in faqs)
+           idx=s.rfind('</details>')
+           if idx>=0: s=s[:idx+len('</details>')]+faqhtml+s[idx+len('</details>'):]; faq_added+=3
+           def fixld(mm):
+            try: d=json.loads(mm.group(1))
+            except: return mm.group(0)
+            items=d.get('@graph',[d]) if isinstance(d,dict) else d
+            for x in items:
+             if isinstance(x,dict) and x.get('@type')=='Article': x['dateModified']='2026-12-31'
+             if isinstance(x,dict) and x.get('@type')=='FAQPage':
+              cur=x.get('mainEntity',[]); names={q.get('name') for q in cur if isinstance(q,dict)}
+              for q,a in faqs:
+               if q not in names: cur.append({'@type':'Question','name':q,'acceptedAnswer':{'@type':'Answer','text':a}})
+              x['mainEntity']=cur
+            return '<script type="application/ld+json">'+json.dumps(d,ensure_ascii=False,separators=(',',':'))+'</script>'
+           s=re.sub(r'<script type="application/ld\+json">(.*?)</script>',fixld,s,flags=re.S)
+           if 'Last updated: 31 December 2026' not in s:
+            s=re.sub(r'Last updated:[^<]*','Last updated: 31 December 2026',s,count=1) if 'Last updated:' in s else re.sub(r'(</h1>)',r'\g<1><p>Last updated: 31 December 2026</p>',s,count=1)
+           open(f,'w',encoding='utf-8').write(s); changed.append(slug)
+          money_links=0; money_changed=[]
+          for kind,(murl,_,_,_) in money.items():
+           mf=murl.strip('/')+'/index.html'
+           if not os.path.exists(mf): print('MONEY MISSING',mf); continue
+           s=read(mf); items=[]
+           for slug,(label,k) in assignments.items():
+            if k!=kind: continue
+            href=f'/en/blog/{slug}/'
+            if href in s: continue
+            anchor=[f'Subscriptions for {label} in Morocco',f'Digital tools for {label}',f'Guide for {label} owners',f'{label.capitalize()} subscription guide'][len(items)%4]
+            items.append(f'<li><a href="{href}">{anchor}</a></li>')
+           if items:
+            block="<div class='card' data-batch48-sector-links='1'><h2>Sector guides for Moroccan businesses</h2><ul>"+''.join(items)+'</ul></div>'
+            s=s.replace('<footer',block+'<footer',1); money_links+=len(items); money_changed.append(mf)
+            open(mf,'w',encoding='utf-8').write(s)
+          print('sector_changed',len(changed),changed)
+          print('sector_to_money_links_added',sector_links,'money_to_sector_links_added',money_links,'faq_added',faq_added,'images_added',imgs,'outbound_added',outbound,'money_changed',money_changed)
+          note=f"SEO batch 48 task3 EN sector tranche: {len(changed)} pages {changed}; sector->money links added {sector_links}, money->sector links added {money_links} on {money_changed}, FAQ added {faq_added} visible=JSON-LD, category images added {imgs} with alt, official outbound added {outbound} (OpenAI ChatGPT Go / Canva official pages read 31 Dec 2026), dateModified 2026-12-31. Remaining EN sector pages after this tranche: the other half of the 46-page faq-3 family.\n"
+          open('seo-batch48-notes.txt','a',encoding='utf-8').write(note)
+          PY
+      - run: |
+          git config user.name github-actions; git config user.email actions@github.com
+          git add -A; git commit -m 'SEO batch48 EN sector tranche' || echo nothing; git push
