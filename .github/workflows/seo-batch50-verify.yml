@@ -1,0 +1,18 @@
+name: seo-batch50-verify
+on:
+  push:
+    paths: ['.github/workflows/seo-batch50-verify.yml']
+permissions:
+  contents: write
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: python3 seo-batch50-verify.py
+      - run: |
+          git config user.name github-actions
+          git config user.email github-actions@github.com
+          git add seo-batch50-verify.txt
+          git diff --cached --quiet || git commit -m "SEO batch 50 live verification"
+          git push
