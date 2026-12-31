@@ -1,0 +1,1187 @@
+en_blog 167
+EB buy-in-one-country-use-in-another mw 0 faq 4 img 0 ogcat ['guides'] dm ['2026-12-29'] h1 Can I buy a subscription in one country and use it in another?
+EB buy-without-sharing-password mw 0 faq 4 img 0 ogcat ['guides'] dm ['2026-12-30'] h1 Do you have to give your password to buy? Never
+EB buying-subscription-during-sale-promo mw 0 faq 4 img 0 ogcat ['guides'] dm ['2026-12-30'] h1 If I buy during a sale, does the price stay fixed at renewal?
+EB cancel-order-before-activation mw 0 faq 4 img 0 ogcat ['guides'] dm ['2026-12-29'] h1 Can I cancel my order before activation?
+EB cancel-refund-after-activation mw 0 faq 4 img 0 ogcat ['guides'] dm ['2026-12-29'] h1 Can I cancel or get a refund after activation?
+EB canva-pro-own-email-vs-team-invite mw 0 faq 3 img 0 ogcat [] dm ['2026-12-29'] h1 Canva Pro: on your own email or a team invite — what is the difference?
+EB capcut-pro-account-vs-your-account mw 0 faq 3 img 0 ogcat [] dm ['2026-12-29'] h1 CapCut Pro: ready account or activation on your account?
+EB change-email-after-activation mw 0 faq 4 img 0 ogcat ['guides'] dm ['2026-12-29'] h1 Can I change the email after activation?
+EB change-email-phone-on-account mw 0 faq 4 img 0 ogcat ['guides'] dm ['2026-12-29'] h1 Can I change the email or phone number linked to the account?
+EB changing-phone-keeping-subscription mw 0 faq 4 img 0 ogcat ['guides'] dm ['2026-12-30'] h1 I changed my phone, will my subscription keep working?
+EB chatgpt-canva-subscription-renewal mw 0 faq 4 img 0 ogcat ['products'] dm ['2026-12-30'] h1 Renewal: will you lose your conversations and designs?
+EB chatgpt-plus-private-vs-shared-account mw 0 faq 3 img 0 ogcat [] dm ['2026-12-29'] h1 ChatGPT Plus: private account or shared account — what is the difference?
+EB cheap-canva-pro-morocco mw 0 faq 3 img 0 ogcat [] dm ['2026-12-30'] h1 Cheap Canva Pro in Morocco
+EB cheap-canva-pro mw 0 faq 3 img 0 ogcat [] dm ['2026-12-29'] h1 Cheap Canva Pro
+EB cheap-capcut-pro-morocco mw 0 faq 3 img 0 ogcat [] dm ['2026-12-24'] h1 Cheap CapCut Pro in Morocco
+EB cheap-capcut-pro mw 0 faq 7 img 0 ogcat [] dm ['2026-12-31'] h1 Cheap CapCut Pro in Morocco for creators who publish every week
+EB cheap-chatgpt-plus-morocco mw 0 faq 3 img 0 ogcat [] dm ['2026-12-29'] h1 Cheap ChatGPT Plus in Morocco
+EB cheap-chatgpt-plus mw 0 faq 7 img 0 ogcat [] dm ['2026-12-31'] h1 Cheap ChatGPT Plus in Morocco, without the shared-account trap
+EB cheap-claude-morocco mw 0 faq 3 img 0 ogcat [] dm ['2026-12-24'] h1 Cheap Claude in Morocco
+EB cheap-claude mw 0 faq 7 img 0 ogcat [] dm ['2026-12-31'] h1 Cheap Claude in Morocco, with the limits explained honestly
+EB cheap-gemini-morocco mw 0 faq 3 img 0 ogcat [] dm ['2026-12-24'] h1 Cheap Gemini in Morocco
+EB cheap-gemini mw 0 faq 7 img 0 ogcat [] dm ['2026-12-31'] h1 Cheap Gemini in Morocco: check the bundle before you pay
+EB cheap-netflix-morocco mw 0 faq 3 img 0 ogcat [] dm ['2026-12-24'] h1 Cheap Netflix in Morocco
+EB cheap-netflix mw 0 faq 3 img 0 ogcat [] dm ['2026-12-24'] h1 Cheap Netflix
+EB cheap-spotify-premium-morocco mw 0 faq 3 img 0 ogcat [] dm ['2026-12-24'] h1 Cheap Spotify Premium in Morocco
+EB cheap-spotify-premium mw 0 faq 7 img 0 ogcat [] dm ['2026-12-31'] h1 Cheap Spotify Premium in Morocco, on your own account
+EB cheap-subscriptions-morocco mw 0 faq 2 img 0 ogcat ['guides'] dm ['2026-12-30'] h1 Cheap subscriptions in Morocco
+EB cheap-subscriptions mw 0 faq 2 img 0 ogcat ['guides'] dm ['2026-12-30'] h1 Cheap digital subscriptions
+EB cheap-youtube-premium-morocco mw 0 faq 3 img 0 ogcat [] dm ['2026-12-24'] h1 Cheap YouTube Premium in Morocco
+EB cheap-youtube-premium mw 0 faq 7 img 0 ogcat [] dm ['2026-12-31'] h1 Cheap YouTube Premium in Morocco: confirm the plan before paying
+EB company-team-subscriptions mw 0 faq 4 img 0 ogcat ['guides'] dm ['2026-12-30'] h1 I want subscriptions for a company or small team, what is the solution?
+EB family-plan-verification-subscription mw 0 faq 4 img 0 ogcat ['guides'] dm ['2026-12-30'] h1 Family plan verification: is the seat safe?
+EB forgot-password-locked-out-subscription mw 0 faq 4 img 0 ogcat ['guides'] dm ['2026-12-30'] h1 Forgot your password or locked out of your account?
+EB gift-a-subscription mw 0 faq 4 img 0 ogcat ['guides'] dm ['2026-12-30'] h1 Gifting a subscription: whose email is it activated on?
+EB gift-subscription-chosen-date mw 0 faq 4 img 0 ogcat ['guides'] dm ['2026-12-29'] h1 Can I gift a subscription that starts on a chosen date?
+EB how-to-order-said-digital mw 0 faq 4 img 0 ogcat ['guides'] dm ['2026-12-30'] h1 How to order from Said Digital, step by step
+EB invoice-receipt-for-subscription mw 0 faq 4 img 0 ogcat ['guides'] dm ['2026-12-30'] h1 Do you provide an invoice or receipt for the subscription?
+EB losing-conversations-designs-subscription mw 0 faq 4 img 0 ogcat ['guides'] dm ['2026-12-30'] h1 Will I lose my conversations and designs if the subscription ends?
+EB moroccan-card-declined-online-subscription mw 0 faq 4 img 0 ogcat ['guides'] dm ['2026-12-30'] h1 My Moroccan card was declined online for a subscription, what is the solution?
+EB netflix-profile-pin-vs-private-account mw 0 faq 3 img 0 ogcat [] dm ['2026-12-29'] h1 Netflix PIN profile vs private account — what is the difference?
+EB one-month-only-pause-subscription mw 0 faq 4 img 0 ogcat ['guides'] dm ['2026-12-30'] h1 One month only, and can I pause the subscription?
+EB paid-but-subscription-not-activated mw 0 faq 4 img 0 ogcat ['guides'] dm ['2026-12-30'] h1 Paid but your subscription is not activated? What to do
+EB paid-wrong-amount-overpaid-underpaid mw 0 faq 4 img 0 ogcat ['guides'] dm ['2026-12-30'] h1 Paid the wrong amount, too much or too little?
+EB paid-wrong-beneficiary-subscription mw 0 faq 4 img 0 ogcat ['guides'] dm ['2026-12-30'] h1 I sent the money to the wrong beneficiary for a subscription, what do I do?
+EB pause-subscription-holiday mw 0 faq 4 img 0 ogcat ['guides'] dm ['2026-12-29'] h1 Can I pause my subscription during a holiday and continue later?
+EB pay-from-someone-elses-account mw 0 faq 4 img 0 ogcat ['guides'] dm ['2026-12-30'] h1 Can someone else pay for me from their account?
+EB pay-in-installments mw 0 faq 4 img 0 ogcat ['guides'] dm ['2026-12-29'] h1 Can I pay for the subscription in installments?
+EB payment-proof-screenshot-safety mw 0 faq 4 img 0 ogcat ['guides'] dm ['2026-12-30'] h1 Payment-proof screenshot: what should I show and what should I hide?
+EB phone-lost-stolen-subscription mw 0 faq 4 img 0 ogcat ['guides'] dm ['2026-12-30'] h1 If my phone is lost or stolen, what happens to my subscription?
+EB price-change-at-renewal mw 0 faq 4 img 0 ogcat ['guides'] dm ['2026-12-30'] h1 Can the renewal price change?
+EB renew-subscription-before-it-ends mw 0 faq 4 img 0 ogcat ['guides'] dm ['2026-12-29'] h1 Can I renew my subscription before it ends?
+EB spotify-shared-vs-own-account mw 0 faq 3 img 0 ogcat [] dm ['2026-12-29'] h1 Spotify Premium shared vs your own account — what is the difference?
+EB student-teacher-subscription mw 0 faq 4 img 0 ogcat ['health'] dm ['2026-12-30'] h1 Is there a special student or teacher price?
+EB subscription-accounting-office mw 0 faq 3 img 0 ogcat [] dm ['2026-12-30'] h1 I run an accounting office: what client information must never go into a shared subscripti
+EB subscription-activated-wrong-email mw 0 faq 6 img 0 ogcat ['guides'] dm ['2026-12-30'] h1 Activated wrong email in Morocco: ChatGPT Plus and Canva Pro for office work
+EB subscription-air-conditioning-company mw 0 faq 5 img 0 ogcat ['guides'] dm ['2026-12-30'] h1 Air conditioning company in Morocco: ChatGPT Plus and Canva Pro for office work
+EB subscription-aluminium-glazing-workshop mw 0 faq 5 img 0 ogcat ['retail'] dm ['2026-12-31'] h1 aluminium and glazing workshop in Morocco: clearer quotes, customer replies and visuals
+EB subscription-appliance-shop mw 0 faq 5 img 0 ogcat ['retail'] dm ['2026-12-31'] h1 home appliance shop in Morocco: clearer quotes, customer replies and visuals
+EB subscription-architect-design-office mw 0 faq 4 img 0 ogcat [] dm ['2026-12-30'] h1 As an architect or design office, which project images can go on a public page and which p
+EB subscription-architecture-interior-design mw 0 faq 3 img 0 ogcat ['regulated'] dm ['2026-12-30'] h1 I run a architecture and interior decoration studio, do subscriptions help with my offers 
+EB subscription-auto-parts-shop mw 0 faq 3 img 0 ogcat ['retail'] dm ['2026-12-30'] h1 I run a auto parts shop, are subscriptions useful for my offers and replies?
+EB subscription-bailiff-office mw 0 faq 5 img 0 ogcat ['guides'] dm ['2026-12-30'] h1 Bailiff office in Morocco: ChatGPT Plus and Canva Pro for office work
+EB subscription-bakery mw 0 faq 3 img 0 ogcat ['food'] dm ['2026-12-30'] h1 I run a bakery, are subscriptions useful for my offers and replies?
+EB subscription-bank-branch mw 0 faq 3 img 0 ogcat ['guides'] dm ['2026-12-30'] h1 I run a bank branch, do subscriptions help with my offers and replies?
+EB subscription-bedding-shop mw 0 faq 3 img 0 ogcat ['retail'] dm ['2026-12-30'] h1 I run a bedding store: how do I explain differences between mattresses and pillows?
+EB subscription-bookshop-stationery mw 0 faq 5 img 0 ogcat ['retail'] dm ['2026-12-30'] h1 ChatGPT and Canva for a bookshop and stationery shop in Morocco: how to present back-to-sc
+EB subscription-building-material-shop mw 0 faq 3 img 0 ogcat ['retail'] dm ['2026-12-30'] h1 I run a building-material shop, do subscriptions help with my offers and replies?
+EB subscription-building-painting-company mw 0 faq 3 img 0 ogcat ['guides'] dm ['2026-12-30'] h1 I run a building painting company, are subscriptions useful for my offers and replies?
+EB subscription-butcher mw 0 faq 3 img 0 ogcat ['food'] dm ['2026-12-30'] h1 I run a butcher shop: how do I present cuts and orders cleanly?
+EB subscription-car-rental mw 0 faq 4 img 0 ogcat ['guides'] dm ['2026-12-30'] h1 I run a car rental agency, can subscriptions help with offers and replies?
+EB subscription-car-wash mw 0 faq 5 img 0 ogcat ['guides'] dm ['2026-12-31'] h1 car wash station in Morocco: clearer quotes, customer replies and visuals
+EB subscription-carpentry-workshop mw 0 faq 4 img 0 ogcat ['retail'] dm ['2026-12-30'] h1 I run a carpentry workshop, can subscriptions help with offers and replies?
+EB subscription-carpet-shop mw 0 faq 3 img 0 ogcat ['retail'] dm ['2026-12-30'] h1 I run a rug store: how do I photograph patterns and true colours?
+EB subscription-catering-bakery mw 0 faq 4 img 0 ogcat ['food'] dm ['2026-12-30'] h1 I run a catering service or bakery, can subscriptions help with menus and offers?
+EB subscription-cleaning-company mw 0 faq 6 img 0 ogcat ['services'] dm ['2026-12-30'] h1 Cleaning company in Morocco: packages by premises, not vague promises
+EB subscription-clinic-dental-practice mw 0 faq 4 img 0 ogcat ['health'] dm ['2026-12-30'] h1 ChatGPT and Canva for a clinic or dental practice in Morocco: can subscriptions help with 
+EB subscription-clothing-shop mw 0 faq 5 img 0 ogcat ['retail'] dm ['2026-12-30'] h1 ChatGPT and Canva for a clothing and fashion shop in Morocco: how to show a garment's true
+EB subscription-copy-shop mw 0 faq 3 img 0 ogcat ['retail'] dm ['2026-12-30'] h1 I run a copy and print shop, are subscriptions useful for my offers and replies?
+EB subscription-curtains-blinds-shop mw 0 faq 3 img 0 ogcat ['retail'] dm ['2026-12-30'] h1 I run a curtains and blinds shop, do subscriptions help with my offers and replies?
+EB subscription-dental-clinic mw 0 faq 3 img 0 ogcat ['health'] dm ['2026-12-30'] h1 I run a dental clinic, do subscriptions help with my offers and replies?
+EB subscription-dietitian mw 0 faq 3 img 0 ogcat ['guides'] dm ['2026-12-30'] h1 Dietitian: how do I share meal-plan ideas publicly without publishing a client weight or h
+EB subscription-dress-rental mw 0 faq 3 img 0 ogcat ['guides'] dm ['2026-12-30'] h1 I run a dress and caftan rental, are subscriptions useful for my offers and replies?
+EB subscription-driving-school-training-centre mw 0 faq 6 img 0 ogcat ['education'] dm ['2026-12-30'] h1 ChatGPT and Canva for a driving school or training centre in Morocco: how to announce the 
+EB subscription-droguerie-shop mw 0 faq 7 img 0 ogcat ['retail'] dm ['2026-12-31'] h1 hardware store in Morocco: clearer quotes, customer replies and visuals
+EB subscription-dry-cleaner-laundry mw 0 faq 3 img 0 ogcat ['guides'] dm ['2026-12-30'] h1 I run a dry cleaner or laundry, do subscriptions help with offers and replies?
+EB subscription-electronics-shop mw 0 faq 3 img 0 ogcat ['retail'] dm ['2026-12-30'] h1 I run a electronics shop, do subscriptions help with my offers and replies?
+EB subscription-event-hall mw 0 faq 3 img 0 ogcat ['guides'] dm ['2026-12-30'] h1 I run a event hall, are subscriptions useful for my offers and replies?
+EB subscription-farm-agriculture mw 0 faq 3 img 0 ogcat ['guides'] dm ['2026-12-30'] h1 I run a farm or agricultural business, do subscriptions help with my offers and replies?
+EB subscription-fishmonger mw 0 faq 3 img 0 ogcat ['guides'] dm ['2026-12-30'] h1 I run a fish shop, are subscriptions useful for my offers and replies?
+EB subscription-florist mw 0 faq 6 img 0 ogcat ['guides'] dm ['2026-12-30'] h1 ChatGPT and Canva for a florist in Morocco: how to compose a seasonal bouquet
+EB subscription-for-company-small-team mw 0 faq 6 img 0 ogcat ['guides'] dm ['2026-12-30'] h1 For company small team in Morocco: ChatGPT Plus and Canva Pro for office work
+EB subscription-for-freelancer-solo-worker mw 0 faq 4 img 0 ogcat ['guides'] dm ['2026-12-30'] h1 Does a subscription suit a freelancer or someone working solo?
+EB subscription-for-parent-elderly-relative mw 0 faq 4 img 0 ogcat ['guides'] dm ['2026-12-30'] h1 Buying a subscription for a parent or elderly relative, what should I know?
+EB subscription-for-school-university-class mw 0 faq 6 img 0 ogcat ['education'] dm ['2026-12-30'] h1 ChatGPT and Canva for a school class or university in Morocco: how to draft a clear lesson
+EB subscription-furniture-store mw 0 faq 3 img 0 ogcat ['retail'] dm ['2026-12-30'] h1 I run a furniture store: how do I show sofas, sizes and delivery options clearly?
+EB subscription-garage-car-repair mw 0 faq 6 img 0 ogcat ['services'] dm ['2026-12-30'] h1 Car repair garage in Morocco: explain the repair before billing it
+EB subscription-garden-centre mw 0 faq 3 img 0 ogcat ['guides'] dm ['2026-12-30'] h1 I run a garden centre, do subscriptions help with my offers and replies?
+EB subscription-grocery mw 0 faq 3 img 0 ogcat ['food'] dm ['2026-12-30'] h1 I run a grocery shop, are subscriptions useful for my offers and replies?
+EB subscription-gym-fitness-coach mw 0 faq 4 img 0 ogcat ['guides'] dm ['2026-12-30'] h1 I run a gym or I am a fitness coach, can subscriptions help with offers and content?
+EB subscription-haberdashery mw 0 faq 3 img 0 ogcat ['guides'] dm ['2026-12-30'] h1 I run a haberdashery: how do I show colours and references without photographing everythin
+EB subscription-hair-beauty-salon mw 0 faq 6 img 0 ogcat ['beauty'] dm ['2026-12-30'] h1 ChatGPT and Canva for a hair or beauty salon in Morocco: how to present a new hairstyle wi
+EB subscription-hardware-tool-shop mw 0 faq 3 img 0 ogcat ['retail'] dm ['2026-12-30'] h1 I run a hardware or tool shop, do subscriptions help with offers and replies?
+EB subscription-hearing-aid-clinic mw 0 faq 3 img 0 ogcat ['health'] dm ['2026-12-30'] h1 Hearing-aid clinic: what can I publish about hearing tests and devices without sharing aud
+EB subscription-herbalist-shop mw 0 faq 3 img 0 ogcat ['retail'] dm ['2026-12-30'] h1 I run a herbalist shop, do subscriptions help with my offers and replies?
+EB subscription-insurance-agency mw 0 faq 5 img 0 ogcat ['guides'] dm ['2026-12-30'] h1 Insurance agency in Morocco: ChatGPT Plus and Canva Pro for office work
+EB subscription-internet-cafe mw 0 faq 3 img 0 ogcat ['food'] dm ['2026-12-30'] h1 I run a internet cafe, are subscriptions useful for my offers and replies?
+EB subscription-jewellery-watch-shop mw 0 faq 5 img 0 ogcat ['retail'] dm ['2026-12-30'] h1 ChatGPT and Canva for a jewellery shop in Morocco: how to photograph a ring in its true co
+EB subscription-job-search-cv-interview mw 0 faq 4 img 0 ogcat ['guides'] dm ['2026-12-30'] h1 I am looking for a job, will a subscription help with my CV and interviews?
+EB subscription-landscaping-gardening-company mw 0 faq 5 img 0 ogcat ['guides'] dm ['2026-12-31'] h1 landscaping and gardening company in Morocco: clearer quotes, customer replies and visuals
+EB subscription-lawyer-accountant-firm mw 0 faq 6 img 0 ogcat ['regulated'] dm ['2026-12-30'] h1 Lawyer accountant firm in Morocco: ChatGPT Plus and Canva Pro for office work
+EB subscription-leather-goods-shop mw 0 faq 3 img 0 ogcat ['retail'] dm ['2026-12-30'] h1 I run a leather goods shop, do subscriptions help with my offers and replies?
+EB subscription-lingerie-shop mw 0 faq 5 img 0 ogcat ['retail'] dm ['2026-12-30'] h1 ChatGPT and Canva for a lingerie shop in Morocco: how to present available sizes discreetl
+EB subscription-locksmith mw 0 faq 3 img 0 ogcat ['guides'] dm ['2026-12-30'] h1 I run a locksmith shop, are subscriptions useful for my offers and replies?
+EB subscription-logistics-company mw 0 faq 3 img 0 ogcat ['guides'] dm ['2026-12-30'] h1 I run a logistics and transport company, do subscriptions help with my offers and replies?
+EB subscription-marble-granite-workshop mw 0 faq 3 img 0 ogcat ['retail'] dm ['2026-12-30'] h1 I run a marble and granite workshop, are subscriptions useful for my offers and replies?
+EB subscription-marketing-agency-print-shop mw 0 faq 6 img 0 ogcat ['retail'] dm ['2026-12-30'] h1 Marketing agency print shop in Morocco: ChatGPT Plus and Canva Pro for office work
+EB subscription-medical-equipment-shop mw 0 faq 5 img 0 ogcat ['health'] dm ['2026-12-30'] h1 Medical equipment shop in Morocco: ChatGPT Plus and Canva Pro for office work
+EB subscription-medical-laboratory mw 0 faq 3 img 0 ogcat ['health'] dm ['2026-12-30'] h1 Medical laboratory: how do I publish tests and turnaround information without sending resu
+EB subscription-metalwork-workshop mw 0 faq 5 img 0 ogcat ['retail'] dm ['2026-12-31'] h1 ironwork workshop in Morocco: clearer quotes, customer replies and visuals
+EB subscription-midwife mw 0 faq 3 img 0 ogcat ['health'] dm ['2026-12-30'] h1 Midwife: what pregnancy and postnatal services can I announce without exposing mothers pri
+EB subscription-minor-parental-consent mw 0 faq 4 img 0 ogcat ['guides'] dm ['2026-12-30'] h1 Can a minor buy a subscription with parental consent?
+EB subscription-moving-company mw 0 faq 5 img 0 ogcat ['guides'] dm ['2026-12-31'] h1 moving company in Morocco: clearer quotes, customer replies and visuals
+EB subscription-multiple-devices mw 0 faq 4 img 0 ogcat ['guides'] dm ['2026-12-30'] h1 How many devices can one account cover?
+EB subscription-music-instrument-shop mw 0 faq 3 img 0 ogcat ['retail'] dm ['2026-12-30'] h1 I run a music instrument store: how do I advise beginners and experienced players?
+EB subscription-no-auto-renewal mw 0 faq 4 img 0 ogcat ['guides'] dm ['2026-12-30'] h1 No auto-renewal: you decide
+EB subscription-notary-office mw 0 faq 3 img 0 ogcat [] dm ['2026-12-30'] h1 Notary office: what can a notaire publish about services without putting client deeds at r
+EB subscription-offline-without-internet mw 0 faq 4 img 0 ogcat ['guides'] dm ['2026-12-30'] h1 Does the subscription work without internet?
+EB subscription-optician-shop mw 0 faq 3 img 0 ogcat ['health'] dm ['2026-12-30'] h1 I run a optician and optical shop, do subscriptions help with my offers and replies?
+EB subscription-optician mw 0 faq 4 img 0 ogcat ['health'] dm ['2026-12-30'] h1 Optician: can I publish frame photos and lens offers without sharing a customer prescripti
+EB subscription-perfume-cosmetics-shop mw 0 faq 5 img 0 ogcat ['retail'] dm ['2026-12-30'] h1 ChatGPT and Canva for a perfume or cosmetics shop in Morocco: how to describe a fragrance 
+EB subscription-pest-control mw 0 faq 5 img 0 ogcat ['guides'] dm ['2026-12-31'] h1 pest control company in Morocco: clearer quotes, customer replies and visuals
+EB subscription-pharmacy-parapharmacy mw 0 faq 4 img 0 ogcat ['health'] dm ['2026-12-30'] h1 ChatGPT and Canva for a pharmacy or parapharmacy in Morocco: what can go on a public page?
+EB subscription-phone-shop mw 0 faq 3 img 0 ogcat ['retail'] dm ['2026-12-30'] h1 I run a phone shop: how do I present accessories and repairs without false promises?
+EB subscription-physiotherapy-clinic mw 0 faq 3 img 0 ogcat ['health'] dm ['2026-12-30'] h1 Physiotherapist: what can I post about sessions and exercises without showing a patient he
+EB subscription-plumber-electrician mw 0 faq 4 img 0 ogcat ['guides'] dm ['2026-12-30'] h1 I am a plumber or electrician, can subscriptions help with offers and replies?
+EB subscription-podiatrist mw 0 faq 3 img 0 ogcat ['health'] dm ['2026-12-30'] h1 I run a podiatrist clinic, do subscriptions help with my offers and replies?
+EB subscription-prices-developed-countries mw 0 faq 0 img 0 ogcat ['guides'] dm ['2026-12-30'] h1 Subscription prices for developed countries
+EB subscription-private-school-nursery mw 0 faq 6 img 0 ogcat ['education'] dm ['2026-12-30'] h1 ChatGPT and Canva for a private school or nursery in Morocco: how to share the week's acti
+EB subscription-psychologist-clinic mw 0 faq 3 img 0 ogcat ['health'] dm ['2026-12-30'] h1 Psychologist clinic: what can be said publicly about sessions while keeping every patient 
+EB subscription-ramadan-eid mw 0 faq 4 img 0 ogcat ['guides'] dm ['2026-12-30'] h1 Buying a subscription in Ramadan or gifting it for Eid, what should I know?
+EB subscription-real-estate-agency mw 0 faq 6 img 0 ogcat ['guides'] dm ['2026-12-30'] h1 Real estate agency in Morocco: ChatGPT Plus and Canva Pro for office work
+EB subscription-restaurant-cafe mw 0 faq 4 img 0 ogcat ['food'] dm ['2026-12-30'] h1 I run a restaurant or cafe, can subscriptions help with the menu and posts?
+EB subscription-riad-hotel-guesthouse mw 0 faq 6 img 0 ogcat ['services'] dm ['2026-12-30'] h1 ChatGPT and Canva for a riad, hotel or guesthouse in Morocco: can subscriptions help with 
+EB subscription-second-person-second-device mw 0 faq 4 img 0 ogcat ['guides'] dm ['2026-12-30'] h1 Can a second person or a second device use it?
+EB subscription-security-guard-company mw 0 faq 4 img 0 ogcat ['guides'] dm ['2026-12-30'] h1 I run a security guard company, can subscriptions help without exposing sites?
+EB subscription-shoe-repair mw 0 faq 7 img 0 ogcat ['services'] dm ['2026-12-31'] h1 shoe repair cobbler in Morocco: clearer quotes, customer replies and visuals
+EB subscription-shoe-shop mw 0 faq 5 img 0 ogcat ['retail'] dm ['2026-12-30'] h1 ChatGPT and Canva for a shoe and leather-goods shop in Morocco: how to present available s
+EB subscription-small-association-ngo mw 0 faq 4 img 0 ogcat ['guides'] dm ['2026-12-30'] h1 We are a small association, can we get subscriptions for staff or volunteers?
+EB subscription-solar-panel-company mw 0 faq 3 img 0 ogcat ['guides'] dm ['2026-12-30'] h1 I run a solar panel company, do subscriptions help with my offers and replies?
+EB subscription-speech-therapist mw 0 faq 3 img 0 ogcat ['health'] dm ['2026-12-30'] h1 Speech therapist: how do I explain assessments and sessions to parents without sharing a c
+EB subscription-sports-shop mw 0 faq 3 img 0 ogcat ['retail'] dm ['2026-12-30'] h1 I run a sports store: how do I present sizes and models by sport?
+EB subscription-supermarket mw 0 faq 3 img 0 ogcat ['guides'] dm ['2026-12-30'] h1 I run a supermarket, do subscriptions help with my offers and replies?
+EB subscription-swimming-pool-company mw 0 faq 3 img 0 ogcat ['guides'] dm ['2026-12-30'] h1 I run a swimming-pool company, do subscriptions help with my offers and replies?
+EB subscription-sworn-translator mw 0 faq 5 img 0 ogcat ['guides'] dm ['2026-12-30'] h1 Sworn translator in Morocco: ChatGPT Plus and Canva Pro for office work
+EB subscription-tiling-company mw 0 faq 5 img 0 ogcat ['guides'] dm ['2026-12-31'] h1 tiling contractor in Morocco: clearer quotes, customer replies and visuals
+EB subscription-tobacco-newsagent mw 0 faq 3 img 0 ogcat ['guides'] dm ['2026-12-30'] h1 I run a tobacco and news shop, are subscriptions useful for my offers and replies?
+EB subscription-toy-shop mw 0 faq 3 img 0 ogcat ['retail'] dm ['2026-12-30'] h1 I run a toy store: how do I sort by age and prepare for gift seasons?
+EB subscription-travel-agency-transport mw 0 faq 6 img 0 ogcat ['services'] dm ['2026-12-30'] h1 ChatGPT and Canva for a travel agency in Morocco: can subscriptions help with itineraries 
+EB subscription-travel-moving-country mw 0 faq 4 img 0 ogcat ['guides'] dm ['2026-12-30'] h1 Does it keep working if I travel or move country?
+EB subscription-vet-pet-shop mw 0 faq 4 img 0 ogcat ['retail'] dm ['2026-12-30'] h1 Veterinarian and pet shop: which animal photos and care offers can I post, and what owner 
+EB subscription-wedding-event-photographer mw 0 faq 4 img 0 ogcat ['guides'] dm ['2026-12-30'] h1 I am a wedding or event photographer or organiser, can subscriptions help me?
+EB subscriptions-international mw 0 faq 1 img 0 ogcat ['guides'] dm ['2026-12-30'] h1 Digital subscriptions — worldwide
+EB upgrade-downgrade-mid-period mw 0 faq 4 img 0 ogcat ['guides'] dm ['2026-12-30'] h1 Can I upgrade or downgrade mid-period?
+EB what-can-seller-see-in-my-account mw 0 faq 4 img 0 ogcat ['guides'] dm ['2026-12-30'] h1 What can the seller see in my account?
+EB what-happens-when-subscription-ends mw 0 faq 4 img 0 ogcat ['guides'] dm ['2026-12-30'] h1 When the subscription ends, what happens to your conversations and designs?
+EB whatsapp-number-change-subscription mw 0 faq 4 img 0 ogcat ['guides'] dm ['2026-12-30'] h1 If I change my WhatsApp number, how do I continue my subscription and support?
+EB youtube-premium-family-place-vs-individual mw 0 faq 3 img 0 ogcat [] dm ['2026-12-29'] h1 YouTube Premium: family place or individual account — what is the difference?
+NOTE seo-batch40-audit.txt
+SITEMAP 700 sha256urls e10c58482cef2cb21a756b01561cad2cbe21ad69c52f6bc8c57847da46161a07
+LOGOS 34 ['assets/logos/adobe.webp', 'assets/logos/applemusic.webp', 'assets/logos/appletv.webp', 'assets/logos/bitdefender.webp', 'assets/logos/canva.webp', 'assets/logos/capcut.webp', 'assets/logos/chatgpt.webp', 'assets/logos/claude.webp', 'assets/logos/crunchyroll.webp', 'assets/logos/disney.webp', 'assets/logos/duolingo.webp', 'assets/logos/edx.webp', 'assets/logos/gemini.webp', 'assets/logos/google-ai.webp', 'assets/logos/grok.webp', 'assets/logos/iptv.webp', 'assets/logos/leonardo.webp', 'assets/logos/malwarebytes.webp', 'assets/logos/microsoft365.webp', 'assets/logos/midjourney.webp', 'assets/logos/netflix.webp', 'assets/logos/nordvpn.webp', 'assets/logos/notion.webp', 'assets/logos/office.webp', 'assets/logos/osn.webp', 'assets/logos/peacock.webp', 'assets/logos/perplexity.webp', 'assets/logos/prime.webp', 'assets/logos/shahid.webp', 'assets/logos/spotify.webp', 'assets/logos/surfshark.webp', 'assets/logos/tod.webp', 'assets/logos/windows.webp', 'assets/logos/youtube.webp']
+IMAGES 36
+IMGFILE assets/logos/adobe.webp
+IMGFILE assets/logos/applemusic.webp
+IMGFILE assets/logos/appletv.webp
+IMGFILE assets/logos/bitdefender.webp
+IMGFILE assets/logos/canva.webp
+IMGFILE assets/logos/capcut.webp
+IMGFILE assets/logos/chatgpt.webp
+IMGFILE assets/logos/claude.webp
+IMGFILE assets/logos/crunchyroll.webp
+IMGFILE assets/logos/disney.webp
+IMGFILE assets/logos/duolingo.webp
+IMGFILE assets/logos/edx.webp
+IMGFILE assets/logos/gemini.webp
+IMGFILE assets/logos/google-ai.webp
+IMGFILE assets/logos/grok.webp
+IMGFILE assets/logos/iptv.webp
+IMGFILE assets/logos/leonardo.webp
+IMGFILE assets/logos/malwarebytes.webp
+IMGFILE assets/logos/microsoft365.webp
+IMGFILE assets/logos/midjourney.webp
+IMGFILE assets/logos/netflix.webp
+IMGFILE assets/logos/nordvpn.webp
+IMGFILE assets/logos/notion.webp
+IMGFILE assets/logos/office.webp
+IMGFILE assets/logos/osn.webp
+IMGFILE assets/logos/peacock.webp
+IMGFILE assets/logos/perplexity.webp
+IMGFILE assets/logos/prime.webp
+IMGFILE assets/logos/shahid.webp
+IMGFILE assets/logos/spotify.webp
+IMGFILE assets/logos/surfshark.webp
+IMGFILE assets/logos/tod.webp
+IMGFILE assets/logos/windows.webp
+IMGFILE assets/logos/youtube.webp
+IMGFILE favicon.png
+IMGFILE og-said-digital.jpg
+MISSING_FILES 0
+FROZEN ['/produits/apple-tv-plus-maroc/', '/fr/produits/apple-tv-plus-maroc/', '/en/products/apple-tv-plus/', '/produits/peacock-maroc/', '/fr/produits/peacock-maroc/', '/en/products/peacock/']
+LANGS Counter({'ar-MA': 257, 'en': 217, 'fr': 195, 'fr-MA': 23, 'ar': 5, 'ar-DZ': 1, 'ar-TN': 1, 'ar-EG': 1})
+OG_COUNTER [('https://saiddigital.dpdns.org/og-said-digital.jpg', 556), ('https://saiddigital.dpdns.org/assets/logos/chatgpt.webp', 31), ('https://saiddigital.dpdns.org/assets/logos/canva.webp', 20), ('https://saiddigital.dpdns.org/assets/logos/netflix.webp', 11), ('https://saiddigital.dpdns.org/assets/logos/claude.webp', 11), ('https://saiddigital.dpdns.org/assets/logos/capcut.webp', 10), ('https://saiddigital.dpdns.org/assets/logos/youtube.webp', 10), ('https://saiddigital.dpdns.org/assets/logos/spotify.webp', 9), ('https://saiddigital.dpdns.org/assets/logos/gemini.webp', 6), ('https://saiddigital.dpdns.org/assets/logos/perplexity.webp', 3), ('https://saiddigital.dpdns.org/assets/logos/disney.webp', 3), ('https://saiddigital.dpdns.org/assets/logos/duolingo.webp', 3), ('https://saiddigital.dpdns.org/assets/logos/shahid.webp', 3), ('https://saiddigital.dpdns.org/ass
+NOTE seo-batch40-audit2.txt
+ALIASES_NOT_IN_LOGOS ['hbo', 'googleai', 'icloud', 'figma', 'grammarly', 'linkedin', 'coursera', 'udemy', 'expressvpn', 'psplus', 'xbox', 'steam', 'hulu', 'paramount', 'deezer', 'anghami', 'canal', 'bein']
+GENERIC_NONFROZEN 550 SINGLE_ALIAS 16 MULTI 12 NONE 522
+SINGLE_BY [('chatgpt', 4), ('prime', 3), ('applemusic', 3), ('grok', 3), ('microsoft365', 3)]
+MAP1 ('/', 'chatgpt')
+MAP1 ('/en/blog/cheap-subscriptions-morocco/', 'chatgpt')
+MAP1 ('/en/', 'chatgpt')
+MAP1 ('/produits/prime-video-maroc/', 'prime')
+MAP1 ('/fr/produits/prime-video-maroc/', 'prime')
+MAP1 ('/en/products/prime-video/', 'prime')
+MAP1 ('/produits/apple-music-maroc/', 'applemusic')
+MAP1 ('/fr/produits/apple-music-maroc/', 'applemusic')
+MAP1 ('/en/products/apple-music/', 'applemusic')
+MAP1 ('/produits/grok-maroc/', 'grok')
+MAP1 ('/fr/produits/grok-maroc/', 'grok')
+MAP1 ('/en/products/grok/', 'grok')
+MAP1 ('/produits/microsoft-365-maroc/', 'microsoft365')
+MAP1 ('/fr/produits/microsoft-365-maroc/', 'microsoft365')
+MAP1 ('/en/products/microsoft-365/', 'microsoft365')
+MAP1 ('/en/blog/subscription-offline-without-internet/', 'chatgpt')
+MULTI_BY_FIRST [('chatgpt', 12)]
+MAPMULTI ('/blog/abonnements-enseignants-maroc/', ['chatgpt', 'canva'])
+MAPMULTI ('/en/prices/', ['chatgpt', 'canva'])
+MAPMULTI ('/en/how-to-pay/', ['chatgpt', 'canva'])
+MAPMULTI ('/blog/fin-abonnement-que-se-passe-t-il-maroc/', ['chatgpt', 'canva'])
+MAPMULTI ('/blog/acheter-sans-mot-de-passe-maroc/', ['chatgpt', 'canva'])
+MAPMULTI ('/fr/blog/acheter-sans-mot-de-passe-maroc/', ['chatgpt', 'canva'])
+MAPMULTI ('/en/blog/buy-without-sharing-password/', ['chatgpt', 'canva'])
+MAPMULTI ('/blog/offrir-abonnement-cadeau-maroc/', ['chatgpt', 'canva'])
+MAPMULTI ('/fr/blog/offrir-abonnement-cadeau-maroc/', ['chatgpt', 'canva'])
+MAPMULTI ('/en/blog/gift-a-subscription/', ['chatgpt', 'canva'])
+MAPMULTI ('/blog/abonnement-hors-ligne-maroc/', ['chatgpt', 'canva'])
+MAPMULTI ('/fr/blog/abonnement-hors-ligne-maroc/', ['chatgpt', 'canva'])
+EDUCAT comment 4 NOEXT 4 ['/comment-payer/', '/fr/comment-payer/', '/blog/comment-commander-said-digital-maroc/', '/fr/blog/comment-commander-said-digital-maroc/']
+EDUCAT how 2 NOEXT 2 ['/en/how-to-pay/', '/en/blog/how-to-order-said-digital/']
+EDUCAT difference 0 NOEXT 0 []
+EDUCAT vs 20 NOEXT 6 ['/blog/claude-vs-chatgpt-maroc/', '/blog/netflix-profil-pin-vs-compte-prive-maroc/', '/blog/spotify-partage-vs-compte-maroc/', '/blog/capcut-pro-compte-vs-votre-compte-maroc/', '/blog/canva-pro-email-vs-invitation-equipe-maroc/', '/blog/youtube-premium-place-famille-vs-individuel-maroc/']
+EDUCAT gratuit 19 NOEXT 14 ['/blog/abonnements-freelances-maroc/', '/fr/blog/abonnements-freelances-maroc/', '/blog/chatgpt-plus-gratuit-maroc/', '/blog/canva-pro-gratuit-maroc/', '/blog/capcut-pro-gratuit-maroc/', '/blog/youtube-premium-gratuit-maroc/', '/blog/spotify-premium-gratuit-maroc/', '/blog/netflix-gratuit-maroc/', '/blog/claude-gratuit-maroc/', '/blog/gemini-gratuit-maroc/', '/blog/alternatives-chatgpt-gratuit/', '/blog/abonnement-freelance-travailleur-independant-maroc/', '/fr/blog/abonnement-freelance-travailleur-independant-maroc/', '/en/blog/subscription-for-freelancer-solo-worker/']
+EDUCAT guide 0 NOEXT 0 []
+EDUCAT pourquoi 0 NOEXT 0 []
+EDUCAT avis 0 NOEXT 0 []
+EDUCAT cestquoi 0 NOEXT 0 []
+EDUCAT fonctionne 4 NOEXT 4 ['/en/blog/subscription-carpentry-workshop/', '/en/blog/subscription-aluminium-glazing-workshop/', '/en/blog/subscription-marble-granite-workshop/', '/en/blog/subscription-metalwork-workshop/']
+NOTE seo-batch40-audit3.txt
+FROZEN [('/produits/apple-tv-plus-maroc/', 'b11b1daff7560695'), ('/fr/produits/apple-tv-plus-maroc/', '9ef7903c67a96b79'), ('/en/products/apple-tv-plus/', '525671480ae8c36a'), ('/produits/peacock-maroc/', '644b5945baf1b110'), ('/fr/produits/peacock-maroc/', '9a17d5c4694be48f'), ('/en/products/peacock/', '30cab8c3389e8129')]
+HOME_HASH 5f76af5956894b2fab3e7d0df106db74c4ff7590b04395ea65ee9e518468490e HOME_OG https://saiddigital.dpdns.org/og-said-digital.jpg HOME_IMGS 11
+SECTOR_ABONNEMENT 327 Counter({'ar-MA': 109, 'en': 108, 'fr': 108, 'fr-MA': 2})
+SECTOR_J_PAIRS 5585 PAGES 264
+JPAIR (0.971, '/fr/blog/abonnement-carrelage-maroc/', '/fr/blog/abonnement-jardinage-paysagiste-maroc/')
+JPAIR (0.955, '/fr/blog/abonnement-marbre-granit-maroc/', '/fr/blog/abonnement-carrelage-maroc/')
+JPAIR (0.954, '/blog/abonnement-carrelage-maroc/', '/blog/abonnement-jardinage-paysagiste-maroc/')
+JPAIR (0.951, '/fr/blog/abonnement-salle-des-fetes-maroc/', '/fr/blog/abonnement-location-robes-maroc/')
+JPAIR (0.951, '/fr/blog/abonnement-aluminium-vitrerie-maroc/', '/fr/blog/abonnement-peinture-batiment-maroc/')
+JPAIR (0.95, '/en/blog/subscription-tiling-company/', '/en/blog/subscription-landscaping-gardening-company/')
+JPAIR (0.944, '/en/blog/subscription-event-hall/', '/en/blog/subscription-dress-rental/')
+JPAIR (0.943, '/fr/blog/abonnement-salle-des-fetes-maroc/', '/fr/blog/abonnement-electromenager-maroc/')
+JPAIR (0.943, '/fr/blog/abonnement-photocopie-maroc/', '/fr/blog/abonnement-cyber-maroc/')
+JPAIR (0.94, '/en/blog/subscription-marble-granite-workshop/', '/en/blog/subscription-tiling-company/')
+JPAIR (0.94, '/en/blog/subscription-copy-shop/', '/en/blog/subscription-internet-cafe/')
+JPAIR (0.94, '/en/blog/subscription-aluminium-glazing-workshop/', '/en/blog/subscription-building-painting-company/')
+JPAIR (0.939, '/fr/blog/abonnement-peinture-batiment-maroc/', '/fr/blog/abonnement-carrelage-maroc/')
+JPAIR (0.939, '/fr/blog/abonnement-climatisation-maroc/', '/fr/blog/abonnement-peinture-batiment-maroc/')
+JPAIR (0.939, '/fr/blog/abonnement-climatisation-maroc/', '/fr/blog/abonnement-aluminium-vitrerie-maroc/')
+JPAIR (0.935, '/fr/blog/abonnement-pieces-detachees-maroc/', '/fr/blog/abonnement-photocopie-maroc/')
+JPAIR (0.935, '/fr/blog/abonnement-pieces-detachees-maroc/', '/fr/blog/abonnement-cyber-maroc/')
+JPAIR (0.935, '/fr/blog/abonnement-marbre-granit-maroc/', '/fr/blog/abonnement-jardinage-paysagiste-maroc/')
+JPAIR (0.935, '/fr/blog/abonnement-aluminium-vitrerie-maroc/', '/fr/blog/abonnement-marbre-granit-maroc/')
+JPAIR (0.935, '/en/blog/subscription-aluminium-glazing-workshop/', '/en/blog/subscription-marble-granite-workshop/')
+JPAIR (0.93, '/fr/blog/abonnement-materiel-medical-orthopedie-maroc/', '/fr/blog/abonnement-magasin-sport-maroc/')
+JPAIR (0.928, '/en/blog/subscription-building-painting-company/', '/en/blog/subscription-tiling-company/')
+JPAIR (0.927, '/fr/blog/abonnement-location-robes-maroc/', '/fr/blog/abonnement-electromenager-maroc/')
+JPAIR (0.927, '/en/blog/subscription-air-conditioning-company/', '/en/blog/subscription-aluminium-glazing-workshop/')
+JPAIR (0.926, '/en/blog/subscription-fishmonger/', '/en/blog/subscription-butcher/')
+JPAIR (0.925, '/en/blog/subscription-haberdashery/', '/en/blog/subscription-phone-shop/')
+JPAIR (0.922, '/en/blog/subscription-event-hall/', '/en/blog/subscription-appliance-shop/')
+JPAIR (0.92, '/fr/blog/abonnement-peinture-batiment-maroc/', '/fr/blog/abonnement-jardinage-paysagiste-maroc/')
+JPAIR (0.92, '/fr/blog/
+NOTE seo-batch40-report.txt
+SECTOR_MISSING /en/blog/subscription-tiling-contractor-morocco/
+SECTOR_MISSING /en/blog/subscription-landscaping-gardener-morocco/
+SECTOR_MISSING /en/blog/subscription-marble-granite-morocco/
+SECTOR_MISSING /en/blog/subscription-event-hall-morocco/
+SECTOR_MISSING /en/blog/subscription-dress-rental-morocco/
+SECTOR_MISSING /en/blog/subscription-glazing-aluminium-morocco/
+SECTOR_MISSING /en/blog/subscription-building-painting-morocco/
+SECTOR_MISSING /en/blog/subscription-copy-shop-morocco/
+SECTOR_MISSING /en/blog/subscription-internet-cafe-morocco/
+SECTOR_MISSING /en/blog/subscription-appliance-shop-morocco/
+SECTOR_MISSING /en/blog/subscription-air-conditioning-morocco/
+SECTOR_MISSING /fr/blog/abonnement-pieces-detachees-auto-maroc/
+SECTOR_MISSING /en/blog/subscription-auto-parts-morocco/
+SECTOR_MISSING /blog/abonnement-pieces-detachees-auto-maroc/
+SECTOR_MISSING /en/blog/subscription-butcher-morocco/
+SECTOR_MISSING /en/blog/subscription-fishmonger-morocco/
+SECTOR_MISSING /en/blog/subscription-haberdashery-morocco/
+SECTOR_MISSING /en/blog/subscription-phone-shop-morocco/
+SECTOR_EDITED 30 INTERNAL_LINKS_FROM_SECTOR 60
+BACK_LINKS_ADDED 12
+OFFICIAL_LIVE_CHECK {'chatgpt': ('404', 'https://help.openai.com/en/articles/6959408-what-is-chatgpt-plus'), 'canva': ('403', 'https://www.canva.com/help/'), 'netflix': ('200', 'https://help.netflix.com/'), 'spotify': ('200', 'https://support.spotify.com/'), 'youtube': ('200', 'https://support.google.com/youtube/'), 'disney': ('200', 'https://help.disneyplus.com/'), 'prime-video': ('200', 'https://www.primevideo.com/'), 'microsoft-365': ('403', 'https://www.microsoft.com/en-us/microsoft-365'), 'office': ('403', 'https://www.microsoft.com/en-us/microsoft-365'), 'windows': ('403', 'https://www.microsoft.com/en-us/windows'), 'gemini': ('200', 'https://gemini.google.com/'), 'google-ai': ('200', 'https://ai.google/'), 'apple-music': ('200', 'https://www.apple.com/apple-music/'), 'icloud': ('200', 'https://www.apple.com/icloud/'), 'adobe': ('403', 'https://helpx.adobe.com/'), 'notion': ('200', 'https://www.notion.com/help'), 'grammarly': ('200', 'https://www.grammarly.com/'), 'duolingo': ('200', 'https://www.duolingo.com/'), 'linkedin': ('200', 'https://www.linkedin.com/help/linkedin'), 'coursera': ('200', 'https://www.coursera.org/'), 'udemy': ('403', 'https://www.udemy.com/'), 'nordvpn': ('403', 'https://nordvpn.com/'), 'surfshark': ('200', 'https://surfshark.com/'), 'capcut': ('200', 'https://www.capcut.com/'), 'midjourney': ('403', 'https://www.midjourney.com/'), 'perplexity': ('403', 'https://www.perplexity.ai/'), 'claude': ('200', 'https://www.anthropic.com/claude'), 'grok': ('403', 'https://x.ai/grok'), 'crunchyroll': ('200', 'https://help.crunchyroll.com/'), 'shahid': ('200', 'https://shahid.mbc.net/'), 'osn': ('406', 'https://www.osnplus.com/'), 'tod': ('200', 'https://www.tod.tv/'), 'edx': ('200', 'https://www.edx.org/'), 'bitdefender': ('200', 'https://www.bitdefender.com/'), 'malwarebytes': ('200', 'https://www.malwarebytes.com/'), 'leonardo': ('403', 'https://leonardo.ai/'), 'figma': ('200', 'https://www.figma.com/'), 'hbo': ('200', 'https://www.max.com/'), 'paramount': ('200', 'https://www.paramountplus.com/'), 'hulu': ('200', 'https://www.hulu.com/'), 'deezer': ('200', 'https://www.deezer.com/'), 'anghami': ('406', 'https://www.anghami.com/'), 'playstation': ('200', 'https://www.playstation.com/'), 'xbox': ('200', 'https://www.xbox.com/'), 'steam': ('200', 'https://store.steampowered.com/')}
+EDU_FI
+NOTE seo-batch40-report2.txt
+OG_SAMPLE / https://saiddigital.dpdns.org/og-said-digital.jpg
+EN_PRODUCTS_CHATGPT ['/en/products/chatgpt-plus/', '/en/products/chatgpt-pro/']
+EN_PRODUCTS_CANVA ['/en/products/canva-pro/']
+PIECES_PATHS ['/blog/abonnement-pieces-detachees-maroc/', '/fr/blog/abonnement-pieces-detachees-maroc/', '/en/blog/subscription-auto-parts-shop/']
+OG_CHANGED 42 [('google-ai', 6), ('chatgpt', 4), ('office', 4), ('prime', 3), ('applemusic', 3), ('grok', 3), ('microsoft365', 3), ('bitdefender', 3), ('malwarebytes', 3), ('tod', 3), ('edx', 3), ('capcut', 2), ('canva', 2)]
+OG_SKIPPED_MULTI 0 NONE 513
+INPAGE_IMG_ADDED2 30
+SECTOR_EN_EDITED 16 ['/en/blog/subscription-tiling-company/', '/en/blog/subscription-landscaping-gardening-company/', '/en/blog/subscription-marble-granite-workshop/', '/en/blog/subscription-event-hall/', '/en/blog/subscription-dress-rental/', '/en/blog/subscription-aluminium-glazing-workshop/', '/en/blog/subscription-building-painting-company/', '/en/blog/subscription-copy-shop/', '/en/blog/subscription-internet-cafe/', '/en/blog/subscription-appliance-shop/', '/en/blog/subscription-air-conditioning-company/', '/en/blog/subscription-auto-parts-shop/', '/en/blog/subscription-butcher/', '/en/blog/subscription-fishmonger/', '/en/blog/subscription-haberdashery/', '/en/blog/changing-phone-keeping-subscription/'] LINKS 32
+BACK_LINKS_EN 6
+ALT_LIVE chatgpt https://openai.com/chatgpt/ 200
+ALT_LIVE canva https://www.canva.com/pro/ 403
+EDU_ALT_NOT_LIVE /blog/canva-pro-gratuit-maroc/ 403
+EDU_ALT_NOT_LIVE /blog/alternatives-canva-pro/ 403
+EDU_ALT_NOT_LIVE /blog/canva-pro-email-vs-invitation-equipe-maroc/ 403
+EDU_FIXED2 3 [('/blog/chatgpt-plus-gratuit-maroc/', 'chatgpt', 'https://openai.com/chatgpt/'), ('/blog/claude-vs-chatgpt-maroc/', 'chatgpt', 'https://openai.com/chatgpt/'), ('/blog/alternatives-chatgpt-gratuit/', 'chatgpt', 'https://openai.com/chatgpt/')]
+VERIFY_SITEMAP 700 True
+VERIFY_FROZEN True
+VERIFY_TITLES_UNIQUE 700 GENERIC_AFTER 519 IMG_PAGES 106 JSONLD_BAD 0 []
+EDITED2_TOTAL 62 COUNTS {'og': 42, 'inpage_img': 30, 'sector_en': 16, 'backlink_en': 1, 'edu_official2': 3}
+
+NOTE seo-batch40-report3.txt
+REMOVED_WRONG /en/blog/changing-phone-keeping-subscription/
+EN_PHONE_CANDIDATES ['/en/blog/changing-phone-keeping-subscription/', '/en/blog/change-email-phone-on-account/', '/en/blog/phone-lost-stolen-subscription/', '/en/blog/subscription-phone-shop/']
+EN_PHONE_SHOP ['/en/blog/subscription-phone-shop/']
+SECTOR_EN_PHONE_ADDED /en/blog/subscription-phone-shop/
+SECTOR_PIECES_ADDED /fr/blog/abonnement-pieces-detachees-maroc/
+SECTOR_PIECES_ADDED /blog/abonnement-pieces-detachees-maroc/
+EDU_CANVA_FIXED 3 ['/blog/canva-pro-gratuit-maroc/', '/blog/alternatives-canva-pro/', '/blog/canva-pro-email-vs-invitation-equipe-maroc/']
+SECTOR_PAGES_TOTAL_NOW 48
+VERIFY_FROZEN True
+EDITED3 7 {'remove_wrong': 1, 'sector_en_phone': 1, 'sector_pieces': 2, 'edu_canva': 3}
+
+NOTE seo-batch40-verify.txt
+LIVE_SITEMAP 200 700 identical_set_order True
+SAMPLE /fr/blog/abonnement-carrelage-maroc/ 200 sector True source False img False og_generic True date20261229 True wa_text True
+SAMPLE /blog/abonnement-carrelage-maroc/ 200 sector True source False img False og_generic True date20261229 True wa_text True
+SAMPLE /en/blog/subscription-tiling-contractor-morocco/ 404 sector False source False img False og_generic True date20261229 False wa_text False
+SAMPLE /en/blog/subscription-phone-shop/ 200 sector True source False img False og_generic True date20261229 True wa_text True
+SAMPLE /fr/blog/abonnement-pieces-detachees-maroc/ 200 sector True source False img False og_generic True date20261229 True wa_text True
+SAMPLE /blog/canva-pro-gratuit-maroc/ 200 sector False source True img False og_generic False date20261229 True wa_text True
+SAMPLE /produits/chatgpt-plus-maroc/ 200 sector False source False img True og_generic False date20261229 True wa_text True
+SAMPLE /en/products/chatgpt-plus-morocco/ 404 sector False source False img False og_generic True date20261229 False wa_text False
+SAMPLE / 200 sector False source False img True og_generic False date20261229 True wa_text True
+HOME 200 has120 True has30 True og_chatgpt True
+FROZEN_LIVE /produits/apple-tv-plus-maroc/ 200 matches_repo True
+FROZEN_LIVE /fr/produits/apple-tv-plus-maroc/ 200 matches_repo True
+FROZEN_LIVE /en/products/apple-tv-plus/ 200 matches_repo True
+FROZEN_LIVE /produits/peacock-maroc/ 200 matches_repo True
+FROZEN_LIVE /fr/produits/peacock-maroc/ 200 matches_repo True
+FROZEN_LIVE /en/products/peacock/ 200 matches_repo True
+REPO_TITLES_UNIQUE 700 of 700
+REPO_SECTOR_PAGES 48
+REPO_SOURCE_PAGES 16
+REPO_GENERIC_FILENAME_PAGES 519
+REPO_IMG_PAGES 106
+REPO_JSONLD_BAD_BLOCKS_ALL 0
+
+NOTE seo-batch41-audit.txt
+SITEMAP_COUNT 700 UNIQUE 700 SHA256_JOINED e10c58482cef2cb21a756b01561cad2cbe21ad69c52f6bc8c57847da46161a07
+SITEMAP_FIRST https://saiddigital.dpdns.org/
+SITEMAP_LAST https://saiddigital.dpdns.org/blog/prix-canva-pro-maroc/
+MISSING_FILES 0
+FROZEN_COUNT 6
+FROZEN https://saiddigital.dpdns.org/produits/apple-tv-plus-maroc/ 10015 b11b1daff756069567ab2ad06953f0f26ea65139140d4b8f5d14ebdfe8df49be
+FROZEN https://saiddigital.dpdns.org/fr/produits/apple-tv-plus-maroc/ 8729 9ef7903c67a96b79f45de4eeb587ba348fc4b8f71b35a09bdec59e1f5c0cb0de
+FROZEN https://saiddigital.dpdns.org/en/products/apple-tv-plus/ 8510 525671480ae8c36a1feb9cc67447826895127224f291c0e428bd4327454c2921
+FROZEN https://saiddigital.dpdns.org/produits/peacock-maroc/ 9915 644b5945baf1b1108944145d2e81eea1d45c583b5c6f4a401f09991c5562a154
+FROZEN https://saiddigital.dpdns.org/fr/produits/peacock-maroc/ 8764 9a17d5c4694be48f52edd4a13103114fed416c7f55cd26694e0519f008496d24
+FROZEN https://saiddigital.dpdns.org/en/products/peacock/ 8544 30cab8c3389e81295a9389492a19aeab352b34559b09a628ddaf36d37e0e381b
+TITLES_TOTAL 700 UNIQUE 700
+META_MISSING 0 DUP_GROUPS 1
+DUP_META 2 ['https://saiddigital.dpdns.org/fr/blog/abonnement-magasin-instruments-musique-maroc/', 'https://saiddigital.dpdns.org/fr/blog/abonnement-magasin-electronique-informatique-maroc/'] magasin d
+OG_MISSING 0 OG_UNIQUE_VALUES 31
+OG_VALUE 519 https://saiddigital.dpdns.org/og-said-digital.jpg
+OG_VALUE 34 https://saiddigital.dpdns.org/assets/logos/chatgpt.webp
+OG_VALUE 20 https://saiddigital.dpdns.org/assets/logos/canva.webp
+OG_VALUE 11 https://saiddigital.dpdns.org/assets/logos/netflix.webp
+OG_VALUE 11 https://saiddigital.dpdns.org/assets/logos/claude.webp
+OG_VALUE 10 https://saiddigital.dpdns.org/assets/logos/capcut.webp
+OG_VALUE 10 https://saiddigital.dpdns.org/assets/logos/youtube.webp
+OG_VALUE 9 https://saiddigital.dpdns.org/assets/logos/spotify.webp
+OG_VALUE 6 https://saiddigital.dpdns.org/assets/logos/gemini.webp
+OG_VALUE 6 https://saiddigital.dpdns.org/assets/logos/google-ai.webp
+OG_VALUE 4 https://saiddigital.dpdns.org/assets/logos/office.webp
+OG_VALUE 3 https://saiddigital.dpdns.org/assets/logos/perplexity.webp
+OG_VALUE 3 https://saiddigital.dpdns.org/assets/logos/disney.webp
+OG_VALUE 3 https://saiddigital.dpdns.org/assets/logos/duolingo.webp
+OG_VALUE 3 https://saiddigital.dpdns.org/assets/logos/shahid.webp
+OG_GENERIC_FILENAME_PAGES 519
+IMG_PAGES_WITH 106 IMG_PAGES_WITHOUT 594 IMG_TAGS_TOTAL 115
+JSONLD_BLOCKS 2210 INVALID 0
+EN_PAGES 217
+EN_ISO_VISIBLE 64
+EN_ISO_URL https://saiddigital.dpdns.org/en/blog/cheap-chatgpt-plus-morocco/ Last updated: 2026-12-29
+EN_ISO_URL https://saiddigital.dpdns.org/en/blog/cheap-chatgpt-plus/ Last updated: 2026-12-29
+EN_ISO_URL https://saiddigital.dpdns.org/en/blog/cheap-canva-pro-morocco/ Last updated: 24 December 2026 · Orders and support:
+EN_ISO_URL https://saiddigital.dpdns.org/en/blog/cheap-canva-pro/ Last updated: 2026-12-29
+EN_ISO_URL https://saiddigital.dpdns.org/en/ Last updated: 2026-12-29
+EN_ISO_URL https://saiddigital.dpdns.org/en/products/chatgpt-plus/ Last updated: 2026-12-29
+EN_ISO_URL https://saiddigital.dpdns.org/en/products/canva-pro/ Last updated: 2026-12-29
+EN_ISO_URL https://saiddigital.dpdns.org/en/products/claude-pro/ Last updated: 2026-12-29
+EN_ISO_URL https://saiddigital.dpdns.org/en/products/netflix/ Last updated: 2026-12-29
+EN_ISO_URL https://saiddigital.dpdns.org/en/products/capcut-pro/ Last updated: 2026-12-29
+EN_ISO_URL https://saiddigital.dpdns.org/en/products/youtube-pr
+NOTE seo-batch41-notes.txt
+SEO batch 41 cannibalisation proposals - documented only, nothing merged or deleted.
+
+EN ChatGPT cheap intent: /en/blog/cheap-chatgpt-plus-morocco/ exists=True | /en/blog/cheap-chatgpt-plus/ exists=True
+Proposal: Keep the Morocco price page as the transactional target; reposition the second as free-vs-Plus comparison or merge later with a redirect.
+
+EN Canva cheap intent: /en/blog/cheap-canva-pro-morocco/ exists=True | /en/blog/cheap-canva-pro/ exists=True
+Proposal: Keep the Morocco page for price/account type; reposition the second as free-vs-Pro limits or merge later with a redirect.
+
+FR ChatGPT prix intent: /fr/blog/prix-chatgpt-plus-maroc/ exists=True | /fr/blog/chatgpt-plus-pas-cher-maroc/ exists=True
+Proposal: One page should own prix au Maroc; the pas-cher page should target buying safely / avoiding shared accounts, or merge later.
+
+FR Canva prix intent: /fr/blog/prix-canva-pro-maroc/ exists=True | /fr/blog/canva-pro-pas-cher-maroc/ exists=True
+Proposal: One page should own prix au Maroc; the pas-cher page should target activation on the customer email, or merge later.
+
+NOTE seo-batch41-report.txt
+SITEMAP_BEFORE 700 700 e10c58482cef2cb21a756b01561cad2cbe21ad69c52f6bc8c57847da46161a07
+FROZEN 6
+FROZEN_BEFORE https://saiddigital.dpdns.org/produits/apple-tv-plus-maroc/ 10015 b11b1daff756069567ab2ad06953f0f26ea65139140d4b8f5d14ebdfe8df49be
+FROZEN_BEFORE https://saiddigital.dpdns.org/fr/produits/apple-tv-plus-maroc/ 8729 9ef7903c67a96b79f45de4eeb587ba348fc4b8f71b35a09bdec59e1f5c0cb0de
+FROZEN_BEFORE https://saiddigital.dpdns.org/en/products/apple-tv-plus/ 8510 525671480ae8c36a1feb9cc67447826895127224f291c0e428bd4327454c2921
+FROZEN_BEFORE https://saiddigital.dpdns.org/produits/peacock-maroc/ 9915 644b5945baf1b1108944145d2e81eea1d45c583b5c6f4a401f09991c5562a154
+FROZEN_BEFORE https://saiddigital.dpdns.org/fr/produits/peacock-maroc/ 8764 9a17d5c4694be48f52edd4a13103114fed416c7f55cd26694e0519f008496d24
+FROZEN_BEFORE https://saiddigital.dpdns.org/en/products/peacock/ 8544 30cab8c3389e81295a9389492a19aeab352b34559b09a628ddaf36d37e0e381b
+SECTOR_EDITED regulated accounting ar https://saiddigital.dpdns.org/blog/abonnement-comptabilite-maroc/
+SECTOR_EDITED regulated accounting fr https://saiddigital.dpdns.org/fr/blog/abonnement-comptabilite-maroc/
+SECTOR_EDITED regulated accounting en https://saiddigital.dpdns.org/en/blog/subscription-accounting-office/
+SECTOR_EDITED regulated architect ar https://saiddigital.dpdns.org/blog/abonnement-architecte-bureau-etudes-maroc/
+SECTOR_EDITED regulated architect fr https://saiddigital.dpdns.org/fr/blog/abonnement-architecte-bureau-etudes-maroc/
+SECTOR_EDITED regulated architect en https://saiddigital.dpdns.org/en/blog/subscription-architect-design-office/
+SECTOR_EDITED regulated bailiff ar https://saiddigital.dpdns.org/blog/abonnement-huissier-justice-maroc/
+SECTOR_EDITED regulated bailiff fr https://saiddigital.dpdns.org/fr/blog/abonnement-huissier-justice-maroc/
+SECTOR_EDITED regulated bailiff en https://saiddigital.dpdns.org/en/blog/subscription-bailiff-office/
+SECTOR_EDITED regulated notary ar https://saiddigital.dpdns.org/blog/abonnement-notaire-maroc/
+SECTOR_EDITED regulated notary fr https://saiddigital.dpdns.org/fr/blog/abonnement-notaire-maroc/
+SECTOR_EDITED regulated notary en https://saiddigital.dpdns.org/en/blog/subscription-notary-office/
+SECTOR_EDITED health dental ar https://saiddigital.dpdns.org/blog/abonnement-clinique-cabinet-dentaire-maroc/
+SECTOR_EDITED health dental fr https://saiddigital.dpdns.org/fr/blog/abonnement-clinique-cabinet-dentaire-maroc/
+SECTOR_EDITED health dental en https://saiddigital.dpdns.org/en/blog/subscription-clinic-dental-practice/
+SECTOR_EDITED health pharmacy ar https://saiddigital.dpdns.org/blog/abonnement-pharmacie-parapharmacie-maroc/
+SECTOR_EDITED health pharmacy fr https://saiddigital.dpdns.org/fr/blog/abonnement-pharmacie-parapharmacie-maroc/
+SECTOR_EDITED health pharmacy en https://saiddigital.dpdns.org/en/blog/subscription-pharmacy-parapharmacy/
+SECTOR_EDITED health optician ar https://saiddigital.dpdns.org/blog/abonnement-opticien-maroc/
+SECTOR_EDITED health optician fr https://saiddigital.dpdns.org/fr/blog/abonnement-opticien-maroc/
+SECTOR_EDITED health optician en https://saiddigital.dpdns.org/en/blog/subscription-optician/
+SECTOR_EDITED health physio ar https://saiddigital.dpdns.org/blog/abonnement-kinesitherapeute-maroc/
+SECTOR_EDITED health physio fr https://saiddigital.dpdns.org/fr/blog/abonnement-kinesitherapeute-maroc/
+SECTOR_EDITED health physio en https://saiddigital.dpdns.org/en/blog/subscription-physiotherapy-clinic/
+SECTOR_EDITED health speech 
+NOTE seo-batch41-report2.txt
+SITEMAP 700 e10c58482cef2cb21a756b01561cad2cbe21ad69c52f6bc8c57847da46161a07
+CONTEXT https://saiddigital.dpdns.org/en/products/chatgpt-plus/ ared account?</a></li></ul></section><p>Last updated: 30 December 2026 · Orders and support:-12-29</p><ul><li><a href="/en/blog/cheap-chatgpt-plus-morocco/">Related guide: Cheap ChatGPT Plus in Morocco — price and account type</a></li><li><a href="/en/blog/chatgpt-plus-private-vs DATEMOD ['dateModified": "2026-12-30"}</script>']
+CONTEXT https://saiddigital.dpdns.org/en/products/claude-pro/ lign:center;font-size:14px;opacity:.75">Last updated: 29 December 2026</p><footer>Said Digital — independent shop for digital subscriptions, Agadir, Morocco. Ordering and support on WhatsApp +212726634456. Not an official distributor of Claude; the brand belongs to its owner. <a  DATEMOD []
+CONTEXT https://saiddigital.dpdns.org/en/ lign:center;font-size:14px;opacity:.75">Last updated: 29 December 2026</p><footer>Said Digital — independent shop for digital subscriptions, Agadir, Morocco. Ordering and support on WhatsApp +212726634456. Not an official distributor of the companies that own the products. <a hre DATEMOD []
+CONTEXT https://saiddigital.dpdns.org/en/blog/ rs and replies?</a></li> </ul></div> <p>Last updated: 29 December 2026</p><footer>Said Digital — independent shop for digital subscriptions, Agadir, Morocco. Ordering and support on WhatsApp +212726634456. Not an official distributor of the companies that own the products. <a hre DATEMOD ['dateModified": "2026-12-29", "publisher": ']
+CONTEXT https://saiddigital.dpdns.org/en/blog/cheap-canva-pro-morocco/ ademarks belong to their owners.</p> <p>Last updated: 30 December 2026 · Orders and support: <a href="https://wa.me/212726634456?text=(from%20/en/blog/cheap-canva-pro-morocco/)">WhatsApp +212726634456</a> · <a href="/en/guarantee/">Guarantee</a> · <a href="/contact/">Contact us</ DATEMOD ['dateModified": "2026-12-30", "author": {"@']
+CONTEXT https://saiddigital.dpdns.org/fr/blog/abonnement-comptabilite-maroc/ t une marque de son propriétaire.</p><p>Dernière mise à jour : 30 décembre 2026 · Commande et support : <a href="https://wa.me/212726634456?text=Bonjour%20Said%2C%20je%20tiens%20un%20cabinet%20comptable%20et%20je%20veux%20des%20abonnements%2C%20voici%20le%20produit%2C%20le%20nomb DATEMOD ['dateModified": "2026-12-30", "author": {"@']
+CONTEXT https://saiddigital.dpdns.org/blog/abonnement-comptabilite-maroc/ ht="76" loading="lazy"></p></section><p>آخر تحديث: 30 ديسمبر 2026 · الطلب والدعم: <a href="https://wa.me/212726634456?text=%D8%B3%D9%84%D8%A7%D9%85%20%D8%B3%D8%B9%D9%8A%D8%AF%D8%8C%20%D8%B9%D9%86%D8%AF%D9%8A%20%D9%85%D9%83%D8%AA%D8%A8%20%D8%A7%D9%84%D9%85%D8%AD%D8%A7%D8%B3%D8%A8% DATEMOD ['dateModified": "2026-12-30", "author": {"@']
+VET_CANDIDATES ['https://saiddigital.dpdns.org/blog/abonnement-veterinaire-animalerie-maroc/', 'https://saiddigital.dpdns.org/fr/blog/abonnement-veterinaire-animalerie-maroc/', 'https://saiddigital.dpdns.org/en/blog/subscription-vet-pet-shop/', 'https://saiddigital.dpdns.org/blog/abonnement-magasin-vetements-maroc/', 'https://saiddigital.dpdns.org/fr/blog/abonnement-magasin-vetements-maroc/', 'https://saiddigital.dpdns.org/en/blog/subscription-carpet-shop/']
+POD_CANDIDATES ['https://saiddigital.dpdns.org/blog/abonnement-podologue-maroc/', 'https://saiddigital.dpdns.org/fr/blog/abonnement-podologue-maroc/']
+MISSING podologist en
+EDITED podologist fr https://saiddigital.dpdns.org/fr/blog/abonnement-podologue-maroc/
+EDIT
+NOTE seo-batch41-report3.txt
+TAIL_CLEANED 7 ['https://saiddigital.dpdns.org/en/blog/cheap-canva-pro-morocco/', 'https://saiddigital.dpdns.org/en/products/chatgpt-plus/', 'https://saiddigital.dpdns.org/en/products/canva-pro/', 'https://saiddigital.dpdns.org/en/blog/subscription-architect-design-office/', 'https://saiddigital.dpdns.org/en/blog/subscription-accounting-office/', 'https://saiddigital.dpdns.org/en/blog/subscription-notary-office/', 'https://saiddigital.dpdns.org/en/blog/subscription-bailiff-office/']
+LABEL_ADDED_DATELINE 14 ['https://saiddigital.dpdns.org/en/blog/', 'https://saiddigital.dpdns.org/en/', 'https://saiddigital.dpdns.org/en/products/claude-pro/', 'https://saiddigital.dpdns.org/en/products/netflix/', 'https://saiddigital.dpdns.org/en/products/capcut-pro/', 'https://saiddigital.dpdns.org/en/products/youtube-premium/', 'https://saiddigital.dpdns.org/en/products/spotify-premium/', 'https://saiddigital.dpdns.org/en/products/gemini/', 'https://saiddigital.dpdns.org/en/products/perplexity-pro/', 'https://saiddigital.dpdns.org/en/products/disney-plus/', 'https://saiddigital.dpdns.org/en/products/duolingo-super/', 'https://saiddigital.dpdns.org/en/products/shahid-vip/', 'https://saiddigital.dpdns.org/en/products/prime-video/', 'https://saiddigital.dpdns.org/en/products/surfshark-vpn/']
+EN_MISSING_LABEL_AFTER 6
+NOLABEL_LEFT https://saiddigital.dpdns.org/en/products/ has_dateline False footer_ordering True
+NOLABEL_LEFT https://saiddigital.dpdns.org/en/prices/ has_dateline False footer_ordering True
+NOLABEL_LEFT https://saiddigital.dpdns.org/en/how-to-pay/ has_dateline False footer_ordering True
+NOLABEL_LEFT https://saiddigital.dpdns.org/en/guarantee/ has_dateline False footer_ordering True
+NOLABEL_LEFT https://saiddigital.dpdns.org/en/faq/ has_dateline False footer_ordering True
+NOLABEL_LEFT https://saiddigital.dpdns.org/en/about/ has_dateline False footer_ordering True
+EN_ISO_AFTER 0
+SITEMAP 700 700 e10c58482cef2cb21a756b01561cad2cbe21ad69c52f6bc8c57847da46161a07 TITLES_UNIQUE 700
+META_DUP_GROUPS 0 META_MISSING 0
+JSONLD 2210 INVALID 0
+OG_GENERIC_AFTER 517 IMG_PAGES_WITH 161 IMG_TAGS 223
+FROZEN https://saiddigital.dpdns.org/produits/apple-tv-plus-maroc/ 10015 b11b1daff756069567ab2ad06953f0f26ea65139140d4b8f5d14ebdfe8df49be
+FROZEN https://saiddigital.dpdns.org/fr/produits/apple-tv-plus-maroc/ 8729 9ef7903c67a96b79f45de4eeb587ba348fc4b8f71b35a09bdec59e1f5c0cb0de
+FROZEN https://saiddigital.dpdns.org/en/products/apple-tv-plus/ 8510 525671480ae8c36a1feb9cc67447826895127224f291c0e428bd4327454c2921
+FROZEN https://saiddigital.dpdns.org/produits/peacock-maroc/ 9915 644b5945baf1b1108944145d2e81eea1d45c583b5c6f4a401f09991c5562a154
+FROZEN https://saiddigital.dpdns.org/fr/produits/peacock-maroc/ 8764 9a17d5c4694be48f52edd4a13103114fed416c7f55cd26694e0519f008496d24
+FROZEN https://saiddigital.dpdns.org/en/products/peacock/ 8544 30cab8c3389e81295a9389492a19aeab352b34559b09a628ddaf36d37e0e381b
+HOME 240602 4f13931f7c6e066244bb85b5fdc931e103ad3cd62407914726b2cb7b1baa65c6 HAS_120_MAD True HAS_30_MAD True
+WA_PAGES 700 WA_SOURCE_TAG_PAGES 700
+NOTES_EXISTS True
+NOTES SEO batch 41 cannibalisation proposals - documented only, nothing merged or deleted. |  | EN ChatGPT cheap intent: /en/blog/cheap-chatgpt-plus-morocco/ exists=True | /en/blog/cheap-chatgpt-plus/ exists=True | Proposal: Keep the Morocco price page as the transactional target; reposition the second as free-vs-Plus comparison or merge later with a redirect. |  | EN Canva cheap intent: /en/blog/cheap-canva-pro-morocc
+NOTE seo-batch41-verify.txt
+LIVE_SITEMAP_STATUS 200 COUNT 700 UNIQUE 700 SHA256 e10c58482cef2cb21a756b01561cad2cbe21ad69c52f6bc8c57847da46161a07 IDENTICAL_SET_ORDER True
+STATUS_COUNTS {200: 700}
+LIVE_TITLES 700 UNIQUE 700
+LIVE_META_DUP_GROUPS 0
+LIVE_JSONLD 2210 INVALID 0
+LIVE_FROZEN https://saiddigital.dpdns.org/produits/apple-tv-plus-maroc/ 200 10015 b11b1daff756069567ab2ad06953f0f26ea65139140d4b8f5d14ebdfe8df49be REPO_IDENTICAL True
+LIVE_FROZEN https://saiddigital.dpdns.org/fr/produits/apple-tv-plus-maroc/ 200 8729 9ef7903c67a96b79f45de4eeb587ba348fc4b8f71b35a09bdec59e1f5c0cb0de REPO_IDENTICAL True
+LIVE_FROZEN https://saiddigital.dpdns.org/en/products/apple-tv-plus/ 200 8510 525671480ae8c36a1feb9cc67447826895127224f291c0e428bd4327454c2921 REPO_IDENTICAL True
+LIVE_FROZEN https://saiddigital.dpdns.org/produits/peacock-maroc/ 200 9915 644b5945baf1b1108944145d2e81eea1d45c583b5c6f4a401f09991c5562a154 REPO_IDENTICAL True
+LIVE_FROZEN https://saiddigital.dpdns.org/fr/produits/peacock-maroc/ 200 8764 9a17d5c4694be48f52edd4a13103114fed416c7f55cd26694e0519f008496d24 REPO_IDENTICAL True
+LIVE_FROZEN https://saiddigital.dpdns.org/en/products/peacock/ 200 8544 30cab8c3389e81295a9389492a19aeab352b34559b09a628ddaf36d37e0e381b REPO_IDENTICAL True
+LIVE_HOME 200 240602 4f13931f7c6e066244bb85b5fdc931e103ad3cd62407914726b2cb7b1baa65c6 REPO_IDENTICAL True HAS120 True HAS30 True
+LIVE_EN_ISO 0 EN_MISSING_LABEL 6
+LIVE_OG_GENERIC 517 IMG_PAGES 161 IMG_TAGS 223
+LIVE_WA_PAGES 700 WA_SOURCE_PAGES 700
+SAMPLE /en/blog/subscription-clinic-dental-practice/ STATUS 200 NEEDLE_FOUND True H1 Dental clinic: which treatment photos and appointment details belong on a public card, and which stay in the patient file?
+SAMPLE /fr/blog/abonnement-comptabilite-maroc/ STATUS 200 NEEDLE_FOUND True H1 Je tiens un cabinet de comptabilité : quelles informations clients ne doivent jamais entrer dans un compte partagé ?
+SAMPLE /en/blog/cheap-canva-pro-morocco/ STATUS 200 NEEDLE_FOUND True H1 Cheap Canva Pro in Morocco
+SAMPLE /fr/blog/abonnement-magasin-instruments-musique-maroc/ STATUS 200 NEEDLE_FOUND True H1 Je tiens un magasin d'instruments de musique, les abonnements servent-ils pour mes offres et réponses ?
+SAMPLE /fr/blog/abonnement-magasin-electronique-informatique-maroc/ STATUS 200 NEEDLE_FOUND True H1 Je tiens un magasin d'électronique et d'informatique, les abonnements servent-ils pour mes offres et réponses ?
+SAMPLE /en/products/chatgpt-plus/ STATUS 200 NEEDLE_FOUND True H1 ChatGPT Plus private account — not shared
+SAMPLE /en/blog/subscription-veterinarian-pet-shop/ STATUS None NEEDLE_FOUND False H1 
+SAMPLE /fr/blog/abonnement-podologue-maroc/ STATUS 200 NEEDLE_FOUND True H1 Pédicure-podologue : quelles photos et quels soins du pied publier, et que faut-il demander au patient avant ?
+SAMPLE /en/blog/subscription-architect-design-office/ STATUS 200 NEEDLE_FOUND True H1 As an architect or design office, which project images can go on a public page and which plans stay private?
+
+NOTE seo-batch42-audit-before.txt
+SITEMAP count=700 orderhash=e10c58482cef2cb21a756b01561cad2cbe21ad69c52f6bc8c57847da46161a07 sethash=26b3f014b0901d8ce669c991996cdba8ba74afa728da6506e22157d650b5ae9e
+FILES 700
+TITLES unique=700 dupgroups=0
+META desc unique=700 dupgroups=0 empty=0
+OG distinct=31
+ OG 517 https://saiddigital.dpdns.org/og-said-digital.jpg
+ OG 34 https://saiddigital.dpdns.org/assets/logos/chatgpt.webp
+ OG 20 https://saiddigital.dpdns.org/assets/logos/canva.webp
+ OG 11 https://saiddigital.dpdns.org/assets/logos/netflix.webp
+ OG 11 https://saiddigital.dpdns.org/assets/logos/claude.webp
+ OG 10 https://saiddigital.dpdns.org/assets/logos/capcut.webp
+ OG 10 https://saiddigital.dpdns.org/assets/logos/youtube.webp
+ OG 9 https://saiddigital.dpdns.org/assets/logos/spotify.webp
+ OG 6 https://saiddigital.dpdns.org/assets/logos/gemini.webp
+ OG 6 https://saiddigital.dpdns.org/assets/logos/google-ai.webp
+ OG 5 https://saiddigital.dpdns.org/assets/logos/prime.webp
+ OG 4 https://saiddigital.dpdns.org/assets/logos/office.webp
+ OG 3 https://saiddigital.dpdns.org/assets/logos/perplexity.webp
+ OG 3 https://saiddigital.dpdns.org/assets/logos/disney.webp
+ OG 3 https://saiddigital.dpdns.org/assets/logos/duolingo.webp
+ OG 3 https://saiddigital.dpdns.org/assets/logos/shahid.webp
+ OG 3 https://saiddigital.dpdns.org/assets/logos/surfshark.webp
+ OG 3 https://saiddigital.dpdns.org/assets/logos/osn.webp
+ OG 3 https://saiddigital.dpdns.org/assets/logos/crunchyroll.webp
+ OG 3 https://saiddigital.dpdns.org/assets/logos/applemusic.webp
+ OG 3 https://saiddigital.dpdns.org/assets/logos/grok.webp
+ OG 3 https://saiddigital.dpdns.org/assets/logos/adobe.webp
+ OG 3 https://saiddigital.dpdns.org/assets/logos/nordvpn.webp
+ OG 3 https://saiddigital.dpdns.org/assets/logos/midjourney.webp
+ OG 3 https://saiddigital.dpdns.org/assets/logos/leonardo.webp
+IMG pages=161 total=223
+ IMGSRC 54 /assets/logos/chatgpt.webp
+ IMGSRC 54 /assets/logos/canva.webp
+ IMGSRC 7 https://saiddigital.dpdns.org/assets/logos/chatgpt.webp
+ IMGSRC 6 /og-said-digital.jpg
+ IMGSRC 6 https://saiddigital.dpdns.org/assets/logos/claude.webp
+ IMGSRC 6 https://saiddigital.dpdns.org/assets/logos/google-ai.webp
+ IMGSRC 5 https://saiddigital.dpdns.org/assets/logos/canva.webp
+ IMGSRC 3 https://saiddigital.dpdns.org/assets/logos/capcut.webp
+ IMGSRC 3 https://saiddigital.dpdns.org/assets/logos/netflix.webp
+ IMGSRC 3 https://saiddigital.dpdns.org/assets/logos/youtube.webp
+ IMGSRC 3 https://saiddigital.dpdns.org/assets/logos/spotify.webp
+ IMGSRC 3 https://saiddigital.dpdns.org/assets/logos/gemini.webp
+ IMGSRC 3 https://saiddigital.dpdns.org/assets/logos/perplexity.webp
+ IMGSRC 3 https://saiddigital.dpdns.org/assets/logos/disney.webp
+ IMGSRC 3 https://saiddigital.dpdns.org/assets/logos/duolingo.webp
+ IMGSRC 3 https://saiddigital.dpdns.org/assets/logos/shahid.webp
+ IMGSRC 3 https://saiddigital.dpdns.org/assets/logos/prime.webp
+ IMGSRC 3 https://saiddigital.dpdns.org/assets/logos/surfshark.webp
+ IMGSRC 3 https://saiddigital.dpdns.org/assets/logos/osn.webp
+ IMGSRC 3 https://saiddigital.dpdns.org/assets/logos/crunchyroll.webp
+JSONLD blocks=2210 invalid=0
+HOMEPAGE sha256=4f13931f7c6e066244bb85b5fdc931e103ad3cd62407914726b2cb7b1baa65c6
+FROZEN? https://saiddigital.dpdns.org/produits/apple-tv-plus-maroc/ b11b1daff756069567ab2ad06953f0f26ea65139140d4b8f5d14ebdfe8df49be
+FROZEN? https://saiddigital.dpdns.org/fr/produits/apple-tv-plus-maroc/ 9ef7903c67a96b79f45de4eeb587ba348fc4b8f71b35a09bdec59e1f5c0cb0de
+FROZEN? https://saiddigital.dpdns.org/en/products/apple-t
+NOTE seo-batch42-audit2.txt
+HR count=54
+HR /blog/abonnement-clinique-cabinet-dentaire-maroc/ CG=['/produits/chatgpt-plus-maroc/'] CV=['/produits/canva-pro-maroc/']
+HR /fr/blog/abonnement-clinique-cabinet-dentaire-maroc/ CG=['/fr/produits/chatgpt-plus-maroc/'] CV=['/fr/produits/canva-pro-maroc/']
+HR /en/blog/subscription-clinic-dental-practice/ CG=['/en/products/chatgpt-plus/'] CV=['/en/products/canva-pro/']
+HR /blog/abonnement-avocat-comptable-cabinet-maroc/ CG=[] CV=[]
+HR /fr/blog/abonnement-avocat-comptable-cabinet-maroc/ CG=[] CV=[]
+HR /en/blog/subscription-lawyer-accountant-firm/ CG=[] CV=[]
+HR /blog/abonnement-pharmacie-parapharmacie-maroc/ CG=['/produits/chatgpt-plus-maroc/'] CV=['/produits/canva-pro-maroc/']
+HR /fr/blog/abonnement-pharmacie-parapharmacie-maroc/ CG=['/fr/produits/chatgpt-plus-maroc/'] CV=['/fr/produits/canva-pro-maroc/']
+HR /en/blog/subscription-pharmacy-parapharmacy/ CG=['/en/products/chatgpt-plus/'] CV=['/en/products/canva-pro/']
+HR /blog/abonnement-architecte-bureau-etudes-maroc/ CG=['/produits/chatgpt-plus-maroc/'] CV=['/produits/canva-pro-maroc/']
+HR /fr/blog/abonnement-architecte-bureau-etudes-maroc/ CG=['/fr/produits/chatgpt-plus-maroc/'] CV=['/fr/produits/canva-pro-maroc/']
+HR /en/blog/subscription-architect-design-office/ CG=['/en/products/chatgpt-plus/'] CV=['/en/products/canva-pro/']
+HR /blog/abonnement-opticien-maroc/ CG=['/produits/chatgpt-plus-maroc/'] CV=['/produits/canva-pro-maroc/']
+HR /fr/blog/abonnement-opticien-maroc/ CG=['/fr/produits/chatgpt-plus-maroc/'] CV=['/fr/produits/canva-pro-maroc/']
+HR /en/blog/subscription-optician/ CG=['/en/products/chatgpt-plus/'] CV=['/en/products/canva-pro/']
+HR /blog/abonnement-veterinaire-animalerie-maroc/ CG=['/produits/chatgpt-plus-maroc/'] CV=['/produits/canva-pro-maroc/']
+HR /fr/blog/abonnement-veterinaire-animalerie-maroc/ CG=['/fr/produits/chatgpt-plus-maroc/'] CV=['/fr/produits/canva-pro-maroc/']
+HR /en/blog/subscription-private-school-nursery/ CG=[] CV=[]
+HR /blog/abonnement-architecture-decoration-maroc/ CG=[] CV=[]
+HR /fr/blog/abonnement-architecture-decoration-maroc/ CG=[] CV=[]
+HR /en/blog/subscription-architecture-interior-design/ CG=[] CV=[]
+HR /blog/abonnement-optique-maroc/ CG=[] CV=[]
+HR /fr/blog/abonnement-optique-maroc/ CG=[] CV=[]
+HR /en/blog/subscription-optician-shop/ CG=[] CV=[]
+HR /en/blog/subscription-accounting-office/ CG=['/en/products/chatgpt-plus/'] CV=['/en/products/canva-pro/']
+HR /blog/abonnement-dentiste-maroc/ CG=[] CV=[]
+HR /fr/blog/abonnement-dentiste-maroc/ CG=[] CV=[]
+HR /en/blog/subscription-dental-clinic/ CG=[] CV=[]
+HR /blog/abonnement-notaire-maroc/ CG=['/produits/chatgpt-plus-maroc/'] CV=['/produits/canva-pro-maroc/']
+HR /fr/blog/abonnement-notaire-maroc/ CG=['/fr/produits/chatgpt-plus-maroc/'] CV=['/fr/produits/canva-pro-maroc/']
+HR /en/blog/subscription-notary-office/ CG=['/en/products/chatgpt-plus/'] CV=['/en/products/canva-pro/']
+HR /blog/abonnement-laboratoire-analyses-maroc/ CG=['/produits/chatgpt-plus-maroc/'] CV=['/produits/canva-pro-maroc/']
+HR /fr/blog/abonnement-laboratoire-analyses-maroc/ CG=['/fr/produits/chatgpt-plus-maroc/'] CV=['/fr/produits/canva-pro-maroc/']
+HR /en/blog/subscription-medical-laboratory/ CG=['/en/products/chatgpt-plus/'] CV=['/en/products/canva-pro/']
+HR /blog/abonnement-kinesitherapeute-maroc/ CG=['/produits/chatgpt-plus-maroc/'] CV=['/produits/canva-pro-maroc/']
+HR /fr/blog/abonnement-kinesitherapeute-maroc/ CG=['/fr/produits/chatgpt-plus-maroc/'] CV=['/fr/produits/canva-pro-maroc/']
+HR /en/blog/subscription-ph
+NOTE seo-batch42-log-b.txt
+RETAILFIX jouets cands=['https://saiddigital.dpdns.org/blog/abonnement-nettoyage-entreprise-proprete-maroc/', 'https://saiddigital.dpdns.org/fr/blog/abonnement-nettoyage-entreprise-proprete-maroc/', 'https://saiddigital.dpdns.org/en/blog/subscription-toy-shop/']
+RETAILFIX sport cands=['https://saiddigital.dpdns.org/blog/abonnement-salle-sport-coach-maroc/', 'https://saiddigital.dpdns.org/fr/blog/abonnement-salle-sport-coach-maroc/', 'https://saiddigital.dpdns.org/blog/abonnement-agence-voyage-transport-maroc/', 'https://saiddigital.dpdns.org/fr/blog/abonnement-agence-voyage-transport-maroc/', 'https://saiddigital.dpdns.org/en/blog/subscription-travel-agency-transport/', 'https://saiddigital.dpdns.org/blog/abonnement-demenagement-transporteur-maroc/', 'https://saiddigital.dpdns.org/fr/blog/abonnement-demenagement-transporteur-maroc/', 'https://saiddigital.dpdns.org/blog/abonnement-magasin-sport-maroc/', 'https://saiddigital.dpdns.org/fr/blog/abonnement-magasin-sport-maroc/', 'https://saiddigital.dpdns.org/en/blog/subscription-sports-shop/']
+RETAILFIX chaussures cands=['https://saiddigital.dpdns.org/en/blog/subscription-shoe-repair/', 'https://saiddigital.dpdns.org/en/blog/subscription-shoe-shop/']
+RETAILFIX vetements cands=['https://saiddigital.dpdns.org/en/blog/subscription-clothing-shop/']
+RETAILFIX lingerie cands=['https://saiddigital.dpdns.org/blog/abonnement-magasin-lingerie-maroc/', 'https://saiddigital.dpdns.org/fr/blog/abonnement-magasin-lingerie-maroc/', 'https://saiddigital.dpdns.org/en/blog/subscription-lingerie-shop/']
+RETAILFIX instruments cands=['https://saiddigital.dpdns.org/blog/abonnement-magasin-instruments-musique-maroc/', 'https://saiddigital.dpdns.org/fr/blog/abonnement-magasin-instruments-musique-maroc/', 'https://saiddigital.dpdns.org/en/blog/subscription-music-instrument-shop/']
+RETAILFIX electronique cands=['https://saiddigital.dpdns.org/blog/abonnement-magasin-electronique-informatique-maroc/', 'https://saiddigital.dpdns.org/fr/blog/abonnement-magasin-electronique-informatique-maroc/', 'https://saiddigital.dpdns.org/en/blog/subscription-electronics-shop/']
+RETAILFIX tapis cands=['https://saiddigital.dpdns.org/en/blog/subscription-carpet-shop/']
+RETAILFIX literie cands=['https://saiddigital.dpdns.org/en/blog/subscription-bedding-shop/']
+RETAILFIX boulangerie cands=['https://saiddigital.dpdns.org/en/blog/subscription-catering-bakery/', 'https://saiddigital.dpdns.org/blog/abonnement-boulangerie-maroc/', 'https://saiddigital.dpdns.org/fr/blog/abonnement-boulangerie-maroc/', 'https://saiddigital.dpdns.org/en/blog/subscription-bakery/']
+RETAILFIX boucherie cands=['https://saiddigital.dpdns.org/en/blog/subscription-butcher/']
+RETAILFIX done=13
+COMPTABLE pages=['https://saiddigital.dpdns.org/blog/abonnement-avocat-comptable-cabinet-maroc/', 'https://saiddigital.dpdns.org/fr/blog/abonnement-avocat-comptable-cabinet-maroc/', 'https://saiddigital.dpdns.org/en/blog/subscription-accounting-office/']
+MEDECIN pages=[]
+OG generic before=0 after=0 assigned={} distinct=10 inpage_img_added=314
+EN6 en/products/ dateModified=False label_before=False
+EN6 en/prices/ dateModified=False label_before=False
+EN6 en/how-to-pay/ dateModified=False label_before=False
+EN6 en/guarantee/ dateModified=False label_before=False
+EN6 en/faq/ dateModified=False label_before=False
+EN6 en/about/ dateModified=False label_before=False
+EDITED files=315
+
+NOTE seo-batch42-log-d.txt
+EN6 en/products/ footer_idx=18673 wa_idx=-1 ctx=e companies that own the products. <a href="/en/products/">Products</a> · <a href="/en/prices/">Prices by country</a> · <a href="/en/faq/">FAQ</a> · <a href="/en/contact/">Contact</a> · <a href="/">الصفحة الرئيسية بالعربية</a> · <a href="/fr/">Accueil en français</a></footer>
+</div>
+</body>
+</html>
+
+EN6 en/products/ label_now=True
+EN6 en/prices/ footer_idx=12877 wa_idx=-1 ctx=e companies that own the products. <a href="/en/products/">Products</a> · <a href="/en/prices/">Prices by country</a> · <a href="/en/faq/">FAQ</a> · <a href="/en/contact/">Contact</a> · <a href="/">الصفحة الرئيسية بالعربية</a> · <a href="/fr/">Accueil en français</a></footer>
+</div>
+</body>
+</html>
+
+EN6 en/prices/ label_now=True
+EN6 en/how-to-pay/ footer_idx=11943 wa_idx=-1 ctx=e companies that own the products. <a href="/en/products/">Products</a> · <a href="/en/prices/">Prices by country</a> · <a href="/en/faq/">FAQ</a> · <a href="/en/contact/">Contact</a> · <a href="/">الصفحة الرئيسية بالعربية</a> · <a href="/fr/">Accueil en français</a></footer>
+</div>
+</body>
+</html>
+
+EN6 en/how-to-pay/ label_now=True
+EN6 en/guarantee/ footer_idx=10792 wa_idx=-1 ctx=e companies that own the products. <a href="/en/products/">Products</a> · <a href="/en/prices/">Prices by country</a> · <a href="/en/faq/">FAQ</a> · <a href="/en/contact/">Contact</a> · <a href="/">الصفحة الرئيسية بالعربية</a> · <a href="/fr/">Accueil en français</a></footer>
+</div>
+</body>
+</html>
+
+EN6 en/guarantee/ label_now=True
+EN6 en/faq/ footer_idx=11864 wa_idx=-1 ctx=e companies that own the products. <a href="/en/products/">Products</a> · <a href="/en/prices/">Prices by country</a> · <a href="/en/faq/">FAQ</a> · <a href="/en/contact/">Contact</a> · <a href="/">الصفحة الرئيسية بالعربية</a> · <a href="/fr/">Accueil en français</a></footer>
+</div>
+</body>
+</html>
+
+EN6 en/faq/ label_now=True
+EN6 en/about/ footer_idx=7673 wa_idx=-1 ctx=d support on WhatsApp +212726634456. Not an official distributor of the listed brands; the brand belongs to its owner. <a href="/en/products/">Products</a> · <a href="/en/prices/">Prices by country</a> · <a href="/en/faq/">FAQ</a> · <a href="/en/contact/">Contact</a></footer>
+</div>
+</body>
+</html>
+
+EN6 en/about/ label_now=True
+WA source_tag=700 nosrc=[]
+WA sample=['https://wa.me/212726634456?text=Hello%20Said%20Digital%20(from%20/produits/)']
+HOME identical=True
+FROZEN identical=True https://saiddigital.dpdns.org/produits/apple-tv-plus-maroc/
+FROZEN identical=True https://saiddigital.dpdns.org/fr/produits/apple-tv-plus-maroc/
+FROZEN identical=True https://saiddigital.dpdns.org/en/products/apple-tv-plus/
+FROZEN identical=True https://saiddigital.dpdns.org/produits/peacock-maroc/
+FROZEN identical=True https://saiddigital.dpdns.org/fr/produits/peacock-maroc/
+FROZEN identical=True https://saiddigital.dpdns.org/en/products/peacock/
+SITEMAP count=700 orderhash=e10c58482cef2cb21a756b01561cad2cbe21ad69c52f6bc8c57847da46161a07
+
+NOTE seo-batch42-verify.txt
+LIVE sitemap=700 orderhash=e10c58482cef2cb21a756b01561cad2cbe21ad69c52f6bc8c57847da46161a07
+HTTP {200: 700}
+TITLES unique=700 dupgroups=0
+META unique=700 dupgroups=0
+JSONLD blocks=2210 invalid=0
+HOMEPAGE sha256=4f13931f7c6e066244bb85b5fdc931e103ad3cd62407914726b2cb7b1baa65c6 has120=True has30=True
+FROZEN https://saiddigital.dpdns.org/produits/apple-tv-plus-maroc/ b11b1daff756069567ab2ad06953f0f26ea65139140d4b8f5d14ebdfe8df49be
+FROZEN https://saiddigital.dpdns.org/fr/produits/apple-tv-plus-maroc/ 9ef7903c67a96b79f45de4eeb587ba348fc4b8f71b35a09bdec59e1f5c0cb0de
+FROZEN https://saiddigital.dpdns.org/en/products/apple-tv-plus/ 525671480ae8c36a1feb9cc67447826895127224f291c0e428bd4327454c2921
+FROZEN https://saiddigital.dpdns.org/produits/peacock-maroc/ 644b5945baf1b1108944145d2e81eea1d45c583b5c6f4a401f09991c5562a154
+FROZEN https://saiddigital.dpdns.org/fr/produits/peacock-maroc/ 9a17d5c4694be48f52edd4a13103114fed416c7f55cd26694e0519f008496d24
+FROZEN https://saiddigital.dpdns.org/en/products/peacock/ 30cab8c3389e81295a9389492a19aeab352b34559b09a628ddaf36d37e0e381b
+WA source_tag=14 nosrc=['https://saiddigital.dpdns.org/produits/', 'https://saiddigital.dpdns.org/fr/produits/', 'https://saiddigital.dpdns.org/fr/produits/chatgpt-plus-maroc/', 'https://saiddigital.dpdns.org/fr/produits/canva-pro-maroc/', 'https://saiddigital.dpdns.org/produits/capcut-pro-maroc/', 'https://saiddigital.dpdns.org/fr/produits/capcut-pro-maroc/', 'https://saiddigital.dpdns.org/comment-payer/', 'https://saiddigital.dpdns.org/fr/comment-payer/', 'https://saiddigital.dpdns.org/garantie/', 'https://saiddigital.dpdns.org/fr/garantie/', 'https://saiddigital.dpdns.org/contact/', 'https://saiddigital.dpdns.org/fr/contact/', 'https://saiddigital.dpdns.org/faq/', 'https://saiddigital.dpdns.org/fr/faq/', 'https://saiddigital.dpdns.org/prix-abonnements-maroc/', 'https://saiddigital.dpdns.org/fr/prix-abonnements-maroc/', 'https://saiddigital.dpdns.org/blog/abonnements-createur-contenu-maroc/', 'https://saiddigital.dpdns.org/blog/abonnements-etudiants-maroc/', 'https://saiddigital.dpdns.org/fr/blog/abonnements-etudiants-maroc/', 'https://saiddigital.dpdns.org/blog/compte-prive-vs-compte-partage-maroc/', 'https://saiddigital.dpdns.org/blog/abonnements-freelances-maroc/', 'https://saiddigital.dpdns.org/blog/chatgpt-gratuit-ou-plus-maroc/', 'https://saiddigital.dpdns.org/blog/hisab-khas-ou-moshtarak-maroc/', 'https://saiddigital.dpdns.org/fr/blog/abonnements-createur-contenu-maroc/', 'https://saiddigital.dpdns.org/fr/blog/abonnements-freelances-maroc/', 'https://saiddigital.dpdns.org/fr/blog/chatgpt-gratuit-ou-plus-maroc/', 'https://saiddigital.dpdns.org/blog/eviter-arnaque-abonnement-maroc/', 'https://saiddigital.dpdns.org/fr/blog/eviter-arnaque-abonnement-maroc/', 'https://saiddigital.dpdns.org/blog/canva-gratuit-ou-pro-maroc/', 'https://saiddigital.dpdns.org/fr/blog/canva-gratuit-ou-pro-maroc/', 'https://saiddigital.dpdns.org/blog/abonnements-boutiques-vente-en-ligne-maroc/', 'https://saiddigital.dpdns.org/fr/blog/abonnements-boutiques-vente-en-ligne-maroc/', 'https://saiddigital.dpdns.org/a-propos/', 'https://saiddigital.dpdns.org/fr/a-propos/', 'https://saiddigital.dpdns.org/abonnements-ia-maroc/', 'https://saiddigital.dpdns.org/fr/abonnements-ia-maroc/', 'https://saiddigital.dpdns.org/blog/chatgpt-plus-gratuit-maroc/', 'https://saiddigital.dpdns.org/en/blog/cheap-chatgpt-plus-morocco/', 'https://saiddigital.dpdns.org/en/blog/cheap-chatgpt-plus/', 'https://saiddigital.dpdns.org/blog
+NOTE seo-batch43-audit.txt
+sitemap_urls=700 missing=0 []
+sitemap_order_sha256=e10c58482cef2cb21a756b01561cad2cbe21ad69c52f6bc8c57847da46161a07
+sitemap_file_sha256=50b0e837e26d21172f2470412064b9fa2f762b3b199969be5f249b592b206635
+titles_unique=700 dup_title_groups=0
+meta_present=700 dup_meta_groups=1 dup_meta_pages=2
+ dupmeta x2: Abonnements pour un magasin d
+jsonld_blocks=2210 invalid=0 faq_pages=700
+og_top=[('https://saiddigital.dpdns.org/assets/og/category-guides.png', 291), ('https://saiddigital.dpdns.org/assets/og/category-retail.png', 53), ('https://saiddigital.dpdns.org/assets/og/category-services.png', 41), ('https://saiddigital.dpdns.org/assets/og/category-health.png', 38), ('https://saiddigital.dpdns.org/assets/logos/chatgpt.webp', 34), ('https://saiddigital.dpdns.org/assets/og/category-products.png', 21), ('https://saiddigital.dpdns.org/assets/logos/canva.webp', 20), ('https://saiddigital.dpdns.org/assets/og/category-info.png', 20), ('https://saiddigital.dpdns.org/assets/og/category-food.png', 18), ('https://saiddigital.dpdns.org/assets/og/category-education.png', 12), ('https://saiddigital.dpdns.org/assets/og/category-regulated.png', 12), ('https://saiddigital.dpdns.org/assets/logos/netflix.webp', 11), ('https://saiddigital.dpdns.org/assets/logos/claude.webp', 11), ('https://saiddigital.dpdns.org/assets/logos/capcut.webp', 10), ('https://saiddigital.dpdns.org/assets/logos/youtube.webp', 10)]
+og_generic=0 []
+img_pages=475 bylang={'ar': 165, 'fr': 161, 'en': 149}
+en_iso_visible=0 []
+frozen_candidates=6
+ FROZEN https://saiddigital.dpdns.org/produits/apple-tv-plus-maroc/ produits/apple-tv-plus-maroc/index.html b11b1daff756069567ab2ad06953f0f26ea65139140d4b8f5d14ebdfe8df49be
+ FROZEN https://saiddigital.dpdns.org/fr/produits/apple-tv-plus-maroc/ fr/produits/apple-tv-plus-maroc/index.html 9ef7903c67a96b79f45de4eeb587ba348fc4b8f71b35a09bdec59e1f5c0cb0de
+ FROZEN https://saiddigital.dpdns.org/en/products/apple-tv-plus/ en/products/apple-tv-plus/index.html 525671480ae8c36a1feb9cc67447826895127224f291c0e428bd4327454c2921
+ FROZEN https://saiddigital.dpdns.org/produits/peacock-maroc/ produits/peacock-maroc/index.html 644b5945baf1b1108944145d2e81eea1d45c583b5c6f4a401f09991c5562a154
+ FROZEN https://saiddigital.dpdns.org/fr/produits/peacock-maroc/ fr/produits/peacock-maroc/index.html 9a17d5c4694be48f52edd4a13103114fed416c7f55cd26694e0519f008496d24
+ FROZEN https://saiddigital.dpdns.org/en/products/peacock/ en/products/peacock/index.html 30cab8c3389e81295a9389492a19aeab352b34559b09a628ddaf36d37e0e381b
+homepage_sha256=4f13931f7c6e066244bb85b5fdc931e103ad3cd62407914726b2cb7b1baa65c6
+money_hrefs=[('/produits/chatgpt-plus-maroc/', 217), ('/produits/canva-pro-maroc/', 216), ('/fr/produits/canva-pro-maroc/', 145), ('/fr/produits/chatgpt-plus-maroc/', 142), ('/en/products/chatgpt-plus/', 106), ('/en/products/canva-pro/', 106), ('/en/products/chatgpt-plus-morocco/', 40), ('/en/products/canva-pro-morocco/', 40), ('https://help.openai.com/en/articles/6950777-what-is-chatgpt-plus', 18), ('/blog/prix-chatgpt-plus-maroc/', 14), ('/blog/prix-canva-pro-maroc/', 10), ('/blog/chatgpt-plus-compte-prive-vs-partage-maroc/', 9), ('/blog/acheter-canva-pro-maroc/', 9), ('/fr/blog/prix-chatgpt-plus-maroc/', 8), ('/fr/blog/chatgpt-plus-compte-prive-vs-partage-maroc/', 8), ('/fr/blog/compte-prive-chatgpt-plus/', 8), ('https://saiddigital.dpdns.org/produits/chatgpt-plus-maroc/', 7), ('/blog/compte-chatgpt-plus-prive-maroc/', 7), ('https://saiddigital.dpdns.org/produits/canva-pro-maroc/', 7), ('/blo
+NOTE seo-batch43-audit2.txt
+segments2=[('en/blog', 168), ('fr/blog', 167), ('fr/produits', 42), ('en/products', 42), ('', 1), ('produits', 1), ('produits/chatgpt-plus-maroc', 1), ('produits/canva-pro-maroc', 1), ('produits/capcut-pro-maroc', 1), ('comment-payer', 1), ('fr/comment-payer', 1), ('garantie', 1), ('fr/garantie', 1), ('contact', 1), ('fr/contact', 1), ('faq', 1), ('fr/faq', 1), ('prix-abonnements-maroc', 1), ('fr/prix-abonnements-maroc', 1), ('blog', 1), ('blog/abonnements-createur-contenu-maroc', 1), ('blog/abonnements-etudiants-maroc', 1), ('blog/compte-prive-vs-compte-partage-maroc', 1), ('blog/abonnements-freelances-maroc', 1), ('blog/chatgpt-gratuit-ou-plus-maroc', 1), ('blog/hisab-khas-ou-moshtarak-maroc', 1), ('blog/eviter-arnaque-abonnement-maroc', 1), ('blog/canva-gratuit-ou-pro-maroc', 1), ('blog/abonnements-boutiques-vente-en-ligne-maroc', 1), ('a-propos', 1), ('fr/a-propos', 1), ('abonnements-ia-maroc', 1), ('fr/abonnements-ia-maroc', 1), ('blog/chatgpt-plus-gratuit-maroc', 1), ('blog/canva-pro-gratuit-maroc', 1), ('blog/capcut-pro-gratuit-maroc', 1), ('blog/youtube-premium-gratuit-maroc', 1), ('blog/spotify-premium-gratuit-maroc', 1), ('blog/netflix-gratuit-maroc', 1), ('blog/claude-gratuit-maroc', 1)]
+segments1=[('fr', 217), ('en', 217), ('blog', 216), ('produits', 42), ('(root)', 1), ('comment-payer', 1), ('garantie', 1), ('contact', 1), ('faq', 1), ('prix-abonnements-maroc', 1), ('a-propos', 1), ('abonnements-ia-maroc', 1)]
+og_all=[('https://saiddigital.dpdns.org/assets/og/category-guides.png', 291), ('https://saiddigital.dpdns.org/assets/og/category-retail.png', 53), ('https://saiddigital.dpdns.org/assets/og/category-services.png', 41), ('https://saiddigital.dpdns.org/assets/og/category-health.png', 38), ('https://saiddigital.dpdns.org/assets/logos/chatgpt.webp', 34), ('https://saiddigital.dpdns.org/assets/og/category-products.png', 21), ('https://saiddigital.dpdns.org/assets/logos/canva.webp', 20), ('https://saiddigital.dpdns.org/assets/og/category-info.png', 20), ('https://saiddigital.dpdns.org/assets/og/category-food.png', 18), ('https://saiddigital.dpdns.org/assets/og/category-education.png', 12), ('https://saiddigital.dpdns.org/assets/og/category-regulated.png', 12), ('https://saiddigital.dpdns.org/assets/logos/netflix.webp', 11), ('https://saiddigital.dpdns.org/assets/logos/claude.webp', 11), ('https://saiddigital.dpdns.org/assets/logos/capcut.webp', 10), ('https://saiddigital.dpdns.org/assets/logos/youtube.webp', 10), ('https://saiddigital.dpdns.org/assets/logos/spotify.webp', 9), ('https://saiddigital.dpdns.org/assets/logos/gemini.webp', 6), ('https://saiddigital.dpdns.org/assets/logos/google-ai.webp', 6), ('https://saiddigital.dpdns.org/og-said-digital.jpg', 6), ('https://saiddigital.dpdns.org/assets/logos/prime.webp', 5), ('https://saiddigital.dpdns.org/assets/og/category-beauty.png', 5), ('https://saiddigital.dpdns.org/assets/logos/office.webp', 4), ('https://saiddigital.dpdns.org/assets/logos/perplexity.webp', 3), ('https://saiddigital.dpdns.org/assets/logos/disney.webp', 3), ('https://saiddigital.dpdns.org/assets/logos/duolingo.webp', 3), ('https://saiddigital.dpdns.org/assets/logos/shahid.webp', 3), ('https://saiddigital.dpdns.org/assets/logos/surfshark.webp', 3), ('https://saiddigital.dpdns.org/assets/logos/osn.webp', 3), ('https://saiddigital.dpdns.org/assets/logos/crunchyroll.webp', 3), ('https://saiddigital.dpdns.org/assets/logos/applemusic.webp', 3), ('https://saiddigital.dpdns.org/assets/logos/grok.webp', 3), ('https
+NOTE seo-batch43-notes.txt
+SEO batch 43 notes - 30 December 2026
+Tranche: services category (og category-services.png), 41 pages: 18 slugs ar + 18 fr + 5 en.
+Why: largest remaining undifferentiated sector family after health, regulated trades and retail/food; 33/41 pages in a >=0.70 similarity pair at audit; repeated H1 question pattern (fr pattern family n=37 across blog, en n=22+17).
+Audit before: sitemap 700 urls, titles unique 700, duplicate meta groups 1 (2 pages), JSON-LD 2210 blocks 0 invalid, img pages 475/700, EN ISO visible dates 0, blog 551 pages, blog sim>=0.70 289/551.
+Frozen: 6 Apple TV+/Peacock pages untouched. Homepage untouched. No new pages, no deletions, no merges, sitemap unchanged.
+Cannibalisation proposals only (Said decides, nothing merged or deleted):
+1. Title-similar pair (0.78): /blog/abonnement-boulangerie-maroc/ vs /blog/abonnement-patisserie-maroc/ - proposal: keep both, retarget boulangerie to daily bread/viennoiserie orders and patisserie to celebration cakes; cross-link with distinct anchors.
+2. Title-similar pair (0.76): /fr/blog/abonnement-boulangerie-maroc/ vs /fr/blog/abonnement-patisserie-maroc/ - same retargeting in French.
+3. Title-similar pair (0.75): /en/blog/subscription-cafe-coffee-shop-morocco/ vs /en/blog/subscription-tea-house-cafe-morocco/ - proposal: cafe page targets coffee-shop menus/loyalty, tea-house page targets mint-tea service and terrace; avoid identical H1 question pattern in a later batch.
+4. Repeated H1 pattern remains outside services (fr pattern family, en pattern families) - proposal: next batches take education (31 pages) then beauty (28), then office (20), same method.
+5. en services sports-store page carries category-services og image - proposal: Said to confirm its category in a later batch; not changed here.
+Prices: no price added or changed; only confirmed 120 MAD/month ChatGPT Plus private account and 30 MAD/year Canva Pro on customer email used in new link text.
+GSC read-only 30 Dec 2026: 0 indexed, 41 not indexed, 0 clicks, 0 impressions; sitemap last read 24 Dec 2026, status Success, 293 discovered pages. No indexing request (quota refused today), no sitemap resubmit.
+
+NOTE seo-batch43-verify.txt
+repo_sitemap_urls=700
+repo_sitemap_order_sha256=e10c58482cef2cb21a756b01561cad2cbe21ad69c52f6bc8c57847da46161a07
+homepage_sha256=4f13931f7c6e066244bb85b5fdc931e103ad3cd62407914726b2cb7b1baa65c6
+frozen en/products/apple-tv-plus/index.html identical=True
+frozen en/products/peacock/index.html identical=True
+frozen fr/produits/apple-tv-plus-maroc/index.html identical=True
+frozen fr/produits/peacock-maroc/index.html identical=True
+frozen produits/apple-tv-plus-maroc/index.html identical=True
+frozen produits/peacock-maroc/index.html identical=True
+live_sitemap_status=200 urls=700 same_set_order=True order_sha256=e10c58482cef2cb21a756b01561cad2cbe21ad69c52f6bc8c57847da46161a07
+live_200=700/700 non200=[]
+live_titles_unique=700 dup_title_groups=0
+live_dup_meta_groups=1 dup_meta_pages=2
+live_jsonld_blocks=2210 invalid=0 img_pages=475 en_iso_visible=0
+live_og=[('category-guides.png', 291), ('category-retail.png', 53), ('category-services.png', 41), ('category-health.png', 38), ('chatgpt.webp', 34), ('category-products.png', 21), ('canva.webp', 20), ('category-info.png', 20), ('category-food.png', 18), ('category-education.png', 12), ('category-regulated.png', 12), ('netflix.webp', 11), ('claude.webp', 11), ('capcut.webp', 10), ('youtube.webp', 10), ('spotify.webp', 9), ('gemini.webp', 6), ('google-ai.webp', 6), ('og-said-digital.jpg', 6), ('prime.webp', 5)]
+tranche_pages=41 bylang=Counter({'ar': 18, 'fr': 18, 'en': 5})
+tranche_money_gap_ar=0 [] sector_money_links_in_section=36
+tranche_money_gap_fr=0 [] sector_money_links_in_section=36
+tranche_money_gap_en=0 [] sector_money_links_in_section=10
+money_pages_with_sector_section=6 money_sector_links=18
+tranche_faq_questions_visible=227 tranche_img_category=41
+date_issues_above_count=0
+price_chatgpt https://saiddigital.dpdns.org/produits/chatgpt-plus-maroc/ has120=True
+price_canva https://saiddigital.dpdns.org/produits/canva-pro-maroc/ has30=True
+price_chatgpt https://saiddigital.dpdns.org/fr/produits/chatgpt-plus-maroc/ has120=True
+price_canva https://saiddigital.dpdns.org/fr/produits/canva-pro-maroc/ has30=True
+
+NOTE seo-batch44-audit.txt
+sitemap=700 orderhash=e10c58482cef2cb21a756b01561cad2cbe21ad69c52f6bc8c57847da46161a07
+titles_unique=700 empty_title=0
+meta_exact_dup_groups=1 dup_pages=2
+ DUP meta_exact ['/fr/blog/abonnement-magasin-instruments-musique-maroc/', '/fr/blog/abonnement-magasin-electronique-informatique-maroc/'] :: Abonnements pour un magasin d
+meta_norm_dup_groups=1 dup_pages=2
+ DUP meta_norm ['/fr/blog/abonnement-magasin-instruments-musique-maroc/', '/fr/blog/abonnement-magasin-electronique-informatique-maroc/'] :: abonnements pour un magasin d
+h1_exact_dup_groups=0 dup_pages=0
+title_exact_dup_groups=0 dup_pages=0
+jsonld=2210 invalid=0 og_generic=0 og_values=[('category-guides.png', 291), ('category-retail.png', 53), ('category-services.png', 41), ('category-health.png', 38), ('chatgpt.webp', 34), ('category-products.png', 21), ('canva.webp', 20), ('category-info.png', 20)]
+blog=551 bylang=Counter({'ar': 216, 'en': 168, 'fr': 167})
+PREFIXES [('abonnement-agence-bancaire-maroc', Counter({'ar': 1, 'fr': 1})), ('abonnement-agence-immobiliere-maroc', Counter({'ar': 1, 'fr': 1})), ('abonnement-agence-marketing-imprimerie-maroc', Counter({'ar': 1, 'fr': 1})), ('abonnement-agence-voyage-transport-maroc', Counter({'ar': 1, 'fr': 1})), ('abonnement-agriculture-maroc', Counter({'ar': 1, 'fr': 1})), ('abonnement-aluminium-vitrerie-maroc', Counter({'ar': 1, 'fr': 1})), ('abonnement-architecte-bureau-etudes-maroc', Counter({'ar': 1, 'fr': 1})), ('abonnement-architecture-decoration-maroc', Counter({'ar': 1, 'fr': 1})), ('abonnement-association-ong-maroc', Counter({'ar': 1, 'fr': 1})), ('abonnement-assurance-maroc', Counter({'ar': 1, 'fr': 1})), ('abonnement-audioprothesiste-maroc', Counter({'ar': 1, 'fr': 1})), ('abonnement-auto-ecole-centre-formation-maroc', Counter({'ar': 1, 'fr': 1})), ('abonnement-avocat-comptable-cabinet-maroc', Counter({'ar': 1, 'fr': 1})), ('abonnement-bijouterie-horlogerie-maroc', Counter({'ar': 1, 'fr': 1})), ('abonnement-boucherie-maroc', Counter({'ar': 1, 'fr': 1})), ('abonnement-boulangerie-maroc', Counter({'ar': 1, 'fr': 1})), ('abonnement-carrelage-maroc', Counter({'ar': 1, 'fr': 1})), ('abonnement-classe-ecole-universite-maroc', Counter({'ar': 1, 'fr': 1})), ('abonnement-climatisation-maroc', Counter({'ar': 1, 'fr': 1})), ('abonnement-clinique-cabinet-dentaire-maroc', Counter({'ar': 1, 'fr': 1})), ('abonnement-comptabilite-maroc', Counter({'ar': 1, 'fr': 1})), ('abonnement-cordonnerie-maroc', Counter({'ar': 1, 'fr': 1})), ('abonnement-cyber-maroc', Counter({'ar': 1, 'fr': 1})), ('abonnement-demenagement-transporteur-maroc', Counter({'ar': 1, 'fr': 1})), ('abonnement-dentiste-maroc', Counter({'ar': 1, 'fr': 1})), ('abonnement-desinsectisation-maroc', Counter({'ar': 1, 'fr': 1})), ('abonnement-deuxieme-personne-appareil-maroc', Counter({'ar': 1, 'fr': 1})), ('abonnement-dieteticien-maroc', Counter({'ar': 1, 'fr': 1})), ('abonnement-droguerie-maroc', Counter({'ar': 1, 'fr': 1})), ('abonnement-ecole-privee-creche-maroc', Counter({'ar': 1, 'fr': 1})), ('abonnement-electromenager-maroc', Counter({'ar': 1, 'fr': 1})), ('abonnement-entreprise-petite-equipe-maroc', Counter({'ar': 1, 'fr': 1})), ('abonnement-epicerie-maroc', Counter({'ar': 1, 'fr': 1})), ('abonnement-etudiant-enseignant-maroc', Counter({'ar': 1, 'fr': 1})), ('abonnement-ferronnerie-maroc', Counter({'ar': 1, 'fr': 1})), ('abonnement-fleuriste-maroc', Counter({'ar': 1, 'fr': 1})), ('abonnement-freelance-travailleur-independant-maroc', Counter({'ar': 1, 'fr': 1})), ('abonnement-gara
+NOTE seo-batch44-audit2.txt
+OGALL Counter({'category-guides.png': 291, 'category-retail.png': 53, 'category-services.png': 41, 'category-health.png': 38, 'chatgpt.webp': 34, 'category-products.png': 21, 'canva.webp': 20, 'category-info.png': 20, 'category-food.png': 18, 'category-education.png': 12, 'category-regulated.png': 12, 'netflix.webp': 11, 'claude.webp': 11, 'capcut.webp': 10, 'youtube.webp': 10, 'spotify.webp': 9, 'gemini.webp': 6, 'google-ai.webp': 6, 'og-said-digital.jpg': 6, 'prime.webp': 5, 'category-beauty.png': 5, 'office.webp': 4, 'perplexity.webp': 3, 'disney.webp': 3, 'duolingo.webp': 3, 'shahid.webp': 3, 'surfshark.webp': 3, 'osn.webp': 3, 'crunchyroll.webp': 3, 'applemusic.webp': 3, 'grok.webp': 3, 'adobe.webp': 3, 'nordvpn.webp': 3, 'midjourney.webp': 3, 'leonardo.webp': 3, 'microsoft365.webp': 3, 'notion.webp': 3, 'bitdefender.webp': 3, 'malwarebytes.webp': 3, 'tod.webp': 3, 'edx.webp': 3})
+CAT category-beauty.png n=5 bylang=Counter({'ar': 2, 'fr': 2, 'en': 1})
+ CATPAGE category-beauty.png ar /blog/abonnement-salon-coiffure-beaute-maroc/ H1=عندي صالون حلاقة ولا تجميل، واش الاشتراكات تنفعني للعروض والمنشورات؟ img=1 faq=True dm=['2026-12-30'] money=[]
+ CATPAGE category-beauty.png fr /fr/blog/abonnement-salon-coiffure-beaute-maroc/ H1=J'ai un salon de coiffure ou de beauté, les abonnements peuvent-ils aider pour les offres et publications ? img=1 faq=True dm=['2026-12-30'] money=[]
+ CATPAGE category-beauty.png en /en/blog/subscription-hair-beauty-salon/ H1=I run a hair or beauty salon, can subscriptions help with offers and posts? img=1 faq=True dm=['2026-12-30'] money=[]
+ CATPAGE category-beauty.png ar /blog/abonnement-parfumerie-cosmetique-maroc/ H1=عندي parfumerie ولا محل تجميل، واش الاشتراكات تنفعني للعروض؟ img=1 faq=True dm=['2026-12-30'] money=[]
+ CATPAGE category-beauty.png fr /fr/blog/abonnement-parfumerie-cosmetique-maroc/ H1=J’ai une parfumerie ou une boutique cosmétique, les abonnements m’aident-ils ? img=1 faq=True dm=['2026-12-30'] money=[]
+CAT category-education.png n=12 bylang=Counter({'ar': 4, 'fr': 4, 'en': 4})
+ CATPAGE category-education.png ar /produits/coursera-maroc/ H1=Coursera في المغرب — بلا بطاقة دولية img=0 faq=True dm=[] money=['/produits/chatgpt-plus-maroc/', '/produits/canva-pro-maroc/']
+ CATPAGE category-education.png fr /fr/produits/coursera-maroc/ H1=Coursera au Maroc — sans carte internationale img=0 faq=True dm=[] money=['/fr/produits/chatgpt-plus-maroc/', '/fr/produits/canva-pro-maroc/']
+ CATPAGE category-education.png en /en/products/coursera/ H1=Coursera subscription — honest account type, price by country img=0 faq=True dm=[] money=['/en/products/chatgpt-plus/', '/en/products/canva-pro/']
+ CATPAGE category-education.png ar /blog/abonnement-classe-ecole-universite-maroc/ H1=واش نقدر نشري اشتراكات لقسم مدرسي ولا طلبة جامعة؟ img=1 faq=True dm=['2026-12-30'] money=[]
+ CATPAGE category-education.png fr /fr/blog/abonnement-classe-ecole-universite-maroc/ H1=Puis-je acheter des abonnements pour une classe ou des étudiants d'université ? img=1 faq=True dm=['2026-12-30'] money=[]
+ CATPAGE category-education.png en /en/blog/subscription-for-school-university-class/ H1=Can I buy subscriptions for a school class or university students? img=1 faq=True dm=['2026-12-30'] money=[]
+ CATPAGE category-education.png ar /blog/abonnement-auto-ecole-centre-formation-maroc/ H1=عندي مدرسة سياقة ولا مركز تكوين، واش الاشتراكات تنفعنا للإعلانات والدروس؟ img=1 faq=True dm=['2026-12-30'] money=[]
+ CATPAGE category-education.png fr /fr/bl
+NOTE seo-batch44-audit3.txt
+INPAGE category-beauty.png pages=5 bylang=Counter({'ar': 2, 'fr': 2, 'en': 1}) tags=5
+ INPAGEPAGE category-beauty.png ar /blog/abonnement-salon-coiffure-beaute-maroc/ H1=عندي صالون حلاقة ولا تجميل، واش الاشتراكات تنفعني للعروض والمنشورات؟ alt=['صورة تصنيف Said Digital']
+ INPAGEPAGE category-beauty.png fr /fr/blog/abonnement-salon-coiffure-beaute-maroc/ H1=J'ai un salon de coiffure ou de beauté, les abonnements peuvent-ils aider pour les offres et publications ? alt=['Image de catégorie Said Digital']
+ INPAGEPAGE category-beauty.png en /en/blog/subscription-hair-beauty-salon/ H1=I run a hair or beauty salon, can subscriptions help with offers and posts? alt=['Said Digital category image']
+ INPAGEPAGE category-beauty.png ar /blog/abonnement-parfumerie-cosmetique-maroc/ H1=عندي parfumerie ولا محل تجميل، واش الاشتراكات تنفعني للعروض؟ alt=['صورة تصنيف Said Digital']
+ INPAGEPAGE category-beauty.png fr /fr/blog/abonnement-parfumerie-cosmetique-maroc/ H1=J’ai une parfumerie ou une boutique cosmétique, les abonnements m’aident-ils ? alt=['Image de catégorie Said Digital']
+INPAGE category-education.png pages=9 bylang=Counter({'ar': 3, 'fr': 3, 'en': 3}) tags=9
+ INPAGEPAGE category-education.png ar /blog/abonnement-classe-ecole-universite-maroc/ H1=واش نقدر نشري اشتراكات لقسم مدرسي ولا طلبة جامعة؟ alt=['صورة تصنيف Said Digital']
+ INPAGEPAGE category-education.png fr /fr/blog/abonnement-classe-ecole-universite-maroc/ H1=Puis-je acheter des abonnements pour une classe ou des étudiants d'université ? alt=['Image de catégorie Said Digital']
+ INPAGEPAGE category-education.png en /en/blog/subscription-for-school-university-class/ H1=Can I buy subscriptions for a school class or university students? alt=['Said Digital category image']
+ INPAGEPAGE category-education.png ar /blog/abonnement-auto-ecole-centre-formation-maroc/ H1=عندي مدرسة سياقة ولا مركز تكوين، واش الاشتراكات تنفعنا للإعلانات والدروس؟ alt=['صورة تصنيف Said Digital']
+ INPAGEPAGE category-education.png fr /fr/blog/abonnement-auto-ecole-centre-formation-maroc/ H1=J'ai une auto-école ou un centre de formation, les abonnements peuvent-ils aider pour les annonces et les cours ? alt=['Image de catégorie Said Digital']
+ INPAGEPAGE category-education.png en /en/blog/subscription-driving-school-training-centre/ H1=I run a driving school or training centre, can subscriptions help with announcements and lessons? alt=['Said Digital category image']
+ INPAGEPAGE category-education.png ar /blog/abonnement-ecole-privee-creche-maroc/ H1=عندي مدرسة خاصة ولا حضانة، واش الاشتراكات تنفعنا للإعلانات والتواصل مع الآباء؟ alt=['صورة تصنيف Said Digital']
+ INPAGEPAGE category-education.png fr /fr/blog/abonnement-ecole-privee-creche-maroc/ H1=J'ai une école privée ou une crèche, les abonnements peuvent-ils aider ? alt=['Image de catégorie Said Digital']
+ INPAGEPAGE category-education.png en /en/blog/subscription-private-school-nursery/ H1=I run a private school or nursery, can subscriptions help? alt=['Said Digital category image']
+INPAGE category-health.png pages=7 bylang=Counter({'en': 3, 'ar': 2, 'fr': 2}) tags=7
+ INPAGEPAGE category-health.png ar /blog/abonnement-optique-maroc/ H1=عندي محل النظارات والبصريات، واش الاشتراكات تنفعني للعروض والردود؟ alt=['صورة تصنيف Said Digital']
+ INPAGEPAGE category-health.png fr /fr/blog/abonnement-optique-maroc/ H1=Je tiens un boutique d'optique, les abonnements servent-ils pour mes offres et réponses ? alt=['Image de catégorie Said Digital']
+ INPAGEPAGE category-health.png en /en
+NOTE seo-batch44-notes.txt
+SEO batch 44 notes - 30 December 2026
+Audit: sitemap 700; titles unique before 700; meta exact duplicate 1 group/2 pages (fr instruments-musique + electronique-informatique, exact string match; normalised same 1 group); H1 exact duplicates 0; JSON-LD before 2210 invalid 0; og generic (og-said-digital.jpg) 6 frozen; blog 551 (ar192 fr191 en168); similarity token-Jaccard >=0.70 same-language blog: ar pairs 619 families 1 pages 168? see seo-batch44-audit.txt SIM lines for exact per-language counts.
+Education exact 9 (3 professions x ar/fr/en), NOT 31 (31 was an earlier category count; og category-education now 12 incl Coursera product pages, in-page category-education image exactly 9).
+Beauty exact core 6 (salon-coiffure-beaute + parfumerie-cosmetique x ar/fr/en; og/in-page category-beauty 5, EN perfume had no in-page image). Earlier estimate 28 not reproduced by og, in-page image, or slug keywords. Tranche expanded with 5 beauty-adjacent professions x3 =15 to reach >=30.
+Counts: {'images_existing': 14, 'outbound_men': 6, 'outbound_ar': 2, 'tranche_ar': 6, 'tranche_education': 9, 'sector_to_money_links': 36, 'sector_to_money_ar': 12, 'faq_questions': 36, 'outbound_fr': 2, 'tranche_fr': 6, 'sector_to_money_fr': 12, 'outbound_en': 2, 'tranche_en': 6, 'sector_to_money_en': 12, 'tranche_beauty': 6, 'images_added': 4, 'images_added_en': 2, 'missing_profession_bijouterie': 1, 'missing_profession_lingerie': 1, 'missing_profession_vetements-mode': 1, 'missing_profession_chaussures-maroquinerie': 1, 'images_added_ar': 1, 'tranche_adjacent': 3, 'images_added_fr': 1, 'money_to_sector_links': 36, 'money_to_sector_ar': 12, 'money_to_sector_fr': 12, 'money_to_sector_en': 12, 'en_h1_fixed': 4}
+Tranche pages: [('ar', '/blog/abonnement-classe-ecole-universite-maroc/', 'education'), ('fr', '/fr/blog/abonnement-classe-ecole-universite-maroc/', 'education'), ('en', '/en/blog/subscription-for-school-university-class/', 'education'), ('ar', '/blog/abonnement-auto-ecole-centre-formation-maroc/', 'education'), ('fr', '/fr/blog/abonnement-auto-ecole-centre-formation-maroc/', 'education'), ('en', '/en/blog/subscription-driving-school-training-centre/', 'education'), ('ar', '/blog/abonnement-ecole-privee-creche-maroc/', 'education'), ('fr', '/fr/blog/abonnement-ecole-privee-creche-maroc/', 'education'), ('en', '/en/blog/subscription-private-school-nursery/', 'education'), ('ar', '/blog/abonnement-salon-coiffure-beaute-maroc/', 'beauty'), ('fr', '/fr/blog/abonnement-salon-coiffure-beaute-maroc/', 'beauty'), ('en', '/en/blog/subscription-hair-beauty-salon/', 'beauty'), ('ar', '/blog/abonnement-parfumerie-cosmetique-maroc/', 'beauty'), ('fr', '/fr/blog/abonnement-parfumerie-cosmetique-maroc/', 'beauty'), ('en', '/en/blog/subscription-perfume-cosmetics-shop/', 'beauty'), ('ar', '/blog/abonnement-fleuriste-maroc/', 'adjacent'), ('fr', '/fr/blog/abonnement-fleuriste-maroc/', 'adjacent'), ('en', '/en/blog/subscription-florist/', 'adjacent')]
+Changed: ['/blog/abonnement-classe-ecole-universite-maroc/', '/fr/blog/abonnement-classe-ecole-universite-maroc/', '/en/blog/subscription-for-school-university-class/', '/blog/abonnement-auto-ecole-centre-formation-maroc/', '/fr/blog/abonnement-auto-ecole-centre-formation-maroc/', '/en/blog/subscription-driving-school-training-centre/', '/blog/abonnement-ecole-privee-creche-maroc/', '/fr/blog/abonnement-ecole-privee-creche-maroc/', '/en/blog/subscription-private-school-nursery/', '/blog/abonnement-salon-coiffure-beaute-maroc/', '/fr/bl
+NOTE seo-batch45-notes.txt
+SEO batch45 Said Digital 2026-12-30
+BEFORE {"urls": 700, "titles_unique": 700, "h1_dup_groups": 0, "h1_dup_pages": 0, "meta_exact_dup_groups": 0, "meta_exact_dup_pages": 0, "meta_norm_dup_groups": 0, "meta_norm_dup_pages": 0, "jsonld": 2240, "jsonld_invalid": 0, "og_generic": 6, "en_iso_visible_pages": 0, "blog": 551, "blog_langs": {"ar": 216, "fr": 167, "en": 168}}
+frozen_files=['produits/apple-tv-plus-maroc/index.html', 'fr/produits/apple-tv-plus-maroc/index.html', 'en/products/apple-tv-plus/index.html', 'produits/peacock-maroc/index.html', 'fr/produits/peacock-maroc/index.html', 'en/products/peacock/index.html']
+AUDIT sim070_blog_token_jaccard pairs=1373 families=27 pages=242
+  cannibalisation_family n=62 sample=['en/blog/subscription-air-conditioning-company/index.html', 'en/blog/subscription-aluminium-glazing-workshop/index.html', 'en/blog/subscription-appliance-shop/index.html', 'en/blog/subscription-auto-parts-shop/index.html', 'en/blog/subscription-bailiff-office/index.html', 'en/blog/subscription-bakery/index.html', 'en/blog/subscription-bank-branch/index.html', 'en/blog/subscription-bedding-shop/index.html']
+  cannibalisation_family n=59 sample=['fr/blog/abonnement-agriculture-maroc/index.html', 'fr/blog/abonnement-aluminium-vitrerie-maroc/index.html', 'fr/blog/abonnement-architecture-decoration-maroc/index.html', 'fr/blog/abonnement-assurance-maroc/index.html', 'fr/blog/abonnement-audioprothesiste-maroc/index.html', 'fr/blog/abonnement-boucherie-maroc/index.html', 'fr/blog/abonnement-boulangerie-maroc/index.html', 'fr/blog/abonnement-carrelage-maroc/index.html']
+  cannibalisation_family n=35 sample=['blog/abonnement-agriculture-maroc/index.html', 'blog/abonnement-assurance-maroc/index.html', 'blog/abonnement-boulangerie-maroc/index.html', 'blog/abonnement-desinsectisation-maroc/index.html', 'blog/abonnement-droguerie-maroc/index.html', 'blog/abonnement-electromenager-maroc/index.html', 'blog/abonnement-epicerie-maroc/index.html', 'blog/abonnement-ferronnerie-maroc/index.html']
+  cannibalisation_family n=8 sample=['en/blog/cheap-canva-pro-morocco/index.html', 'en/blog/cheap-capcut-pro-morocco/index.html', 'en/blog/cheap-chatgpt-plus-morocco/index.html', 'en/blog/cheap-claude-morocco/index.html', 'en/blog/cheap-gemini-morocco/index.html', 'en/blog/cheap-netflix-morocco/index.html', 'en/blog/cheap-spotify-premium-morocco/index.html', 'en/blog/cheap-youtube-premium-morocco/index.html']
+  cannibalisation_family n=8 sample=['en/blog/cheap-canva-pro/index.html', 'en/blog/cheap-capcut-pro/index.html', 'en/blog/cheap-chatgpt-plus/index.html', 'en/blog/cheap-claude/index.html', 'en/blog/cheap-gemini/index.html', 'en/blog/cheap-netflix/index.html', 'en/blog/cheap-spotify-premium/index.html', 'en/blog/cheap-youtube-premium/index.html']
+  cannibalisation_family n=8 sample=['blog/abonnement-audioprothesiste-maroc/index.html', 'blog/abonnement-dieteticien-maroc/index.html', 'blog/abonnement-kinesitherapeute-maroc/index.html', 'blog/abonnement-laboratoire-analyses-maroc/index.html', 'blog/abonnement-orthophoniste-maroc/index.html', 'blog/abonnement-podologue-maroc/index.html', 'blog/abonnement-psychologue-maroc/index.html', 'blog/abonnement-sage-femme-maroc/index.html']
+  cannibalisation_family n=7 sample=['blog/canva-pro-gratuit-maroc/index.html', 'blog/capcut-pro-gratuit-maroc/index.html', 'blog/chatgpt-plus-gratuit-maroc/index.html', 'blog/claude-gratuit-maroc/index.html', 'blog/gemini-gratuit-maroc/index.html', 'blog/spotify-premium-grat
+NOTE seo-batch46-notes.txt
+SEO batch 46 notes - 31 Dec 2026
+Audit: token-Jaccard >=0.70 on visible text gave 11603 pairs, 36 families, 456 pages in families (method includes nav/footer tokens; batch45 method reported 1373 pairs/27 families/242 pages). Largest remaining undifferentiated cluster chosen: home, auto and local trade services with 3 FAQ details and 1 image, excluding already-differentiated climatisation/garage/location-voitures (details 5-6, batch43 services marker).
+Tranche topics (10): aluminium, carrelage, desinsectisation, electromenager, ferronnerie, jardinage, lavage-auto, cordonnerie, demenagement, droguerie
+Pages differentiated: 30 ar=10 fr=10 en=10
+Selected pages: blog/abonnement-aluminium-vitrerie-maroc/index.html, en/blog/subscription-aluminium-glazing-workshop/index.html, fr/blog/abonnement-aluminium-vitrerie-maroc/index.html, blog/abonnement-carrelage-maroc/index.html, en/blog/subscription-tiling-company/index.html, fr/blog/abonnement-carrelage-maroc/index.html, blog/abonnement-desinsectisation-maroc/index.html, en/blog/subscription-pest-control/index.html, fr/blog/abonnement-desinsectisation-maroc/index.html, blog/abonnement-electromenager-maroc/index.html, en/blog/subscription-appliance-shop/index.html, fr/blog/abonnement-electromenager-maroc/index.html, blog/abonnement-ferronnerie-maroc/index.html, en/blog/subscription-metalwork-workshop/index.html, fr/blog/abonnement-ferronnerie-maroc/index.html, blog/abonnement-jardinage-paysagiste-maroc/index.html, en/blog/subscription-landscaping-gardening-company/index.html, fr/blog/abonnement-jardinage-paysagiste-maroc/index.html, blog/abonnement-lavage-auto-maroc/index.html, en/blog/subscription-car-wash/index.html, fr/blog/abonnement-lavage-auto-maroc/index.html, blog/abonnement-cordonnerie-maroc/index.html, en/blog/subscription-shoe-repair/index.html, fr/blog/abonnement-cordonnerie-maroc/index.html, blog/abonnement-demenagement-transporteur-maroc/index.html, en/blog/subscription-moving-company/index.html, fr/blog/abonnement-demenagement-transporteur-maroc/index.html, blog/abonnement-droguerie-maroc/index.html, en/blog/subscription-droguerie-shop/index.html, fr/blog/abonnement-droguerie-maroc/index.html
+Internal links sector->money: 30 money->sector: 30 money pages edited: 9
+Outbound official links: {'outbound_help.openai.com': 12, 'outbound_www.canva.com': 9, 'outbound_support.microsoft.com': 9}
+Prices pages updated (table row only): ['prix-abonnements-maroc/index.html', 'fr/prix-abonnements-maroc/index.html', 'en/prices/index.html']
+Frozen 6 byte-identical: ['en/products/apple-tv-plus/index.html', 'en/products/peacock/index.html', 'fr/produits/apple-tv-plus-maroc/index.html', 'fr/produits/peacock-maroc/index.html', 'produits/apple-tv-plus-maroc/index.html', 'produits/peacock-maroc/index.html']
+Cannibalisation groups (documented only, no merge/delete/create): (1) profession blog pages vs product money pages for ChatGPT Plus/Canva Pro/Microsoft 365 queries; (2) prices pages ar/fr/en vs product pages on price intent; (3) guide pages vs blog profession pages on subscription-in-Morocco intent; (4) city/service landing pages vs blog profession pages; (5) ar/fr/en equivalents of the same topic competing across languages; (6) homepage vs prices/product pages on brand+price intent.
+
+NOTE seo-batch47-audit.txt
+html 704
+sitemap 700
+sitemap_first_last ['https://saiddigital.dpdns.org/', 'https://saiddigital.dpdns.org/produits/'] ['https://saiddigital.dpdns.org/blog/prix-chatgpt-plus-maroc/', 'https://saiddigital.dpdns.org/blog/prix-canva-pro-maroc/']
+CITY_CANDIDATES 5
+  blog/abonnements-digitaux-agadir/index.html اشتراكات رقمية في أكادير — طلب وتفعيل أونلاين | Said Digital
+  blog/abonnements-digitaux-casablanca/index.html اشتراك بالدار البيضاء — طلب وتفعيل أونلاين | Said Digital
+  blog/abonnements-digitaux-marrakech/index.html اشتراكات رقمية في مراكش — طلب وتفعيل أونلاين | Said Digital
+  blog/abonnements-digitaux-rabat/index.html اشتراكات رقمية في الرباط — طلب وتفعيل أونلاين | Said Digital
+  blog/abonnements-digitaux-tanger/index.html اشتراكات رقمية في طنجة — طلب وتفعيل أونلاين | Said Digital
+CHEAP 18
+  en/blog/cheap-canva-pro-morocco/index.html Cheap Canva Pro in Morocco — honest price and account type
+  en/blog/cheap-canva-pro/index.html Cheap Canva Pro: free option, limits, safety | Said Digital
+  en/blog/cheap-capcut-pro-morocco/index.html Cheap CapCut Pro in Morocco — honest price and account type
+  en/blog/cheap-capcut-pro/index.html Cheap CapCut Pro: free option, limits, safety | Said Digital
+  en/blog/cheap-chatgpt-plus-morocco/index.html Cheap ChatGPT Plus in Morocco — price and account type
+  en/blog/cheap-chatgpt-plus/index.html Cheap ChatGPT Plus — free option, limits and safe buying
+  en/blog/cheap-claude-morocco/index.html Cheap Claude in Morocco: price & account type | Said Digital
+  en/blog/cheap-claude/index.html Cheap Claude: free option, limits, safety | Said Digital
+  en/blog/cheap-gemini-morocco/index.html Cheap Gemini in Morocco: price & account type | Said Digital
+  en/blog/cheap-gemini/index.html Cheap Gemini: free option, limits, safety | Said Digital
+  en/blog/cheap-netflix-morocco/index.html Cheap Netflix in Morocco — honest price and account type
+  en/blog/cheap-netflix/index.html Cheap Netflix: free option, limits, safety | Said Digital
+  en/blog/cheap-spotify-premium-morocco/index.html Cheap Spotify Premium in Morocco — price and account type
+  en/blog/cheap-spotify-premium/index.html Cheap Spotify Premium — free option, limits and safe buying
+  en/blog/cheap-subscriptions-morocco/index.html Cheap subscriptions in Morocco — ChatGPT
+  en/blog/cheap-subscriptions/index.html Cheap digital subscriptions | Said Digital
+  en/blog/cheap-youtube-premium-morocco/index.html Cheap YouTube Premium in Morocco — price and account type
+  en/blog/cheap-youtube-premium/index.html Cheap YouTube Premium — free option, limits and safe buying
+FILE blog/abonnements-digitaux-agadir/index.html bytes 12014
+ title اشتراكات رقمية في أكادير — طلب وتفعيل أونلاين | Said Digital
+ h1 اشتراكات رقمية في أكادير
+ meta اشتراكات رقمية لزبناء أكادير: طلب وتفعيل أونلاين في واتساب، ChatGPT Plus 120 درهم/شهر وCanva Pro 30 درهم/عام، بلا محل وبلا تنقل.
+ h2 ['كيفاش كتخدم الخدمة في مدينتك', 'الأثمنة المؤكدة', 'أسئلة شائعة', 'شوف حتى', 'كيف تطلب اشتراكك الرقمي من أكادير؟']
+ lang <html lang="ar-MA" dir="rtl">
+ dateModified ['2026-12-30'] updated_text ['اب لتأكيد التفاصيل قبل الدفع آخر تحديث: 2026-12-29 Said Digital متجر مستقل، ماشي موز', 'لامات ديال أصحابها. آخر تحديث: 30 دجنبر 2026 · الطلب والدعم: واتساب +212726634456 · ']
+ ld_blocks 3 faq_q_visible 2 imgs []
+ internal_links ['/', '/blog/', '/blog/abonnements-algerie/', '/blog/abonnements-egypte/', '/blog/abonnements-golfe/', '/blog/abonnements-maroc/', '/blog/abonnements-tunisie/', '/comment-payer/', '/contact/
+NOTE seo-batch47-audit2.txt
+SAMPLE blog/abonnements-digitaux-agadir/index.html
+<!doctype html>
+<html lang="ar-MA" dir="rtl">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="color-scheme" content="light" />
+<title>اشتراكات رقمية في أكادير — طلب وتفعيل أونلاين | Said Digital</title>
+<meta name="description" content="اشتراكات رقمية لزبناء أكادير: طلب وتفعيل أونلاين في واتساب، ChatGPT Plus 120 درهم/شهر وCanva Pro 30 درهم/عام، بلا محل وبلا تنقل." />
+<link rel="canonical" href="https://saiddigital.dpdns.org/blog/abonnements-digitaux-agadir/" />
+<link rel="alternate" hreflang="ar-MA" href="https://saiddigital.dpdns.org/blog/abonnements-digitaux-agadir/" />
+<link rel="alternate" hreflang="x-default" href="https://saiddigital.dpdns.org/blog/abonnements-digitaux-agadir/" />
+<meta property="og:type" content="article" />
+<meta property="og:title" content="اشتراكات رقمية في أكادير — طلب وتفعيل أونلاين | Said Digital" />
+<meta property="og:description" content="اشتراكات رقمية لزبناء أكادير: طلب وتفعيل أونلاين في واتساب، ChatGPT Plus 120 درهم/شهر وCanva Pro 30 درهم/عام، بلا محل وبلا تنقل." />
+<meta property="og:url" content="https://saiddigital.dpdns.org/blog/abonnements-digitaux-agadir/" />
+<meta property="og:image" content="https://saiddigital.dpdns.org/assets/og/category-guides.png" />
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "اشتراكات رقمية في أكادير", "description": "اشتراكات رقمية لزبناء أكادير: طلب وتفعيل أونلاين في واتساب، ChatGPT Plus 120 درهم/شهر وCanva Pro 30 درهم/عام، بلا محل وبلا تنقل.", "inLanguage": "ar-MA", "dateModified": "2026-12-30", "author": {"@type": "Organization", "name": "Said Digital"}, "publisher": {"@type": "Organization", "name": "Said Digital", "logo": {"@type": "ImageObject", "url": "https://saiddigital.dpdns.org/favicon.png"}}, "image": "https://saiddigital.dpdns.org/assets/og/category-guides.png", "mainEntityOfPage": {"@type": "WebPage", "@id": "https://saiddigital.dpdns.org/blog/abonnements-digitaux-agadir/"}}</script>
+<script type="application/ld+json">
+{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "واش عندكم محل في أكادير؟", "acceptedAnswer": {"@type": "Answer", "text": "لا، الخدمة أونلاين بالكامل بلا محل وبلا عنوان."}}, {"@type": "Question", "name": "كيفاش نخلص؟", "acceptedAnswer": {"@type": "Answer", "text": "بالدرهم: تحويل بنكي، Cash Plus أو Wafacash."}}]}
+</script>
+<style>
+:root{--ink:#14142b;--muted:#5a5a72;--accent:#5b3df5;--accent2:#8b5cf6;--bg:#f7f7fc;--card:#fff;--line:#e6e6f2;--wa:#1faa55}
+*{box-sizing:border-box}body{margin:0;font-family:system-ui,"Segoe UI",Tahoma,Arial,sans-serif;background:var(--bg);color:var(--ink);line-height:1.75}
+.wrap{max-width:760px;margin:0 auto;padding:20px 16px 56px}
+header{display:flex;justify-content:space-between;align-items:center;padding:6px 0 18px;flex-wrap:wrap;gap:8px}
+.logo{font-weight:800;font-size:1.15rem;color:var(--ink);text-decoration:none}.logo span{color:var(--accent)}
+nav a{color:var(--muted);text-decoration:none;font-size:.95rem;margin-inline-start:14px}
+h1{font-size:1.7rem;line-height:1.45;margin:.4em 0 .3em}h2{font-size:1.25rem;margin:1.6em 0 .4em}
+.lead{color:var(--muted);font-size:1.05rem}
+.price-card{background:linear-gradient(135deg,var(--accent),var(--accent2));color:#fff;border-radius:18px;padding:22px;margin:20px 0}
+.price-card .big{font-size:1.4rem;font-weight:800}
+.btn{display:
+NOTE seo-batch47-audit4.txt
+BLOG 215 UNDONE 118 ['abonnement-agriculture-maroc', 'abonnement-architecture-decoration-maroc', 'abonnement-audioprothesiste-maroc', 'abonnement-bijouterie-horlogerie-maroc', 'abonnement-boucherie-maroc', 'abonnement-boulangerie-maroc', 'abonnement-dentiste-maroc', 'abonnement-dieteticien-maroc', 'abonnement-epicerie-maroc', 'abonnement-herboristerie-maroc', 'abonnement-jardinerie-maroc', 'abonnement-kinesitherapeute-maroc', 'abonnement-laboratoire-analyses-maroc', 'abonnement-librairie-papeterie-maroc', 'abonnement-logistique-maroc', 'abonnement-magasin-chaussures-maroc', 'abonnement-magasin-electronique-informatique-maroc', 'abonnement-magasin-instruments-musique-maroc', 'abonnement-magasin-jouets-maroc', 'abonnement-magasin-lingerie-maroc', 'abonnement-magasin-literie-maroc', 'abonnement-magasin-meubles-maroc', 'abonnement-magasin-sport-maroc', 'abonnement-magasin-tapis-maroc', 'abonnement-magasin-vetements-maroc', 'abonnement-marbre-granit-maroc', 'abonnement-maroquinerie-maroc', 'abonnement-materiaux-construction-maroc', 'abonnement-materiel-medical-orthopedie-maroc', 'abonnement-mercerie-couture-maroc', 'abonnement-notaire-maroc', 'abonnement-optique-maroc', 'abonnement-orthophoniste-maroc', 'abonnement-pieces-detachees-maroc', 'abonnement-piscine-maroc', 'abonnement-podologue-maroc', 'abonnement-poissonnerie-maroc', 'abonnement-pressing-laverie-maroc', 'abonnement-psychologue-maroc', 'abonnement-quincaillerie-outillage-maroc', 'abonnement-rideaux-stores-maroc', 'abonnement-sage-femme-maroc', 'abonnement-salle-des-fetes-maroc', 'abonnement-sarrete-que-faire-maroc', 'abonnement-solaire-maroc', 'abonnement-supermarche-maroc', 'abonnement-tabac-presse-maroc', 'abonnement-telephonie-accessoires-maroc', 'abonnements-algerie', 'abonnements-digitaux-agadir', 'abonnements-digitaux-casablanca', 'abonnements-digitaux-maroc', 'abonnements-digitaux-marrakech', 'abonnements-digitaux-rabat', 'abonnements-digitaux-tanger', 'abonnements-digitaux', 'abonnements-egypte', 'abonnements-enseignants-maroc', 'abonnements-etudiants-maroc', 'abonnements-freelances-maroc', 'abonnements-golfe', 'abonnements-maroc', 'abonnements-tunisie', 'acheter-canva-pro-maroc', 'activer-canva-pro-email-maroc', 'alternatives-canva-pro', 'alternatives-chatgpt-gratuit', 'canva-pro-design-maroc', 'canva-pro-email-vs-invitation-equipe-maroc', 'canva-pro-gratuit-maroc', 'capcut-pro-compte-vs-votre-compte-maroc', 'capcut-pro-gratuit-maroc', 'capcut-pro-montage-maroc', 'chatgpt-claude-pack-maroc', 'chatgpt-etudes-maroc', 'chatgpt-gratuit-ou-plus-maroc', 'chatgpt-kiwqef-f-nass-maroc', 'chatgpt-plus-compte-prive-vs-partage-maroc', 'chatgpt-plus-gratuit-maroc', 'claude-gratuit-maroc', 'claude-travail-maroc', 'claude-vs-chatgpt-maroc', 'commander-whatsapp-maroc', 'comparatif-prix-abonnements-maroc', 'compte-chatgpt-plus-prive-maroc', 'compte-prive-abonnement-maroc', 'compte-prive-vs-compte-partage-maroc', 'delai-activation-abonnement-maroc', 'eviter-arnaque-abonnement-maroc', 'garantie-abonnements-maroc', 'gemini-gratuit-maroc', 'hisab-canva-pro-maroc', 'hisab-canva-pro', 'hisab-khas-ou-moshtarak-maroc', 'ichtirak-chatgpt-maroc', 'ichtirak-chatgpt-plus', 'ichtirak-netflix-maroc', 'limites-chatgpt-gratuit-maroc', 'meilleurs-outils-ia-maroc', 'netflix-gratuit-maroc', 'netflix-profil-pin-vs-compte-prive-maroc', 'offres-abonnements-maroc', 'outils-createur-contenu-maroc', 'packs-ia-maroc', 'payer-abonnement-cash-plus-maroc', 'payer-abonnement-cih-maroc', 'payer-abonnement-virement-maro
+NOTE seo-batch47-audit5.txt
+PRODUITS ['produits/adobe-creative-cloud-maroc/index.html', 'produits/apple-music-maroc/index.html', 'produits/apple-tv-plus-maroc/index.html', 'produits/bitdefender-maroc/index.html', 'produits/canva-pro-maroc/index.html', 'produits/capcut-pro-maroc/index.html', 'produits/chatgpt-plus-maroc/index.html', 'produits/chatgpt-pro-maroc/index.html', 'produits/claude-max-5x-maroc/index.html', 'produits/claude-pro-maroc/index.html', 'produits/coursera-maroc/index.html', 'produits/crunchyroll-premium-maroc/index.html', 'produits/cursor-pro-maroc/index.html', 'produits/disney-plus-maroc/index.html', 'produits/duolingo-super-maroc/index.html', 'produits/edx-maroc/index.html', 'produits/figma-maroc/index.html', 'produits/gemini-maroc/index.html', 'produits/google-ai-plus-maroc/index.html', 'produits/google-ai-pro-maroc/index.html', 'produits/grammarly-maroc/index.html', 'produits/grok-maroc/index.html', 'produits/index.html', 'produits/leonardo-ai-maroc/index.html', 'produits/lovable-pro-maroc/index.html', 'produits/malwarebytes-maroc/index.html', 'produits/microsoft-365-maroc/index.html', 'produits/midjourney-maroc/index.html', 'produits/netflix-maroc/index.html', 'produits/nordvpn-maroc/index.html', 'produits/notion-plus-maroc/index.html', 'produits/openart-ai-maroc/index.html', 'produits/osn-plus-maroc/index.html', 'produits/packs-abonnements-maroc/index.html', 'produits/peacock-maroc/index.html', 'produits/perplexity-pro-maroc/index.html', 'produits/prime-video-maroc/index.html', 'produits/shahid-vip-maroc/index.html', 'produits/spotify-premium-maroc/index.html', 'produits/surfshark-vpn-maroc/index.html', 'produits/tod-maroc/index.html', 'produits/youtube-premium-maroc/index.html']
+ENPROD ['en/blog/chatgpt-canva-subscription-renewal/index.html', 'en/blog/chatgpt-plus-private-vs-shared-account/index.html', 'en/blog/cheap-chatgpt-plus-morocco/index.html', 'en/blog/cheap-chatgpt-plus/index.html', 'en/products/chatgpt-plus/index.html', 'en/products/chatgpt-pro/index.html', 'fr/produits/adobe-creative-cloud-maroc/index.html', 'fr/produits/apple-music-maroc/index.html', 'fr/produits/apple-tv-plus-maroc/index.html', 'fr/produits/bitdefender-maroc/index.html', 'fr/produits/canva-pro-maroc/index.html', 'fr/produits/capcut-pro-maroc/index.html', 'fr/produits/chatgpt-plus-maroc/index.html', 'fr/produits/chatgpt-pro-maroc/index.html', 'fr/produits/claude-max-5x-maroc/index.html', 'fr/produits/claude-pro-maroc/index.html', 'fr/produits/coursera-maroc/index.html', 'fr/produits/crunchyroll-premium-maroc/index.html', 'fr/produits/cursor-pro-maroc/index.html', 'fr/produits/disney-plus-maroc/index.html', 'fr/produits/duolingo-super-maroc/index.html', 'fr/produits/edx-maroc/index.html', 'fr/produits/figma-maroc/index.html', 'fr/produits/gemini-maroc/index.html', 'fr/produits/google-ai-plus-maroc/index.html', 'fr/produits/google-ai-pro-maroc/index.html', 'fr/produits/grammarly-maroc/index.html', 'fr/produits/grok-maroc/index.html', 'fr/produits/index.html', 'fr/produits/leonardo-ai-maroc/index.html', 'fr/produits/lovable-pro-maroc/index.html', 'fr/produits/malwarebytes-maroc/index.html', 'fr/produits/microsoft-365-maroc/index.html', 'fr/produits/midjourney-maroc/index.html', 'fr/produits/netflix-maroc/index.html', 'fr/produits/nordvpn-maroc/index.html', 'fr/produits/notion-plus-maroc/index.html', 'fr/produits/openart-ai-maroc/index.html', 'fr/produits/osn-plus-maroc/index.html', 'fr/produits/packs-abonnements-maroc/index.html']
+ROOT ['404.html', 'a-propos/index.h
+NOTE seo-batch47-audit6.txt
+MARKERS [(('data-batch42-retail',), 14), (('data-batch42-legal',), 4)]
+NOMARK 197 ['abonnement-agence-bancaire-maroc', 'abonnement-agence-immobiliere-maroc', 'abonnement-agence-marketing-imprimerie-maroc', 'abonnement-agence-voyage-transport-maroc', 'abonnement-agriculture-maroc', 'abonnement-aluminium-vitrerie-maroc', 'abonnement-association-ong-maroc', 'abonnement-assurance-maroc', 'abonnement-audioprothesiste-maroc', 'abonnement-auto-ecole-centre-formation-maroc', 'abonnement-avocat-comptable-cabinet-maroc', 'abonnement-boulangerie-maroc', 'abonnement-carrelage-maroc', 'abonnement-classe-ecole-universite-maroc', 'abonnement-climatisation-maroc', 'abonnement-clinique-cabinet-dentaire-maroc', 'abonnement-comptabilite-maroc', 'abonnement-cordonnerie-maroc', 'abonnement-cyber-maroc', 'abonnement-demenagement-transporteur-maroc', 'abonnement-desinsectisation-maroc', 'abonnement-deuxieme-personne-appareil-maroc', 'abonnement-dieteticien-maroc', 'abonnement-droguerie-maroc', 'abonnement-ecole-privee-creche-maroc', 'abonnement-electromenager-maroc', 'abonnement-entreprise-petite-equipe-maroc', 'abonnement-epicerie-maroc', 'abonnement-etudiant-enseignant-maroc', 'abonnement-ferronnerie-maroc', 'abonnement-fleuriste-maroc', 'abonnement-freelance-travailleur-independant-maroc', 'abonnement-garage-reparation-auto-maroc', 'abonnement-herboristerie-maroc', 'abonnement-hors-ligne-maroc', 'abonnement-huissier-justice-maroc', 'abonnement-jardinage-paysagiste-maroc', 'abonnement-jardinerie-maroc', 'abonnement-kinesitherapeute-maroc', 'abonnement-laboratoire-analyses-maroc', 'abonnement-lavage-auto-maroc', 'abonnement-location-robes-maroc', 'abonnement-location-voitures-maroc', 'abonnement-logistique-maroc', 'abonnement-magasin-electronique-informatique-maroc', 'abonnement-marbre-granit-maroc', 'abonnement-maroquinerie-maroc', 'abonnement-materiaux-construction-maroc', 'abonnement-materiel-medical-orthopedie-maroc', 'abonnement-menuiserie-atelier-maroc', 'abonnement-mineur-consentement-parental-maroc', 'abonnement-nettoyage-entreprise-proprete-maroc', 'abonnement-opticien-maroc', 'abonnement-optique-maroc', 'abonnement-orthophoniste-maroc', 'abonnement-parfumerie-cosmetique-maroc', 'abonnement-peinture-batiment-maroc', 'abonnement-pharmacie-parapharmacie-maroc', 'abonnement-photocopie-maroc', 'abonnement-photographe-mariage-evenement-maroc', 'abonnement-pieces-detachees-maroc', 'abonnement-piscine-maroc', 'abonnement-plomberie-electricien-maroc', 'abonnement-plusieurs-appareils-maroc', 'abonnement-podologue-maroc', 'abonnement-poissonnerie-maroc', 'abonnement-pour-parent-personne-agee-maroc', 'abonnement-pressing-laverie-maroc', 'abonnement-psychologue-maroc', 'abonnement-quincaillerie-outillage-maroc', 'abonnement-ramadan-aid-maroc', 'abonnement-recherche-emploi-cv-entretien-maroc', 'abonnement-restaurant-cafe-maroc', 'abonnement-riad-hotel-maison-hotes-maroc', 'abonnement-rideaux-stores-maroc', 'abonnement-sage-femme-maroc', 'abonnement-salle-des-fetes-maroc', 'abonnement-salle-sport-coach-maroc', 'abonnement-salon-coiffure-beaute-maroc', 'abonnement-sans-renouvellement-automatique-maroc', 'abonnement-sarrete-que-faire-maroc', 'abonnement-securite-gardiennage-maroc', 'abonnement-serrurerie-maroc', 'abonnement-solaire-maroc', 'abonnement-supermarche-maroc', 'abonnement-tabac-presse-maroc', 'abonnement-traducteur-assermente-maroc', 'abonnement-traiteur-patisserie-maroc', 'abonnement-un-mois-seulement-pause-maroc', 'abonnement-veterinaire-animalerie-mar
+NOTE seo-batch47-notes.txt
+SEO batch47 notes - cannibalisation observations (notes only, nothing merged/deleted/created)
+
+City pages vs product pages: city pages target local intent with verified HCP/data.gov.ma figures; product pages target transactional product intent. Watch overlap on ChatGPT Plus price queries.
+Cheap pages (en) vs product pages (ar): language and intent differ; cheap pages explain free vs paid and private vs shared, product pages remain transactional.
+Tranche family chosen: construction, home and property sector pages (largest remaining cluster after earlier families), 26 pages: carrelage, climatisation, desinsectisation, droguerie, electromenager, ferronnerie, jardinage-paysagiste, marbre-granit, materiaux-construction, piscine, quincaillerie-outillage, rideaux-stores, securite-gardiennage, solaire, agence-immobiliere, peinture-batiment, lavage-auto, agriculture, location-voitures, salle-des-fetes, traiteur-patisserie, maroquinerie, location-robes, supermarche, epicerie, herboristerie.
+Retail pages already carry data-batch42-retail sections and legal pages data-batch42-legal; they were skipped in this tranche to avoid overlap.
+Sector pages vs money pages: sector pages link to money pages with varied anchors; money pages link back to sector guides. Monitor whether sector pages start competing with money pages for generic subscription queries.
+No pages created, merged or deleted. Sitemap unchanged.
+
+NOTE seo-batch47-tranche.txt
+skip_marked architecture-decoration
+missing nettoyage-entretien
+missing promotion-immobiliere
+missing syndic-copropriete
+missing demenagement
+missing plomberie
+missing electricite
+missing menuiserie
+missing maconnerie
+missing etancheite
+missing ascenseur
+missing domotique
+missing cuisines-equipees
+missing sanitaires-salle-de-bain
+missing pieces-detachees-auto
+missing transport
+missing logistique-transport
+missing garage-auto
+missing hotel-riad
+missing imprimerie
+missing photographe
+missing restaurant
+missing agence-voyage
+missing auto-ecole
+skip_marked bijouterie-horlogerie
+skip_marked telephonie-accessoires
+skip_marked librairie-papeterie
+skip_marked mercerie-couture
+chosen 26 ['carrelage', 'climatisation', 'desinsectisation', 'droguerie', 'electromenager', 'ferronnerie', 'jardinage-paysagiste', 'marbre-granit', 'materiaux-construction', 'piscine', 'quincaillerie-outillage', 'rideaux-stores', 'securite-gardiennage', 'solaire', 'agence-immobiliere', 'peinture-batiment', 'lavage-auto', 'agriculture', 'location-voitures', 'salle-des-fetes', 'traiteur-patisserie', 'maroquinerie', 'location-robes', 'supermarche', 'epicerie', 'herboristerie']
+page carrelage faq_visible 8 outbound https://faq.whatsapp.com/
+page climatisation faq_visible 8 outbound https://faq.whatsapp.com/
+page desinsectisation faq_visible 8 outbound https://support.google.com/business/
+page droguerie faq_visible 8 outbound https://support.google.com/merchants/
+page electromenager faq_visible 8 outbound https://support.google.com/merchants/
+page ferronnerie faq_visible 8 outbound https://www.facebook.com/business/help
+page jardinage-paysagiste faq_visible 8 outbound https://support.google.com/business/
+page marbre-granit faq_visible 6 outbound https://www.facebook.com/business/help
+page materiaux-construction faq_visible 6 outbound https://woocommerce.com/documentation/
+page piscine faq_visible 6 outbound https://support.google.com/business/
+page quincaillerie-outillage faq_visible 6 outbound https://support.google.com/merchants/
+page rideaux-stores faq_visible 6 outbound https://www.facebook.com/business/help
+page securite-gardiennage faq_visible 7 outbound https://faq.whatsapp.com/
+page solaire faq_visible 6 outbound https://support.google.com/business/
+page agence-immobiliere faq_visible 9 outbound https://www.facebook.com/business/help
+page peinture-batiment faq_visible 8 outbound https://www.facebook.com/business/help
+page lavage-auto faq_visible 8 outbound https://support.google.com/business/
+page agriculture faq_visible 6 outbound https://faq.whatsapp.com/
+page location-voitures faq_visible 9 outbound https://faq.whatsapp.com/
+page salle-des-fetes faq_visible 6 outbound https://www.facebook.com/business/help
+page traiteur-patisserie faq_visible 7 outbound https://www.facebook.com/business/help
+page maroquinerie faq_visible 6 outbound https://help.shopify.com/en/manual
+page location-robes faq_visible 8 outbound https://www.facebook.com/business/help
+page supermarche faq_visible 6 outbound https://support.google.com/merchants/
+page epicerie faq_visible 6 outbound https://faq.whatsapp.com/
+page herboristerie faq_visible 6 outbound https://support.google.com/business/
+money produits/chatgpt-plus-maroc/index.html links 13
+money produits/canva-pro-maroc/index.html links 13
+sector_to_money_links 104 money_to_sector_links 26
+
+NOTE seo-batch48-audit.txt
+sitemap 700
+URLS gratuit
+  https://saiddigital.dpdns.org/blog/chatgpt-gratuit-ou-plus-maroc/
+  https://saiddigital.dpdns.org/fr/blog/chatgpt-gratuit-ou-plus-maroc/
+  https://saiddigital.dpdns.org/blog/canva-gratuit-ou-pro-maroc/
+  https://saiddigital.dpdns.org/fr/blog/canva-gratuit-ou-pro-maroc/
+  https://saiddigital.dpdns.org/blog/chatgpt-plus-gratuit-maroc/
+  https://saiddigital.dpdns.org/blog/canva-pro-gratuit-maroc/
+  https://saiddigital.dpdns.org/blog/capcut-pro-gratuit-maroc/
+  https://saiddigital.dpdns.org/blog/youtube-premium-gratuit-maroc/
+  https://saiddigital.dpdns.org/blog/spotify-premium-gratuit-maroc/
+  https://saiddigital.dpdns.org/blog/netflix-gratuit-maroc/
+  https://saiddigital.dpdns.org/blog/claude-gratuit-maroc/
+  https://saiddigital.dpdns.org/blog/gemini-gratuit-maroc/
+  https://saiddigital.dpdns.org/blog/limites-chatgpt-gratuit-maroc/
+  https://saiddigital.dpdns.org/blog/alternatives-chatgpt-gratuit/
+URLS cheap-
+  https://saiddigital.dpdns.org/en/blog/cheap-chatgpt-plus-morocco/
+  https://saiddigital.dpdns.org/en/blog/cheap-chatgpt-plus/
+  https://saiddigital.dpdns.org/en/blog/cheap-canva-pro-morocco/
+  https://saiddigital.dpdns.org/en/blog/cheap-canva-pro/
+  https://saiddigital.dpdns.org/en/blog/cheap-capcut-pro-morocco/
+  https://saiddigital.dpdns.org/en/blog/cheap-capcut-pro/
+  https://saiddigital.dpdns.org/en/blog/cheap-youtube-premium-morocco/
+  https://saiddigital.dpdns.org/en/blog/cheap-youtube-premium/
+  https://saiddigital.dpdns.org/en/blog/cheap-spotify-premium-morocco/
+  https://saiddigital.dpdns.org/en/blog/cheap-spotify-premium/
+  https://saiddigital.dpdns.org/en/blog/cheap-netflix-morocco/
+  https://saiddigital.dpdns.org/en/blog/cheap-netflix/
+  https://saiddigital.dpdns.org/en/blog/cheap-claude-morocco/
+  https://saiddigital.dpdns.org/en/blog/cheap-claude/
+  https://saiddigital.dpdns.org/en/blog/cheap-gemini-morocco/
+  https://saiddigital.dpdns.org/en/blog/cheap-gemini/
+  https://saiddigital.dpdns.org/en/blog/cheap-subscriptions-morocco/
+  https://saiddigital.dpdns.org/en/blog/cheap-subscriptions/
+html_files 704
+assets ['sets/logos/adobe.webp', 'sets/logos/applemusic.webp', 'sets/logos/appletv.webp', 'sets/logos/bitdefender.webp', 'sets/logos/canva.webp', 'sets/logos/capcut.webp', 'sets/logos/chatgpt.webp', 'sets/logos/claude.webp', 'sets/logos/crunchyroll.webp', 'sets/logos/disney.webp', 'sets/logos/duolingo.webp', 'sets/logos/edx.webp', 'sets/logos/gemini.webp', 'sets/logos/google-ai.webp', 'sets/logos/grok.webp', 'sets/logos/iptv.webp', 'sets/logos/leonardo.webp', 'sets/logos/malwarebytes.webp', 'sets/logos/microsoft365.webp', 'sets/logos/midjourney.webp', 'sets/logos/netflix.webp', 'sets/logos/nordvpn.webp', 'sets/logos/notion.webp', 'sets/logos/office.webp', 'sets/logos/osn.webp', 'sets/logos/peacock.webp', 'sets/logos/perplexity.webp', 'sets/logos/prime.webp', 'sets/logos/shahid.webp', 'sets/logos/spotify.webp', 'sets/logos/surfshark.webp', 'sets/logos/tod.webp', 'sets/logos/windows.webp', 'sets/logos/youtube.webp', 'sets/og/category-beauty.png', 'sets/og/category-education.png', 'sets/og/category-food.png', 'sets/og/category-guides.png', 'sets/og/category-health.png', 'sets/og/category-info.png', 'sets/og/category-products.png', 'sets/og/category-regulated.png', 'sets/og/category-retail.png', 'sets/og/category-services.png']
+== blog/chatgpt-gratuit-ou-plus-maroc/index.html bytes 13915 words 468 sha 4806f0cc9630
+ title ChatGPT المجاني أو Plus بالمغرب — واش يستاهل؟ | Said Digital
+ meta إمتى Chat
+NOTE seo-batch48-audit2.txt
+assets ['assets/logos', 'assets/logos/adobe.webp', 'assets/logos/applemusic.webp', 'assets/logos/appletv.webp', 'assets/logos/bitdefender.webp', 'assets/logos/canva.webp', 'assets/logos/capcut.webp', 'assets/logos/chatgpt.webp', 'assets/logos/claude.webp', 'assets/logos/crunchyroll.webp', 'assets/logos/disney.webp', 'assets/logos/duolingo.webp', 'assets/logos/edx.webp', 'assets/logos/gemini.webp', 'assets/logos/google-ai.webp', 'assets/logos/grok.webp', 'assets/logos/iptv.webp', 'assets/logos/leonardo.webp', 'assets/logos/malwarebytes.webp', 'assets/logos/microsoft365.webp', 'assets/logos/midjourney.webp', 'assets/logos/netflix.webp', 'assets/logos/nordvpn.webp', 'assets/logos/notion.webp', 'assets/logos/office.webp', 'assets/logos/osn.webp', 'assets/logos/peacock.webp', 'assets/logos/perplexity.webp', 'assets/logos/prime.webp', 'assets/logos/shahid.webp', 'assets/logos/spotify.webp', 'assets/logos/surfshark.webp', 'assets/logos/tod.webp', 'assets/logos/windows.webp', 'assets/logos/youtube.webp', 'assets/og', 'assets/og/category-beauty.png', 'assets/og/category-education.png', 'assets/og/category-food.png', 'assets/og/category-guides.png', 'assets/og/category-health.png', 'assets/og/category-info.png', 'assets/og/category-products.png', 'assets/og/category-regulated.png', 'assets/og/category-retail.png', 'assets/og/category-services.png']
+rootdirs ['.git', '.github', 'a-propos', 'abonnements-ia-maroc', 'assets', 'blog', 'comment-payer', 'contact', 'en', 'faq', 'fr', 'garantie', 'prix-abonnements-maroc', 'produits']
+GRAT blog/chatgpt-plus-gratuit-maroc/index.html mainwords 750 title كيفاش تاخذ ChatGPT Plus مجاناً في المغرب؟ الحقيقة بلا نصب
+GRAT blog/canva-pro-gratuit-maroc/index.html mainwords 736 title Canva Pro مجاناً بالمغرب؟ الحقيقة بلا نصب | Said Digital
+GRAT blog/capcut-pro-gratuit-maroc/index.html mainwords 751 title CapCut Pro مجاناً بالمغرب؟ الحقيقة بلا نصب | Said Digital
+GRAT blog/youtube-premium-gratuit-maroc/index.html mainwords 743 title كيفاش تاخذ YouTube Premium مجاناً في المغرب؟ الحقيقة بلا نصب
+GRAT blog/spotify-premium-gratuit-maroc/index.html mainwords 754 title كيفاش تاخذ Spotify Premium مجاناً في المغرب؟ الحقيقة بلا نصب
+GRAT blog/claude-gratuit-maroc/index.html mainwords 732 title Claude مجاناً بالمغرب؟ الحقيقة بلا نصب | Said Digital
+GRAT blog/gemini-gratuit-maroc/index.html mainwords 724 title Gemini مجاناً بالمغرب؟ الحقيقة بلا نصب | Said Digital
+jac_main_before chatgpt-plus canva-pro 0.827
+jac_main_before chatgpt-plus capcut-pro 0.826
+jac_main_before chatgpt-plus youtube-premium 0.83
+jac_main_before chatgpt-plus spotify-premium 0.813
+jac_main_before chatgpt-plus claude 0.864
+jac_main_before chatgpt-plus gemini 0.851
+jac_main_before canva-pro capcut-pro 0.845
+jac_main_before canva-pro youtube-premium 0.835
+jac_main_before canva-pro spotify-premium 0.823
+jac_main_before canva-pro claude 0.836
+jac_main_before canva-pro gemini 0.852
+jac_main_before capcut-pro youtube-premium 0.845
+jac_main_before capcut-pro spotify-premium 0.851
+jac_main_before capcut-pro claude 0.831
+jac_main_before capcut-pro gemini 0.842
+jac_main_before youtube-premium spotify-premium 0.869
+jac_main_before youtube-premium claude 0.845
+jac_main_before youtube-premium gemini 0.846
+jac_main_before spotify-premium claude 0.813
+jac_main_before spotify-premium gemini 0.833
+jac_main_before claude gemini 0.866
+jac_main_before_summary 21 0.813 0.869 0.84
+sector_total 1
+SEC en/blog/subscriptions-international/index.html mainwords 783 faq 1 img [] h1 Digital su
+with_category_img_in_main 0 []
+without 167
+SAMPLE en/blog/buy-in-one-country-use-in-another/index.html
+
+SAMPLE en/blog/buy-without-sharing-password/index.html
+
+HEAD blog/chatgpt-plus-gratuit-maroc/index.html
+<!doctype html>
+<html lang="ar-MA" dir="rtl">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="color-scheme" content="light" />
+<title>كيفاش تاخذ ChatGPT Plus مجاناً في المغرب؟ الحقيقة بلا نصب</title>
+<meta name="description" content="واش ChatGPT Plus مجاني في المغرب؟ الطريقة الرسمية المجانية أو التجربة، الحدود، وتحذير من الحسابات المسروقة، مع عرض Said Digital الصريح." />
+<link rel="canonical" href="https://saiddigital.dpdns.org/blog/chatgpt-plus-gratuit-maroc/" />
+<link rel="alternate" hreflang="ar-MA" href="https://saiddigital.dpdns.org/blog/chatgpt-plus-gratuit-maroc/" />
+<link rel="alternate" hreflang="x-default" href="https://saiddigital.dpdns.org/blog/chatgpt-plus-gratuit-maroc/" />
+<meta property="og:type" content="article" />
+<meta property="og:title" content="كيفاش تاخذ ChatGPT Plus مجاناً في المغرب؟ الحقيقة بلا نصب" />
+<meta property="og:description" content="واش ChatGPT Plus مجاني في المغرب؟ الطريقة الرسمية المجانية أو التجربة، الحدود، وتحذير من الحسابات المسروقة، مع عرض Said Digital الصريح." />
+<meta property="og:url" content="https://saiddigital.dpdns.org/blog/chatgpt-plus-gratuit-maroc/" />
+<meta property="og:image" content="https://saiddigital.dpdns.org/assets/logos/chatgpt.webp" />
+<meta property="og:image:width" content="192">
+<meta property="og:image:height" content="192">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "كيفاش تاخذ ChatGPT Plus مجاناً في المغرب؟", "description": "واش ChatGPT Plus مجاني في المغرب؟ الطريقة الرسمية المجانية أو التجربة، الحدود، وتحذير من الحسابات المسروقة، مع عرض Said Digital الصريح.", "inLanguage": "ar-MA", "dateModified": "2026-12-29", "author": {"@type": "Organization", "name": "Said Digital"}, "publisher": {"@type": "Organization", "name": "Said Digital", "logo": {"@type": "ImageObject", "url": "https://saiddigital.dpdns.org/favicon.png"}}, "image": "https://saiddigital.dpdns.org/assets/logos/chatgpt.webp", "mainEntityOfPage": {"@type": "WebPage", "@id": "https://saiddigital.dpdns.org/blog/chatgpt-plus-gratuit-maroc/"}}</script>
+<script type="application/ld+json">
+{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "واش ChatGPT Plus مجاني بالصح؟", "acceptedAnswer": {"@type": "Answer", "text": "ChatGPT عندو نسخة مجانية رسمية: كتدخل بحسابك وكتستعمل المحادثة والبحث والصور والملفات بحدود. Plus ماشي مجاني رسمياً، وما كاين حتى طريقة قانونية تخلي Plus دائم فابور."}}, {"@type": "Question", "name": "إمتى خاصني نخلص على ChatGPT Plus؟", "acceptedAnswer": {"@type": "Answer", "text": "غير ملي الحدود ديال المجاني كتولي تعطلك بانتظام. إلا كان الاستعمال قليل، المجاني كافي."}}, {"@type": "Question", "name": "كيفاش نطلب عند Said Digital؟", "acceptedAnswer": {"@type": "Answer", "text": "صيفط سمية الاشتراك والمدة في واتساب +212726634456، وغادي يتأكد ليك الثمن والتوفر ونوع الحساب قبل الخلاص."}}]}
+</script>
+<style>
+:root{--ink:#14142b;--muted:#5a5a72;--accent:#5b3df5;--accent2:#8b5cf6;--bg:#f7f7fc;--card:#fff;--line:#e6e6f2;--wa:#1faa55}
+*{box-sizing:border-box}body{margin:0;font-family:system-ui,"Segoe UI",Tahoma,Arial,sans-serif;background:var(--bg);color:var(--ink);line-height:1.75}
+.wrap{max-width:760px;margin:0 auto;padding:20px 16px 56px}
+header{display:flex;justify-content:space-between;align-items:center;padding:6px 0 18px;flex-wrap:wrap;gap:8px}
+.logo{font-weight:800;font-size:1.15rem;color:var(--ink);text-decoration:none}.logo span{color:var(--accent)}
+nav a{color:var(--muted);text-decoration:none;font-size:.95rem;margin-inline-start:14px}
+h1{font-size:1.7rem;line-height:1.45;margin:.4em 0 .3em}h2{font-size:1.25rem;margin:1.6em 0 .4em}
+.lead{color:var(--muted);font-size:1.05rem}
+.price-card{background:linear-gradient(135deg,var(--accent),var(--accent2));color:#fff;border-radius:18px;padding:22px;margin:20px 0}
+.price-card .big{font-size:1.4rem;font-weight:800}
+.btn{display:block;text-align:center;background:var(--wa);color:#fff;font-weight:700;font-size:1.1rem;padding:15px;border-radius:14px;text-decoration:none;margin-top:14px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px 20px;margin:14px 0}
+ul{padding-inline-start:20px;margin:.4em 0}li{margin:.35em 0}ol{padding-inline-start:20px}ol li{margin:.5em 0}
+details{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px 18px;margin:10px 0}
+summary{font-weight:700;cursor:pointer}
+table{width:100%;border-collapse:collapse;background:var(--card);border:1px solid var(--line)}th,td{padding:12px 14px;text-align:start;border-bottom:1px solid var(--line)}th{background:#efeaff}
+footer{color:var(--muted);font-size:.9rem;margin-top:36px;border-top:1px solid var(--line);padding-top:16px}a{color:var(--accent)}
+.countries{font-size:.92rem;color:var(--muted)}
+</style>
+<link rel="icon" href="/favicon.ico" sizes="any" />
+<link rel="icon" type="image/png" href="/favicon.png" />
+<script
+MAINSTART blog/chatgpt-plus-gratuit-maroc/index.html
+
+HEAD en/blog/cheap-chatgpt-plus-morocco/index.html
+<!doctype html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="color-scheme" content="light" />
+<title>Cheap ChatGPT Plus in Morocco — price and account type</title>
+<meta name="description" content="Looking for cheap ChatGPT Plus in Morocco? Official free option, limits, shared-account warnings, and Said Digital&#x27;s clear offer on WhatsApp." />
+<link rel="canonical" href="https://saiddigital.dpdns.org/en/blog/cheap-chatgpt-plus-morocco/" />
+<link rel="alternate" hreflang="en" href="https://saiddigital.dpdns.org/en/blog/cheap-chatgpt-plus-morocco/" />
+<link rel="alternate" hreflang="x-default" href="https://saiddigital.dpdns.org/en/blog/cheap-chatgpt-plus-morocco/" />
+<meta property="og:type" content="article" />
+<meta property="og:title" content="Cheap ChatGPT Plus in Morocco — price and account type" />
+<meta property="og:description" content="Looking for cheap ChatGPT Plus in Morocco? Official free option, limits, shared-account warnings, and Said Digital&#x27;s clear offer on WhatsApp." />
+<meta property="og:url" content="https://saiddigital.dpdns.org/en/blog/cheap-chatgpt-plus-morocco/" />
+<meta property="og:image" content="https://saiddigital.dpdns.org/assets/logos/chatgpt.webp" />
+<meta property="og:image:width" content="192">
+<meta property="og:image:height" content="192">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "Cheap ChatGPT Plus in Morocco", "description": "Looking for cheap ChatGPT Plus in Morocco? Official free option, limits, shared-account warnings, and Said Digital's clear offer on WhatsApp.", "inLanguage": "en", "dateModified": "2026-12-29", "author": {"@type": "Organization", "name": "Said Digital"}, "publisher": {"@type": "Organization", "name": "Said Digital", "logo": {"@type": "ImageObject", "url": "https://saiddigital.dpdns.org/favicon.png"}}, "image": "https://saiddigital.dpdns.org/assets/logos/chatgpt.webp", "mainEntityOfPage": {"@type": "WebPage", "@id": "https://saiddigital.dpdns.org/en/blog/cheap-chatgpt-plus-morocco/"}}</script>
+<script type="application/ld+json">
+{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "What is the cheapest safe way to get ChatGPT Plus?", "acceptedAnswer": {"@type": "Answer", "text": "ChatGPT has an official free tier for everyday chat, search, images and files with limits. Plus itself is a paid plan; there is no legitimate permanent free Plus."}}, {"@type": "Question", "name": "Is Said Digital the cheapest ChatGPT Plus seller?", "acceptedAnswer": {"@type": "Answer", "text": "We do not claim to be the cheapest in Morocco or the world without proof. We state the account type and confirmed price clearly before payment."}}, {"@type": "Question", "name": "How do I order?", "acceptedAnswer": {"@type": "Answer", "text": "Message WhatsApp +212726634456 with the subscription name and duration. Price, availability and account type are confirmed before you pay."}}]}
+</script>
+<style>
+:root{--ink:#14142b;--muted:#5a5a72;--accent:#5b3df5;--accent2:#8b5cf6;--bg:#f7f7fc;--card:#fff;--line:#e6e6f2;--wa:#1faa55}
+*{box-sizing:border-box}body{margin:0;font-family:system-ui,"Segoe UI",Tahoma,Arial,sans-serif;background:var(--bg);color:var(--ink);line-height:1.75}
+.wrap{max-width:760px;margin:0 auto;padding:20px 16px 56px}
+header{display:flex;justify-content:space-between;align-items:center;padding:6px 0 18px;flex-wrap:wrap;gap:8px}
+.logo{font-weight:800;font-size:1.15rem;color:var(--ink);text-decoration:none}.logo span{color:var(--accent)}
+nav a{color:var(--muted);text-decoration:none;font-size:.95rem;margin-inline-start:14px}
+h1{font-size:1.7rem;line-height:1.45;margin:.4em 0 .3em}h2{font-size:1.25rem;margin:1.6em 0 .4em}
+.lead{color:var(--muted);font-size:1.05rem}
+.price-card{background:linear-gradient(135deg,var(--accent),var(--accent2));color:#fff;border-radius:18px;padding:22px;margin:20px 0}
+.price-card .big{font-size:1.4rem;font-weight:800}
+.btn{display:block;text-align:center;background:var(--wa);color:#fff;font-weight:700;font-size:1.1rem;padding:15px;border-radius:14px;text-decoration:none;margin-top:14px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px 20px;margin:14px 0}
+ul{padding-inline-start:20px;margin:.4em 0}li{margin:.35em 0}ol{padding-inline-start:20px}ol li{margin:.5em 0}
+details{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px 18px;margin:10px 0}
+summary{font-weight:700;cursor:pointer}
+table{width:100%;border-collapse:collapse;background:var(--card);border:1px solid var(--line)}th,td{padding:12px 14px;text-align:start;border-bottom:1px solid var(--line)}th{background:#efeaff}
+footer{color:var(--muted);font-size:.9rem;margin-top:36px;border-top:1px solid var(--line);padding-top:16px}a{color:var(--accent)}
+.countries{font-size:.92rem;color:var(--muted
+MAINSTART en/blog/cheap-chatgpt-plus-morocco/index.html
+
