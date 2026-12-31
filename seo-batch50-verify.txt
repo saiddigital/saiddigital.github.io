@@ -1,0 +1,32 @@
+SEO batch 50 live verification - 31 December 2026
+Sitemap live URLs: 700; identical set and order to repo sitemap: True
+HTTP 200: 700/700; failures: []
+Titles unique: 700/700 duplicates 0
+H1 unique: 700/700 duplicates 0
+Meta descriptions unique: 700/700 duplicates 0
+JSON-LD valid 2257 invalid 0 []
+"349" occurrences site-wide: 0
+Frozen (Apple TV+/Peacock/FR pas-cher) byte-identical live vs repo: 12/12 diff [] not-in-sitemap []
+Sector/trade byte-identical live vs repo: 330/330 diff [] not-in-sitemap []
+data-batch50 sections live: 16/16 product pages
+Hub exact phrase occurrences live: 1
+FAQ JSON-LD questions+answers visible on 16 product pages: 86/86
+Live similarity 16 pages (visible-text 5-gram Jaccard, 120 pairs): mean 0.0979 min 0.0151 (bitdefender vs netflix) max 0.3302 (bitdefender vs nordvpn)
+Price tokens on changed pages (compare batch 49 verify; no new tokens introduced by batch 50 text):
+en/products/apple-music/index.html: 120 MAD, 15 USD, 30 MAD, 9 USD
+en/products/bitdefender/index.html: 120 MAD, 15 USD, 30 MAD, 9 USD
+en/products/canva-pro/index.html: 30 MAD, 9 USD
+en/products/capcut-pro/index.html: 30 MAD, 9 USD
+en/products/chatgpt-plus/index.html: 120 MAD, 15 USD, 20 USD
+en/products/disney-plus/index.html: 
+en/products/figma/index.html: 120 MAD, 15 USD, 30 MAD, 9 USD
+en/products/gemini/index.html: 120 MAD, 15 USD
+en/products/grok/index.html: 120 MAD, 15 USD, 30 MAD, 9 USD
+en/products/microsoft-365/index.html: 120 MAD, 15 USD, 30 MAD, 9 USD
+en/products/midjourney/index.html: 120 MAD, 15 USD, 30 MAD, 9 USD
+en/products/netflix/index.html: 
+en/products/nordvpn/index.html: 120 MAD, 15 USD, 30 MAD, 9 USD
+en/products/osn-plus/index.html: 120 MAD, 15 USD, 30 MAD, 9 USD
+en/products/prime-video/index.html: 120 MAD, 15 USD, 30 MAD, 9 USD
+en/products/youtube-premium/index.html: 
+en/blog/subscription-for-company-small-team/index.html: 120 MAD, 15 USD, 30 MAD, 9 USD
