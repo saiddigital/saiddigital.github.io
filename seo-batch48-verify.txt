@@ -1,0 +1,68 @@
+sitemap_urls 700
+live_status_codes {'200': 700}
+live_non200 []
+titles total 700 unique 700 dup_groups 0 empty 0
+titles dups_sample []
+h1 total 700 unique 700 dup_groups 0 empty 0
+h1 dups_sample []
+meta total 700 unique 700 dup_groups 0 empty 0
+meta dups_sample []
+jsonld_blocks 2240 invalid 0
+count349 0
+frozen en/products/apple-tv-plus/index.html 525671480ae8c36a1feb9cc67447826895127224f291c0e428bd4327454c2921
+frozen en/products/peacock/index.html 30cab8c3389e81295a9389492a19aeab352b34559b09a628ddaf36d37e0e381b
+frozen fr/produits/apple-tv-plus-maroc/index.html 9ef7903c67a96b79f45de4eeb587ba348fc4b8f71b35a09bdec59e1f5c0cb0de
+frozen fr/produits/peacock-maroc/index.html 9a17d5c4694be48f52edd4a13103114fed416c7f55cd26694e0519f008496d24
+frozen produits/apple-tv-plus-maroc/index.html b11b1daff756069567ab2ad06953f0f26ea65139140d4b8f5d14ebdfe8df49be
+frozen produits/peacock-maroc/index.html 644b5945baf1b1108944145d2e81eea1d45c583b5c6f4a401f09991c5562a154
+frozen_in_recent25_commits []
+sitemap_in_recent25_commits False
+recent_commits fc4b3de1 Add seo batch48 verify workflow | 7014f13c SEO batch48 EN sector tranche | f52529aa Add seo batch48 sector workflow | 6347c648 SEO batch48 cheap morocco | abfbfff0 Add seo batch48 cheap runner | 9ee995b9 Add seo batch48 cheap workflow | b01b8900 SEO batch48 gratuit rewrite | 3926e21d Add seo batch48 gratuit runner | caa074a2 Add seo batch48 fix2 workflow | 6c8a6af2 Add seo batch48 fix1 workflow | 4eed91d9 Add seo batch48 gratuit workflow | 76fa0f78 SEO batch48 audit3 | 3d9f1496 Add seo batch48 audit3 workflow | 68f08fb8 SEO batch48 audit2 | 1573f995 Add seo batch48 audit2 workflow
+competitor blog/ichtirak-netflix-maroc/index.html 400 0 90 0
+competitor blog/netflix-gratuit-maroc/index.html 400 0 90 0
+competitor blog/netflix-profil-pin-vs-compte-prive-maroc/index.html 400 0 90 0
+competitor en/blog/cheap-netflix-morocco/index.html 400 0 90 0
+competitor en/blog/cheap-netflix/index.html 400 0 90 0
+competitor en/blog/netflix-profile-pin-vs-private-account/index.html 400 0 90 0
+competitor en/products/netflix/index.html 400 0 90 0
+competitor fr/blog/netflix-profil-pin-vs-compte-prive-maroc/index.html 400 0 90 0
+competitor fr/blog/prix-netflix-maroc/index.html 400 0 90 0
+competitor fr/produits/netflix-maroc/index.html 400 0 90 0
+competitor produits/netflix-maroc/index.html 400 0 90 0
+competitor en/products/shahid-vip/index.html 400 0 90 0
+competitor fr/produits/shahid-vip-maroc/index.html 400 0 90 0
+competitor produits/shahid-vip-maroc/index.html 400 0 90 0
+competitor en/products/microsoft-365/index.html 400 0 90 0
+competitor fr/produits/microsoft-365-maroc/index.html 400 0 90 0
+competitor produits/microsoft-365-maroc/index.html 400 0 90 0
+pro500_files []
+gratuit_jaccard_after 21 0.184 0.246 0.212
+gratuit chatgpt-plus faq_visible 6 inter_gratuit_links [] prices ['700'] dm2026-12-31 True
+gratuit canva-pro faq_visible 6 inter_gratuit_links [] prices [] dm2026-12-31 True
+gratuit capcut-pro faq_visible 6 inter_gratuit_links [] prices [] dm2026-12-31 True
+gratuit youtube-premium faq_visible 6 inter_gratuit_links [] prices [] dm2026-12-31 True
+gratuit spotify-premium faq_visible 6 inter_gratuit_links [] prices [] dm2026-12-31 True
+gratuit claude faq_visible 6 inter_gratuit_links [] prices [] dm2026-12-31 True
+gratuit gemini faq_visible 6 inter_gratuit_links [] prices [] dm2026-12-31 True
+cheap cheap-capcut-pro-morocco faq_visible 7 inter_cheap_links [] price_tokens []
+cheap cheap-chatgpt-plus-morocco faq_visible 7 inter_cheap_links [] price_tokens ['120', '700']
+cheap cheap-claude-morocco faq_visible 7 inter_cheap_links [] price_tokens []
+cheap cheap-gemini-morocco faq_visible 7 inter_cheap_links [] price_tokens []
+cheap cheap-spotify-premium-morocco faq_visible 7 inter_cheap_links [] price_tokens []
+cheap cheap-youtube-premium-morocco faq_visible 7 inter_cheap_links [] price_tokens []
+faq_match blog/chatgpt-plus-gratuit-maroc/index.html (6, 6, True)
+faq_match blog/canva-pro-gratuit-maroc/index.html (6, 6, True)
+faq_match blog/capcut-pro-gratuit-maroc/index.html (6, 6, True)
+faq_match blog/youtube-premium-gratuit-maroc/index.html (6, 6, True)
+faq_match blog/spotify-premium-gratuit-maroc/index.html (6, 6, True)
+faq_match blog/claude-gratuit-maroc/index.html (6, 6, True)
+faq_match blog/gemini-gratuit-maroc/index.html (6, 6, True)
+faq_match en/blog/cheap-capcut-pro-morocco/index.html (7, 7, True)
+faq_match en/blog/cheap-chatgpt-plus-morocco/index.html (7, 7, True)
+faq_match en/blog/cheap-claude-morocco/index.html (7, 7, True)
+faq_match en/blog/cheap-gemini-morocco/index.html (7, 7, True)
+faq_match en/blog/cheap-spotify-premium-morocco/index.html (7, 7, True)
+faq_match en/blog/cheap-youtube-premium-morocco/index.html (7, 7, True)
+sector_batch48_pages 24 faq_counts Counter({6: 24})
+money_sector_links en/products/chatgpt-plus/index.html 47
+money_sector_links en/products/canva-pro/index.html 42
