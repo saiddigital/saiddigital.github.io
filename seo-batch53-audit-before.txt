@@ -1,0 +1,85 @@
+produits count 41
+produits adobe-creative-cloud-maroc apple-music-maroc apple-tv-plus-maroc bitdefender-maroc canva-pro-maroc capcut-pro-maroc chatgpt-plus-maroc chatgpt-pro-maroc claude-max-5x-maroc claude-pro-maroc coursera-maroc crunchyroll-premium-maroc cursor-pro-maroc disney-plus-maroc duolingo-super-maroc edx-maroc figma-maroc gemini-maroc google-ai-plus-maroc google-ai-pro-maroc grammarly-maroc grok-maroc leonardo-ai-maroc lovable-pro-maroc malwarebytes-maroc microsoft-365-maroc midjourney-maroc netflix-maroc nordvpn-maroc notion-plus-maroc openart-ai-maroc osn-plus-maroc packs-abonnements-maroc peacock-maroc perplexity-pro-maroc prime-video-maroc shahid-vip-maroc spotify-premium-maroc surfshark-vpn-maroc tod-maroc youtube-premium-maroc
+education produits/coursera-maroc/index.html produits/duolingo-super-maroc/index.html produits/edx-maroc/index.html produits/grammarly-maroc/index.html produits/grok-maroc/index.html
+produits/coursera-maroc/index.html words=623 tokens=306
+ title=Coursera في المغرب — بلا بطاقة دولية | Said Digital
+ h1=Coursera في المغرب — بلا بطاقة دولية
+ meta=اشتراك Coursera في المغرب (Coursera Maroc prix): كورسات جامعية وشهادات مهنية، والشهادة باسمك وعلى حسابك. خلاص بالدرهم بلا بطاقة دولية، والتأكيد في واتساب.
+ h2=شنو غادي يتأكد ليك قبل الخلاص؟ | علاش نوع الحساب مهم؟ | المجاني ولا المدفوع؟ | كيفاش تخلص في المغرب؟ | بغيتي ثمن مؤكد دابا؟ | أسئلة كتتعاود | Coursera ولا edX: شنو الفرق؟ | خدمات أخرى قد تهمك | كيف تختار الخيار المناسب؟
+ imgs=
+ wa=https://wa.me/212726634456?text=(from%20/produits/coursera-maroc/) ;; https://wa.me/212726634456?text=%D8%B3%D9%84%D8%A7%D9%85%D8%8C%20%D8%A8%D8%BA%D9%8A%D8%AA%20Coursera.%20%D8%A3%D9%86%D8%A7%20%D9%81%D9%8A%20%D8%A7%D9%84%D9%85%D8%BA%D8%B1%D8%A8%D8%8C%20%D8%B4%D9%86%D9%88%20%D8%A7%D9%84%D8%AB%D9%85%D9%86%20%D9%88%D8%A7%D9%84%D9%85%D8%AF%D8%A9%20%D9%88%D9%86%D9%88%D8%B9%20%D8%A7%D9%84%D8%AD%D8%B3%D8%A7%D8%A8%D8%9F%20(from%20/produits/coursera-maroc/)
+ ld type=FAQPage keys=@context,@type,mainEntity name= offers=null dateModified=None
+ ld type=Product keys=@context,@type,name,url,description name=Coursera في المغرب — بلا بطاقة دولية offers=null dateModified=None
+ ld type=BreadcrumbList keys=@context,@type,itemListElement name= offers=null dateModified=None
+ ld type=Organization keys=@context,@type,@id,name,url,logo name=Said Digital offers=null dateModified=None
+ main_open=False footer=True
+produits/duolingo-super-maroc/index.html words=526 tokens=253
+ title=Duolingo Super في المغرب — بلا بطاقة دولية | Said Digital
+ h1=Duolingo Super في المغرب — بلا بطاقة دولية
+ meta=اشتراك Duolingo Super في المغرب (Duolingo Super Maroc prix): تعلم اللغات كل نهار بلا إعلانات وبلا حد الأخطاء، مع دروس بلا إنترنت ومراجعة الأخطاء. خلاص بالدرهم.
+ h2=شنو غادي يتأكد ليك قبل الخلاص؟ | علاش نوع الحساب مهم؟ | المجاني ولا المدفوع؟ | كيفاش تخلص في المغرب؟ | بغيتي ثمن مؤكد دابا؟ | أسئلة كتتعاود | اشتراكات أخرى قد تهمك
+ imgs=<img src="https://saiddigital.dpdns.org/assets/logos/duolingo.webp" alt="Duolingo Super في المغرب — بلا بطاقة دولية — logo" loading="lazy" width="96" height="96" style="max-width:96px;height:auto">
+ wa=https://wa.me/212726634456?text=(from%20/produits/duolingo-super-maroc/) ;; https://wa.me/212726634456?text=%D8%B3%D9%84%D8%A7%D9%85%D8%8C%20%D8%A8%D8%BA%D9%8A%D8%AA%20Duolingo%20Super.%20%D8%A3%D9%86%D8%A7%20%D9%81%D9%8A%20%D8%A7%D9%84%D9%85%D8%BA%D8%B1%D8%A8%D8%8C%20%D8%B4%D9%86%D9%88%20%D8%A7%D9%84%D8%AB%D9%85%D9%86%20%D9%88%D8%A7%D9%84%D9%85%D8%AF%D8%A9%20%D9%88%D9%86%D9%88%D8%B9%20%D8%A7%D9%84%D8%AD%D8%B3%D8%A7%D8%A8%D8%9F%20(from%20/produits/duolingo-super-maroc/)
+ ld type=FAQPage keys=@context,@type,mainEntity name= offers=null dateModified=None
+ ld type=Product keys=@context,@type,name,url,description name=Duolingo Super في المغرب — بلا بطاقة دولية offers=null dateModified=None
+ ld type=BreadcrumbList keys=@context,@type,itemListElement name= offers=null dateModified=None
+ ld type=Organization keys=@context,@type,@id,name,url,logo name=Said Digital offers=null dateModified=None
+ main_open=False footer=True
+produits/edx-maroc/index.html words=618 tokens=310
+ title=edX في المغرب — بلا بطاقة دولية | Said Digital
+ h1=edX في المغرب — بلا بطاقة دولية
+ meta=اشتراك edX في المغرب (edX Maroc prix): كورسات جامعية أونلاين، والشهادة الموثقة باسمك وعلى حسابك. خلاص بالدرهم بلا بطاقة دولية، والتأكيد في واتساب قبل الخلاص.
+ h2=شنو غادي يتأكد ليك قبل الخلاص؟ | علاش نوع الحساب مهم؟ | المجاني ولا المدفوع؟ | كيفاش تخلص في المغرب؟ | بغيتي ثمن مؤكد دابا؟ | أسئلة كتتعاود | Coursera ولا edX: شنو الفرق؟ | خدمات أخرى قد تهمك | كيف تختار الخيار المناسب؟
+ imgs=<img src="https://saiddigital.dpdns.org/assets/logos/edx.webp" alt="edX في المغرب — بلا بطاقة دولية — logo" loading="lazy" width="96" height="96" style="max-width:96px;height:auto">
+ wa=https://wa.me/212726634456?text=(from%20/produits/edx-maroc/) ;; https://wa.me/212726634456?text=%D8%B3%D9%84%D8%A7%D9%85%D8%8C%20%D8%A8%D8%BA%D9%8A%D8%AA%20edX.%20%D8%A3%D9%86%D8%A7%20%D9%81%D9%8A%20%D8%A7%D9%84%D9%85%D8%BA%D8%B1%D8%A8%D8%8C%20%D8%B4%D9%86%D9%88%20%D8%A7%D9%84%D8%AB%D9%85%D9%86%20%D9%88%D8%A7%D9%84%D9%85%D8%AF%D8%A9%20%D9%88%D9%86%D9%88%D8%B9%20%D8%A7%D9%84%D8%AD%D8%B3%D8%A7%D8%A8%D8%9F%20(from%20/produits/edx-maroc/)
+ ld type=FAQPage keys=@context,@type,mainEntity name= offers=null dateModified=None
+ ld type=Product keys=@context,@type,name,url,description name=edX في المغرب — بلا بطاقة دولية offers=null dateModified=None
+ ld type=BreadcrumbList keys=@context,@type,itemListElement name= offers=null dateModified=None
+ ld type=Organization keys=@context,@type,@id,name,url,logo name=Said Digital offers=null dateModified=None
+ main_open=False footer=True
+produits/grammarly-maroc/index.html words=616 tokens=312
+ title=Grammarly في المغرب — بلا بطاقة دولية | Said Digital
+ h1=Grammarly في المغرب — بلا بطاقة دولية
+ meta=اشتراك Grammarly في المغرب (Grammarly Maroc prix): تصحيح الإنجليزية وتحسين الأسلوب في الإيميلات والبحوث والخدمة — ووثائقك خاصها تبقى في حسابك نتا. خلاص بالدرهم.
+ h2=شنو غادي يتأكد ليك قبل الخلاص؟ | علاش نوع الحساب مهم؟ | المجاني ولا المدفوع؟ | كيفاش تخلص في المغرب؟ | بغيتي ثمن مؤكد دابا؟ | أسئلة كتتعاود | Premium ولى Pro: شنو تبدل؟ | خدمات أخرى قد تهمك | كيف تختار الخيار المناسب؟
+ imgs=
+ wa=https://wa.me/212726634456?text=(from%20/produits/grammarly-maroc/) ;; https://wa.me/212726634456?text=%D8%B3%D9%84%D8%A7%D9%85%D8%8C%20%D8%A8%D8%BA%D9%8A%D8%AA%20Grammarly.%20%D8%A3%D9%86%D8%A7%20%D9%81%D9%8A%20%D8%A7%D9%84%D9%85%D8%BA%D8%B1%D8%A8%D8%8C%20%D8%B4%D9%86%D9%88%20%D8%A7%D9%84%D8%AB%D9%85%D9%86%20%D9%88%D8%A7%D9%84%D9%85%D8%AF%D8%A9%20%D9%88%D9%86%D9%88%D8%B9%20%D8%A7%D9%84%D8%AD%D8%B3%D8%A7%D8%A8%D8%9F%20(from%20/produits/grammarly-maroc/)
+ ld type=FAQPage keys=@context,@type,mainEntity name= offers=null dateModified=None
+ ld type=Product keys=@context,@type,name,url,description name=Grammarly في المغرب — بلا بطاقة دولية offers=null dateModified=None
+ ld type=BreadcrumbList keys=@context,@type,itemListElement name= offers=null dateModified=None
+ ld type=Organization keys=@context,@type,@id,name,url,logo name=Said Digital offers=null dateModified=None
+ main_open=False footer=True
+produits/grok-maroc/index.html words=589 tokens=258
+ title=Grok في المغرب — بلا بطاقة دولية | Said Digital
+ h1=Grok في المغرب — بلا بطاقة دولية
+ meta=اشتراك Grok في المغرب (Grok Maroc prix): مساعد ذكاء اصطناعي سريع، بحث في الوقت الحقيقي، وصور وفيديو على حساب الخطة. خلاص بالدرهم بلا بطاقة دولية، والنوع والثمن.
+ h2=شنو غادي يتأكد ليك قبل الخلاص؟ | علاش نوع الحساب مهم؟ | المجاني ولا المدفوع؟ | كيفاش تخلص في المغرب؟ | بغيتي ثمن مؤكد دابا؟ | أسئلة كتتعاود | شنو تختار من أدوات الذكاء الاصطناعي؟ | كيفاش تختار وتأكد قبل ما تخلص؟
+ imgs=<img src="https://saiddigital.dpdns.org/assets/logos/grok.webp" alt="Grok في المغرب — بلا بطاقة دولية — logo" loading="lazy" width="96" height="96" style="max-width:96px;height:auto">
+ wa=https://wa.me/212726634456?text=(from%20/produits/grok-maroc/) ;; https://wa.me/212726634456?text=%D8%B3%D9%84%D8%A7%D9%85%D8%8C%20%D8%A8%D8%BA%D9%8A%D8%AA%20Grok.%20%D8%A3%D9%86%D8%A7%20%D9%81%D9%8A%20%D8%A7%D9%84%D9%85%D8%BA%D8%B1%D8%A8%D8%8C%20%D8%B4%D9%86%D9%88%20%D8%A7%D9%84%D8%AB%D9%85%D9%86%20%D9%88%D8%A7%D9%84%D9%85%D8%AF%D8%A9%20%D9%88%D9%86%D9%88%D8%B9%20%D8%A7%D9%84%D8%AD%D8%B3%D8%A7%D8%A8%D8%9F%20(from%20/produits/grok-maroc/)
+ ld type=FAQPage keys=@context,@type,mainEntity name= offers=null dateModified=None
+ ld type=Product keys=@context,@type,name,url,description name=Grok في المغرب — بلا بطاقة دولية offers=null dateModified=None
+ ld type=BreadcrumbList keys=@context,@type,itemListElement name= offers=null dateModified=None
+ ld type=Organization keys=@context,@type,@id,name,url,logo name=Said Digital offers=null dateModified=None
+ main_open=False footer=True
+SIM 0.3310 produits/coursera-maroc/index.html produits/duolingo-super-maroc/index.html
+SIM 0.8333 produits/coursera-maroc/index.html produits/edx-maroc/index.html
+SIM 0.3612 produits/coursera-maroc/index.html produits/grammarly-maroc/index.html
+SIM 0.3239 produits/coursera-maroc/index.html produits/grok-maroc/index.html
+SIM 0.3216 produits/duolingo-super-maroc/index.html produits/edx-maroc/index.html
+SIM 0.3263 produits/duolingo-super-maroc/index.html produits/grammarly-maroc/index.html
+SIM 0.3663 produits/duolingo-super-maroc/index.html produits/grok-maroc/index.html
+SIM 0.3551 produits/edx-maroc/index.html produits/grammarly-maroc/index.html
+SIM 0.3302 produits/edx-maroc/index.html produits/grok-maroc/index.html
+SIM 0.3349 produits/grammarly-maroc/index.html produits/grok-maroc/index.html
+TOP10 all produits
+ 0.8333 produits/coursera-maroc/index.html produits/edx-maroc/index.html
+ 0.6067 produits/apple-tv-plus-maroc/index.html produits/peacock-maroc/index.html
+ 0.6059 produits/chatgpt-pro-maroc/index.html produits/claude-max-5x-maroc/index.html
+ 0.5671 produits/google-ai-plus-maroc/index.html produits/notion-plus-maroc/index.html
+ 0.5656 produits/disney-plus-maroc/index.html produits/prime-video-maroc/index.html
+ 0.5655 produits/claude-max-5x-maroc/index.html produits/google-ai-pro-maroc/index.html
+ 0.5414 produits/apple-tv-plus-maroc/index.html produits/chatgpt-pro-maroc/index.html
+ 0.5318 produits/bitdefender-maroc/index.html produits/malwarebytes-maroc/index.html
+ 0.5212 produits/apple-tv-plus-maroc/index.html produits/packs-abonnements-maroc/index.html
+ 0.5190 produits/crunchyroll-premium-maroc/index.html produits/prime-video-maroc/index.html
+sitemap urls 700
