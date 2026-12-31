@@ -1,0 +1,18 @@
+name: seo-batch50
+on:
+  push:
+    paths: ['.github/workflows/seo-batch50.yml']
+permissions:
+  contents: write
+jobs:
+  apply:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: python3 seo-batch50.py
+      - run: |
+          git config user.name github-actions
+          git config user.email github-actions@github.com
+          git add -A
+          git diff --cached --quiet || git commit -m "SEO batch 50: differentiate 16 EN product pages, hub phrase"
+          git push
