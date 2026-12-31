@@ -1,0 +1,153 @@
+SITEMAP count 700 unique 700
+SEGMENTS [('en/blog', 168), ('fr/blog', 167), ('fr/produits', 42), ('en/products', 42), ('', 1), ('produits', 1), ('produits/chatgpt-plus-maroc', 1), ('produits/canva-pro-maroc', 1), ('produits/capcut-pro-maroc', 1), ('comment-payer', 1), ('fr/comment-payer', 1), ('garantie', 1), ('fr/garantie', 1), ('contact', 1), ('fr/contact', 1), ('faq', 1), ('fr/faq', 1), ('prix-abonnements-maroc', 1), ('fr/prix-abonnements-maroc', 1), ('blog', 1), ('blog/abonnements-createur-contenu-maroc', 1), ('blog/abonnements-etudiants-maroc', 1), ('blog/compte-prive-vs-compte-partage-maroc', 1), ('blog/abonnements-freelances-maroc', 1), ('blog/chatgpt-gratuit-ou-plus-maroc', 1), ('blog/hisab-khas-ou-moshtarak-maroc', 1), ('blog/eviter-arnaque-abonnement-maroc', 1), ('blog/canva-gratuit-ou-pro-maroc', 1), ('blog/abonnements-boutiques-vente-en-ligne-maroc', 1), ('a-propos', 1), ('fr/a-propos', 1), ('abonnements-ia-maroc', 1), ('fr/abonnements-ia-maroc', 1), ('blog/chatgpt-plus-gratuit-maroc', 1), ('blog/canva-pro-gratuit-maroc', 1), ('blog/capcut-pro-gratuit-maroc', 1), ('blog/youtube-premium-gratuit-maroc', 1), ('blog/spotify-premium-gratuit-maroc', 1), ('blog/netflix-gratuit-maroc', 1), ('blog/claude-gratuit-maroc', 1)]
+FR slug abonnement-pas-cher ['https://saiddigital.dpdns.org/fr/blog/abonnement-pas-cher/']
+FR slug abonnement-pas-cher-maroc ['https://saiddigital.dpdns.org/fr/blog/abonnement-pas-cher-maroc/']
+FR slug acheter-chatgpt-plus ['https://saiddigital.dpdns.org/fr/blog/acheter-chatgpt-plus/']
+FR slug chatgpt-plus-pas-cher-maroc ['https://saiddigital.dpdns.org/fr/blog/chatgpt-plus-pas-cher-maroc/']
+FR slug compte-prive-chatgpt-plus ['https://saiddigital.dpdns.org/fr/blog/compte-prive-chatgpt-plus/']
+FR slug abonnements-europe-francophone ['https://saiddigital.dpdns.org/fr/blog/abonnements-europe-francophone/']
+SIMVARIANT whole+stop mean 0.6552 min 0.3704 max 0.8793 maxpair abonnement-pas-cher acheter-chatgpt-plus set_sizes {'abonnement-pas-cher': 108, 'abonnement-pas-cher-maroc': 84, 'acheter-chatgpt-plus': 110, 'chatgpt-plus-pas-cher-maroc': 136, 'compte-prive-chatgpt-plus': 116, 'abonnements-europe-francophone': 86}
+SIMVARIANT main+stop mean 0.6552 min 0.3704 max 0.8793 maxpair abonnement-pas-cher acheter-chatgpt-plus set_sizes {'abonnement-pas-cher': 108, 'abonnement-pas-cher-maroc': 84, 'acheter-chatgpt-plus': 110, 'chatgpt-plus-pas-cher-maroc': 136, 'compte-prive-chatgpt-plus': 116, 'abonnements-europe-francophone': 86}
+SIMVARIANT whole+stop+fold mean 0.6516 min 0.3636 max 0.8824 maxpair abonnement-pas-cher acheter-chatgpt-plus set_sizes {'abonnement-pas-cher': 111, 'abonnement-pas-cher-maroc': 86, 'acheter-chatgpt-plus': 113, 'chatgpt-plus-pas-cher-maroc': 138, 'compte-prive-chatgpt-plus': 120, 'abonnements-europe-francophone': 87}
+SIMVARIANT main+stop+fold mean 0.6516 min 0.3636 max 0.8824 maxpair abonnement-pas-cher acheter-chatgpt-plus set_sizes {'abonnement-pas-cher': 111, 'abonnement-pas-cher-maroc': 86, 'acheter-chatgpt-plus': 113, 'chatgpt-plus-pas-cher-maroc': 138, 'compte-prive-chatgpt-plus': 120, 'abonnements-europe-francophone': 87}
+SIMVARIANT whole-nostop mean 0.6694 min 0.3969 max 0.8929 maxpair abonnement-pas-cher acheter-chatgpt-plus set_sizes {'abonnement-pas-cher': 131, 'abonnement-pas-cher-maroc': 104, 'acheter-chatgpt-plus': 134, 'chatgpt-plus-pas-cher-maroc': 166, 'compte-prive-chatgpt-plus': 145, 'abonnements-europe-francophone': 105}
+SIMVARIANT main-nostop mean 0.6694 min 0.3969 max 0.8929 maxpair abonnement-pas-cher acheter-chatgpt-plus set_sizes {'abonnement-pas-cher': 131, 'abonnement-pas-cher-maroc': 104, 'acheter-chatgpt-plus': 134, 'chatgpt-plus-pas-cher-maroc': 166, 'compte-prive-chatgpt-plus': 145, 'abonnements-europe-francophone': 105}
+FR BEFORE pairs whole+stop
+ PAIR 0.7778 abonnement-pas-cher vs abonnement-pas-cher-maroc
+ PAIR 0.8793 abonnement-pas-cher vs acheter-chatgpt-plus
+ PAIR 0.5346 abonnement-pas-cher vs chatgpt-plus-pas-cher-maroc
+ PAIR 0.8361 abonnement-pas-cher vs compte-prive-chatgpt-plus
+ PAIR 0.6870 abonnement-pas-cher vs abonnements-europe-francophone
+ PAIR 0.7477 abonnement-pas-cher-maroc vs acheter-chatgpt-plus
+ PAIR 0.6058 abonnement-pas-cher-maroc vs chatgpt-plus-pas-cher-maroc
+ PAIR 0.7094 abonnement-pas-cher-maroc vs compte-prive-chatgpt-plus
+ PAIR 0.5179 abonnement-pas-cher-maroc vs abonnements-europe-francophone
+ PAIR 0.5280 acheter-chatgpt-plus vs chatgpt-plus-pas-cher-maroc
+ PAIR 0.8525 acheter-chatgpt-plus vs compte-prive-chatgpt-plus
+ PAIR 0.6471 acheter-chatgpt-plus vs abonnements-europe-francophone
+ PAIR 0.5181 chatgpt-plus-pas-cher-maroc vs compte-prive-chatgpt-plus
+ PAIR 0.3704 chatgpt-plus-pas-cher-maroc vs abonnements-europe-francophone
+ PAIR 0.6160 compte-prive-chatgpt-plus vs abonnements-europe-francophone
+PAGE abonnement-pas-cher fr/blog/abonnement-pas-cher/index.html bytes 11747 visible_words 628 content_set 108
+ title: Abonnement pas cher: guides par produit | Said Digital
+ meta: Prix confirmés en dirhams: ChatGPT Plus 120 DH/mois en compte privé, Canva Pro 30 DH/an sur votre e-mail. Dans les. Dans les pays développés: ChatGPT Plus 15.
+ h1: Abonnement pas cher — guides honnêtes par produit
+ h2: ["L'offre claire", 'Éviter les comptes volés ou partagés', 'Commander', 'Prix dans les pays développés', 'Grille complète des prix pour les pays développés', 'Questions fréquentes', 'Voir aussi']
+ canonical: https://saiddigital.dpdns.org/fr/blog/abonnement-pas-cher/
+ imgs: ['<img src="/assets/og/category-guides.png" alt="Image de catégorie Said Digital" width="1200" height="630" loading="lazy" style="max-width:100%;height:auto;border-radius:12px">']
+ wa: ['https://wa.me/212726634456?text=Bonjour%20Said%20Digital%20(from%20/fr/blog/abonnement-pas-cher/)']
+ links_internal: ['/', '/blog/', '/blog/abonnements-algerie/', '/blog/abonnements-egypte/', '/blog/abonnements-golfe/', '/blog/abonnements-maroc/', '/blog/abonnements-tunisie/', '/comment-payer/', '/contact/', '/en/blog/cheap-subscriptions/', '/en/blog/subscriptions-international/', '/faq/', '/favicon.ico', '/favicon.png', '/fr/blog/abonnements-europe-francophone/', '/fr/blog/prix-abonnements-pays-developpes/', '/fr/comment-payer/', '/fr/faq/', '/fr/produits/', '/fr/produits/canva-pro-maroc/', '/fr/produits/capcut-pro-maroc/', '/fr/produits/chatgpt-plus-maroc/', '/garantie/', '/site.webmanifest', 'https://saiddigital.dpdns.org/fr/blog/abonnement-pas-cher/']
+ links_external: []
+ jsonld 0 OK type Article dateModified 2026-12-30 faq_q None
+ jsonld 1 OK type FAQPage dateModified None faq_q 2
+ jsonld 2 OK type BreadcrumbList dateModified None faq_q None
+ dates: ['2026-12-30'] updated_text: ['Dernière mise à jour: 30 décembre 2026 · Commandes et support: WhatsApp +2127266']
+ counts 700/349/500/120/30/15/9: {'700': 0, '349': 0, '500': 0, '120': 5, '30': 6, '15': 8, '9': 9} prices ['120 DH', '15 EUR', '15 GBP', '15 USD', '30 DH', '9 EUR', '9 GBP', '9 USD']
+ banks: []
+ faq_visible_qmarks 2
+PAGE abonnement-pas-cher-maroc fr/blog/abonnement-pas-cher-maroc/index.html bytes 9256 visible_words 311 content_set 84
+ title: Abonnement pas cher au Maroc | Said Digital
+ meta: ChatGPT Plus 120 DH/mois en compte privé et Canva Pro 30 DH/an sur votre e-mail; les autres prix sont confirmés sur WhatsApp.
+ h1: Abonnement pas cher au Maroc
+ h2: ["L'offre claire", 'Éviter les comptes volés ou partagés', 'Commander', 'Questions fréquentes', 'Voir aussi']
+ canonical: https://saiddigital.dpdns.org/fr/blog/abonnement-pas-cher-maroc/
+ imgs: ['<img src="/assets/og/category-guides.png" alt="Image de catégorie Said Digital" width="1200" height="630" loading="lazy" style="max-width:100%;height:auto;border-radius:12px">']
+ wa: ['https://wa.me/212726634456?text=Bonjour%20Said%20Digital%20(from%20/fr/blog/abonnement-pas-cher-maroc/)']
+ links_internal: ['/', '/blog/', '/blog/abonnements-algerie/', '/blog/abonnements-egypte/', '/blog/abonnements-golfe/', '/blog/abonnements-maroc/', '/blog/abonnements-tunisie/', '/comment-payer/', '/contact/', '/en/blog/cheap-subscriptions/', '/en/blog/subscriptions-international/', '/faq/', '/favicon.ico', '/favicon.png', '/fr/blog/abonnements-europe-francophone/', '/fr/comment-payer/', '/fr/faq/', '/fr/produits/', '/fr/produits/canva-pro-maroc/', '/fr/produits/capcut-pro-maroc/', '/fr/produits/chatgpt-plus-maroc/', '/garantie/', '/site.webmanifest', 'https://saiddigital.dpdns.org/fr/blog/abonnement-pas-cher-maroc/']
+ links_external: []
+ jsonld 0 OK type Article dateModified 2026-12-30 faq_q None
+ jsonld 1 OK type FAQPage dateModified None faq_q 2
+ jsonld 2 OK type BreadcrumbList dateModified None faq_q None
+ dates: ['2026-12-30'] updated_text: ['Dernière mise à jour: 30 décembre 2026 · Commandes et support: WhatsApp +2127266']
+ counts 700/349/500/120/30/15/9: {'700': 0, '349': 0, '500': 0, '120': 4, '30': 5, '15': 0, '9': 0} prices ['120 DH', '30 DH']
+ banks: []
+ faq_visible_qmarks 2
+PAGE acheter-chatgpt-plus fr/blog/acheter-chatgpt-plus/index.html bytes 10974 visible_words 532 content_set 110
+ title: Acheter ChatGPT Plus | Said Digital
+ meta: Compte privé prêt à l'emploi, 120 DH/mois. Pays développés: 15 USD/EUR/GBP/mois selon la devise. Prix final et paiement confirmés sur WhatsApp avant paiement.
+ h1: Acheter ChatGPT Plus — compte privé, prix par pays
+ h2: ["L'offre claire", 'Éviter les comptes volés ou partagés', 'Commander', 'Prix dans les pays développés', 'Grille complète des prix pour les pays développés', 'Questions fréquentes', 'Voir aussi']
+ canonical: https://saiddigital.dpdns.org/fr/blog/acheter-chatgpt-plus/
+ imgs: []
+ wa: ['https://wa.me/212726634456?text=Bonjour%20Said%20Digital%20(from%20/fr/blog/acheter-chatgpt-plus/)']
+ links_internal: ['/', '/blog/', '/blog/abonnements-algerie/', '/blog/abonnements-egypte/', '/blog/abonnements-golfe/', '/blog/abonnements-maroc/', '/blog/abonnements-tunisie/', '/comment-payer/', '/contact/', '/en/blog/cheap-subscriptions/', '/en/blog/subscriptions-international/', '/faq/', '/favicon.ico', '/favicon.png', '/fr/blog/abonnements-europe-francophone/', '/fr/blog/prix-abonnements-pays-developpes/', '/fr/comment-payer/', '/fr/faq/', '/fr/produits/', '/fr/produits/canva-pro-maroc/', '/fr/produits/capcut-pro-maroc/', '/fr/produits/chatgpt-plus-maroc/', '/fr/produits/google-ai-plus-maroc/', '/garantie/', '/site.webmanifest', 'https://saiddigital.dpdns.org/fr/blog/acheter-chatgpt-plus/']
+ links_external: []
+ jsonld 0 OK type Article dateModified 2026-12-24 faq_q None
+ jsonld 1 OK type FAQPage dateModified None faq_q 2
+ jsonld 2 OK type BreadcrumbList dateModified None faq_q None
+ dates: ['2026-12-24'] updated_text: ['Dernière mise à jour: 24 décembre 2026 · Commandes et support: WhatsApp +2127266']
+ counts 700/349/500/120/30/15/9: {'700': 0, '349': 0, '500': 0, '120': 5, '30': 0, '15': 8, '9': 1} prices ['120 DH', '15 EUR', '15 GBP', '15 USD']
+ banks: []
+ faq_visible_qmarks 2
+PAGE chatgpt-plus-pas-cher-maroc fr/blog/chatgpt-plus-pas-cher-maroc/index.html bytes 10616 visible_words 496 content_set 136
+ title: ChatGPT Plus pas cher au Maroc | Said Digital
+ meta: 120 DH/mois en compte privé prêt à l'emploi, pas partagé, payé en dirhams sans carte internationale.
+ h1: ChatGPT Plus pas cher au Maroc
+ h2: ["L'offre claire", 'Éviter les comptes volés ou partagés', 'Commander', 'Avant de commander : ce qu’il faut vérifier', 'Questions fréquentes', 'Voir aussi']
+ canonical: https://saiddigital.dpdns.org/fr/blog/chatgpt-plus-pas-cher-maroc/
+ imgs: []
+ wa: ['https://wa.me/212726634456?text=Bonjour%20Said%20Digital%20(from%20/fr/blog/chatgpt-plus-pas-cher-maroc/)']
+ links_internal: ['/', '/blog/', '/blog/abonnements-algerie/', '/blog/abonnements-egypte/', '/blog/abonnements-golfe/', '/blog/abonnements-maroc/', '/blog/abonnements-tunisie/', '/comment-payer/', '/contact/', '/en/blog/cheap-subscriptions/', '/en/blog/subscriptions-international/', '/faq/', '/favicon.ico', '/favicon.png', '/fr/blog/abonnements-europe-francophone/', '/fr/blog/compte-prive-chatgpt-plus/', '/fr/blog/prix-chatgpt-plus-maroc/', '/fr/comment-payer/', '/fr/faq/', '/fr/produits/', '/fr/produits/canva-pro-maroc/', '/fr/produits/capcut-pro-maroc/', '/fr/produits/chatgpt-plus-maroc/', '/garantie/', '/site.webmanifest', 'https://saiddigital.dpdns.org/fr/blog/chatgpt-plus-pas-cher-maroc/']
+ links_external: []
+ jsonld 0 OK type Article dateModified 2026-12-29 faq_q None
+ jsonld 1 OK type FAQPage dateModified None faq_q 2
+ jsonld 2 OK type BreadcrumbList dateModified None faq_q None
+ dates: ['2026-12-29'] updated_text: ['Dernière mise à jour: 29 décembre 2026 · Commandes et support: WhatsApp +2127266']
+ counts 700/349/500/120/30/15/9: {'700': 0, '349': 0, '500': 0, '120': 5, '30': 0, '15': 0, '9': 1} prices ['120 DH']
+ banks: []
+ faq_visible_qmarks 2
+PAGE compte-prive-chatgpt-plus fr/blog/compte-prive-chatgpt-plus/index.html bytes 11810 visible_words 583 content_set 116
+ title: Compte ChatGPT Plus privé — pas partagé | Said Digital
+ meta: Un compte privé est à vous seul pendant la période payée; Au Maroc chez Said Digital: 120 DH/mois. 15 USD/EUR/GBP/mois selon la devise; prix selon votre pays.
+ h1: Compte ChatGPT Plus privé — pas partagé
+ h2: ["L'offre claire", 'Éviter les comptes volés ou partagés', 'Commander', 'Prix dans les pays développés', 'Grille complète des prix pour les pays développés', 'Questions fréquentes', 'Voir aussi', 'À découvrir aussi']
+ canonical: https://saiddigital.dpdns.org/fr/blog/compte-prive-chatgpt-plus/
+ imgs: []
+ wa: ['https://wa.me/212726634456?text=Bonjour%20Said%20Digital%20(from%20/fr/blog/compte-prive-chatgpt-plus/)']
+ links_internal: ['/', '/blog/', '/blog/abonnements-algerie/', '/blog/abonnements-egypte/', '/blog/abonnements-golfe/', '/blog/abonnements-maroc/', '/blog/abonnements-tunisie/', '/comment-payer/', '/contact/', '/en/blog/cheap-subscriptions/', '/en/blog/subscriptions-international/', '/faq/', '/favicon.ico', '/favicon.png', '/fr/blog/abonnements-europe-francophone/', '/fr/blog/acheter-chatgpt-plus-maroc/', '/fr/blog/chatgpt-gratuit-ou-plus-maroc/', '/fr/blog/chatgpt-plus-compte-prive-vs-partage-maroc/', '/fr/blog/prix-abonnements-pays-developpes/', '/fr/blog/prix-chatgpt-plus-maroc/', '/fr/comment-payer/', '/fr/faq/', '/fr/produits/', '/fr/produits/canva-pro-maroc/', '/fr/produits/capcut-pro-maroc/', '/fr/produits/chatgpt-plus-maroc/', '/garantie/', '/site.webmanifest', 'https://saiddigital.dpdns.org/fr/blog/compte-prive-chatgpt-plus/']
+ links_external: ['https://help.openai.com/en/articles/6950777-what-is-chatgpt-plus']
+ jsonld 0 OK type Article dateModified 2026-12-29 faq_q None
+ jsonld 1 OK type FAQPage dateModified None faq_q 2
+ jsonld 2 OK type BreadcrumbList dateModified None faq_q None
+ dates: ['2026-12-29'] updated_text: ['Dernière mise à jour: 24 décembre 2026 · Commandes et support: WhatsApp +2127266', 'Dernière mise à jour : 2026-12-29 Lire : Prix ChatGPT Plus au Maroc Détails : Ac']
+ counts 700/349/500/120/30/15/9: {'700': 0, '349': 0, '500': 0, '120': 6, '30': 0, '15': 8, '9': 2} prices ['120 DH', '15 EUR', '15 GBP', '15 USD']
+ banks: []
+ faq_visible_qmarks 4
+PAGE abonnements-europe-francophone fr/blog/abonnements-europe-francophone/index.html bytes 11059 visible_words 498 content_set 86
+ title: Abonnements digitaux — Europe francophone | Said Digital
+ meta: ChatGPT, Canva et abonnements pour Europe francophone: langue française, ChatGPT 15 EUR/mois, Canva 9 EUR/an; prix final et paiement confirmés sur WhatsApp.
+ h1: Abonnements digitaux — Europe francophone
+ h2: ['Prix et paiement', 'Commander', 'Prix dans les pays développés', 'Grille complète des prix pour les pays développés', 'Questions fréquentes', 'Voir aussi']
+ canonical: https://saiddigital.dpdns.org/fr/blog/abonnements-europe-francophone/
+ imgs: []
+ wa: ['https://wa.me/212726634456?text=Bonjour%20Said%20Digital%20(from%20/fr/blog/abonnements-europe-francophone/)']
+ links_internal: ['/', '/blog/', '/blog/abonnements-algerie/', '/blog/abonnements-egypte/', '/blog/abonnements-golfe/', '/blog/abonnements-maroc/', '/blog/abonnements-tunisie/', '/comment-payer/', '/contact/', '/en/blog/cheap-subscriptions/', '/en/blog/subscriptions-international/', '/faq/', '/favicon.ico', '/favicon.png', '/fr/blog/abonnements-europe-francophone/', '/fr/blog/prix-abonnements-pays-developpes/', '/fr/comment-payer/', '/fr/faq/', '/fr/produits/', '/fr/produits/canva-pro-maroc/', '/fr/produits/capcut-pro-maroc/', '/fr/produits/chatgpt-plus-maroc/', '/garantie/', '/site.webmanifest', 'https://saiddigital.dpdns.org/blog/abonnements-algerie/', 'https://saiddigital.dpdns.org/blog/abonnements-egypte/', 'https://saiddigital.dpdns.org/blog/abonnements-golfe/', 'https://saiddigital.dpdns.org/blog/abonnements-maroc/', 'https://saiddigital.dpdns.org/blog/abonnements-tunisie/', 'https://saiddigital.dpdns.org/en/blog/subscriptions-international/', 'https://saiddigital.dpdns.org/fr/blog/abonnements-europe-francophone/']
+ links_external: []
+ jsonld 0 OK type Article dateModified 2026-12-30 faq_q None
+ jsonld 1 OK type FAQPage dateModified None faq_q 1
+ jsonld 2 OK type BreadcrumbList dateModified None faq_q None
+ dates: ['2026-12-30'] updated_text: ['Dernière mise à jour: 30 décembre 2026 · Commandes et support: WhatsApp +2127266']
+ counts 700/349/500/120/30/15/9: {'700': 0, '349': 0, '500': 0, '120': 3, '30': 4, '15': 12, '9': 13} prices ['120 DH', '15 EUR', '15 GBP', '15 USD', '30 DH', '9 EUR', '9 GBP', '9 USD']
+ banks: []
+ faq_visible_qmarks 1
+FR_CANDIDATES prix ['https://saiddigital.dpdns.org/fr/prix-abonnements-maroc/', 'https://saiddigital.dpdns.org/fr/blog/prix-chatgpt-plus-maroc/', 'https://saiddigital.dpdns.org/fr/blog/prix-canva-pro-maroc/', 'https://saiddigital.dpdns.org/fr/blog/prix-netflix-maroc/', 'https://saiddigital.dpdns.org/fr/blog/prix-abonnements-pays-developpes/', 'https://saiddigital.dpdns.org/fr/blog/prix-renouvellement-change-maroc/']
+FR_CANDIDATES tarif []
+FR_CANDIDATES paiement ['https://saiddigital.dpdns.org/fr/blog/paiement-en-plusieurs-fois-maroc/', 'https://saiddigital.dpdns.org/fr/blog/capture-preuve-paiement-securite-maroc/']
+FR_CANDIDATES payer ['https://saiddigital.dpdns.org/fr/comment-payer/', 'https://saiddigital.dpdns.org/fr/blog/payer-depuis-compte-autre-personne-maroc/', 'https://saiddigital.dpdns.org/fr/blog/payer-mauvais-beneficiaire-abonnement-maroc/']
+FR_CANDIDATES garantie ['https://saiddigital.dpdns.org/fr/garantie/']
+FR_CANDIDATES faq ['https://saiddigital.dpdns.org/fr/faq/']
+FR_CANDIDATES chatgpt-plus ['https://saiddigital.dpdns.org/fr/produits/chatgpt-plus-maroc/', 'https://saiddigital.dpdns.org/fr/blog/prix-chatgpt-plus-maroc/', 'https://saiddigital.dpdns.org/fr/blog/acheter-chatgpt-plus-maroc/', 'https://saiddigital.dpdns.org/fr/blog/chatgpt-plus-pas-cher-maroc/', 'https://saiddigital.dpdns.org/fr/blog/acheter-chatgpt-plus/', 'https://saiddigital.dpdns.org/fr/blog/compte-prive-chatgpt-plus/', 'https://saiddigital.dpdns.org/fr/blog/chatgpt-plus-compte-prive-vs-partage-maroc/']
+FR_CANDIDATES canva ['https://saiddigital.dpdns.org/fr/produits/canva-pro-maroc/', 'https://saiddigital.dpdns.org/fr/blog/canva-gratuit-ou-pro-maroc/', 'https://saiddigital.dpdns.org/fr/blog/prix-canva-pro-maroc/', 'https://saiddigital.dpdns.org/fr/blog/canva-pro-pas-cher-maroc/', 'https://saiddigital.dpdns.org/fr/blog/canva-pro-email-vs-invitation-equipe-maroc/', 'https://saiddigital.dpdns.org/fr/blog/renouvellement-abonnement-chatgpt-canva-maroc/']
+AR total 0 seg2 []
+AR seg3 []
+PATHS containing produit ['produits', 'fr/produits', 'produits/chatgpt-plus-maroc', 'produits/canva-pro-maroc', 'fr/produits/chatgpt-plus-maroc', 'fr/produits/canva-pro-maroc', 'produits/capcut-pro-maroc', 'fr/produits/capcut-pro-maroc', 'produits/claude-pro-maroc', 'fr/produits/claude-pro-maroc', 'produits/netflix-maroc', 'fr/produits/netflix-maroc', 'produits/youtube-premium-maroc', 'fr/produits/youtube-premium-maroc', 'produits/spotify-premium-maroc', 'fr/produits/spotify-premium-maroc', 'produits/gemini-maroc', 'fr/produits/gemini-maroc', 'produits/perplexity-pro-maroc', 'fr/produits/perplexity-pro-maroc', 'produits/disney-plus-maroc', 'fr/produits/disney-plus-maroc', 'produits/duolingo-super-maroc', 'fr/produits/duolingo-super-maroc', 'produits/shahid-vip-maroc', 'fr/produits/shahid-vip-maroc', 'produits/prime-video-maroc', 'fr/produits/prime-video-maroc', 'produits/surfshark-vpn-maroc', 'fr/produits/surfshark-vpn-maroc', 'produits/osn-plus-maroc', 'fr/produits/osn-plus-maroc', 'produits/crunchyroll-premium-maroc', 'fr/produits/crunchyroll-premium-maroc', 'produits/apple-music-maroc', 'fr/produits/apple-music-maroc', 'produits/cursor-pro-maroc', 'fr/produits/cursor-pro-maroc', 'produits/grok-maroc', 'fr/produits/grok-maroc', 'produits/adobe-creative-cloud-maroc', 'fr/produits/adobe-creative-cloud-maroc', 'produits/lovable-pro-maroc', 'fr/produits/lovable-pro-maroc', 'produits/openart-ai-maroc', 'fr/produits/openart-ai-maroc', 'produits/nordvpn-maroc', 'fr/produits/nordvpn-maroc', 'produits/midjourney-maroc', 'fr/produits/midjourney-maroc', 'produits/leonardo-ai-maroc', 'fr/produits/leonardo-ai-maroc', 'produits/microsoft-365-maroc', 'fr/produits/microsoft-365-maroc', 'produits/notion-plus-maroc', 'fr/produits/notion-plus-maroc', 'produits/bitdefender-maroc', 'fr/produits/bitdefender-maroc', 'produits/malwarebytes-maroc', 'fr/produits/malwarebytes-maroc']
+AR all paths sample non-blog []
+fr total 216 seg2 [('fr/blog', 167), ('fr/produits', 42), ('fr/comment-payer', 1), ('fr/garantie', 1), ('fr/contact', 1), ('fr/faq', 1), ('fr/prix-abonnements-maroc', 1), ('fr/a-propos', 1), ('fr/abonnements-ia-maroc', 1)]
+ar total 0 seg2 []
+en total 216 seg2 [('en/blog', 168), ('en/products', 42), ('en/prices', 1), ('en/how-to-pay', 1), ('en/guarantee', 1), ('en/faq', 1), ('en/contact', 1), ('en/about', 1)]
+FROZEN fr/blog/apple-tv-plus-maroc/index.html MISSING
+FROZEN fr/blog/peacock-maroc/index.html MISSING
+FROZEN ar/blog/apple-tv-plus-maroc/index.html MISSING
+FROZEN ar/blog/peacock-maroc/index.html MISSING
+FROZEN en/blog/apple-tv-plus-morocco/index.html MISSING
+FROZEN en/blog/peacock-morocco/index.html MISSING
