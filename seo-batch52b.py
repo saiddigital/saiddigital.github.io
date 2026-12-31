@@ -11,7 +11,7 @@ def tokens(s):
 AR = {'adobe':'produits/adobe-creative-cloud-maroc/index.html','gemini':'produits/gemini-maroc/index.html','leonardo':'produits/leonardo-ai-maroc/index.html','cursor':'produits/cursor-pro-maroc/index.html','osn':'produits/osn-plus-maroc/index.html','grok':'produits/grok-maroc/index.html'}
 for key in ['adobe','gemini','leonardo','cursor','osn']:
     p = pathlib.Path(AR[key]); s = p.read_text(encoding='utf-8')
-    s2, n = re.subn(r'<h2>كيفاش تختار وتأكد قبل ما تخلص؟</h2>.*?(?=<footer)', '', s, count=1, flags=re.S)
+    s2, n = re.subn(r'<h2>كيفاش تختار وتأكد قبل ما تخلص؟</h2>.*?(?=</(?:main|body)>)', '', s, count=1, flags=re.S)
     print(key, 'shared block removed:', n)
     assert n == 1, key
     s2 = s2.replace('آخر تحديث: 2026-12-29', 'آخر تحديث: 2026-12-31')
@@ -20,9 +20,9 @@ for key in ['adobe','gemini','leonardo','cursor','osn']:
 EV = pathlib.Path('blog/eviter-arnaque-abonnement-maroc/index.html')
 s = EV.read_text(encoding='utf-8')
 if 'هاد 4 أسئلة' not in visible(s):
-    m = re.search(r'(<h2[^>]*>[^<]*أسئلة قبل ما تبعث الفلوس[^<]*</h2>)', s)
+    m = re.search(r'(<ol>)', s)
     assert m, 'eviter anchor'
-    s = s[:m.end()] + '<p>قبل ما تبعث حتى درهم، طرح هاد 4 أسئلة على أي بائع، وخلي الجواب يكون مكتوب وواضح ماشي غير كلام في مكالمة.</p>' + s[m.end():]
+    s = s[:m.start()] + '<p>قبل ما تبعث حتى درهم، طرح هاد 4 أسئلة على أي بائع، وخلي الجواب يكون مكتوب وواضح ماشي غير كلام في مكالمة.</p>' + s[m.start():]
     EV.write_text(s, encoding='utf-8')
     print('eviter: 4 sentence added')
 sets = {k: set(tokens(pathlib.Path(v).read_text(encoding='utf-8'))) for k, v in AR.items()}
