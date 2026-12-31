@@ -1,0 +1,22 @@
+name: seo-batch52
+on:
+  push:
+    paths:
+      - '.github/workflows/seo-batch52.yml'
+permissions:
+  contents: write
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Run batch 52
+        run: |
+          python3 seo-batch52.py
+          rm .github/workflows/seo-batch52.yml
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          git status --short
+          git commit -m "SEO batch 52: 2 fixes + 5 AR product pages differentiated"
+          git push
