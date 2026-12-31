@@ -1,0 +1,6 @@
+PAGE cheap-chatgpt-plus prod /produits/chatgpt-plus-maroc/ price_tokens ['120 MAD', '700 MAD', '120 MAD', '700 MAD'] faq 7
+PAGE cheap-capcut-pro prod /produits/capcut-pro-maroc/ price_tokens [] faq 7
+PAGE cheap-claude prod /produits/claude-pro-maroc/ price_tokens [] faq 7
+PAGE cheap-gemini prod /produits/gemini-maroc/ price_tokens [] faq 7
+PAGE cheap-spotify-premium prod /produits/spotify-premium-maroc/ price_tokens [] faq 7
+PAGE cheap-youtube-premium prod /produits/youtube-premium-maroc/ price_tokens [] faq 7
