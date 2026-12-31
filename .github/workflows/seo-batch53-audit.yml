@@ -1,0 +1,23 @@
+name: SEO batch 53 audit
+on:
+  push:
+    paths:
+      - '.github/workflows/seo-batch53-audit.yml'
+      - 'seo-batch53-audit.py'
+permissions:
+  contents: write
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Run audit
+        run: python3 seo-batch53-audit.py
+      - name: Commit results
+        run: |
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git rm -q .github/workflows/seo-batch53-audit.yml seo-batch53-audit.py
+          git add -A
+          git commit -m 'SEO batch 53 audit before results'
+          git push
