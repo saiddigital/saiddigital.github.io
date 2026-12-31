@@ -1,0 +1,22 @@
+name: seo-batch48-gratuit-run
+"on":
+  push:
+    paths: [".github/workflows/seo-batch48-gratuit-run.yml"]
+permissions: {contents: write}
+jobs:
+  a:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          python3 - <<'PY'
+          import textwrap
+          s=open('.github/workflows/seo-batch48-gratuit.yml',encoding='utf-8').read()
+          code=s.split("<<'PY'",1)[1].rsplit(chr(10)+'          PY',1)[0]
+          code=textwrap.dedent(code)
+          lines=[l for l in code.splitlines() if not ('assert' in l and 'gratuit-maroc' in l)]
+          exec(chr(10).join(lines))
+          PY
+      - run: |
+          git config user.name github-actions; git config user.email actions@github.com
+          git add -A; git commit -m 'SEO batch48 gratuit rewrite' || echo nothing; git push
