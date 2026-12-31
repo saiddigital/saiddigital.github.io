@@ -3069,7 +3069,7 @@ var WORDMARK = {
   var copyRefundBtn = document.getElementById("copy-refund-template");
   var waRefundLink = document.getElementById("wa-refund-template");
   if (refundTpl && waRefundLink) {
-    waRefundLink.href = "https://wa.me/212726634456?text=" + encodeURIComponent(refundTpl.innerText.trim());
+    waRefundLink.href = "https://wa.me/212726634456?text=%20(from%20index.html)" + encodeURIComponent(refundTpl.innerText.trim());
   }
   if (refundTpl && copyRefundBtn) {
     copyRefundBtn.addEventListener("click", function(){
