@@ -1,0 +1,64 @@
+deploy wait attempt 0 pages ready 0 /6
+deploy wait attempt 1 pages ready 0 /6
+deploy wait attempt 2 pages ready 0 /6
+deploy wait attempt 3 pages ready 0 /6
+deploy wait attempt 4 pages ready 0 /6
+deploy wait attempt 5 pages ready 0 /6
+deploy wait attempt 6 pages ready 0 /6
+deploy wait attempt 7 pages ready 0 /6
+deploy wait attempt 8 pages ready 0 /6
+deploy wait attempt 9 pages ready 0 /6
+deploy wait attempt 10 pages ready 0 /6
+deploy wait attempt 11 pages ready 0 /6
+deploy wait attempt 12 pages ready 0 /6
+deploy wait attempt 13 pages ready 0 /6
+deploy wait attempt 14 pages ready 0 /6
+deploy wait attempt 15 pages ready 0 /6
+deploy wait attempt 16 pages ready 0 /6
+deploy wait attempt 17 pages ready 0 /6
+deploy wait attempt 18 pages ready 0 /6
+deploy wait attempt 19 pages ready 0 /6
+deploy wait attempt 20 pages ready 0 /6
+deploy wait attempt 21 pages ready 0 /6
+deploy wait attempt 22 pages ready 0 /6
+deploy wait attempt 23 pages ready 0 /6
+SITEMAP live status 200 count 700 unique 700 same set as repo True same order True
+HTTP status counts {200: 700}
+TITLES present 700 missing 0 [] duplicate values 0 pages in duplicates 0
+META present 700 missing 0 [] duplicate values 0 pages in duplicates 0
+H1 present 700 missing 0 [] duplicate values 0 pages in duplicates 0
+JSONLD total 2257 invalid 0 []
+349 occurrences site-wide (700 sitemap pages) 0
+live bytes identical to repo file 700 / 700 diff 0 []
+500 MAD pages []
+700 in meta pages ['https://saiddigital.dpdns.org/en/blog/cheap-chatgpt-plus-morocco/', 'https://saiddigital.dpdns.org/fr/'] 700 in schema pages count 5 ['https://saiddigital.dpdns.org/blog/chatgpt-plus-gratuit-maroc/', 'https://saiddigital.dpdns.org/en/blog/cheap-chatgpt-plus-morocco/', 'https://saiddigital.dpdns.org/en/blog/cheap-chatgpt-plus-morocco/', 'https://saiddigital.dpdns.org/en/blog/cheap-chatgpt-plus/', 'https://saiddigital.dpdns.org/blog/abonnements-digitaux-casablanca/']
+FROZEN live==repo produits/apple-tv-plus-maroc/index.html True
+FROZEN live==repo fr/produits/apple-tv-plus-maroc/index.html True
+FROZEN live==repo en/products/apple-tv-plus/index.html True
+FROZEN live==repo produits/peacock-maroc/index.html True
+FROZEN live==repo fr/produits/peacock-maroc/index.html True
+FROZEN live==repo en/products/peacock/index.html True
+sector note: all-pages byte identity above covers sector 325 + city 5 (unchanged in repo per notes hash check)
+FRPAGE abonnement-pas-cher title Abonnement pas cher : lequel vaut vraiment le coup ? | Said Digital | h1 Abonnement pas cher : lequel mérite votre argent ? | faq 5 faq_visible_exact True | req_links True | interlinks 0 | wa_source False | date True
+FRPAGE abonnement-pas-cher-maroc title Abonnement pas cher au Maroc : le vrai prix à payer | Said Digital | h1 Abonnement pas cher au Maroc : le prix réel, sans surprise | faq 5 faq_visible_exact True | req_links True | interlinks 0 | wa_source False | date True
+FRPAGE acheter-chatgpt-plus title Acheter ChatGPT Plus : les étapes, de WhatsApp à l’activation | Said Digital | h1 Acheter ChatGPT Plus, étape par étape | faq 5 faq_visible_exact True | req_links True | interlinks 0 | wa_source False | date True
+FRPAGE chatgpt-plus-pas-cher-maroc title ChatGPT Plus pas cher au Maroc : privé ou partagé ? | Said Digital | h1 ChatGPT Plus pas cher au Maroc : le type de compte change tout | faq 5 faq_visible_exact True | req_links True | interlinks 0 | wa_source False | date True
+FRPAGE compte-prive-chatgpt-plus title Compte privé ChatGPT Plus : confidentialité et contrôle | Said Digital | h1 Compte privé ChatGPT Plus : vos conversations restent les vôtres | faq 5 faq_visible_exact True | req_links True | interlinks 0 | wa_source False | date True
+FRPAGE abonnements-europe-francophone title Abonnements en Europe francophone : prix en euros confirmés | Said Digital | h1 Abonnements pour l’Europe francophone, en toute clarté | faq 5 faq_visible_exact True | req_links True | interlinks 0 | wa_source False | date True
+ AFTER PAIR 0.1886 abonnement-pas-cher vs abonnement-pas-cher-maroc
+ AFTER PAIR 0.2121 abonnement-pas-cher vs acheter-chatgpt-plus
+ AFTER PAIR 0.2136 abonnement-pas-cher vs chatgpt-plus-pas-cher-maroc
+ AFTER PAIR 0.1938 abonnement-pas-cher vs compte-prive-chatgpt-plus
+ AFTER PAIR 0.2220 abonnement-pas-cher vs abonnements-europe-francophone
+ AFTER PAIR 0.1937 abonnement-pas-cher-maroc vs acheter-chatgpt-plus
+ AFTER PAIR 0.1805 abonnement-pas-cher-maroc vs chatgpt-plus-pas-cher-maroc
+ AFTER PAIR 0.1739 abonnement-pas-cher-maroc vs compte-prive-chatgpt-plus
+ AFTER PAIR 0.1938 abonnement-pas-cher-maroc vs abonnements-europe-francophone
+ AFTER PAIR 0.2049 acheter-chatgpt-plus vs chatgpt-plus-pas-cher-maroc
+ AFTER PAIR 0.2170 acheter-chatgpt-plus vs compte-prive-chatgpt-plus
+ AFTER PAIR 0.2396 acheter-chatgpt-plus vs abonnements-europe-francophone
+ AFTER PAIR 0.2225 chatgpt-plus-pas-cher-maroc vs compte-prive-chatgpt-plus
+ AFTER PAIR 0.1988 chatgpt-plus-pas-cher-maroc vs abonnements-europe-francophone
+ AFTER PAIR 0.1942 compte-prive-chatgpt-plus vs abonnements-europe-francophone
+AFTER live similarity mean 0.2033 min 0.1739 max 0.2396
+recent runs [('seo-batch51-verify', 1, None), ('.github/workflows/seo-batch29-fix.yml', 153, 'failure'), ('pages build and deployment', 1382, 'success'), ('.github/workflows/seo-batch29-fix.yml', 152, 'failure'), ('pages build and deployment', 1381, 'cancelled'), ('pages build and deployment', 1380, 'success'), ('seo-batch51-wa', 1, 'success'), ('.github/workflows/seo-batch29-fix.yml', 151, 'failure')]
