@@ -1,0 +1,23 @@
+name: seo-batch48-cheap-run
+"on":
+  push:
+    paths: [".github/workflows/seo-batch48-cheap-run.yml"]
+permissions: {contents: write}
+jobs:
+  a:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          python3 - <<'PY'
+          import textwrap,glob
+          print(sorted(glob.glob('en/blog/cheap-*-morocco')))
+          s=open('.github/workflows/seo-batch48-cheap.yml',encoding='utf-8').read()
+          code=s.split("<<'PY'",1)[1].rsplit(chr(10)+'          PY',1)[0]
+          code=textwrap.dedent(code)
+          code=code.replace('cheap-spotify-morocco','cheap-spotify-premium-morocco').replace('cheap-youtube-morocco','cheap-youtube-premium-morocco')
+          exec(code)
+          PY
+      - run: |
+          git config user.name github-actions; git config user.email actions@github.com
+          git add -A; git commit -m 'SEO batch48 cheap morocco' || echo nothing; git push
