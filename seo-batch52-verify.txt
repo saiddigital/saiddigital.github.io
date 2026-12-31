@@ -1,0 +1,40 @@
+SEO BATCH 52 LIVE VERIFY - 2026-12-31
+Content deployment observed in GitHub Actions: pages-build-deployment #1393 (success). Verify-files commit triggers a later Pages build with identical site content.
+Sitemap URLs: 700
+HTTP 200: 700/700
+Non-200: []
+Titles unique: 700 dup extra=0 examples=[]
+H1 unique: 700 dup extra=0 examples=[]
+Meta descriptions unique: 700 dup extra=0 examples=[]
+JSON-LD blocks: 2257 invalid: 0
+Occurrences of 349 across fetched HTML: 0
+Changed .html files vs pre-batch-52 commit (7): blog/eviter-arnaque-abonnement-maroc/index.html, fr/blog/abonnements-europe-francophone/index.html, produits/adobe-creative-cloud-maroc/index.html, produits/cursor-pro-maroc/index.html, produits/gemini-maroc/index.html, produits/leonardo-ai-maroc/index.html, produits/osn-plus-maroc/index.html
+All changed files: .github/workflows/seo-batch52-verify.yml, blog/eviter-arnaque-abonnement-maroc/index.html, fr/blog/abonnements-europe-francophone/index.html, produits/adobe-creative-cloud-maroc/index.html, produits/cursor-pro-maroc/index.html, produits/gemini-maroc/index.html, produits/leonardo-ai-maroc/index.html, produits/osn-plus-maroc/index.html, seo-batch52-notes.txt, seo-batch52-verify.py, seo-batch52.py, seo-batch52b.py
+
+Europe francophone live title: Abonnements en Europe francophone : devise confirmée sur WhatsApp | Said Digital
+Europe francophone live meta: France, Belgique, Suisse, Luxembourg : abonnements activés à distance, devise et moyen de paiement confirmés sur WhatsApp avant de payer, sans carte internationale.
+Euro-price promise in title/meta: False
+Eviter-arnaque visible text contains digit 4: True; natural phrase present: True
+
+AR 6-page LIVE similarity AFTER (Jaccard, unigram content words >2 chars, stopwords removed, visible text, 15 pairs):
+word counts: adobe=537, gemini=482, leonardo=447, cursor=480, osn=422, grok=437
+adobe vs gemini: 0.1836
+adobe vs leonardo: 0.2172
+adobe vs cursor: 0.2277
+adobe vs osn: 0.2227
+adobe vs grok: 0.1784
+gemini vs leonardo: 0.1792
+gemini vs cursor: 0.2691
+gemini vs osn: 0.2074
+gemini vs grok: 0.1935
+leonardo vs cursor: 0.1696
+leonardo vs osn: 0.1996
+leonardo vs grok: 0.1548
+cursor vs osn: 0.1946
+cursor vs grok: 0.2070
+osn vs grok: 0.1685
+mean=0.1982 min=0.1548 max=0.2691 max pair=gemini vs cursor
+Before (repo, same definition): mean=0.6259 min=0.5497 max=0.7612 max pair=leonardo vs osn
+
+Title/meta number contradictions across 700 pages: 0
+GSC read-only 2026-12-31: indexed=0 not indexed=293 clicks=0 impressions=0. No indexing requested, sitemap not resubmitted.

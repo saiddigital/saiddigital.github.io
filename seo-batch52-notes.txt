@@ -84,3 +84,5 @@ cursor vs osn: jaccard=0.1946 overlap=0.3534
 cursor vs grok: jaccard=0.2070 overlap=0.3915
 osn vs grok: jaccard=0.1685 overlap=0.3023
 jaccard mean=0.1982 min=0.1548 max=0.2691 max pair=gemini vs cursor
+
+Deployment: pages-build-deployment #1393 success (content). GSC read-only: indexed=0 not indexed=293 clicks=0 impressions=0. Live verify in seo-batch52-verify.txt, audit in seo-batch52-audit.txt.
