@@ -1,0 +1,20 @@
+name: seo-batch51-verify
+on:
+  push:
+    paths: ['.github/workflows/seo-batch51-verify.yml']
+permissions:
+  contents: write
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - run: python3 seo-batch51-verify.py
+      - run: |
+          git config user.name saiddigital
+          git config user.email saiddigital@users.noreply.github.com
+          rm -f seo-batch51-verify.py .github/workflows/seo-batch51-verify.yml
+          git add -A
+          git commit -m "SEO batch 51 verify output" || exit 0
+          git push
