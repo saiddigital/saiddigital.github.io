@@ -1,0 +1,76 @@
+SEO batch45 Said Digital 2026-12-30
+BEFORE {"urls": 700, "titles_unique": 700, "h1_dup_groups": 0, "h1_dup_pages": 0, "meta_exact_dup_groups": 0, "meta_exact_dup_pages": 0, "meta_norm_dup_groups": 0, "meta_norm_dup_pages": 0, "jsonld": 2240, "jsonld_invalid": 0, "og_generic": 6, "en_iso_visible_pages": 0, "blog": 551, "blog_langs": {"ar": 216, "fr": 167, "en": 168}}
+frozen_files=['produits/apple-tv-plus-maroc/index.html', 'fr/produits/apple-tv-plus-maroc/index.html', 'en/products/apple-tv-plus/index.html', 'produits/peacock-maroc/index.html', 'fr/produits/peacock-maroc/index.html', 'en/products/peacock/index.html']
+AUDIT sim070_blog_token_jaccard pairs=1373 families=27 pages=242
+  cannibalisation_family n=62 sample=['en/blog/subscription-air-conditioning-company/index.html', 'en/blog/subscription-aluminium-glazing-workshop/index.html', 'en/blog/subscription-appliance-shop/index.html', 'en/blog/subscription-auto-parts-shop/index.html', 'en/blog/subscription-bailiff-office/index.html', 'en/blog/subscription-bakery/index.html', 'en/blog/subscription-bank-branch/index.html', 'en/blog/subscription-bedding-shop/index.html']
+  cannibalisation_family n=59 sample=['fr/blog/abonnement-agriculture-maroc/index.html', 'fr/blog/abonnement-aluminium-vitrerie-maroc/index.html', 'fr/blog/abonnement-architecture-decoration-maroc/index.html', 'fr/blog/abonnement-assurance-maroc/index.html', 'fr/blog/abonnement-audioprothesiste-maroc/index.html', 'fr/blog/abonnement-boucherie-maroc/index.html', 'fr/blog/abonnement-boulangerie-maroc/index.html', 'fr/blog/abonnement-carrelage-maroc/index.html']
+  cannibalisation_family n=35 sample=['blog/abonnement-agriculture-maroc/index.html', 'blog/abonnement-assurance-maroc/index.html', 'blog/abonnement-boulangerie-maroc/index.html', 'blog/abonnement-desinsectisation-maroc/index.html', 'blog/abonnement-droguerie-maroc/index.html', 'blog/abonnement-electromenager-maroc/index.html', 'blog/abonnement-epicerie-maroc/index.html', 'blog/abonnement-ferronnerie-maroc/index.html']
+  cannibalisation_family n=8 sample=['en/blog/cheap-canva-pro-morocco/index.html', 'en/blog/cheap-capcut-pro-morocco/index.html', 'en/blog/cheap-chatgpt-plus-morocco/index.html', 'en/blog/cheap-claude-morocco/index.html', 'en/blog/cheap-gemini-morocco/index.html', 'en/blog/cheap-netflix-morocco/index.html', 'en/blog/cheap-spotify-premium-morocco/index.html', 'en/blog/cheap-youtube-premium-morocco/index.html']
+  cannibalisation_family n=8 sample=['en/blog/cheap-canva-pro/index.html', 'en/blog/cheap-capcut-pro/index.html', 'en/blog/cheap-chatgpt-plus/index.html', 'en/blog/cheap-claude/index.html', 'en/blog/cheap-gemini/index.html', 'en/blog/cheap-netflix/index.html', 'en/blog/cheap-spotify-premium/index.html', 'en/blog/cheap-youtube-premium/index.html']
+  cannibalisation_family n=8 sample=['blog/abonnement-audioprothesiste-maroc/index.html', 'blog/abonnement-dieteticien-maroc/index.html', 'blog/abonnement-kinesitherapeute-maroc/index.html', 'blog/abonnement-laboratoire-analyses-maroc/index.html', 'blog/abonnement-orthophoniste-maroc/index.html', 'blog/abonnement-podologue-maroc/index.html', 'blog/abonnement-psychologue-maroc/index.html', 'blog/abonnement-sage-femme-maroc/index.html']
+  cannibalisation_family n=7 sample=['blog/canva-pro-gratuit-maroc/index.html', 'blog/capcut-pro-gratuit-maroc/index.html', 'blog/chatgpt-plus-gratuit-maroc/index.html', 'blog/claude-gratuit-maroc/index.html', 'blog/gemini-gratuit-maroc/index.html', 'blog/spotify-premium-gratuit-maroc/index.html', 'blog/youtube-premium-gratuit-maroc/index.html']
+  cannibalisation_family n=5 sample=['fr/blog/abonnement-pas-cher-maroc/index.html', 'fr/blog/abonnement-pas-cher/index.html', 'fr/blog/abonnements-europe-francophone/index.html', 'fr/blog/acheter-chatgpt-plus/index.html', 'fr/blog/compte-prive-chatgpt-plus/index.html']
+  cannibalisation_family n=5 sample=['blog/abonnements-digitaux-agadir/index.html', 'blog/abonnements-digitaux-casablanca/index.html', 'blog/abonnements-digitaux-marrakech/index.html', 'blog/abonnements-digitaux-rabat/index.html', 'blog/abonnements-digitaux-tanger/index.html']
+  cannibalisation_family n=4 sample=['fr/blog/abonnement-clinique-cabinet-dentaire-maroc/index.html', 'fr/blog/abonnement-opticien-maroc/index.html', 'fr/blog/abonnement-pharmacie-parapharmacie-maroc/index.html', 'fr/blog/abonnement-veterinaire-animalerie-maroc/index.html']
+  cannibalisation_family n=4 sample=['en/blog/subscription-carpentry-workshop/index.html', 'en/blog/subscription-catering-bakery/index.html', 'en/blog/subscription-plumber-electrician/index.html', 'en/blog/subscription-security-guard-company/index.html']
+  cannibalisation_family n=4 sample=['blog/abonnement-aluminium-vitrerie-maroc/index.html', 'blog/abonnement-carrelage-maroc/index.html', 'blog/abonnement-jardinage-paysagiste-maroc/index.html', 'blog/abonnement-marbre-granit-maroc/index.html']
+  cannibalisation_family n=3 sample=['en/blog/gift-a-subscription/index.html', 'en/blog/how-to-order-said-digital/index.html', 'en/blog/subscription-no-auto-renewal/index.html']
+  cannibalisation_family n=3 sample=['en/blog/subscription-real-estate-agency/index.html', 'en/blog/subscription-restaurant-cafe/index.html', 'en/blog/subscription-wedding-event-photographer/index.html']
+  cannibalisation_family n=3 sample=['fr/blog/abonnement-photographe-mariage-evenement-maroc/index.html', 'fr/blog/abonnement-restaurant-cafe-maroc/index.html', 'fr/blog/abonnement-salon-coiffure-beaute-maroc/index.html']
+TASK1 homepage PRODUCTS plus_year_replacements=1 pro_500_replacements=1
+TASK1 homepage AR confirmed replacements=1
+TASK1 homepage fr/index.html confirmed replacements=1
+TASK1 homepage en/index.html confirmed replacements=1
+TASK1 prices prix-abonnements-maroc/index.html line_replacements=1 count700=3 meta700=700
+TASK1 prices fr/prix-abonnements-maroc/index.html line_replacements=1 count700=3 meta700=700
+TASK1 prices en/prices/index.html line_replacements=1 count700=3 meta700=700
+349_remaining_html_files=[]
+AUDIT office_og_family total=0 langs={} already_marked=0 undifferentiated=0 undiff_langs={}
+office_all=[]
+generic_h1_undifferentiated_candidates=35 langs={'ar': 12, 'en': 11, 'fr': 12}
+TRANCHE total=30 office_undiff=0 added_generic_profession=30 langs={'fr': 10, 'en': 10, 'ar': 10}
+  TRANCHE fr fr/blog/abonnement-deuxieme-personne-appareil-maroc/index.html og=category-guides.png oldH1=Puis-je partager l'abonnement avec une 2e personne ou un 2e appareil ?
+  TRANCHE en en/blog/buy-in-one-country-use-in-another/index.html og=category-guides.png oldH1=Can I buy a subscription in one country and use it in another?
+  TRANCHE ar blog/abonnement-deuxieme-personne-appareil-maroc/index.html og=category-guides.png oldH1=واش نقدر نشارك الاشتراك مع شخص ثاني ولا جهاز ثاني؟
+  TRANCHE fr fr/blog/abonnement-entreprise-petite-equipe-maroc/index.html og=category-guides.png oldH1=Puis-je acheter des abonnements pour une entreprise ou une petite équipe ?
+  TRANCHE en en/blog/cancel-order-before-activation/index.html og=category-guides.png oldH1=Can I cancel my order before activation?
+  TRANCHE ar blog/abonnement-entreprise-petite-equipe-maroc/index.html og=category-guides.png oldH1=واش نقدر نشري اشتراكات لشركة ولا فريق صغير؟
+  TRANCHE fr fr/blog/acheter-maroc-utiliser-autre-pays/index.html og=category-guides.png oldH1=Puis-je acheter un abonnement dans un pays et l'utiliser dans un autre ?
+  TRANCHE en en/blog/cancel-refund-after-activation/index.html og=category-guides.png oldH1=Can I cancel or get a refund after activation?
+  TRANCHE ar blog/acheter-maroc-utiliser-autre-pays/index.html og=category-guides.png oldH1=واش نقدر نشري الاشتراك من بلاد ونستعملو في بلاد أخرى؟
+  TRANCHE fr fr/blog/annuler-commande-avant-activation-maroc/index.html og=category-guides.png oldH1=Puis-je annuler la commande avant l'activation ?
+  TRANCHE en en/blog/change-email-after-activation/index.html og=category-guides.png oldH1=Can I change the email after activation?
+  TRANCHE ar blog/annuler-commande-avant-activation-maroc/index.html og=category-guides.png oldH1=واش نقدر نلغي الطلب قبل التفعيل؟
+  TRANCHE fr fr/blog/annuler-rembourser-apres-activation-maroc/index.html og=category-guides.png oldH1=Puis-je annuler ou être remboursé après l'activation ?
+  TRANCHE en en/blog/change-email-phone-on-account/index.html og=category-guides.png oldH1=Can I change the email or phone number linked to the account?
+  TRANCHE ar blog/annuler-rembourser-apres-activation-maroc/index.html og=category-guides.png oldH1=واش نقدر نلغي ولا نسترجع من بعد ما تفعل الاشتراك؟
+  TRANCHE fr fr/blog/changer-email-apres-activation-maroc/index.html og=category-guides.png oldH1=Puis-je changer d'e-mail après l'activation ?
+  TRANCHE en en/blog/gift-subscription-chosen-date/index.html og=category-guides.png oldH1=Can I gift a subscription that starts on a chosen date?
+  TRANCHE ar blog/changer-email-apres-activation-maroc/index.html og=category-guides.png oldH1=واش نقدر نبدل الإيميل بعد التفعيل؟
+  TRANCHE fr fr/blog/changer-email-telephone-compte-maroc/index.html og=category-guides.png oldH1=Puis-je changer l'e-mail ou le numéro de téléphone lié au compte ?
+  TRANCHE en en/blog/pause-subscription-holiday/index.html og=category-guides.png oldH1=Can I pause my subscription during a holiday and continue later?
+  TRANCHE ar blog/changer-email-telephone-compte-maroc/index.html og=category-guides.png oldH1=واش نقدر نبدل الإيميل ولا رقم الهاتف المرتبط بالحساب؟
+  TRANCHE fr fr/blog/changer-plan-milieu-periode-maroc/index.html og=category-guides.png oldH1=Puis-je changer de forfait en cours de période ?
+  TRANCHE en en/blog/pay-in-installments/index.html og=category-guides.png oldH1=Can I pay for the subscription in installments?
+  TRANCHE ar blog/changer-plan-milieu-periode-maroc/index.html og=category-guides.png oldH1=واش نقدر نبدل الخطة في وسط المدة؟
+  TRANCHE fr fr/blog/offrir-abonnement-date-choisie-maroc/index.html og=category-guides.png oldH1=Puis-je offrir un abonnement qui commence à une date précise ?
+  TRANCHE en en/blog/renew-subscription-before-it-ends/index.html og=category-guides.png oldH1=Can I renew my subscription before it ends?
+  TRANCHE ar blog/offrir-abonnement-date-choisie-maroc/index.html og=category-guides.png oldH1=واش نقدر نهدي اشتراك يبدا في نهار معين؟
+  TRANCHE fr fr/blog/paiement-en-plusieurs-fois-maroc/index.html og=category-guides.png oldH1=Puis-je payer l'abonnement en plusieurs fois ?
+  TRANCHE en en/blog/subscription-for-company-small-team/index.html og=category-guides.png oldH1=Can I buy subscriptions for a company or a small team?
+  TRANCHE ar blog/paiement-en-plusieurs-fois-maroc/index.html og=category-guides.png oldH1=واش نقدر نخلص الاشتراك على دفعات؟
+TRANCHE_DONE faq_questions_added=60 sector_to_money_links=60 images_alt_added=30 official_outbound=30
+money_missing en/products/chatgpt-plus-morocco/index.html
+money_missing en/products/canva-pro-morocco/index.html
+money_to_sector_links=40
+AFTER {"urls": 700, "titles_unique": 700, "h1_dup_groups": 0, "h1_dup_pages": 0, "meta_exact_dup_groups": 0, "meta_exact_dup_pages": 0, "meta_norm_dup_groups": 0, "meta_norm_dup_pages": 0, "jsonld": 2240, "jsonld_invalid": 0, "og_generic": 6, "en_iso_visible_pages": 0, "blog": 551, "blog_langs": {"ar": 216, "fr": 167, "en": 168}}
+sitemap_unchanged=True frozen_unchanged=True urls=700
+PRICECHECK index.html count700=132 count120=21 count349=0 count500=24
+PRICECHECK fr/index.html count700=3 count120=10 count349=0 count500=0
+PRICECHECK en/index.html count700=3 count120=6 count349=0 count500=0
+PRICECHECK prix-abonnements-maroc/index.html count700=3 count120=9 count349=0 count500=0
+PRICECHECK fr/prix-abonnements-maroc/index.html count700=3 count120=9 count349=0 count500=0
+PRICECHECK en/prices/index.html count700=3 count120=8 count349=0 count500=0
+legal_claims_added=0 official_sources_read=https://help.openai.com/en/articles/6825453-chatgpt-release-notes , https://www.canva.com/help/
+gsc_readonly_2026-12-30 indexed=0 not_indexed=293 clicks=0 impressions=0 sitemap_last_read=2026-12-25 discovered=293 status=Success; no indexing request, no sitemap resubmit
+competitor_swaps_not_applied Netflix/Shahid 400->270 and Microsoft365 90->150 untouched by this script
