@@ -1,0 +1,65 @@
+name: seo-batch48-audit2
+"on":
+  push:
+    paths: [".github/workflows/seo-batch48-audit2.yml"]
+permissions: {contents: write}
+jobs:
+  a:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          python3 - <<'PY'
+          import os,re,html,hashlib,itertools,glob
+          L=[]
+          def p(*a): L.append(' '.join(str(x) for x in a))
+          def read(f):
+           try: return open(f,encoding='utf-8',errors='ignore').read()
+           except: return ''
+          def main(s):
+           m=re.search(r'<main.*?</main>',s,re.S|re.I); return m.group(0) if m else s
+          def clean(s):
+           s=re.sub(r'<script.*?</script>',' ',s,flags=re.S|re.I); return html.unescape(re.sub(r'<[^>]+>',' ',s))
+          def words(s): return re.findall(r"[^\W_]+",clean(s).lower(),flags=re.UNICODE)
+          def strip(s): return html.unescape(re.sub(r'<[^>]+>','',s)).strip()
+          p('assets',sorted(glob.glob('assets/**/*',recursive=True)))
+          p('rootdirs',sorted(d for d in os.listdir('.') if os.path.isdir(d)))
+          grat=['chatgpt-plus','canva-pro','capcut-pro','youtube-premium','spotify-premium','claude','gemini']
+          sets={}
+          for g in grat:
+           f=f'blog/{g}-gratuit-maroc/index.html'; s=read(f); sets[g]=set(words(main(s)))
+           p('GRAT',f,'mainwords',len(words(main(s))),'title',strip(re.search(r'<title>(.*?)</title>',s,re.S).group(1)))
+          vals=[]
+          for a,b in itertools.combinations(sets,2):
+           j=len(sets[a]&sets[b])/len(sets[a]|sets[b]); vals.append(j); p('jac_main_before',a,b,round(j,3))
+          p('jac_main_before_summary',len(vals),round(min(vals),3),round(max(vals),3),round(sum(vals)/len(vals),3))
+          sec=sorted(glob.glob('en/blog/subscriptions-*/index.html'))
+          p('sector_total',len(sec))
+          for f in sec:
+           s=read(f); m=main(s)
+           p('SEC',f,'mainwords',len(words(m)),'faq',s.count('<summary'),'img',re.findall(r'<img[^>]+src=["\']([^"\']+)',m),'h1',strip(re.search(r'<h1[^>]*>(.*?)</h1>',s,re.S).group(1)) if '<h1' in s else '','dm',re.findall(r'dateModified[^,}]*',s)[:1],'marker',re.findall(r'data-batch[0-9a-z-]*',s)[:2],'out',sorted(set(h for h in re.findall(r'href=["\'](https?://[^"\']+)',m) if 'saiddigital' not in h and 'wa.me' not in h))[:3])
+          for f in sorted(glob.glob('seo-batch*.txt')):
+           hits=[ln for ln in read(f).splitlines() if 'subscriptions-' in ln or 'sector' in ln.lower()]
+           if hits: p('NOTEHITS',f); [p(' ',h[:300]) for h in hits[:60]]
+          for f in ['blog/chatgpt-plus-gratuit-maroc/index.html','en/blog/cheap-chatgpt-plus-morocco/index.html','en/blog/subscriptions-for-dentists-morocco/index.html']:
+           p('SAMPLE_MAIN',f); p(main(read(f))[:9000])
+          for f in sorted(glob.glob('en/products/*/index.html')):
+           s=read(f)
+           if 'subscriptions-for' in s: p('MONEY_SECTOR_LINKS',f,sorted(set(re.findall(r'href=["\'](/en/blog/subscriptions-[^"\']+)',s))))
+          htmls=glob.glob('**/*.html',recursive=True)
+          for f in sorted(htmls):
+           if 'apple-tv' in f or 'peacock' in f: p('frozen',f,hashlib.sha256(read(f).encode()).hexdigest())
+          p('pro500',[f for f in htmls if re.search(r'\b500\s*(?:MAD|dirham)',clean(read(f)))])
+          p('count349',sum(clean(read(f)).count('349') for f in htmls))
+          for kw in ['netflix','shahid','microsoft-365']:
+           for f in sorted(htmls):
+            if kw in f: p('kw',f,'400',clean(read(f)).count('400'),'90',len(re.findall(r'\b90\b',clean(read(f)))))
+          for d in ['comment-payer','garantie','prix-abonnements-maroc','faq','produits','en/how-to-pay','en/guarantee','en/prices','en/faq']:
+           p('exists',d,os.path.exists(d+'/index.html'))
+          p('produits',sorted(glob.glob('produits/*/index.html'))[:60])
+          p('enproducts',sorted(glob.glob('en/products/*/index.html')))
+          open('seo-batch48-audit2.txt','w',encoding='utf-8').write(chr(10).join(L)+chr(10))
+          PY
+      - run: |
+          git config user.name github-actions; git config user.email actions@github.com
+          git add seo-batch48-audit2.txt; git commit -m 'SEO batch48 audit2' || echo nothing; git push
