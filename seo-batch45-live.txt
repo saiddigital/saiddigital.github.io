@@ -1,0 +1,26 @@
+live_sitemap_status=200 urls=700 same_set_order_as_repo=True
+http200=700 non200=[]
+titles_unique=700 h1_dup_groups=0 meta_exact_dup_groups=0 meta_norm_dup_groups=0
+jsonld_blocks=2240 invalid=0 og_generic_pages=12 en_iso_visible_pages=0 batch45_office_pages_live=30 batch45_faq_price_questions_visible_or_schema=76 money_guide_li_links=198
+price_check https://saiddigital.dpdns.org/ phrase=700 درهم/عام count=1
+price_check https://saiddigital.dpdns.org/ phrase=["12 mois",700] count=2
+price_check https://saiddigital.dpdns.org/ phrase=["1 mois",500] count=1
+price_check https://saiddigital.dpdns.org/fr/ phrase=700 DH/an count=1
+price_check https://saiddigital.dpdns.org/en/ phrase=700 MAD/year count=1
+price_check https://saiddigital.dpdns.org/prix-abonnements-maroc/ phrase=700 درهم للعام count=1
+price_check https://saiddigital.dpdns.org/fr/prix-abonnements-maroc/ phrase=700 DH/an count=1
+price_check https://saiddigital.dpdns.org/en/prices/ phrase=700 MAD/year count=1
+page https://saiddigital.dpdns.org/ meta700=128 count349=0 visible30Dec=0 dateModified30=0
+page https://saiddigital.dpdns.org/fr/ meta700=3 count349=0 visible30Dec=0 dateModified30=0
+page https://saiddigital.dpdns.org/en/ meta700=2 count349=0 visible30Dec=0 dateModified30=0
+page https://saiddigital.dpdns.org/prix-abonnements-maroc/ meta700=2 count349=0 visible30Dec=2 dateModified30=0
+page https://saiddigital.dpdns.org/fr/prix-abonnements-maroc/ meta700=2 count349=0 visible30Dec=2 dateModified30=0
+page https://saiddigital.dpdns.org/en/prices/ meta700=2 count349=0 visible30Dec=0 dateModified30=0
+349_pages_live=0 349_occurrences_live=0
+frozen_live=6
+  frozen https://saiddigital.dpdns.org/produits/apple-tv-plus-maroc/ repo_sha=b11b1daff756 live_sha=b11b1daff756 identical_bytes=True
+  frozen https://saiddigital.dpdns.org/fr/produits/apple-tv-plus-maroc/ repo_sha=9ef7903c67a9 live_sha=9ef7903c67a9 identical_bytes=True
+  frozen https://saiddigital.dpdns.org/en/products/apple-tv-plus/ repo_sha=525671480ae8 live_sha=525671480ae8 identical_bytes=True
+  frozen https://saiddigital.dpdns.org/produits/peacock-maroc/ repo_sha=644b5945baf1 live_sha=644b5945baf1 identical_bytes=True
+  frozen https://saiddigital.dpdns.org/fr/produits/peacock-maroc/ repo_sha=9a17d5c4694b live_sha=9a17d5c4694b identical_bytes=True
+  frozen https://saiddigital.dpdns.org/en/products/peacock/ repo_sha=30cab8c3389e live_sha=30cab8c3389e identical_bytes=True
