@@ -1,0 +1,94 @@
+name: seo-batch48-audit
+"on":
+  push:
+    paths: [".github/workflows/seo-batch48-audit.yml"]
+permissions: {contents: write}
+jobs:
+  a:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with: {fetch-depth: 0}
+      - run: |
+          python3 - <<'PY'
+          import os,re,json,html,hashlib,itertools,collections
+          L=[]
+          def p(*a): L.append(' '.join(str(x) for x in a))
+          def read(f):
+           try: return open(f,encoding='utf-8',errors='ignore').read()
+           except: return ''
+          def clean(s):
+           s=re.sub(r'<script.*?</script>',' ',s,flags=re.S|re.I); s=re.sub(r'<style.*?</style>',' ',s,flags=re.S|re.I)
+           return html.unescape(re.sub(r'<[^>]+>',' ',s))
+          def first(pat,s):
+           m=re.search(pat,s,re.S|re.I); return html.unescape(re.sub(r'<[^>]+>','',m.group(1))).strip() if m else ''
+          sm=read('sitemap.xml'); urls=re.findall(r'<loc>(.*?)</loc>',sm); p('sitemap',len(urls))
+          for k in ['gratuit','cheap-']:
+           p('URLS',k); [p(' ',u) for u in urls if k in u]
+          htmls=[]
+          for r,d,fs in os.walk('.'):
+           if '.git' in r: continue
+           for f in fs:
+            if f.endswith('.html'): htmls.append(os.path.join(r,f)[2:])
+          p('html_files',len(htmls))
+          p('assets',sorted([os.path.join(r,f)[2:] for r,d,fs in os.walk('assets') for f in fs]))
+          def summ(f):
+           s=read(f); t=clean(s); words=re.findall(r"[^\W_]+",t.lower(),flags=re.UNICODE)
+           p('==',f,'bytes',len(s.encode()),'words',len(words),'sha',hashlib.sha256(s.encode()).hexdigest()[:12])
+           p(' title',first(r'<title>(.*?)</title>',s))
+           p(' meta',first(r'<meta[^>]+name=["\']description["\'][^>]+content=["\']([^"\']*)',s) or first(r'<meta[^>]+content=["\']([^"\']*)["\'][^>]+name=["\']description',s))
+           p(' h1',[html.unescape(re.sub(r'<[^>]+>','',x)).strip() for x in re.findall(r'<h1[^>]*>(.*?)</h1>',s,re.S|re.I)])
+           p(' h2',[html.unescape(re.sub(r'<[^>]+>','',x)).strip() for x in re.findall(r'<h2[^>]*>(.*?)</h2>',s,re.S|re.I)])
+           p(' lang',first(r'<html[^>]+lang=["\']([^"\']*)',s),'canonical',first(r'rel=["\']canonical["\'][^>]+href=["\']([^"\']*)',s))
+           p(' ogimage',first(r'og:image["\'][^>]+content=["\']([^"\']*)',s))
+           p(' imgs',re.findall(r'<img[^>]+>',s)[:6])
+           p(' summary_count',s.count('<summary'),'details',s.count('<details'))
+           for b in re.findall(r'<script[^>]+application/ld\+json[^>]*>(.*?)</script>',s,re.S|re.I):
+            try:
+             d=json.loads(b); items=d.get('@graph',[d]) if isinstance(d,dict) else d
+             p(' ld',[(x.get('@type'),len(x.get('mainEntity',[])) if isinstance(x,dict) else '') for x in items if isinstance(x,dict)],'dateModified',re.findall(r'dateModified[^,]*',b)[:2])
+            except Exception as e: p(' ld_invalid',e)
+           hrefs=re.findall(r'href=["\']([^"\']+)',s)
+           p(' links_internal',sorted(set(h for h in hrefs if h.startswith('/'))))
+           p(' links_external',sorted(set(h for h in hrefs if h.startswith('http') and 'saiddigital' not in h and 'wa.me' not in h)))
+           p(' wa',sorted(set(h for h in hrefs if 'wa.me' in h))[:4])
+           p(' dates_visible',sorted(set(re.findall(r'20\d\d-\d\d-\d\d|\d{1,2} (?:December|decembre) 20\d\d|31/12/2026',t)))[:10])
+           p(' markers',sorted(set(re.findall(r'data-[a-z0-9-]+',s)))[:20],re.findall(r'<!--(.*?)-->',s,re.S)[:5])
+           p(' price_tokens',collections.Counter(re.findall(r'\b\d+(?:[.,]\d+)?\s*(?:MAD|dirhams?|USD|EUR|GBP|\$|€|£)',t)))
+           i=s.lower().find('<summary'); p(' faq_snippet',s[max(0,i-300):i+500].replace(chr(10),' ') if i>=0 else 'NONE')
+           i=s.lower().find('<main'); p(' main_open',s[i:i+400].replace(chr(10),' ') if i>=0 else s[s.lower().find('<body'):s.lower().find('<body')+400])
+           return set(words)
+          grat=[u.split('saiddigital.dpdns.org/')[-1].strip('/')+'/index.html' for u in urls if 'gratuit' in u]
+          sets={}
+          for f in grat: sets[f]=summ(f)
+          vals=[]
+          for a,b in itertools.combinations(sets,2):
+           j=len(sets[a]&sets[b])/len(sets[a]|sets[b]); vals.append(j); p('jaccard_before',a,b,round(j,3))
+          if vals: p('jaccard_before_summary pairs',len(vals),'min',round(min(vals),3),'max',round(max(vals),3),'mean',round(sum(vals)/len(vals),3))
+          cheap=[u.split('saiddigital.dpdns.org/')[-1].strip('/')+'/index.html' for u in urls if 'cheap-' in u]
+          for f in cheap: summ(f)
+          for n in [40,41,42,43,44,45,46,47]:
+           for suf in ['notes','report','verify','tranche','cheap','city']:
+            f=f'seo-batch{n}-{suf}.txt'
+            if os.path.exists(f): p('NOTESFILE',f); p(read(f)[:6000])
+          en=[f for f in htmls if f.startswith('en/')]
+          p('en_html',len(en),'by2nd',collections.Counter(f.split('/')[1] if '/' in f else '' for f in en))
+          p('en_paths'); [p(' ',f) for f in sorted(en)]
+          marked=[];unmarked=[]
+          for f in en:
+           s=read(f); (marked if re.search(r'data-batch|batch4[0-9]|seo-batch',s) else unmarked).append(f)
+          p('en_marked',len(marked),marked); p('en_unmarked',len(unmarked))
+          for f in sorted(htmls):
+           if 'apple-tv' in f or 'peacock' in f: p('frozen_candidate',f,hashlib.sha256(read(f).encode()).hexdigest())
+          for kw in ['netflix','shahid','microsoft-365','chatgpt-pro']:
+           hits=[f for f in htmls if kw in f]
+           p('kw_files',kw,hits[:20])
+           for f in hits[:8]: p(' ',f,'400count',clean(read(f)).count('400'),'90count',len(re.findall(r'\b90\b',clean(read(f)))),'500count',len(re.findall(r'\b500\b',clean(read(f)))))
+          p('pro500_files',[f for f in htmls if re.search(r'\b500\s*(?:MAD|dirham)',clean(read(f)))])
+          p('count349_files',sum(clean(read(f)).count('349') for f in htmls))
+          open('seo-batch48-audit.txt','w',encoding='utf-8').write(chr(10).join(L)+chr(10))
+          print(chr(10).join(L[:80]))
+          PY
+      - run: |
+          git config user.name github-actions; git config user.email actions@github.com
+          git add seo-batch48-audit.txt; git commit -m 'SEO batch48 audit' || echo nothing; git push
