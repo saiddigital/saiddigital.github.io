@@ -1,13 +1,13 @@
 sitemap_live=700 repo=700 same_order=True
-status={200: 699, 503: 1} ok200=699/700
+status={200: 700} ok200=700/700
 titles_unique=700 title_dups=0
 h1_unique=700 h1_dup_groups=0 []
 meta_unique=700 meta_dup_groups=0
-jsonld_blocks=2236 invalid=0
-og_counts=[('non-generic', 688), ('generic', 12)]
-og_small=[]
+jsonld_blocks=2240 invalid=0
+og_counts=[('non-generic', 694), ('generic', 6)]
+og_small=[('generic', 6, ['https://saiddigital.dpdns.org/produits/apple-tv-plus-maroc/', 'https://saiddigital.dpdns.org/fr/produits/apple-tv-plus-maroc/', 'https://saiddigital.dpdns.org/en/products/apple-tv-plus/', 'https://saiddigital.dpdns.org/produits/peacock-maroc/', 'https://saiddigital.dpdns.org/fr/produits/peacock-maroc/', 'https://saiddigital.dpdns.org/en/products/peacock/'])]
 occurrences_349=0
-whatsapp_links=2621 with_text_param=2609
+whatsapp_links=2624 with_text_param=2612
 batch46_marker_pages_live=39
 chatgpt_pro_500_pages=['https://saiddigital.dpdns.org/']
 frozen fr/produits/apple-tv-plus-maroc/index.html repo_sha=9ef7903c67a96b79f45de4eeb587ba348fc4b8f71b35a09bdec59e1f5c0cb0de live_matches_repo=True
