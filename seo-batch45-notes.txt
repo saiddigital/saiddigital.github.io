@@ -74,3 +74,99 @@ PRICECHECK en/prices/index.html count700=3 count120=8 count349=0 count500=0
 legal_claims_added=0 official_sources_read=https://help.openai.com/en/articles/6825453-chatgpt-release-notes , https://www.canva.com/help/
 gsc_readonly_2026-12-30 indexed=0 not_indexed=293 clicks=0 impressions=0 sitemap_last_read=2026-12-25 discovered=293 status=Success; no indexing request, no sitemap resubmit
 competitor_swaps_not_applied Netflix/Shahid 400->270 and Microsoft365 90->150 untouched by this script
+
+CORRECTION batch45-fix (first tranche was generic guides due wrong og name, fully reverted above; office tranche below)
+money_guides_removed fr/produits/chatgpt-plus-maroc/index.html
+money_guides_removed fr/produits/canva-pro-maroc/index.html
+money_guides_removed produits/chatgpt-plus-maroc/index.html
+money_guides_removed produits/canva-pro-maroc/index.html
+REVERT generic_tranche_pages=30 faq_questions_removed=60
+og_distribution=[('category-guides.png', 291), ('category-retail.png', 53), ('category-services.png', 41), ('category-health.png', 38), ('chatgpt.webp', 34), ('category-products.png', 21), ('canva.webp', 20), ('category-info.png', 20), ('category-food.png', 18), ('category-education.png', 12), ('category-regulated.png', 12), ('netflix.webp', 11), ('claude.webp', 11), ('capcut.webp', 10), ('youtube.webp', 10), ('spotify.webp', 9), ('gemini.webp', 6), ('google-ai.webp', 6), ('og-said-digital.jpg', 6), ('prime.webp', 5)]
+OFFICE slug_family total=45 langs={'ar': 16, 'fr': 16, 'en': 13} already_marked=19 undifferentiated=26 undiff_langs={'ar': 9, 'fr': 9, 'en': 8}
+  OFFICE ar blog/abonnements-entreprise-equipe-maroc/index.html og=category-guides.png marked=False H1=بغيت اشتراكات لشركة ولا فريق صغير، شنو الحل؟
+  OFFICE fr fr/blog/abonnements-entreprise-equipe-maroc/index.html og=category-guides.png marked=False H1=Je veux des abonnements pour une entreprise ou une petite équipe, quelle solution ?
+  OFFICE ar blog/abonnement-entreprise-petite-equipe-maroc/index.html og=category-guides.png marked=False H1=واش نقدر نشري اشتراكات لشركة ولا فريق صغير؟
+  OFFICE fr fr/blog/abonnement-entreprise-petite-equipe-maroc/index.html og=category-guides.png marked=False H1=Puis-je acheter des abonnements pour une entreprise ou une petite équipe ?
+  OFFICE en en/blog/subscription-for-company-small-team/index.html og=category-guides.png marked=False H1=Can I buy subscriptions for a company or a small team?
+  OFFICE ar blog/abonnement-agence-immobiliere-maroc/index.html og=category-services.png marked=True H1=وكالة عقارية في المغرب: إعلانات كتخلي الواحد يبغي يزور
+  OFFICE fr fr/blog/abonnement-agence-immobiliere-maroc/index.html og=category-services.png marked=True H1=Agence immobilière au Maroc : des annonces qui donnent envie de visiter
+  OFFICE en en/blog/subscription-real-estate-agency/index.html og=category-guides.png marked=False H1=We are a real-estate agency, can subscriptions help with listings and presentations?
+  OFFICE ar blog/abonnement-clinique-cabinet-dentaire-maroc/index.html og=category-health.png marked=False H1=عيادة أسنان: شنو هي صور العلاج وتفاصيل المواعيد اللي تقدر تنشر، وشنو يبقى فملف المريض؟
+  OFFICE fr fr/blog/abonnement-clinique-cabinet-dentaire-maroc/index.html og=category-health.png marked=False H1=Clinique dentaire : quelles photos de soins et quels détails de rendez-vous publier, et que garder au dossier patient ?
+  OFFICE ar blog/abonnement-avocat-comptable-cabinet-maroc/index.html og=category-regulated.png marked=False H1=أنا محامي ولا محاسب ولا عندي مكتب استشارة، واش الاشتراكات تنفعنا؟
+  OFFICE fr fr/blog/abonnement-avocat-comptable-cabinet-maroc/index.html og=category-regulated.png marked=False H1=Je suis avocat, comptable ou j'ai un cabinet de conseil, les abonnements peuvent-ils nous aider ?
+  OFFICE en en/blog/subscription-lawyer-accountant-firm/index.html og=category-regulated.png marked=False H1=I am a lawyer, accountant or run an advisory firm, can subscriptions help us?
+  OFFICE ar blog/abonnement-agence-voyage-transport-maroc/index.html og=category-services.png marked=True H1=وكالة سفر ونقل في المغرب: برامج واضحة قبل ما يبدا السفر
+  OFFICE fr fr/blog/abonnement-agence-voyage-transport-maroc/index.html og=category-services.png marked=True H1=Agence de voyage et transport au Maroc : des itinéraires lisibles avant le départ
+  OFFICE en en/blog/subscription-travel-agency-transport/index.html og=category-services.png marked=True H1=ChatGPT and Canva for a travel agency in Morocco: can subscriptions help with itineraries and replies?
+  OFFICE ar blog/abonnement-architecte-bureau-etudes-maroc/index.html og=category-regulated.png marked=True H1=أنا مهندس معماري وعندي مكتب دراسات: شنو هي صور المشاريع اللي تقدر تنشر، وشنو هي التصاميم اللي تبقى خاصة؟
+  OFFICE fr fr/blog/abonnement-architecte-bureau-etudes-maroc/index.html og=category-regulated.png marked=True H1=Bureau d'architecte et d'études : quelles images de projets publier, et quels plans garder privés ?
+  OFFICE en en/blog/subscription-architect-design-office/index.html og=office.webp marked=True H1=As an architect or design office, which project images can go on a public page and which plans stay private?
+  OFFICE ar blog/abonnement-agence-marketing-imprimerie-maroc/index.html og=prime.webp marked=False H1=عندي وكالة تسويق ولا مطبعة، واش الاشتراكات تنفعنا لخدمة الزبناء؟
+  OFFICE fr fr/blog/abonnement-agence-marketing-imprimerie-maroc/index.html og=prime.webp marked=False H1=J'ai une agence marketing ou une imprimerie, les abonnements peuvent-ils aider pour le travail client ?
+  OFFICE en en/blog/subscription-marketing-agency-print-shop/index.html og=category-retail.png marked=False H1=I run a marketing agency or print shop, can subscriptions help with client work?
+  OFFICE ar blog/abonnement-nettoyage-entreprise-proprete-maroc/index.html og=category-services.png marked=True H1=شركة نظافة في المغرب: صيغ حسب نوع المحل
+  OFFICE fr fr/blog/abonnement-nettoyage-entreprise-proprete-maroc/index.html og=category-services.png marked=True H1=Entreprise de nettoyage au Maroc : des formules par type de local
+  OFFICE ar blog/abonnement-architecture-decoration-maroc/index.html og=category-regulated.png marked=True H1=عندي استوديو الهندسة والديكور الداخلي، واش الاشتراكات تنفعني للعروض والردود؟
+  OFFICE fr fr/blog/abonnement-architecture-decoration-maroc/index.html og=category-regulated.png marked=True H1=Je tiens un studio d'architecture et décoration intérieure, les abonnements servent-ils pour mes offres et réponses ?
+  OFFICE en en/blog/subscription-architecture-interior-design/index.html og=category-regulated.png marked=True H1=I run a architecture and interior decoration studio, do subscriptions help with my offers and replies?
+  OFFICE ar blog/abonnement-comptabilite-maroc/index.html og=category-guides.png marked=False H1=عندي مكتب محاسبة: شنو هي معلومات الزبناء اللي ما خاصهاش تدخل أبداً لحساب مشترك؟
+  OFFICE fr fr/blog/abonnement-comptabilite-maroc/index.html og=category-guides.png marked=False H1=Je tiens un cabinet de comptabilité : quelles informations clients ne doivent jamais entrer dans un compte partagé ?
+  OFFICE en en/blog/subscription-accounting-office/index.html og=office.webp marked=True H1=I run an accounting office: what client information must never go into a shared subscription account?
+  OFFICE ar blog/abonnement-assurance-maroc/index.html og=category-guides.png marked=False H1=عندي وكالة تأمين، واش الاشتراكات تنفعني للعروض والردود؟
+  OFFICE fr fr/blog/abonnement-assurance-maroc/index.html og=category-guides.png marked=False H1=Je tiens un bureau d'assurance, les abonnements servent-ils pour mes offres et réponses ?
+  OFFICE en en/blog/subscription-insurance-agency/index.html og=category-guides.png marked=False H1=I run an insurance agency, do subscriptions help with my offers and replies?
+  OFFICE ar blog/abonnement-notaire-maroc/index.html og=category-regulated.png marked=True H1=مكتب موثق: شنو تقدر تنشر على الخدمات بلا ما تعرض عقود الزبناء للخطر؟
+  OFFICE fr fr/blog/abonnement-notaire-maroc/index.html og=category-regulated.png marked=True H1=Étude de notaire : que publier sur vos services sans exposer les actes des clients ?
+  OFFICE en en/blog/subscription-notary-office/index.html og=office.webp marked=True H1=Notary office: what can a notaire publish about services without putting client deeds at risk?
+  OFFICE ar blog/abonnement-agence-bancaire-maroc/index.html og=category-services.png marked=True H1=وكالة بنكية في المغرب: شرح الإجراءات بلا مصطلحات معقدة، بالدارجة والفرنسية
+  OFFICE fr fr/blog/abonnement-agence-bancaire-maroc/index.html og=category-services.png marked=True H1=Agence bancaire au Maroc : expliquer les démarches sans jargon, en Darija et en français
+  OFFICE ar blog/abonnement-huissier-justice-maroc/index.html og=category-regulated.png marked=False H1=عندي مكتب مفوض قضائي: كيفاش نقدم المكتب فالإنترنت بلا ما نعرض وثائق الملفات؟
+  OFFICE fr fr/blog/abonnement-huissier-justice-maroc/index.html og=category-regulated.png marked=False H1=Je tiens un cabinet d'huissier de justice : comment présenter le cabinet sans exposer les dossiers ?
+  OFFICE en en/blog/subscription-bailiff-office/index.html og=office.webp marked=False H1=I run a bailiff office: how do I present the office online without exposing case documents?
+  OFFICE ar blog/abonnement-traducteur-assermente-maroc/index.html og=category-guides.png marked=False H1=عندي مكتب ترجمان محلف، واش الاشتراكات تنفعني للعروض والردود؟
+  OFFICE fr fr/blog/abonnement-traducteur-assermente-maroc/index.html og=category-guides.png marked=False H1=Je tiens un cabinet de traducteur assermenté, les abonnements servent-ils pour mes offres et réponses ?
+  OFFICE en en/blog/subscription-sworn-translator/index.html og=category-guides.png marked=False H1=I run a sworn translator office, do subscriptions help with my offers and replies?
+  OFFICE en en/blog/subscription-medical-equipment-shop/index.html og=category-health.png marked=False H1=Medical equipment and orthopaedic shop: how do I show devices and rental options without recording a customer condition publicly?
+TRANCHE_CORRECTED total=30 office_undiff=26 added_profession=4 langs={'ar': 9, 'fr': 11, 'en': 10}
+money ar chat=['produits/chatgpt-plus-maroc/index.html'] canva=['produits/canva-pro-maroc/index.html']
+money fr chat=['fr/produits/chatgpt-plus-maroc/index.html'] canva=['fr/produits/canva-pro-maroc/index.html']
+money en chat=['en/products/chatgpt-plus/index.html'] canva=['en/products/canva-pro/index.html']
+  TRANCHE45 ar blog/abonnements-entreprise-equipe-maroc/index.html og=category-guides.png newH1=اشتراكات لشركة ولا فريق صغير؟ : ChatGPT Plus وCanva Pro لخدمة المكتب
+  TRANCHE45 fr fr/blog/abonnements-entreprise-equipe-maroc/index.html og=category-guides.png newH1=Entreprise equipe au Maroc : ChatGPT Plus et Canva Pro pour le travail de bureau
+  TRANCHE45 ar blog/abonnement-entreprise-petite-equipe-maroc/index.html og=category-guides.png newH1=اشتراك لشركة ولا فريق صغير؟ : ChatGPT Plus وCanva Pro لخدمة المكتب
+  TRANCHE45 fr fr/blog/abonnement-entreprise-petite-equipe-maroc/index.html og=category-guides.png newH1=Entreprise petite equipe au Maroc : ChatGPT Plus et Canva Pro pour le travail de bureau
+  TRANCHE45 en en/blog/subscription-for-company-small-team/index.html og=category-guides.png newH1=For company small team in Morocco: ChatGPT Plus and Canva Pro for office work
+  TRANCHE45 en en/blog/subscription-real-estate-agency/index.html og=category-guides.png newH1=Real estate agency in Morocco: ChatGPT Plus and Canva Pro for office work
+  TRANCHE45 ar blog/abonnement-clinique-cabinet-dentaire-maroc/index.html og=category-health.png newH1=اشتراك عيادة أو عيادة أسنان بالمغرب : ChatGPT Plus وCanva Pro لخدمة المكتب
+  TRANCHE45 fr fr/blog/abonnement-clinique-cabinet-dentaire-maroc/index.html og=category-health.png newH1=Clinique cabinet dentaire au Maroc : ChatGPT Plus et Canva Pro pour le travail de bureau
+  TRANCHE45 ar blog/abonnement-avocat-comptable-cabinet-maroc/index.html og=category-regulated.png newH1=اشتراك محامي أو محاسب أو مكتب استشارة بالمغرب : ChatGPT Plus وCanva Pro لخدمة المكتب
+  TRANCHE45 fr fr/blog/abonnement-avocat-comptable-cabinet-maroc/index.html og=category-regulated.png newH1=Avocat comptable cabinet au Maroc : ChatGPT Plus et Canva Pro pour le travail de bureau
+  TRANCHE45 en en/blog/subscription-lawyer-accountant-firm/index.html og=category-regulated.png newH1=Lawyer accountant firm in Morocco: ChatGPT Plus and Canva Pro for office work
+  TRANCHE45 ar blog/abonnement-agence-marketing-imprimerie-maroc/index.html og=prime.webp newH1=اشتراكات لوكالة تسويق ولا مطبعة في المغرب : ChatGPT Plus وCanva Pro لخدمة المكتب
+  TRANCHE45 fr fr/blog/abonnement-agence-marketing-imprimerie-maroc/index.html og=prime.webp newH1=Agence marketing imprimerie au Maroc : ChatGPT Plus et Canva Pro pour le travail de bureau
+  TRANCHE45 en en/blog/subscription-marketing-agency-print-shop/index.html og=category-retail.png newH1=Marketing agency print shop in Morocco: ChatGPT Plus and Canva Pro for office work
+  TRANCHE45 ar blog/abonnement-comptabilite-maroc/index.html og=category-guides.png newH1=اشتراكات لـمكتب المحاسبة في المغرب : ChatGPT Plus وCanva Pro لخدمة المكتب
+  TRANCHE45 fr fr/blog/abonnement-comptabilite-maroc/index.html og=category-guides.png newH1=Comptabilite au Maroc : ChatGPT Plus et Canva Pro pour le travail de bureau
+  TRANCHE45 ar blog/abonnement-assurance-maroc/index.html og=category-guides.png newH1=اشتراكات لـوكالة تأمين في المغرب : ChatGPT Plus وCanva Pro لخدمة المكتب
+  TRANCHE45 fr fr/blog/abonnement-assurance-maroc/index.html og=category-guides.png newH1=Assurance au Maroc : ChatGPT Plus et Canva Pro pour le travail de bureau
+  TRANCHE45 en en/blog/subscription-insurance-agency/index.html og=category-guides.png newH1=Insurance agency in Morocco: ChatGPT Plus and Canva Pro for office work
+  TRANCHE45 ar blog/abonnement-huissier-justice-maroc/index.html og=category-regulated.png newH1=اشتراكات لـمكتب مفوض قضائي في المغرب : ChatGPT Plus وCanva Pro لخدمة المكتب
+  TRANCHE45 fr fr/blog/abonnement-huissier-justice-maroc/index.html og=category-regulated.png newH1=Huissier justice au Maroc : ChatGPT Plus et Canva Pro pour le travail de bureau
+  TRANCHE45 en en/blog/subscription-bailiff-office/index.html og=office.webp newH1=Bailiff office in Morocco: ChatGPT Plus and Canva Pro for office work
+  TRANCHE45 ar blog/abonnement-traducteur-assermente-maroc/index.html og=category-guides.png newH1=اشتراكات لـمكتب ترجمان محلف في المغرب : ChatGPT Plus وCanva Pro لخدمة المكتب
+  TRANCHE45 fr fr/blog/abonnement-traducteur-assermente-maroc/index.html og=category-guides.png newH1=Traducteur assermente au Maroc : ChatGPT Plus et Canva Pro pour le travail de bureau
+  TRANCHE45 en en/blog/subscription-sworn-translator/index.html og=category-guides.png newH1=Sworn translator in Morocco: ChatGPT Plus and Canva Pro for office work
+  TRANCHE45 en en/blog/subscription-medical-equipment-shop/index.html og=category-health.png newH1=Medical equipment shop in Morocco: ChatGPT Plus and Canva Pro for office work
+  TRANCHE45 fr fr/blog/abonnement-agriculture-maroc/index.html og=category-guides.png newH1=Agriculture au Maroc : ChatGPT Plus et Canva Pro pour le travail de bureau
+  TRANCHE45 en en/blog/subscription-activated-wrong-email/index.html og=category-guides.png newH1=Activated wrong email in Morocco: ChatGPT Plus and Canva Pro for office work
+  TRANCHE45 fr fr/blog/abonnement-aluminium-vitrerie-maroc/index.html og=category-guides.png newH1=Aluminium vitrerie au Maroc : ChatGPT Plus et Canva Pro pour le travail de bureau
+  TRANCHE45 en en/blog/subscription-air-conditioning-company/index.html og=category-guides.png newH1=Air conditioning company in Morocco: ChatGPT Plus and Canva Pro for office work
+TRANCHE_DONE faq_added=60 sector_to_money=60 images_alt=30 outbound_official=30
+money_guide_added produits/chatgpt-plus-maroc/index.html links=9
+money_guide_added produits/canva-pro-maroc/index.html links=9
+money_guide_added fr/produits/chatgpt-plus-maroc/index.html links=11
+money_guide_added fr/produits/canva-pro-maroc/index.html links=11
+money_guide_added en/products/chatgpt-plus/index.html links=10
+money_guide_added en/products/canva-pro/index.html links=10
+money_to_sector_links=60
