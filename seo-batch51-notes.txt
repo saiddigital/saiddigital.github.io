@@ -1,0 +1,39 @@
+SEO batch 51 notes - 31 December 2026
+FR pas cher family rewritten: 6 pages (trio not previously differentiated)
+Method: visible text, unigram content words >2 letters, stopwords removed, set Jaccard
+BEFORE mean 0.6559 min 0.3742 max 0.8803 recorded baseline mean 0.6538 min 0.3723 max 0.8788
+AFTER mean 0.2033 min 0.1739 max 0.2396
+ PAIR before 0.7798 after 0.1886 abonnement-pas-cher vs abonnement-pas-cher-maroc
+ PAIR before 0.8803 after 0.2121 abonnement-pas-cher vs acheter-chatgpt-plus
+ PAIR before 0.5375 after 0.2136 abonnement-pas-cher vs chatgpt-plus-pas-cher-maroc
+ PAIR before 0.8306 after 0.1938 abonnement-pas-cher vs compte-prive-chatgpt-plus
+ PAIR before 0.6897 after 0.2220 abonnement-pas-cher vs abonnements-europe-francophone
+ PAIR before 0.7500 after 0.1937 abonnement-pas-cher-maroc vs acheter-chatgpt-plus
+ PAIR before 0.6087 after 0.1805 abonnement-pas-cher-maroc vs chatgpt-plus-pas-cher-maroc
+ PAIR before 0.7059 after 0.1739 abonnement-pas-cher-maroc vs compte-prive-chatgpt-plus
+ PAIR before 0.5221 after 0.1938 abonnement-pas-cher-maroc vs abonnements-europe-francophone
+ PAIR before 0.5309 after 0.2049 acheter-chatgpt-plus vs chatgpt-plus-pas-cher-maroc
+ PAIR before 0.8468 after 0.2170 acheter-chatgpt-plus vs compte-prive-chatgpt-plus
+ PAIR before 0.6500 after 0.2396 acheter-chatgpt-plus vs abonnements-europe-francophone
+ PAIR before 0.5179 after 0.2225 chatgpt-plus-pas-cher-maroc vs compte-prive-chatgpt-plus
+ PAIR before 0.3742 after 0.1988 chatgpt-plus-pas-cher-maroc vs abonnements-europe-francophone
+ PAIR before 0.6142 after 0.1942 compte-prive-chatgpt-plus vs abonnements-europe-francophone
+word counts visible after {'abonnement-pas-cher': 930, 'abonnement-pas-cher-maroc': 792, 'acheter-chatgpt-plus': 760, 'chatgpt-plus-pas-cher-maroc': 705, 'compte-prive-chatgpt-plus': 711, 'abonnements-europe-francophone': 643}
+FAQs before {'abonnement-pas-cher': 2, 'abonnement-pas-cher-maroc': 2, 'acheter-chatgpt-plus': 2, 'chatgpt-plus-pas-cher-maroc': 2, 'compte-prive-chatgpt-plus': 2, 'abonnements-europe-francophone': 1} after {'abonnement-pas-cher': 5, 'abonnement-pas-cher-maroc': 5, 'acheter-chatgpt-plus': 5, 'chatgpt-plus-pas-cher-maroc': 5, 'compte-prive-chatgpt-plus': 5, 'abonnements-europe-francophone': 5} total after 30
+internal required links before {'abonnement-pas-cher': {'/fr/prix-abonnements-maroc/': 0, '/fr/comment-payer/': 1, '/fr/garantie/': 0, '/fr/produits/chatgpt-plus-maroc/': 1, '/fr/faq/': 1}, 'abonnement-pas-cher-maroc': {'/fr/prix-abonnements-maroc/': 0, '/fr/comment-payer/': 1, '/fr/garantie/': 0, '/fr/produits/chatgpt-plus-maroc/': 1, '/fr/faq/': 1}, 'acheter-chatgpt-plus': {'/fr/prix-abonnements-maroc/': 0, '/fr/comment-payer/': 1, '/fr/garantie/': 0, '/fr/produits/chatgpt-plus-maroc/': 1, '/fr/faq/': 1}, 'chatgpt-plus-pas-cher-maroc': {'/fr/prix-abonnements-maroc/': 0, '/fr/comment-payer/': 2, '/fr/garantie/': 0, '/fr/produits/chatgpt-plus-maroc/': 1, '/fr/faq/': 2}, 'compte-prive-chatgpt-plus': {'/fr/prix-abonnements-maroc/': 0, '/fr/comment-payer/': 1, '/fr/garantie/': 0, '/fr/produits/chatgpt-plus-maroc/': 1, '/fr/faq/': 1}, 'abonnements-europe-francophone': {'/fr/prix-abonnements-maroc/': 0, '/fr/comment-payer/': 1, '/fr/garantie/': 0, '/fr/produits/chatgpt-plus-maroc/': 1, '/fr/faq/': 1}}
+internal required links after {'abonnement-pas-cher': {'/fr/prix-abonnements-maroc/': 1, '/fr/comment-payer/': 2, '/fr/garantie/': 1, '/fr/produits/chatgpt-plus-maroc/': 1, '/fr/faq/': 2}, 'abonnement-pas-cher-maroc': {'/fr/prix-abonnements-maroc/': 1, '/fr/comment-payer/': 2, '/fr/garantie/': 1, '/fr/produits/chatgpt-plus-maroc/': 1, '/fr/faq/': 2}, 'acheter-chatgpt-plus': {'/fr/prix-abonnements-maroc/': 1, '/fr/comment-payer/': 2, '/fr/garantie/': 1, '/fr/produits/chatgpt-plus-maroc/': 1, '/fr/faq/': 2}, 'chatgpt-plus-pas-cher-maroc': {'/fr/prix-abonnements-maroc/': 1, '/fr/comment-payer/': 2, '/fr/garantie/': 1, '/fr/produits/chatgpt-plus-maroc/': 1, '/fr/faq/': 2}, 'compte-prive-chatgpt-plus': {'/fr/prix-abonnements-maroc/': 1, '/fr/comment-payer/': 2, '/fr/garantie/': 1, '/fr/produits/chatgpt-plus-maroc/': 1, '/fr/faq/': 2}, 'abonnements-europe-francophone': {'/fr/prix-abonnements-maroc/': 1, '/fr/comment-payer/': 2, '/fr/garantie/': 1, '/fr/produits/chatgpt-plus-maroc/': 1, '/fr/faq/': 2}}
+internal link occurrences added (5 required x 6 pages in body = 30; net occurrence change) 22
+official outbound links {'abonnement-pas-cher': 'https://www.canva.com/pro/', 'abonnement-pas-cher-maroc': 'https://help.openai.com/en/articles/7232927-canceling-your-chatgpt-subscription', 'acheter-chatgpt-plus': 'https://help.openai.com/en/articles/6950777-what-is-chatgpt-plus', 'chatgpt-plus-pas-cher-maroc': 'https://chatgpt.com/pricing/', 'compte-prive-chatgpt-plus': 'https://openai.com/policies/privacy-policy/', 'abonnements-europe-francophone': 'https://www.canva.com/pricing/'}
+changed files only ['fr/blog/abonnement-pas-cher-maroc/index.html', 'fr/blog/abonnement-pas-cher/index.html', 'fr/blog/abonnements-europe-francophone/index.html', 'fr/blog/acheter-chatgpt-plus/index.html', 'fr/blog/chatgpt-plus-pas-cher-maroc/index.html', 'fr/blog/compte-prive-chatgpt-plus/index.html']
+all other files byte-identical by sha256: 1142 of 1148 files (includes frozen Apple TV+/Peacock 6, sector 325, city 5, sitemap, homepage)
+FROZEN unchanged produits/apple-tv-plus-maroc/index.html True b11b1daff756069567ab2ad06953f0f26ea65139140d4b8f5d14ebdfe8df49be
+FROZEN unchanged fr/produits/apple-tv-plus-maroc/index.html True 9ef7903c67a96b79f45de4eeb587ba348fc4b8f71b35a09bdec59e1f5c0cb0de
+FROZEN unchanged en/products/apple-tv-plus/index.html True 525671480ae8c36a1feb9cc67447826895127224f291c0e428bd4327454c2921
+FROZEN unchanged produits/peacock-maroc/index.html True 644b5945baf1b1108944145d2e81eea1d45c583b5c6f4a401f09991c5562a154
+FROZEN unchanged fr/produits/peacock-maroc/index.html True 9a17d5c4694be48f52edd4a13103114fed416c7f55cd26694e0519f008496d24
+FROZEN unchanged en/products/peacock/index.html True 30cab8c3389e81295a9389492a19aeab352b34559b09a628ddaf36d37e0e381b
+AR produits audit measure-only: 16 pages ['produits/chatgpt-plus-maroc/index.html', 'produits/canva-pro-maroc/index.html', 'produits/capcut-pro-maroc/index.html', 'produits/claude-pro-maroc/index.html', 'produits/netflix-maroc/index.html', 'produits/youtube-premium-maroc/index.html', 'produits/spotify-premium-maroc/index.html', 'produits/gemini-maroc/index.html', 'produits/perplexity-pro-maroc/index.html', 'produits/disney-plus-maroc/index.html', 'produits/duolingo-super-maroc/index.html', 'produits/shahid-vip-maroc/index.html', 'produits/prime-video-maroc/index.html', 'produits/surfshark-vpn-maroc/index.html', 'produits/cursor-pro-maroc/index.html', 'produits/grok-maroc/index.html']
+AR similarity mean 0.3041 min 0.1351 max 0.7674 pairs 120
+AR visible word count range 476 - 1152 {'chatgpt-plus': 1152, 'canva-pro': 980, 'capcut-pro': 710, 'claude-pro': 651, 'netflix': 476, 'youtube-premium': 517, 'spotify-premium': 604, 'gemini-pro': 591, 'perplexity-pro': 576, 'disney-plus': 608, 'duolingo-super': 526, 'shahid-vip': 596, 'prime-video': 567, 'surfshark-vpn': 593, 'cursor-pro': 600, 'grok': 589}
+AR content set sizes {'chatgpt-plus': 483, 'canva-pro': 418, 'capcut-pro': 259, 'claude-pro': 323, 'netflix': 232, 'youtube-premium': 258, 'spotify-premium': 284, 'gemini-pro': 262, 'perplexity-pro': 285, 'disney-plus': 288, 'duolingo-super': 260, 'shahid-vip': 307, 'prime-video': 268, 'surfshark-vpn': 306, 'cursor-pro': 264, 'grok': 270}
+prices: 120 MAD/month ChatGPT Plus private; 700 MAD/year body only on abonnement-pas-cher, acheter-chatgpt-plus, chatgpt-plus-pas-cher-maroc; Canva Pro 30 MAD/year; developed-country block only acheter-chatgpt-plus
