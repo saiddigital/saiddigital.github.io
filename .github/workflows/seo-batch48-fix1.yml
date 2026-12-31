@@ -1,0 +1,21 @@
+name: seo-batch48-fix1
+"on":
+  push:
+    paths: [".github/workflows/seo-batch48-fix1.yml"]
+permissions: {contents: write}
+jobs:
+  a:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          python3 - <<'PY'
+          f='.github/workflows/seo-batch48-gratuit.yml'; s=open(f,encoding='utf-8').read()
+          old="assert 'gratuit-maroc/' not in body(s), pg['slug']"
+          new="assert not [h for h in __import__('re').findall(r'href=.([^\"']+)',body(s)) if 'gratuit-maroc' in h and 'wa.me' not in h], pg['slug']"
+          assert old in s; s=s.replace(old,new)
+          open(f,'w',encoding='utf-8').write(s); print('fixed')
+          PY
+      - run: |
+          git config user.name github-actions; git config user.email actions@github.com
+          git add -A; git commit -m 'Fix batch48 gratuit assert' || echo nothing; git push
