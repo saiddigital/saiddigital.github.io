@@ -85,7 +85,7 @@ jobs:
           s,n3=re.subn('بـ120 درهم/شهر، وCanva','بـ120 درهم/شهر ولا 700 درهم/عام، وCanva',s,count=1)
           N(f'TASK1 homepage AR confirmed replacements={n3}'); assert n3==1
           write('index.html',s)
-          for fp,old,new in [('fr/index.html','ChatGPT Plus compte privé 120 DH/mois, Canva Pro','ChatGPT Plus compte privé 120 DH/mois ou 700 DH/an · Canva Pro'),('en/index.html','ChatGPT Plus private ready account 120 MAD/month, Canva Pro','ChatGPT Plus private ready account 120 MAD/month or 700 MAD/year · Canva Pro')]:
+          for fp,old,new in [('fr/index.html','ChatGPT Plus compte privé 120 DH/mois, Canva Pro','ChatGPT Plus compte privé 120 DH/mois ou 700 DH/an · Canva Pro'),('en/index.html','ChatGPT Plus private ready account 120 MAD/month · Canva Pro','ChatGPT Plus private ready account 120 MAD/month or 700 MAD/year · Canva Pro')]:
               s=read(fp); s,n=re.subn(re.escape(old),new,s,count=1); N(f'TASK1 homepage {fp} confirmed replacements={n}'); assert n==1,fp; write(fp,s)
           # prices pages: first price-card/body occurrence only, never meta
           price_specs=[('prix-abonnements-maroc/index.html','120 درهم/شهر','120 درهم للشهر · 700 درهم للعام'),('fr/prix-abonnements-maroc/index.html','120 DH/mois','120 DH/mois · 700 DH/an'),('en/prices/index.html','120 MAD/month','120 MAD/month or 700 MAD/year')]
