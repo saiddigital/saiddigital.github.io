@@ -1,0 +1,53 @@
+education family: coursera-maroc edx-maroc duolingo-super-maroc grammarly-maroc + grok-maroc
+BEFORE SIM 0.8333 produits/coursera-maroc/index.html produits/edx-maroc/index.html
+BEFORE SIM 0.3310 produits/coursera-maroc/index.html produits/duolingo-super-maroc/index.html
+BEFORE SIM 0.3612 produits/coursera-maroc/index.html produits/grammarly-maroc/index.html
+BEFORE SIM 0.3239 produits/coursera-maroc/index.html produits/grok-maroc/index.html
+BEFORE SIM 0.3216 produits/edx-maroc/index.html produits/duolingo-super-maroc/index.html
+BEFORE SIM 0.3551 produits/edx-maroc/index.html produits/grammarly-maroc/index.html
+BEFORE SIM 0.3302 produits/edx-maroc/index.html produits/grok-maroc/index.html
+BEFORE SIM 0.3263 produits/duolingo-super-maroc/index.html produits/grammarly-maroc/index.html
+BEFORE SIM 0.3663 produits/duolingo-super-maroc/index.html produits/grok-maroc/index.html
+BEFORE SIM 0.3349 produits/grammarly-maroc/index.html produits/grok-maroc/index.html
+BEFORE MAX 0.8333 produits/coursera-maroc/index.html produits/edx-maroc/index.html
+words before {"produits/coursera-maroc/index.html": 623, "produits/edx-maroc/index.html": 618, "produits/grok-maroc/index.html": 589}
+produits/coursera-maroc/index.html words after=1009 wa_source=True
+produits/edx-maroc/index.html words after=965 wa_source=True
+produits/grok-maroc/index.html words after=1161 wa_source=True
+incoming link added produits/duolingo-super-maroc/index.html -> /produits/coursera-maroc/
+incoming link already present produits/grammarly-maroc/index.html -> /produits/edx-maroc/
+incoming link added produits/perplexity-pro-maroc/index.html -> /produits/grok-maroc/
+AFTER SIM 0.2148 produits/coursera-maroc/index.html produits/edx-maroc/index.html
+AFTER SIM 0.1311 produits/coursera-maroc/index.html produits/duolingo-super-maroc/index.html
+AFTER SIM 0.1252 produits/coursera-maroc/index.html produits/grammarly-maroc/index.html
+AFTER SIM 0.1516 produits/coursera-maroc/index.html produits/grok-maroc/index.html
+AFTER SIM 0.1089 produits/edx-maroc/index.html produits/duolingo-super-maroc/index.html
+AFTER SIM 0.1001 produits/edx-maroc/index.html produits/grammarly-maroc/index.html
+AFTER SIM 0.1328 produits/edx-maroc/index.html produits/grok-maroc/index.html
+AFTER SIM 0.3256 produits/duolingo-super-maroc/index.html produits/grammarly-maroc/index.html
+AFTER SIM 0.1138 produits/duolingo-super-maroc/index.html produits/grok-maroc/index.html
+AFTER SIM 0.1320 produits/grammarly-maroc/index.html produits/grok-maroc/index.html
+AFTER MAX 0.3256 produits/duolingo-super-maroc/index.html produits/grammarly-maroc/index.html
+TOP10 produits after
+ 0.6067 produits/apple-tv-plus-maroc/index.html produits/peacock-maroc/index.html
+ 0.6059 produits/chatgpt-pro-maroc/index.html produits/claude-max-5x-maroc/index.html
+ 0.5671 produits/google-ai-plus-maroc/index.html produits/notion-plus-maroc/index.html
+ 0.5656 produits/disney-plus-maroc/index.html produits/prime-video-maroc/index.html
+ 0.5655 produits/claude-max-5x-maroc/index.html produits/google-ai-pro-maroc/index.html
+ 0.5414 produits/apple-tv-plus-maroc/index.html produits/chatgpt-pro-maroc/index.html
+ 0.5318 produits/bitdefender-maroc/index.html produits/malwarebytes-maroc/index.html
+ 0.5212 produits/apple-tv-plus-maroc/index.html produits/packs-abonnements-maroc/index.html
+ 0.5190 produits/crunchyroll-premium-maroc/index.html produits/prime-video-maroc/index.html
+ 0.5121 produits/google-ai-plus-maroc/index.html produits/google-ai-pro-maroc/index.html
+sitemap urls 700 sitemap unchanged True
+mapped files 700 missing []
+title dup groups 0 empty 0
+h1 dup groups 0 empty 0
+meta dup groups 0 empty 0
+jsonld blocks 2257 invalid 0
+349 occurrences 0
+title/meta number contradictions 0
+changed html 5 produits/coursera-maroc/index.html produits/duolingo-super-maroc/index.html produits/edx-maroc/index.html produits/grok-maroc/index.html produits/perplexity-pro-maroc/index.html
+produits/coursera-maroc/index.html dateModified2026-12-31=True visible31=True has120=False
+produits/edx-maroc/index.html dateModified2026-12-31=True visible31=True has120=False
+produits/grok-maroc/index.html dateModified2026-12-31=True visible31=True has120=False
