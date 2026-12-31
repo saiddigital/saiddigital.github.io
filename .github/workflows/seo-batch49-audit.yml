@@ -1,0 +1,75 @@
+name: seo-batch49-audit
+on:
+  push:
+    paths: ['.github/workflows/seo-batch49-audit.yml']
+permissions:
+  contents: write
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: audit
+        run: |
+          python3 - <<'PY'
+          import re,os,hashlib,collections,json
+          sm=open('sitemap.xml',encoding='utf-8').read()
+          urls=re.findall(r'<loc>([^<]+)</loc>',sm)
+          def path(u):
+              p=u.replace('https://saiddigital.dpdns.org','').strip('/')
+              return (p+'/index.html') if p else 'index.html'
+          out=[]
+          out.append(f'sitemap {len(urls)}')
+          bydir=collections.Counter()
+          for u in urls:
+              p=u.replace('https://saiddigital.dpdns.org/','')
+              parts=p.split('/')
+              bydir['/'.join(parts[:2]) if len(parts)>1 else '(root)']+=1
+          out.append('BYDIR '+json.dumps(dict(sorted(bydir.items()))))
+          # slug families: en/fr blog + root blog
+          for prefix in ['en/blog/','fr/blog/','blog/','en/','fr/']:
+              slugs=[u.replace('https://saiddigital.dpdns.org/','')[len(prefix):].strip('/') for u in urls if u.replace('https://saiddigital.dpdns.org/','').startswith(prefix) and '/' not in u.replace('https://saiddigital.dpdns.org/','')[len(prefix):].strip('/')]
+              out.append(f'\nSLUGS {prefix} n={len(slugs)}')
+              out.append(' '.join(sorted(slugs)))
+          # business candidates in en
+          out.append('\nBUSINESS CANDIDATES')
+          for u in urls:
+              if '/en/' in u and re.search(r'business|entrepreneur|freelanc|shop|ecommerce|e-commerce|creator|startup|company|work|office|team',u):
+                  f=path(u); t=open(f,encoding='utf-8',errors='ignore').read() if os.path.exists(f) else ''
+                  title=re.search(r'<title>(.*?)</title>',t,re.S)
+                  h1=re.search(r'<h1[^>]*>(.*?)</h1>',t,re.S)
+                  clean=lambda x: re.sub(r'<[^>]+>',' ',x).strip() if x else ''
+                  out.append(f"{u} | {clean(title.group(1) if title else '')} | H1:{clean(h1.group(1) if h1 else '')} | len={len(t)} imgs={len(re.findall(r'<img',t))} faq={t.count('FAQPage')}")
+          # inlinks
+          inlinks=collections.Counter()
+          for u in urls:
+              f=path(u)
+              if not os.path.exists(f): continue
+              t=open(f,encoding='utf-8',errors='ignore').read()
+              for href in re.findall(r'href="([^"]+)"',t):
+                  inlinks[href.split('#')[0].split('?')[0]]+=1
+          out.append('\nINLINKS business candidates')
+          for k,v in sorted(inlinks.items()):
+              if re.search(r'business|entrepreneur|freelanc|shop|ecommerce|creator|startup',k): out.append(f'{v} {k}')
+          # template family: normalized visible text shingle similarity grouping by first 40 words signature? Instead group by slug pattern replacing product tokens
+          prods=['chatgpt-plus','canva-pro','netflix','spotify','youtube-premium','capcut-pro','claude','gemini','chatgpt','canva','disney-plus','shahid','duolingo','microsoft-365','perplexity','midjourney','leonardo','grok','notion','figma','adobe','cursor','lovable','nordvpn','surfshark','prime-video','apple-music','crunchyroll','osn-plus','bitdefender','openart']
+          fam=collections.defaultdict(list)
+          for u in urls:
+              p=u.replace('https://saiddigital.dpdns.org/','').strip('/')
+              slug=p.split('/')[-1]
+              pat=slug
+              for pr in sorted(prods,key=len,reverse=True):
+                  if pr in pat: pat=pat.replace(pr,'<P>'); break
+              lang='en' if p.startswith('en/') else 'fr' if p.startswith('fr/') else 'ar'
+              fam[(lang,pat)].append(p)
+          out.append('\nFAMILIES slug-pattern product-normalised size>=3')
+          for (lang,pat),v in sorted(fam.items(),key=lambda x:-len(x[1])):
+              if len(v)>=3: out.append(f'{len(v)} {lang} {pat} :: {" ".join(sorted(v))}')
+          open('seo-batch49-audit.txt','w',encoding='utf-8').write('\n'.join(out))
+          print('\n'.join(out[:20]))
+          PY
+          git config user.name saiddigital
+          git config user.email saiddigital@users.noreply.github.com
+          git add seo-batch49-audit.txt
+          git commit -m 'seo batch49 audit' || true
+          git push || true
