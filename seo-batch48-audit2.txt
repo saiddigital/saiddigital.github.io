@@ -1,0 +1,670 @@
+assets ['assets/logos', 'assets/logos/adobe.webp', 'assets/logos/applemusic.webp', 'assets/logos/appletv.webp', 'assets/logos/bitdefender.webp', 'assets/logos/canva.webp', 'assets/logos/capcut.webp', 'assets/logos/chatgpt.webp', 'assets/logos/claude.webp', 'assets/logos/crunchyroll.webp', 'assets/logos/disney.webp', 'assets/logos/duolingo.webp', 'assets/logos/edx.webp', 'assets/logos/gemini.webp', 'assets/logos/google-ai.webp', 'assets/logos/grok.webp', 'assets/logos/iptv.webp', 'assets/logos/leonardo.webp', 'assets/logos/malwarebytes.webp', 'assets/logos/microsoft365.webp', 'assets/logos/midjourney.webp', 'assets/logos/netflix.webp', 'assets/logos/nordvpn.webp', 'assets/logos/notion.webp', 'assets/logos/office.webp', 'assets/logos/osn.webp', 'assets/logos/peacock.webp', 'assets/logos/perplexity.webp', 'assets/logos/prime.webp', 'assets/logos/shahid.webp', 'assets/logos/spotify.webp', 'assets/logos/surfshark.webp', 'assets/logos/tod.webp', 'assets/logos/windows.webp', 'assets/logos/youtube.webp', 'assets/og', 'assets/og/category-beauty.png', 'assets/og/category-education.png', 'assets/og/category-food.png', 'assets/og/category-guides.png', 'assets/og/category-health.png', 'assets/og/category-info.png', 'assets/og/category-products.png', 'assets/og/category-regulated.png', 'assets/og/category-retail.png', 'assets/og/category-services.png']
+rootdirs ['.git', '.github', 'a-propos', 'abonnements-ia-maroc', 'assets', 'blog', 'comment-payer', 'contact', 'en', 'faq', 'fr', 'garantie', 'prix-abonnements-maroc', 'produits']
+GRAT blog/chatgpt-plus-gratuit-maroc/index.html mainwords 750 title كيفاش تاخذ ChatGPT Plus مجاناً في المغرب؟ الحقيقة بلا نصب
+GRAT blog/canva-pro-gratuit-maroc/index.html mainwords 736 title Canva Pro مجاناً بالمغرب؟ الحقيقة بلا نصب | Said Digital
+GRAT blog/capcut-pro-gratuit-maroc/index.html mainwords 751 title CapCut Pro مجاناً بالمغرب؟ الحقيقة بلا نصب | Said Digital
+GRAT blog/youtube-premium-gratuit-maroc/index.html mainwords 743 title كيفاش تاخذ YouTube Premium مجاناً في المغرب؟ الحقيقة بلا نصب
+GRAT blog/spotify-premium-gratuit-maroc/index.html mainwords 754 title كيفاش تاخذ Spotify Premium مجاناً في المغرب؟ الحقيقة بلا نصب
+GRAT blog/claude-gratuit-maroc/index.html mainwords 732 title Claude مجاناً بالمغرب؟ الحقيقة بلا نصب | Said Digital
+GRAT blog/gemini-gratuit-maroc/index.html mainwords 724 title Gemini مجاناً بالمغرب؟ الحقيقة بلا نصب | Said Digital
+jac_main_before chatgpt-plus canva-pro 0.827
+jac_main_before chatgpt-plus capcut-pro 0.826
+jac_main_before chatgpt-plus youtube-premium 0.83
+jac_main_before chatgpt-plus spotify-premium 0.813
+jac_main_before chatgpt-plus claude 0.864
+jac_main_before chatgpt-plus gemini 0.851
+jac_main_before canva-pro capcut-pro 0.845
+jac_main_before canva-pro youtube-premium 0.835
+jac_main_before canva-pro spotify-premium 0.823
+jac_main_before canva-pro claude 0.836
+jac_main_before canva-pro gemini 0.852
+jac_main_before capcut-pro youtube-premium 0.845
+jac_main_before capcut-pro spotify-premium 0.851
+jac_main_before capcut-pro claude 0.831
+jac_main_before capcut-pro gemini 0.842
+jac_main_before youtube-premium spotify-premium 0.869
+jac_main_before youtube-premium claude 0.845
+jac_main_before youtube-premium gemini 0.846
+jac_main_before spotify-premium claude 0.813
+jac_main_before spotify-premium gemini 0.833
+jac_main_before claude gemini 0.866
+jac_main_before_summary 21 0.813 0.869 0.84
+sector_total 1
+SEC en/blog/subscriptions-international/index.html mainwords 783 faq 1 img [] h1 Digital subscriptions — worldwide dm ['dateModified": "2026-12-30"'] marker [] out []
+NOTEHITS seo-batch-20261228d.txt
+  SITEMAP after=700 lastmod_updated=16 ['/blog/compte-prive-vs-compte-partage-maroc/', '/en/blog/cheap-canva-pro-morocco/', '/en/blog/cheap-capcut-pro-morocco/', '/en/blog/cheap-chatgpt-plus-morocco/', '/en/blog/cheap-claude-morocco/', '/en/blog/cheap-claude/', '/en/blog/cheap-gemini-morocco/', '/en/b
+  EDITED 16 ['blog/compte-prive-vs-compte-partage-maroc/index.html', 'en/blog/cheap-canva-pro-morocco/index.html', 'en/blog/cheap-capcut-pro-morocco/index.html', 'en/blog/cheap-chatgpt-plus-morocco/index.html', 'en/blog/cheap-claude-morocco/index.html', 'en/blog/cheap-claude/index.html', 'en/blog/chea
+  EN CHEAP changed_files=['en/blog/cheap-canva-pro-morocco/index.html', 'en/blog/cheap-capcut-pro-morocco/index.html', 'en/blog/cheap-chatgpt-plus-morocco/index.html', 'en/blog/cheap-claude-morocco/index.html', 'en/blog/cheap-claude/index.html', 'en/blog/cheap-gemini-morocco/index.html', 'en/blog/chea
+NOTEHITS seo-batch17-audit.txt
+  DONOR en/blog/cheap-subscriptions-morocco/index.html lang=en linked=[] title=Cheap subscriptions in Morocco — ChatGPT
+  DONOR en/blog/subscriptions-international/index.html lang=en linked=[] title=Digital subscriptions — the rest of the world | Said Digital
+NOTEHITS seo-batch18-audit.txt
+  BLOG en/blog count=167 slugs=['en/blog/buy-in-one-country-use-in-another/index.html', 'en/blog/buy-without-sharing-password/index.html', 'en/blog/buying-subscription-during-sale-promo/index.html', 'en/blog/cancel-order-before-activation/index.html', 'en/blog/cancel-refund-after-activation/index.html
+NOTEHITS seo-batch2-20261228c.txt
+  SOURCE GROUP MISSING en ['en/blog/student-teacher-subscriptions-morocco/index.html', 'en/blog/subscriptions-for-students-morocco/index.html']
+  SOURCE GROUP MISSING en ['en/blog/subscription-for-freelancer-morocco/index.html', 'en/blog/freelancer-subscriptions-morocco/index.html']
+NOTEHITS seo-batch21-audit.txt
+  DONORS osn-plus en: 11 en/blog/cheap-netflix-morocco/index.html sm=True | 9 en/blog/cheap-netflix/index.html sm=True | 5 en/blog/subscription-prices-developed-countries/index.html sm=True | 5 en/blog/netflix-profile-pin-vs-private-account/index.html sm=True | 2 en/blog/cheap-subscriptions-morocco/in
+NOTEHITS seo-batch26-report.txt
+  plain-ar before (10): ['blog/abonnements-algerie/index.html', 'blog/abonnements-egypte/index.html', 'blog/abonnements-golfe/index.html', 'blog/abonnements-maroc/index.html', 'blog/abonnements-tunisie/index.html', 'en/blog/subscriptions-international/index.html', 'en/products/subscription-bundles/ind
+  plain-ar after (7): ['blog/abonnements-algerie/index.html', 'blog/abonnements-egypte/index.html', 'blog/abonnements-golfe/index.html', 'blog/abonnements-maroc/index.html', 'blog/abonnements-tunisie/index.html', 'en/blog/subscriptions-international/index.html', 'fr/blog/abonnements-europe-francophone
+NOTEHITS seo-batch31-audit.txt
+  CANDIDATE /en/blog/cheap-subscriptions-morocco/ | Cheap subscriptions in Morocco
+  CANDIDATE /en/blog/subscriptions-international/ | Digital subscriptions — worldwide
+NOTEHITS seo-batch31-report.txt
+  EDITED /en/blog/cheap-subscriptions-morocco/
+  EDITED /en/blog/subscriptions-international/
+NOTEHITS seo-batch32-audit.txt
+  INTERNAL_HREFS=['/', '/blog/', '/blog/abonnements-algerie/', '/blog/abonnements-egypte/', '/blog/abonnements-golfe/', '/blog/abonnements-maroc/', '/blog/abonnements-tunisie/', '/comment-payer/', '/contact/', '/en/blog/cheap-subscriptions/', '/en/blog/subscriptions-international/', '/faq/', '/favicon
+  TAIL_HTML='ing-top:16px}a{color:var(--accent)}\n.countries{font-size:.92rem;color:var(--muted)}\n</style>\n<link rel="icon" href="/favicon.ico" sizes="any" />\n<link rel="icon" type="image/png" href="/favicon.png" />\n<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Br
+  INTERNAL_HREFS=['/', '/blog/', '/blog/abonnements-algerie/', '/blog/abonnements-egypte/', '/blog/abonnements-golfe/', '/blog/abonnements-maroc/', '/blog/abonnements-tunisie/', '/comment-payer/', '/contact/', '/en/blog/cheap-subscriptions/', '/en/blog/subscriptions-international/', '/faq/', '/favicon
+  TAIL_HTML='+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Said Digital", "item": "https://saiddigital.dpdns.org/"}, {"@type": "ListItem", "position": 2, "name": "المدونة", "item": "https://saiddigital.dpdns.org/b
+  INTERNAL_HREFS=['/', '/blog/', '/blog/abonnements-algerie/', '/blog/abonnements-egypte/', '/blog/abonnements-golfe/', '/blog/abonnements-maroc/', '/blog/abonnements-tunisie/', '/comment-payer/', '/contact/', '/en/blog/cheap-subscriptions/', '/en/blog/subscriptions-international/', '/faq/', '/favicon
+  TAIL_HTML='-size:.9rem;margin-top:36px;border-top:1px solid var(--line);padding-top:16px}a{color:var(--accent)}\n.countries{font-size:.92rem;color:var(--muted)}\n</style>\n<link rel="icon" href="/favicon.ico" sizes="any" />\n<link rel="icon" type="image/png" href="/favicon.png" />\n<script type="app
+  INTERNAL_HREFS=['/', '/blog/', '/blog/abonnements-algerie/', '/blog/abonnements-egypte/', '/blog/abonnements-golfe/', '/blog/abonnements-maroc/', '/blog/abonnements-tunisie/', '/comment-payer/', '/contact/', '/en/blog/cheap-subscriptions/', '/en/blog/subscriptions-international/', '/faq/', '/favicon
+  TAIL_HTML='>\n<link rel="icon" type="image/png" href="/favicon.png" />\n<link rel="alternate" hreflang="ar-MA" href="https://saiddigital.dpdns.org/blog/remboursement-abonnements-maroc/" /><link rel="alternate" hreflang="x-default" href="https://saiddigital.dpdns.org/blog/remboursement-abonnements-ma
+  INTERNAL_HREFS=['/', '/blog/', '/blog/abonnements-algerie/', '/blog/abonnements-egypte/', '/blog/abonnements-golfe/', '/blog/abonnements-maroc/', '/blog/abonnements-tunisie/', '/comment-payer/', '/contact/', '/en/blog/cheap-subscriptions/', '/en/blog/subscriptions-international/', '/faq/', '/favicon
+  TAIL_HTML='efeaff}\nfooter{color:var(--muted);font-size:.9rem;margin-top:36px;border-top:1px solid var(--line);padding-top:16px}a{color:var(--accent)}\n.countries{font-size:.92rem;color:var(--muted)}\n</style>\n<link rel="icon" href="/favicon.ico" sizes="any" />\n<link rel="icon" type="image/png" hr
+  INTERNAL_HREFS=['/', '/blog/', '/blog/abonnements-algerie/', '/blog/abonnements-egypte/', '/blog/abonnements-golfe/', '/blog/abonnements-maroc/', '/blog/abonnements-tunisie/', '/comment-payer/', '/contact/', '/en/blog/cheap-subscriptions/', '/en/blog/subscriptions-international/', '/faq/', '/favicon
+  TAIL_HTML='padding-top:16px}a{color:var(--accent)}\n.countries{font-size:.92rem;color:var(--muted)}\n</style>\n<link rel="icon" href="/favicon.ico" sizes="any" />\n<link rel="icon" type="image/png" href="/favicon.png" />\n<script type="application/ld+json">{"@context": "https://schema.org", "@type":
+  INTERNAL_HREFS=['/', '/blog/', '/blog/abonnements-algerie/', '/blog/abonnements-egypte/', '/blog/abonnements-golfe/', '/blog/abonnements-maroc/', '/blog/abonnements-tunisie/', '/comment-payer/', '/contact/', '/en/blog/cheap-subscriptions/', '/en/blog/subscriptions-international/', '/faq/', '/favicon
+  TAIL_HTML='er-top:1px solid var(--line);padding-top:16px}a{color:var(--accent)}\n.countries{font-size:.92rem;color:var(--muted)}\n</style>\n<link rel="icon" href="/favicon.ico" sizes="any" />\n<link rel="icon" type="image/png" href="/favicon.png" />\n<script type="application/ld+json">{"@context": "
+  INTERNAL_HREFS=['/', '/blog/', '/blog/abonnements-algerie/', '/blog/abonnements-egypte/', '/blog/abonnements-golfe/', '/blog/abonnements-maroc/', '/blog/abonnements-tunisie/', '/comment-payer/', '/contact/', '/en/blog/cheap-subscriptions/', '/en/blog/subscriptions-international/', '/faq/', '/favicon
+  TAIL_HTML='op:36px;border-top:1px solid var(--line);padding-top:16px}a{color:var(--accent)}\n.countries{font-size:.92rem;color:var(--muted)}\n</style>\n<link rel="icon" href="/favicon.ico" sizes="any" />\n<link rel="icon" type="image/png" href="/favicon.png" />\n<script type="application/ld+json">{"
+  INTERNAL_HREFS=['/', '/blog/', '/blog/abonnements-algerie/', '/blog/abonnements-egypte/', '/blog/abonnements-golfe/', '/blog/abonnements-maroc/', '/blog/abonnements-tunisie/', '/comment-payer/', '/contact/', '/en/blog/cheap-subscriptions/', '/en/blog/subscriptions-international/', '/faq/', '/favicon
+  TAIL_HTML='olid var(--line);padding-top:16px}a{color:var(--accent)}\n.countries{font-size:.92rem;color:var(--muted)}\n</style>\n<link rel="icon" href="/favicon.ico" sizes="any" />\n<link rel="icon" type="image/png" href="/favicon.png" />\n<script type="application/ld+json">{"@context": "https://sche
+  INTERNAL_HREFS=['/', '/blog/', '/blog/abonnements-algerie/', '/blog/abonnements-egypte/', '/blog/abonnements-golfe/', '/blog/abonnements-maroc/', '/blog/abonnements-tunisie/', '/comment-payer/', '/contact/', '/en/blog/cheap-subscriptions/', '/en/blog/subscriptions-international/', '/faq/', '/favicon
+  TAIL_HTML='font-size:.9rem;margin-top:36px;border-top:1px solid var(--line);padding-top:16px}a{color:var(--accent)}\n.countries{font-size:.92rem;color:var(--muted)}\n</style>\n<link rel="icon" href="/favicon.ico" sizes="any" />\n<link rel="icon" type="image/png" href="/favicon.png" />\n<script type=
+  INTERNAL_HREFS=['/', '/blog/', '/blog/abonnements-algerie/', '/blog/abonnements-egypte/', '/blog/abonnements-golfe/', '/blog/abonnements-maroc/', '/blog/abonnements-tunisie/', '/comment-payer/', '/contact/', '/en/blog/cheap-subscriptions/', '/en/blog/subscriptions-international/', '/faq/', '/favicon
+  TAIL_HTML='id var(--line);padding-top:16px}a{color:var(--accent)}\n.countries{font-size:.92rem;color:var(--muted)}\n</style>\n<link rel="icon" href="/favicon.ico" sizes="any" />\n<link rel="icon" type="image/png" href="/favicon.png" />\n<script type="application/ld+json">{"@context": "https://schema
+  INTERNAL_HREFS=['/', '/blog/', '/blog/abonnements-algerie/', '/blog/abonnements-egypte/', '/blog/abonnements-golfe/', '/blog/abonnements-maroc/', '/blog/abonnements-tunisie/', '/comment-payer/', '/contact/', '/en/blog/cheap-subscriptions/', '/en/blog/subscriptions-international/', '/faq/', '/favicon
+  TAIL_HTML='r:var(--accent)}\n.countries{font-size:.92rem;color:var(--muted)}\n</style>\n<link rel="icon" href="/favicon.ico" sizes="any" />\n<link rel="icon" type="image/png" href="/favicon.png" />\n<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "ite
+  INTERNAL_HREFS=['/', '/blog/', '/blog/abonnements-algerie/', '/blog/abonnements-egypte/', '/blog/abonnements-golfe/', '/blog/abonnements-maroc/', '/blog/abonnements-tunisie/', '/comment-payer/', '/contact/', '/en/blog/cheap-subscriptions/', '/en/blog/subscriptions-international/', '/faq/', '/favicon
+  TAIL_HTML='ate" hreflang="ar-MA" href="https://saiddigital.dpdns.org/blog/offres-abonnements-maroc/" /><link rel="alternate" hreflang="x-default" href="https://saiddigital.dpdns.org/blog/offres-abonnements-maroc/" /><script type="application/ld+json">{"@context": "https://schema.org", "@type": "Brea
+NOTEHITS seo-batch34-audit.txt
+  334 en/blog/cheap-subscriptions-morocco/index.html
+   LINKS ['/', '/blog/', '/blog/abonnements-algerie/', '/blog/abonnements-egypte/', '/blog/abonnements-golfe/', '/blog/abonnements-maroc/', '/blog/abonnements-tunisie/', '/comment-payer/', '/contact/', '/en/blog/cheap-subscriptions/', '/en/blog/subscriptions-international/', '/faq/', '/favicon.ico', '
+   LINKS ['/', '/blog/', '/blog/abonnements-algerie/', '/blog/abonnements-egypte/', '/blog/abonnements-golfe/', '/blog/abonnements-maroc/', '/blog/abonnements-tunisie/', '/comment-payer/', '/contact/', '/en/blog/cheap-subscriptions/', '/en/blog/subscriptions-international/', '/faq/', '/favicon.ico', '
+   LINKS ['/', '/blog/', '/blog/abonnements-algerie/', '/blog/abonnements-egypte/', '/blog/abonnements-golfe/', '/blog/abonnements-maroc/', '/blog/abonnements-tunisie/', '/comment-payer/', '/contact/', '/en/blog/cheap-subscriptions/', '/en/blog/subscriptions-international/', '/faq/', '/favicon.ico', '
+   LINKS ['/', '/blog/', '/blog/abonnements-algerie/', '/blog/abonnements-egypte/', '/blog/abonnements-golfe/', '/blog/abonnements-maroc/', '/blog/abonnements-tunisie/', '/blog/hisab-khas-ou-moshtarak-maroc/', '/comment-payer/', '/contact/', '/en/blog/cheap-subscriptions/', '/en/blog/subscriptions-int
+   LINKS ['/', '/blog/', '/blog/abonnements-algerie/', '/blog/abonnements-egypte/', '/blog/abonnements-golfe/', '/blog/abonnements-maroc/', '/blog/abonnements-tunisie/', '/comment-payer/', '/contact/', '/en/blog/cheap-subscriptions/', '/en/blog/subscriptions-international/', '/faq/', '/favicon.ico', '
+   LINKS ['/', '/blog/', '/blog/abonnements-algerie/', '/blog/abonnements-egypte/', '/blog/abonnements-golfe/', '/blog/abonnements-maroc/', '/blog/abonnements-tunisie/', '/comment-payer/', '/contact/', '/en/blog/cheap-subscriptions/', '/en/blog/subscriptions-international/', '/faq/', '/favicon.ico', '
+   LINKS ['/', '/blog/', '/blog/abonnements-algerie/', '/blog/abonnements-egypte/', '/blog/abonnements-golfe/', '/blog/abonnements-maroc/', '/blog/abonnements-tunisie/', '/comment-payer/', '/contact/', '/en/blog/cheap-subscriptions/', '/en/blog/subscriptions-international/', '/faq/', '/favicon.ico', '
+   LINKS ['/', '/blog/', '/blog/abonnements-algerie/', '/blog/abonnements-egypte/', '/blog/abonnements-golfe/', '/blog/abonnements-maroc/', '/blog/abonnements-tunisie/', '/comment-payer/', '/contact/', '/en/blog/cheap-subscriptions/', '/en/blog/subscriptions-international/', '/faq/', '/favicon.ico', '
+   LINKS ['/', '/blog/', '/blog/abonnements-algerie/', '/blog/abonnements-egypte/', '/blog/abonnements-golfe/', '/blog/abonnements-maroc/', '/blog/abonnements-tunisie/', '/comment-payer/', '/contact/', '/en/blog/cheap-subscriptions/', '/en/blog/subscriptions-international/', '/faq/', '/favicon.ico', '
+   LINKS ['/', '/blog/', '/blog/abonnements-algerie/', '/blog/abonnements-egypte/', '/blog/abonnements-golfe/', '/blog/abonnements-maroc/', '/blog/abonnements-tunisie/', '/comment-payer/', '/contact/', '/en/blog/cheap-subscriptions/', '/en/blog/subscriptions-international/', '/faq/', '/favicon.ico', '
+NOTEHITS seo-batch35-audit.txt
+  334 en/blog/cheap-subscriptions-morocco/index.html
+    HREFS ['/', '/a-propos/', '/blog/', '/blog/abonnements-algerie/', '/blog/abonnements-egypte/', '/blog/abonnements-golfe/', '/blog/abonnements-maroc/', '/blog/abonnements-tunisie/', '/comment-payer/', '/contact/', '/en/blog/cheap-subscriptions/', '/en/blog/subscriptions-international/', '/faq/', '/
+    HREFS ['/', '/blog/', '/blog/abonnements-algerie/', '/blog/abonnements-egypte/', '/blog/abonnements-golfe/', '/blog/abonnements-maroc/', '/blog/abonnements-tunisie/', '/comment-payer/', '/contact/', '/en/blog/cheap-subscriptions/', '/en/blog/subscriptions-international/', '/faq/', '/favicon.ico', 
+    HREFS ['/', '/blog/', '/blog/abonnements-algerie/', '/blog/abonnements-egypte/', '/blog/abonnements-golfe/', '/blog/abonnements-maroc/', '/blog/abonnements-tunisie/', '/comment-payer/', '/contact/', '/en/blog/cheap-subscriptions/', '/en/blog/subscriptions-international/', '/faq/', '/favicon.ico', 
+    HREFS ['/', '/blog/', '/blog/abonnements-algerie/', '/blog/abonnements-egypte/', '/blog/abonnements-golfe/', '/blog/abonnements-maroc/', '/blog/abonnements-tunisie/', '/comment-payer/', '/contact/', '/en/blog/cheap-subscriptions/', '/en/blog/subscriptions-international/', '/faq/', '/favicon.ico', 
+    HREFS ['/', '/blog/', '/blog/abonnements-algerie/', '/blog/abonnements-egypte/', '/blog/abonnements-golfe/', '/blog/abonnements-maroc/', '/blog/abonnements-tunisie/', '/comment-payer/', '/contact/', '/en/blog/cheap-subscriptions/', '/en/blog/subscriptions-international/', '/faq/', '/favicon.ico', 
+    HREFS ['/', '/blog/', '/blog/abonnements-algerie/', '/blog/abonnements-egypte/', '/blog/abonnements-golfe/', '/blog/abonnements-maroc/', '/blog/abonnements-tunisie/', '/comment-payer/', '/contact/', '/en/blog/cheap-subscriptions/', '/en/blog/subscriptions-international/', '/faq/', '/favicon.ico', 
+    HREFS ['/', '/blog/', '/blog/abonnements-algerie/', '/blog/abonnements-egypte/', '/blog/abonnements-golfe/', '/blog/abonnements-maroc/', '/blog/abonnements-tunisie/', '/comment-payer/', '/contact/', '/en/blog/cheap-subscriptions/', '/en/blog/subscriptions-international/', '/faq/', '/favicon.ico', 
+    HREFS ['/', '/blog/', '/blog/abonnements-algerie/', '/blog/abonnements-egypte/', '/blog/abonnements-golfe/', '/blog/abonnements-maroc/', '/blog/abonnements-tunisie/', '/comment-payer/', '/contact/', '/en/blog/cheap-subscriptions/', '/en/blog/subscriptions-international/', '/faq/', '/favicon.ico', 
+    HREFS ['/', '/blog/', '/blog/abonnements-algerie/', '/blog/abonnements-egypte/', '/blog/abonnements-golfe/', '/blog/abonnements-maroc/', '/blog/abonnements-tunisie/', '/comment-payer/', '/contact/', '/en/blog/cheap-subscriptions/', '/en/blog/subscriptions-international/', '/faq/', '/favicon.ico', 
+    HREFS ['/', '/blog/', '/blog/abonnements-algerie/', '/blog/abonnements-egypte/', '/blog/abonnements-golfe/', '/blog/abonnements-maroc/', '/blog/abonnements-tunisie/', '/comment-payer/', '/contact/', '/en/blog/cheap-subscriptions/', '/en/blog/subscriptions-international/', '/faq/', '/favicon.ico', 
+    HREFS ['/', '/blog/', '/blog/abonnements-algerie/', '/blog/abonnements-egypte/', '/blog/abonnements-golfe/', '/blog/abonnements-maroc/', '/blog/abonnements-tunisie/', '/comment-payer/', '/contact/', '/en/blog/cheap-subscriptions/', '/en/blog/subscriptions-international/', '/faq/', '/favicon.ico', 
+    HREFS ['/', '/blog/', '/blog/abonnements-algerie/', '/blog/abonnements-digitaux-maroc/', '/blog/abonnements-egypte/', '/blog/abonnements-golfe/', '/blog/abonnements-maroc/', '/blog/abonnements-tunisie/', '/comment-payer/', '/contact/', '/en/blog/cheap-subscriptions/', '/en/blog/subscriptions-inter
+    HREFS ['/', '/blog/', '/blog/abonnements-algerie/', '/blog/abonnements-digitaux-maroc/', '/blog/abonnements-egypte/', '/blog/abonnements-golfe/', '/blog/abonnements-maroc/', '/blog/abonnements-tunisie/', '/comment-payer/', '/contact/', '/en/blog/cheap-subscriptions/', '/en/blog/subscriptions-inter
+    HREFS ['/', '/blog/', '/blog/abonnements-algerie/', '/blog/abonnements-egypte/', '/blog/abonnements-golfe/', '/blog/abonnements-maroc/', '/blog/abonnements-tunisie/', '/blog/hisab-khas-ou-moshtarak-maroc/', '/comment-payer/', '/contact/', '/en/blog/cheap-subscriptions/', '/en/blog/subscriptions-in
+    HREFS ['/', '/blog/', '/blog/abonnements-algerie/', '/blog/abonnements-egypte/', '/blog/abonnements-golfe/', '/blog/abonnements-maroc/', '/blog/abonnements-tunisie/', '/blog/hisab-canva-pro/', '/comment-payer/', '/contact/', '/en/blog/cheap-subscriptions/', '/en/blog/subscriptions-international/',
+    HREFS ['/', '/blog/', '/blog/abonnements-algerie/', '/blog/abonnements-egypte/', '/blog/abonnements-golfe/', '/blog/abonnements-maroc/', '/blog/abonnements-tunisie/', '/blog/outils-createur-contenu-maroc/', '/comment-payer/', '/contact/', '/en/blog/cheap-subscriptions/', '/en/blog/subscriptions-in
+    HREFS ['/', '/blog/', '/blog/abonnements-algerie/', '/blog/abonnements-egypte/', '/blog/abonnements-golfe/', '/blog/abonnements-maroc/', '/blog/abonnements-tunisie/', '/blog/activer-canva-pro-email-maroc/', '/comment-payer/', '/contact/', '/en/blog/cheap-subscriptions/', '/en/blog/subscriptions-in
+    HREFS ['/', '/blog/', '/blog/abonnements-algerie/', '/blog/abonnements-egypte/', '/blog/abonnements-golfe/', '/blog/abonnements-maroc/', '/blog/abonnements-tunisie/', '/blog/limites-chatgpt-gratuit-maroc/', '/comment-payer/', '/contact/', '/en/blog/cheap-subscriptions/', '/en/blog/subscriptions-in
+    HREFS ['/', '/blog/', '/blog/abonnements-algerie/', '/blog/abonnements-egypte/', '/blog/abonnements-golfe/', '/blog/abonnements-maroc/', '/blog/abonnements-tunisie/', '/blog/ichtirak-chatgpt-plus/', '/comment-payer/', '/contact/', '/en/blog/cheap-subscriptions/', '/en/blog/subscriptions-internatio
+    HREFS ['/', '/blog/', '/blog/abonnements-algerie/', '/blog/abonnements-egypte/', '/blog/abonnements-golfe/', '/blog/abonnements-maroc/', '/blog/abonnements-tunisie/', '/comment-payer/', '/contact/', '/en/blog/cheap-subscriptions/', '/en/blog/subscriptions-international/', '/faq/', '/favicon.ico', 
+    HREFS ['/blog/', '/en/', '/en/blog/buy-in-one-country-use-in-another/', '/en/blog/buy-without-sharing-password/', '/en/blog/buying-subscription-during-sale-promo/', '/en/blog/cancel-order-before-activation/', '/en/blog/cancel-refund-after-activation/', '/en/blog/canva-pro-own-email-vs-team-invite/
+NOTEHITS seo-batch36-audit.txt
+  INTERNAL ['/', '/blog/', '/blog/abonnements-algerie/', '/blog/abonnements-egypte/', '/blog/abonnements-golfe/', '/blog/abonnements-maroc/', '/blog/abonnements-tunisie/', '/comment-payer/', '/contact/', '/en/blog/cheap-subscriptions/', '/en/blog/subscriptions-international/', '/faq/', '/favicon.ico',
+  INTERNAL ['/', '/blog/', '/blog/abonnements-algerie/', '/blog/abonnements-egypte/', '/blog/abonnements-golfe/', '/blog/abonnements-maroc/', '/blog/abonnements-tunisie/', '/comment-payer/', '/contact/', '/en/blog/cheap-subscriptions/', '/en/blog/subscriptions-international/', '/faq/', '/favicon.ico',
+  INTERNAL ['/', '/blog/', '/blog/abonnements-algerie/', '/blog/abonnements-egypte/', '/blog/abonnements-golfe/', '/blog/abonnements-maroc/', '/blog/abonnements-tunisie/', '/comment-payer/', '/contact/', '/en/blog/cheap-subscriptions/', '/en/blog/subscriptions-international/', '/faq/', '/favicon.ico',
+  INTERNAL ['/', '/blog/', '/blog/abonnements-algerie/', '/blog/abonnements-egypte/', '/blog/abonnements-golfe/', '/blog/abonnements-maroc/', '/blog/abonnements-tunisie/', '/comment-payer/', '/contact/', '/en/blog/cheap-subscriptions/', '/en/blog/subscriptions-international/', '/faq/', '/favicon.ico',
+  INTERNAL ['/', '/blog/', '/blog/abonnements-algerie/', '/blog/abonnements-egypte/', '/blog/abonnements-golfe/', '/blog/abonnements-maroc/', '/blog/abonnements-tunisie/', '/comment-payer/', '/contact/', '/en/blog/cheap-subscriptions/', '/en/blog/subscriptions-international/', '/faq/', '/favicon.ico',
+  INTERNAL ['/', '/blog/', '/blog/abonnements-algerie/', '/blog/abonnements-egypte/', '/blog/abonnements-golfe/', '/blog/abonnements-maroc/', '/blog/abonnements-tunisie/', '/comment-payer/', '/contact/', '/en/blog/cheap-subscriptions/', '/en/blog/subscriptions-international/', '/faq/', '/favicon.ico',
+  INTERNAL ['/', '/blog/', '/blog/abonnements-algerie/', '/blog/abonnements-egypte/', '/blog/abonnements-golfe/', '/blog/abonnements-maroc/', '/blog/abonnements-tunisie/', '/comment-payer/', '/contact/', '/en/blog/cheap-subscriptions/', '/en/blog/subscriptions-international/', '/faq/', '/favicon.ico',
+  INTERNAL ['/', '/blog/', '/blog/abonnements-algerie/', '/blog/abonnements-egypte/', '/blog/abonnements-golfe/', '/blog/abonnements-maroc/', '/blog/abonnements-tunisie/', '/comment-payer/', '/contact/', '/en/blog/cheap-subscriptions/', '/en/blog/subscriptions-international/', '/faq/', '/favicon.ico',
+  INTERNAL ['/', '/blog/', '/blog/abonnements-algerie/', '/blog/abonnements-egypte/', '/blog/abonnements-golfe/', '/blog/abonnements-maroc/', '/blog/abonnements-tunisie/', '/comment-payer/', '/contact/', '/en/blog/cheap-subscriptions/', '/en/blog/subscriptions-international/', '/faq/', '/favicon.ico',
+NOTEHITS seo-batch40-audit.txt
+  MAPSAMPLE ('/en/blog/cheap-subscriptions-morocco/', 'chatgpt', 'assets/logos/chatgpt.webp')
+  EDU_NO_EXT_PAGE /en/blog/cheap-subscriptions-morocco/ | Cheap subscriptions in Morocco — ChatGPT
+  EDU_NO_EXT_PAGE /en/blog/subscriptions-international/ | Digital subscriptions — the rest of the world | Said Digital
+  SECTOR_HEURISTIC 67
+  SECTOR_SAMPLE /blog/abonnements-createur-contenu-maroc/ | اشتراكات صانع المحتوى في المغرب بالدرهم | Said Digital |words 502
+  SECTOR_SAMPLE /blog/abonnements-etudiants-maroc/ | اشتراك الطلبة بالمغرب بالدرهم بلا بطاقة دولية | Said Digital |words 529
+  SECTOR_SAMPLE /fr/blog/abonnements-etudiants-maroc/ | Abonnements étudiants au Maroc en dirhams | Said Digital |words 655
+  SECTOR_SAMPLE /blog/abonnements-freelances-maroc/ | اشتراكات الفريلانس في المغرب بالدرهم | Said Digital |words 567
+  SECTOR_SAMPLE /fr/blog/abonnements-createur-contenu-maroc/ | Abonnements créateur de contenu au Maroc | Said Digital |words 741
+  SECTOR_SAMPLE /fr/blog/abonnements-freelances-maroc/ | Abonnements freelance au Maroc en dirhams | Said Digital |words 816
+  SECTOR_SAMPLE /blog/abonnements-boutiques-vente-en-ligne-maroc/ | اشتراكات المحلات والبيع أونلاين في المغرب | Said Digital |words 566
+  SECTOR_SAMPLE /fr/blog/abonnements-boutiques-vente-en-ligne-maroc/ | Abonnements boutiques/vente en ligne, Maroc | Said Digital |words 755
+  SECTOR_SAMPLE /blog/abonnements-enseignants-maroc/ | اشتراكات للأساتذة في المغرب — Canva Education مجاني وChatGPT |words 377
+  SECTOR_SAMPLE /blog/outils-createur-contenu-maroc/ | أدوات صناع المحتوى في المغرب | Said Digital |words 442
+  SECTOR_SAMPLE /en/blog/invoice-receipt-for-subscription/ | Do you provide an invoice or receipt? | Said Digital |words 644
+  SECTOR_SAMPLE /blog/abonnement-etudiant-enseignant-maroc/ | اشتراك للطلبة والأساتذة: واش كاين تخفيض؟ | Said Digital |words 554
+  SECTOR_SAMPLE /fr/blog/abonnement-etudiant-enseignant-maroc/ | Abonnement étudiant/enseignant : réduction ? | Said Digital |words 710
+  SECTOR_SAMPLE /blog/abonnements-entreprise-equipe-maroc/ | اشتراكات لشركة ولا فريق صغير؟ | Said Digital |words 545
+  SECTOR_SAMPLE /fr/blog/abonnements-entreprise-equipe-maroc/ | Abonnements pour entreprise au Maroc ? | Said Digital |words 700
+  SECTOR_SAMPLE /blog/abonnement-entreprise-petite-equipe-maroc/ | اشتراك لشركة ولا فريق صغير؟ | Said Digital |words 534
+  SECTOR_SAMPLE /fr/blog/abonnement-entreprise-petite-equipe-maroc/ | Abonnements pour petite équipe au Maroc ? | Said Digital |words 677
+  SECTOR_SAMPLE /en/blog/subscription-for-company-small-team/ | Subscriptions for a small team? | Said Digital |words 641
+  SECTOR_SAMPLE /blog/abonnement-classe-ecole-universite-maroc/ | اشتراكات لقسم ولا طلبة جامعة؟ | Said Digital |words 546
+  SECTOR_SAMPLE /fr/blog/abonnement-classe-ecole-universite-maroc/ | Abonnements pour classe ou des étudiants ? | Said Digital |words 731
+  SECTOR_SAMPLE /en/blog/subscription-for-school-university-class/ | Subscriptions for a school class or university students? |words 646
+  SECTOR_SAMPLE /blog/abonnement-freelance-travailleur-independant-maroc/ | اشتراك للفريلانس ولا خدام بوحدك؟ | Said Digital |words 557
+  SECTOR_SAMPLE /fr/blog/abonnement-freelance-travailleur-independant-maroc/ | Abonnement freelance ou travailleur solo ? | Said Digital |words 750
+  SECTOR_SAMPLE /en/blog/subscription-for-freelancer-solo-worker/ | Subscription for a freelancer or solo worker? | Said Digital |words 805
+  SECTOR_SAMPLE /blog/abonnement-pour-parent-personne-agee-maroc/ | اشتراك للوالدين أو شخص كبير بالسن: شنو تختار؟ | Said Digital |words 550
+  SECTOR_SAMPLE /fr/blog/abonnement-pour-parent-personne-agee-maroc/ | Abonnement pour parent âgé : quoi choisir ? | Said Digital |words 664
+  SECTOR_SAMPLE /en/blog/subscription-for-parent-elderly-relative/ | Subscription for a parent or elderly relative |words 622
+  SECTOR_SAMPLE /blog/abonnement-agence-immobiliere-maroc/ | اشتراكات لوكالة عقارية بالمغرب: إعلانات وعروض | Said Digital |words 551
+  SECTOR_SAMPLE /fr/blog/abonnement-agence-immobiliere-maroc/ | Abonnements agence immobilière au Maroc | Said Digital |words 692
+  SECTOR_SAMPLE /blog/abonnement-restaurant-cafe-maroc/ | اشتراكات مطعم أو مقهى بالمغرب: مينيو ومنشورات | Said Digital |words 477
+  SECTOR_SAMPLE /fr/blog/abonnement-restaurant-cafe-maroc/ | Abonnements pour restaurant ou café au Maroc | Said Digital |words 630
+  SECTOR_SAMPLE /en/blog/subscription-restaurant-cafe/ | Restaurant/cafe subscriptions in Morocco | Said Digital |words 583
+  SECTOR_SAMPLE /blog/abonnement-photographe-mariage-evenement-maroc/ | اشتراك مصور أعراس ومناسبات بالمغرب | Said Digital |words 486
+  SECTOR_SAMPLE /fr/blog/abonnement-photographe-mariage-evenement-maroc/ | Abonnements photographe mariage au Maroc | Said Digital |words 640
+  SECTOR_SAMPLE /en/blog/subscription-wedding-event-photographer/ | Subscriptions for a wedding and event | Said Digital |words 602
+  SECTOR_SAMPLE /blog/abonnement-salon-coiffure-beaute-maroc/ | اشتراك صالون حلاقة وتجميل بالمغرب | Said Digital |words 476
+  SECTOR_SAMPLE /fr/blog/abonnement-salon-coiffure-beaute-maroc/ | Salon coiffure/beauté au Maroc | Said Digital |words 631
+  SECTOR_SAMPLE /en/blog/subscription-hair-beauty-salon/ | Subscriptions for a hair or beauty salon: offers and posts |words 586
+  SECTOR_SAMPLE /blog/abonnement-clinique-cabinet-dentaire-maroc/ | اشتراك عيادة أو عيادة أسنان بالمغرب | Said Digital |words 484
+  SECTOR_SAMPLE /fr/blog/abonnement-clinique-cabinet-dentaire-maroc/ | Abonnements clinique/cabinet dentaire, Maroc | Said Digital |words 640
+  SECTOR_SAMPLE /blog/abonnement-riad-hotel-maison-hotes-maroc/ | اشتراكات لرياض ولا فندق ولا دار ضيافة بالمغرب | Said Digital |words 490
+  SECTOR_SAMPLE /fr/blog/abonnement-riad-hotel-maison-hotes-maroc/ | Riad, hôtel ou maison d'hôtes au Maroc | Said Digital |words 646
+  SECTOR_SAMPLE /en/blog/subscription-riad-hotel-guesthouse/ | Subscriptions for a riad, hotel or guesthouse |words 592
+  SECTOR_SAMPLE /blog/abonnement-auto-ecole-centre-formation-maroc/ | اشتراكات لمدرسة سياقة ولا مركز تكوين بالمغرب | Said Digital |words 534
+  SECTOR_SAMPLE /fr/blog/abonnement-auto-ecole-centre-formation-maroc/ | Abonnements auto-école/formation au Maroc | Said Digital |words 697
+  SECTOR_SAMPLE /blog/abonnement-salle-sport-coach-maroc/ | اشتراك قاعة رياضة أو مدرب بالمغرب | Said Digital |words 489
+  SECTOR_SAMPLE /fr/blog/abonnement-salle-sport-coach-maroc/ | Salle de sport / coach au Maroc | Said Digital |words 642
+  SECTOR_SAMPLE /en/blog/subscription-gym-fitness-coach/ | Subscriptions for a gym or fitness coach: offers and content |words 592
+  SECTOR_SAMPLE /blog/abonnement-avocat-comptable-cabinet-maroc/ | اشتراك محامي أو محاسب أو مكتب استشارة بالمغرب | Said Digital |words 495
+  SECTOR_SAMPLE /fr/blog/abonnement-avocat-comptable-cabinet-maroc/ | Avocat/comptable: abonnements au Maroc | Said Digital |words 640
+  SECTOR_SAMPLE /blog/abonnement-pharmacie-parapharmacie-maroc/ | اشتراك صيدلية أو بارافارماسي بالمغرب | Said Digital |words 493
+  SECTOR_SAMPLE /fr/blog/abonnement-pharmacie-parapharmacie-maroc/ | Pharmacie / parapharmacie au Maroc | Said Digital |words 647
+  SECTOR_SAMPLE /blog/abonnement-agence-voyage-transport-maroc/ | اشتراكات لوكالة أسفار ولا شركة نقل في المغرب: عروض وردود |words 497
+  SECTOR_SAMPLE /fr/blog/abonnement-agence-voyage-transport-maroc/ | Agence de voyage / transport au Maroc | Said Digital |words 651
+  SECTOR_SAMPLE /blog/abonnement-architecte-bureau-etudes-maroc/ | اشتراكات مهندس معماري ولا مكتب دراسات بالمغرب | Said Digital |words 534
+  SECTOR_SAMPLE /fr/blog/abonnement-architecte-bureau-etudes-maroc/ | Abonnements architecte/bureau d'études, Maroc | Said Digital |words 692
+NOTEHITS seo-batch40-audit2.txt
+  MAP1 ('/en/blog/cheap-subscriptions-morocco/', 'chatgpt')
+NOTEHITS seo-batch40-audit3.txt
+  SECTOR_ABONNEMENT 327 Counter({'ar-MA': 109, 'en': 108, 'fr': 108, 'fr-MA': 2})
+  SECTOR_J_PAIRS 5585 PAGES 264
+  STRUCT_INTERNAL ['/favicon.ico', '/favicon.png', '/site.webmanifest', '/favicon.png', '/', '/fr/produits/', '/fr/comment-payer/', '/fr/faq/', '/blog/abonnements-maroc/', '/blog/abonnements-algerie/', '/blog/abonnements-tunisie/', '/blog/abonnements-egypte/', '/blog/abonnements-golfe/', '/fr/blog/abo
+  STRUCT_INTERNAL ['/favicon.ico', '/favicon.png', '/site.webmanifest', '/favicon.png', '/', '/produits/', '/comment-payer/', '/faq/', '/blog/abonnements-maroc/', '/blog/abonnements-algerie/', '/blog/abonnements-tunisie/', '/blog/abonnements-egypte/', '/blog/abonnements-golfe/', '/fr/blog/abonnements-
+  STRUCT_INTERNAL ['/favicon.ico', '/favicon.png', '/site.webmanifest', '/favicon.png', '/', '/en/guarantee/', '/en/prices/', '/en/faq/', '/en/products/chatgpt-plus/', '/en/products/canva-pro/', '/en/blog/cheap-subscriptions/', '/en/blog/subscriptions-international/', '/fr/blog/prix-abonnements-pays-d
+  CANNIBAL ('en', ('subscriptions',)) ['/en/blog/cheap-subscriptions-morocco/', '/en/blog/cheap-subscriptions/']
+NOTEHITS seo-batch40-report.txt
+  SECTOR_MISSING /en/blog/subscription-tiling-contractor-morocco/
+  SECTOR_MISSING /en/blog/subscription-landscaping-gardener-morocco/
+  SECTOR_MISSING /en/blog/subscription-marble-granite-morocco/
+  SECTOR_MISSING /en/blog/subscription-event-hall-morocco/
+  SECTOR_MISSING /en/blog/subscription-dress-rental-morocco/
+  SECTOR_MISSING /en/blog/subscription-glazing-aluminium-morocco/
+  SECTOR_MISSING /en/blog/subscription-building-painting-morocco/
+  SECTOR_MISSING /en/blog/subscription-copy-shop-morocco/
+  SECTOR_MISSING /en/blog/subscription-internet-cafe-morocco/
+  SECTOR_MISSING /en/blog/subscription-appliance-shop-morocco/
+  SECTOR_MISSING /en/blog/subscription-air-conditioning-morocco/
+  SECTOR_MISSING /fr/blog/abonnement-pieces-detachees-auto-maroc/
+  SECTOR_MISSING /en/blog/subscription-auto-parts-morocco/
+  SECTOR_MISSING /blog/abonnement-pieces-detachees-auto-maroc/
+  SECTOR_MISSING /en/blog/subscription-butcher-morocco/
+  SECTOR_MISSING /en/blog/subscription-fishmonger-morocco/
+  SECTOR_MISSING /en/blog/subscription-haberdashery-morocco/
+  SECTOR_MISSING /en/blog/subscription-phone-shop-morocco/
+  SECTOR_EDITED 30 INTERNAL_LINKS_FROM_SECTOR 60
+  VERIFY_WA_SECTOR 120 of 120 with text param
+  EDITED_TOTAL 104 COUNTS {'sector': 30, 'backlink': 2, 'edu_official': 10, 'inpage_img': 64}
+NOTEHITS seo-batch40-report2.txt
+  SECTOR_EN_EDITED 16 ['/en/blog/subscription-tiling-company/', '/en/blog/subscription-landscaping-gardening-company/', '/en/blog/subscription-marble-granite-workshop/', '/en/blog/subscription-event-hall/', '/en/blog/subscription-dress-rental/', '/en/blog/subscription-aluminium-glazing-workshop/', '/e
+  EDITED2_TOTAL 62 COUNTS {'og': 42, 'inpage_img': 30, 'sector_en': 16, 'backlink_en': 1, 'edu_official2': 3}
+NOTEHITS seo-batch40-report3.txt
+  SECTOR_EN_PHONE_ADDED /en/blog/subscription-phone-shop/
+  SECTOR_PIECES_ADDED /fr/blog/abonnement-pieces-detachees-maroc/
+  SECTOR_PIECES_ADDED /blog/abonnement-pieces-detachees-maroc/
+  SECTOR_PAGES_TOTAL_NOW 48
+  EDITED3 7 {'remove_wrong': 1, 'sector_en_phone': 1, 'sector_pieces': 2, 'edu_canva': 3}
+NOTEHITS seo-batch40-verify.txt
+  SAMPLE /fr/blog/abonnement-carrelage-maroc/ 200 sector True source False img False og_generic True date20261229 True wa_text True
+  SAMPLE /blog/abonnement-carrelage-maroc/ 200 sector True source False img False og_generic True date20261229 True wa_text True
+  SAMPLE /en/blog/subscription-tiling-contractor-morocco/ 404 sector False source False img False og_generic True date20261229 False wa_text False
+  SAMPLE /en/blog/subscription-phone-shop/ 200 sector True source False img False og_generic True date20261229 True wa_text True
+  SAMPLE /fr/blog/abonnement-pieces-detachees-maroc/ 200 sector True source False img False og_generic True date20261229 True wa_text True
+  SAMPLE /blog/canva-pro-gratuit-maroc/ 200 sector False source True img False og_generic False date20261229 True wa_text True
+  SAMPLE /produits/chatgpt-plus-maroc/ 200 sector False source False img True og_generic False date20261229 True wa_text True
+  SAMPLE /en/products/chatgpt-plus-morocco/ 404 sector False source False img False og_generic True date20261229 False wa_text False
+  SAMPLE / 200 sector False source False img True og_generic False date20261229 True wa_text True
+  REPO_SECTOR_PAGES 48
+NOTEHITS seo-batch41-audit.txt
+  SECTOR_KEYWORD_HITS 59
+  SECTOR https://saiddigital.dpdns.org/en/blog/student-teacher-subscription/ |H1| Is there a special student or teacher price? |OG| https://saiddigital.dpdns.org/og-said-digital.jpg |IMG| 0 |DATE| Last updated: 25 December 2026 · Orders and support:
+  SECTOR https://saiddigital.dpdns.org/blog/abonnement-clinique-cabinet-dentaire-maroc/ |H1| عندي عيادة ولا عيادة أسنان، واش الاشتراكات تنفعنا للمحتوى والردود؟ |OG| https://saiddigital.dpdns.org/og-said-digital.jpg |IMG| 0 |DATE| آخر تحديث: 25 دجنبر 2026 · الطلب والدعم:
+  SECTOR https://saiddigital.dpdns.org/fr/blog/abonnement-clinique-cabinet-dentaire-maroc/ |H1| Nous sommes une clinique ou un cabinet dentaire, les abonnements peuvent-ils aider pour le contenu et les réponses ? |OG| https://saiddigital.dpdns.org/og-said-digital.jpg |IMG| 0 |DATE| Dernière mise à jou
+  SECTOR https://saiddigital.dpdns.org/en/blog/subscription-clinic-dental-practice/ |H1| We are a clinic or dental practice, can subscriptions help with content and replies? |OG| https://saiddigital.dpdns.org/og-said-digital.jpg |IMG| 0 |DATE| Last updated: 25 December 2026 · Orders and support:
+  SECTOR https://saiddigital.dpdns.org/blog/abonnement-avocat-comptable-cabinet-maroc/ |H1| أنا محامي ولا محاسب ولا عندي مكتب استشارة، واش الاشتراكات تنفعنا؟ |OG| https://saiddigital.dpdns.org/og-said-digital.jpg |IMG| 0 |DATE| آخر تحديث: 25 دجنبر 2026 · الطلب والدعم:
+  SECTOR https://saiddigital.dpdns.org/fr/blog/abonnement-avocat-comptable-cabinet-maroc/ |H1| Je suis avocat, comptable ou j'ai un cabinet de conseil, les abonnements peuvent-ils nous aider ? |OG| https://saiddigital.dpdns.org/og-said-digital.jpg |IMG| 0 |DATE| Dernière mise à jour : 25 décembre 2026
+  SECTOR https://saiddigital.dpdns.org/blog/abonnement-pharmacie-parapharmacie-maroc/ |H1| عندي صيدلية ولا بارافارماسي، واش الاشتراكات تنفعنا للمحتوى والردود؟ |OG| https://saiddigital.dpdns.org/og-said-digital.jpg |IMG| 0 |DATE| آخر تحديث: 25 دجنبر 2026 · الطلب والدعم:
+  SECTOR https://saiddigital.dpdns.org/fr/blog/abonnement-pharmacie-parapharmacie-maroc/ |H1| J'ai une pharmacie ou une parapharmacie, les abonnements peuvent-ils aider pour le contenu et les réponses ? |OG| https://saiddigital.dpdns.org/og-said-digital.jpg |IMG| 0 |DATE| Dernière mise à jour : 25 déc
+  SECTOR https://saiddigital.dpdns.org/en/blog/subscription-pharmacy-parapharmacy/ |H1| I run a pharmacy or parapharmacy, can subscriptions help with content and replies? |OG| https://saiddigital.dpdns.org/og-said-digital.jpg |IMG| 0 |DATE| Last updated: 25 December 2026 · Orders and support:
+  SECTOR https://saiddigital.dpdns.org/blog/abonnement-architecte-bureau-etudes-maroc/ |H1| أنا مهندس معماري ولا عندي مكتب دراسات، واش الاشتراكات تنفعنا؟ |OG| https://saiddigital.dpdns.org/og-said-digital.jpg |IMG| 0 |DATE| آخر تحديث: 25 دجنبر 2026 · الطلب والدعم:
+  SECTOR https://saiddigital.dpdns.org/fr/blog/abonnement-architecte-bureau-etudes-maroc/ |H1| Je suis architecte ou j'ai un bureau d'études, les abonnements peuvent-ils nous aider ? |OG| https://saiddigital.dpdns.org/og-said-digital.jpg |IMG| 0 |DATE| Dernière mise à jour : 25 décembre 2026 · Command
+  SECTOR https://saiddigital.dpdns.org/en/blog/subscription-architect-design-office/ |H1| I am an architect or run a design office, can subscriptions help us? |OG| https://saiddigital.dpdns.org/assets/logos/office.webp |IMG| 0 |DATE| Last updated: 2026-12-29
+  SECTOR https://saiddigital.dpdns.org/blog/abonnement-opticien-maroc/ |H1| عندي محل نظارات، واش الاشتراكات تنفعنا للمحتوى والردود؟ |OG| https://saiddigital.dpdns.org/og-said-digital.jpg |IMG| 0 |DATE| آخر تحديث: 26 دجنبر 2026 · الطلب والدعم:
+  SECTOR https://saiddigital.dpdns.org/fr/blog/abonnement-opticien-maroc/ |H1| J'ai un magasin d'optique, les abonnements peuvent-ils aider pour le contenu et les réponses ? |OG| https://saiddigital.dpdns.org/og-said-digital.jpg |IMG| 0 |DATE| Dernière mise à jour : 26 décembre 2026 · Commande et supp
+  SECTOR https://saiddigital.dpdns.org/en/blog/subscription-optician/ |H1| I run an optical shop, can subscriptions help with content and replies? |OG| https://saiddigital.dpdns.org/og-said-digital.jpg |IMG| 0 |DATE| Last updated: 26 December 2026 · Orders and support:
+  SECTOR https://saiddigital.dpdns.org/blog/abonnement-veterinaire-animalerie-maroc/ |H1| عندي عيادة بيطرية ولا محل حيوانات، واش الاشتراكات تنفعنا؟ |OG| https://saiddigital.dpdns.org/og-said-digital.jpg |IMG| 0 |DATE| آخر تحديث: 26 دجنبر 2026 · الطلب والدعم:
+  SECTOR https://saiddigital.dpdns.org/fr/blog/abonnement-veterinaire-animalerie-maroc/ |H1| J'ai une clinique vétérinaire ou une animalerie, les abonnements peuvent-ils aider ? |OG| https://saiddigital.dpdns.org/og-said-digital.jpg |IMG| 0 |DATE| Dernière mise à jour : 26 décembre 2026 · Commande et 
+  SECTOR https://saiddigital.dpdns.org/blog/abonnement-architecture-decoration-maroc/ |H1| عندي استوديو الهندسة والديكور الداخلي، واش الاشتراكات تنفعني للعروض والردود؟ |OG| https://saiddigital.dpdns.org/og-said-digital.jpg |IMG| 0 |DATE| آخر تحديث: 26 دجنبر 2026 · الطلب والدعم:
+  SECTOR https://saiddigital.dpdns.org/fr/blog/abonnement-architecture-decoration-maroc/ |H1| Je tiens un studio d'architecture et décoration intérieure, les abonnements servent-ils pour mes offres et réponses ? |OG| https://saiddigital.dpdns.org/og-said-digital.jpg |IMG| 0 |DATE| Dernière mise à jour
+  SECTOR https://saiddigital.dpdns.org/en/blog/subscription-architecture-interior-design/ |H1| I run a architecture and interior decoration studio, do subscriptions help with my offers and replies? |OG| https://saiddigital.dpdns.org/og-said-digital.jpg |IMG| 0 |DATE| Last updated: 26 December 2026 · O
+  SECTOR https://saiddigital.dpdns.org/en/blog/subscription-optician-shop/ |H1| I run a optician and optical shop, do subscriptions help with my offers and replies? |OG| https://saiddigital.dpdns.org/og-said-digital.jpg |IMG| 0 |DATE| Last updated: 26 December 2026 · Orders and support:
+  SECTOR https://saiddigital.dpdns.org/blog/abonnement-comptabilite-maroc/ |H1| عندي مكتب المحاسبة، واش الاشتراكات تنفعني للعروض والردود؟ |OG| https://saiddigital.dpdns.org/og-said-digital.jpg |IMG| 0 |DATE| آخر تحديث: 26 دجنبر 2026 · الطلب والدعم:
+  SECTOR https://saiddigital.dpdns.org/fr/blog/abonnement-comptabilite-maroc/ |H1| Je tiens un cabinet comptable, les abonnements servent-ils pour mes offres et réponses ? |OG| https://saiddigital.dpdns.org/og-said-digital.jpg |IMG| 0 |DATE| Dernière mise à jour : 26 décembre 2026 · Commande et suppor
+  SECTOR https://saiddigital.dpdns.org/en/blog/subscription-accounting-office/ |H1| I run a accounting office, do subscriptions help with my offers and replies? |OG| https://saiddigital.dpdns.org/assets/logos/office.webp |IMG| 0 |DATE| Last updated: 2026-12-29
+  SECTOR https://saiddigital.dpdns.org/blog/abonnement-dentiste-maroc/ |H1| عندي عيادة أسنان، واش الاشتراكات تنفعني للعروض والردود؟ |OG| https://saiddigital.dpdns.org/og-said-digital.jpg |IMG| 0 |DATE| آخر تحديث: 26 دجنبر 2026 · الطلب والدعم:
+  SECTOR https://saiddigital.dpdns.org/fr/blog/abonnement-dentiste-maroc/ |H1| Je tiens un cabinet dentaire, les abonnements servent-ils pour mes offres et réponses ? |OG| https://saiddigital.dpdns.org/og-said-digital.jpg |IMG| 0 |DATE| Dernière mise à jour : 26 décembre 2026 · Commande et support :
+  SECTOR https://saiddigital.dpdns.org/en/blog/subscription-dental-clinic/ |H1| I run a dental clinic, do subscriptions help with my offers and replies? |OG| https://saiddigital.dpdns.org/og-said-digital.jpg |IMG| 0 |DATE| Last updated: 26 December 2026 · Orders and support:
+  SECTOR https://saiddigital.dpdns.org/blog/abonnement-notaire-maroc/ |H1| عندي مكتب موثق، واش الاشتراكات تنفعني للعروض والردود؟ |OG| https://saiddigital.dpdns.org/og-said-digital.jpg |IMG| 0 |DATE| آخر تحديث: 26 دجنبر 2026 · الطلب والدعم:
+  SECTOR https://saiddigital.dpdns.org/fr/blog/abonnement-notaire-maroc/ |H1| Je tiens un office notarial, les abonnements servent-ils pour mes offres et réponses ? |OG| https://saiddigital.dpdns.org/og-said-digital.jpg |IMG| 0 |DATE| Dernière mise à jour : 26 décembre 2026 · Commande et support :
+  SECTOR https://saiddigital.dpdns.org/en/blog/subscription-notary-office/ |H1| I run a notary office, do subscriptions help with my offers and replies? |OG| https://saiddigital.dpdns.org/assets/logos/office.webp |IMG| 0 |DATE| Last updated: 2026-12-29
+  SECTOR https://saiddigital.dpdns.org/blog/abonnement-laboratoire-analyses-maroc/ |H1| عندي مختبر تحاليل طبية، واش الاشتراكات تنفعني للعروض والردود؟ |OG| https://saiddigital.dpdns.org/og-said-digital.jpg |IMG| 0 |DATE| آخر تحديث: 26 دجنبر 2026 · الطلب والدعم:
+  SECTOR https://saiddigital.dpdns.org/fr/blog/abonnement-laboratoire-analyses-maroc/ |H1| Je tiens un laboratoire d'analyses médicales, les abonnements servent-ils pour mes offres et réponses ? |OG| https://saiddigital.dpdns.org/og-said-digital.jpg |IMG| 0 |DATE| Dernière mise à jour : 26 décembre 20
+  SECTOR https://saiddigital.dpdns.org/en/blog/subscription-medical-laboratory/ |H1| I run a medical laboratory, do subscriptions help with my offers and replies? |OG| https://saiddigital.dpdns.org/og-said-digital.jpg |IMG| 0 |DATE| Last updated: 26 December 2026 · Orders and support:
+  SECTOR https://saiddigital.dpdns.org/blog/abonnement-kinesitherapeute-maroc/ |H1| عندي عيادة ترويض طبي، واش الاشتراكات تنفعني للعروض والردود؟ |OG| https://saiddigital.dpdns.org/og-said-digital.jpg |IMG| 0 |DATE| آخر تحديث: 26 دجنبر 2026 · الطلب والدعم:
+  SECTOR https://saiddigital.dpdns.org/fr/blog/abonnement-kinesitherapeute-maroc/ |H1| Je tiens un cabinet de kinésithérapie, les abonnements servent-ils pour mes offres et réponses ? |OG| https://saiddigital.dpdns.org/og-said-digital.jpg |IMG| 0 |DATE| Dernière mise à jour : 26 décembre 2026 · Comman
+  SECTOR https://saiddigital.dpdns.org/en/blog/subscription-physiotherapy-clinic/ |H1| I run a physiotherapy clinic, do subscriptions help with my offers and replies? |OG| https://saiddigital.dpdns.org/og-said-digital.jpg |IMG| 0 |DATE| Last updated: 26 December 2026 · Orders and support:
+  SECTOR https://saiddigital.dpdns.org/blog/abonnement-huissier-justice-maroc/ |H1| عندي مكتب مفوض قضائي، واش الاشتراكات تنفعني للعروض والردود؟ |OG| https://saiddigital.dpdns.org/og-said-digital.jpg |IMG| 0 |DATE| آخر تحديث: 26 دجنبر 2026 · الطلب والدعم:
+  SECTOR https://saiddigital.dpdns.org/fr/blog/abonnement-huissier-justice-maroc/ |H1| Je tiens un cabinet d'huissier de justice, les abonnements servent-ils pour mes offres et réponses ? |OG| https://saiddigital.dpdns.org/og-said-digital.jpg |IMG| 0 |DATE| Dernière mise à jour : 26 décembre 2026 · Co
+  SECTOR https://saiddigital.dpdns.org/en/blog/subscription-bailiff-office/ |H1| I run a bailiff office, do subscriptions help with my offers and replies? |OG| https://saiddigital.dpdns.org/assets/logos/office.webp |IMG| 0 |DATE| Last updated: 2026-12-29
+  SECTOR https://saiddigital.dpdns.org/blog/abonnement-psychologue-maroc/ |H1| عندي عيادة أخصائي نفسي، واش الاشتراكات تنفعني للعروض والردود؟ |OG| https://saiddigital.dpdns.org/og-said-digital.jpg |IMG| 0 |DATE| آخر تحديث: 26 دجنبر 2026 · الطلب والدعم:
+  SECTOR https://saiddigital.dpdns.org/fr/blog/abonnement-psychologue-maroc/ |H1| Je tiens un cabinet de psychologue, les abonnements servent-ils pour mes offres et réponses ? |OG| https://saiddigital.dpdns.org/og-said-digital.jpg |IMG| 0 |DATE| Dernière mise à jour : 26 décembre 2026 · Commande et su
+  SECTOR https://saiddigital.dpdns.org/en/blog/subscription-psychologist-clinic/ |H1| I run a psychologist clinic, do subscriptions help with my offers and replies? |OG| https://saiddigital.dpdns.org/og-said-digital.jpg |IMG| 0 |DATE| Last updated: 26 December 2026 · Orders and support:
+  SECTOR https://saiddigital.dpdns.org/blog/abonnement-orthophoniste-maroc/ |H1| عندي عيادة تقويم النطق، واش الاشتراكات تنفعني للعروض والردود؟ |OG| https://saiddigital.dpdns.org/og-said-digital.jpg |IMG| 0 |DATE| آخر تحديث: 26 دجنبر 2026 · الطلب والدعم:
+  SECTOR https://saiddigital.dpdns.org/fr/blog/abonnement-orthophoniste-maroc/ |H1| Je tiens un cabinet d'orthophoniste, les abonnements servent-ils pour mes offres et réponses ? |OG| https://saiddigital.dpdns.org/og-said-digital.jpg |IMG| 0 |DATE| Dernière mise à jour : 26 décembre 2026 · Commande et
+  SECTOR https://saiddigital.dpdns.org/en/blog/subscription-speech-therapist/ |H1| I run a speech therapist clinic, do subscriptions help with my offers and replies? |OG| https://saiddigital.dpdns.org/og-said-digital.jpg |IMG| 0 |DATE| Last updated: 26 December 2026 · Orders and support:
+  SECTOR https://saiddigital.dpdns.org/blog/abonnement-sage-femme-maroc/ |H1| عندي عيادة قابلة، واش الاشتراكات تنفعني للعروض والردود؟ |OG| https://saiddigital.dpdns.org/og-said-digital.jpg |IMG| 0 |DATE| آخر تحديث: 26 دجنبر 2026 · الطلب والدعم:
+  SECTOR https://saiddigital.dpdns.org/fr/blog/abonnement-sage-femme-maroc/ |H1| Je tiens un cabinet de sage-femme, les abonnements servent-ils pour mes offres et réponses ? |OG| https://saiddigital.dpdns.org/og-said-digital.jpg |IMG| 0 |DATE| Dernière mise à jour : 26 décembre 2026 · Commande et supp
+  SECTOR https://saiddigital.dpdns.org/en/blog/subscription-midwife/ |H1| I run a midwife clinic, do subscriptions help with my offers and replies? |OG| https://saiddigital.dpdns.org/og-said-digital.jpg |IMG| 0 |DATE| Last updated: 26 December 2026 · Orders and support:
+  SECTOR https://saiddigital.dpdns.org/blog/abonnement-dieteticien-maroc/ |H1| عندي عيادة أخصائي تغذية، واش الاشتراكات تنفعني للعروض والردود؟ |OG| https://saiddigital.dpdns.org/og-said-digital.jpg |IMG| 0 |DATE| آخر تحديث: 26 دجنبر 2026 · الطلب والدعم:
+  SECTOR https://saiddigital.dpdns.org/fr/blog/abonnement-dieteticien-maroc/ |H1| Je tiens un cabinet de diététicien, les abonnements servent-ils pour mes offres et réponses ? |OG| https://saiddigital.dpdns.org/og-said-digital.jpg |IMG| 0 |DATE| Dernière mise à jour : 26 décembre 2026 · Commande et su
+  SECTOR https://saiddigital.dpdns.org/en/blog/subscription-dietitian/ |H1| I run a dietitian clinic, do subscriptions help with my offers and replies? |OG| https://saiddigital.dpdns.org/og-said-digital.jpg |IMG| 0 |DATE| Last updated: 26 December 2026 · Orders and support:
+  SECTOR https://saiddigital.dpdns.org/blog/abonnement-podologue-maroc/ |H1| عندي عيادة أخصائي أقدام، واش الاشتراكات تنفعني للعروض والردود؟ |OG| https://saiddigital.dpdns.org/og-said-digital.jpg |IMG| 0 |DATE| آخر تحديث: 26 دجنبر 2026 · الطلب والدعم:
+  SECTOR https://saiddigital.dpdns.org/fr/blog/abonnement-podologue-maroc/ |H1| Je tiens un cabinet de podologue, les abonnements servent-ils pour mes offres et réponses ? |OG| https://saiddigital.dpdns.org/og-said-digital.jpg |IMG| 0 |DATE| Dernière mise à jour : 26 décembre 2026 · Commande et suppor
+  SECTOR https://saiddigital.dpdns.org/blog/abonnement-audioprothesiste-maroc/ |H1| عندي مركز سماعات طبية، واش الاشتراكات تنفعني للعروض والردود؟ |OG| https://saiddigital.dpdns.org/og-said-digital.jpg |IMG| 0 |DATE| آخر تحديث: 26 دجنبر 2026 · الطلب والدعم:
+  SECTOR https://saiddigital.dpdns.org/fr/blog/abonnement-audioprothesiste-maroc/ |H1| Je tiens un centre d'audioprothésiste, les abonnements servent-ils pour mes offres et réponses ? |OG| https://saiddigital.dpdns.org/og-said-digital.jpg |IMG| 0 |DATE| Dernière mise à jour : 26 décembre 2026 · Comman
+  SECTOR https://saiddigital.dpdns.org/en/blog/subscription-hearing-aid-clinic/ |H1| I run a hearing-aid clinic, do subscriptions help with my offers and replies? |OG| https://saiddigital.dpdns.org/og-said-digital.jpg |IMG| 0 |DATE| Last updated: 26 December 2026 · Orders and support:
+  SECTOR https://saiddigital.dpdns.org/blog/abonnement-materiel-medical-orthopedie-maroc/ |H1| عندي محل معدات طبية وتقويم، واش الاشتراكات تنفعني للعروض والردود؟ |OG| https://saiddigital.dpdns.org/og-said-digital.jpg |IMG| 0 |DATE| آخر تحديث: 26 دجنبر 2026 · الطلب والدعم:
+  SECTOR https://saiddigital.dpdns.org/fr/blog/abonnement-materiel-medical-orthopedie-maroc/ |H1| Je tiens un magasin de matériel médical et d'orthopédie, les abonnements servent-ils pour mes offres et réponses ? |OG| https://saiddigital.dpdns.org/og-said-digital.jpg |IMG| 0 |DATE| Dernière mise à jou
+  SECTOR https://saiddigital.dpdns.org/en/blog/subscription-medical-equipment-shop/ |H1| I run a medical equipment and orthopaedic shop, do subscriptions help with my offers and replies? |OG| https://saiddigital.dpdns.org/og-said-digital.jpg |IMG| 0 |DATE| Last updated: 26 December 2026 · Orders and s
+NOTEHITS seo-batch41-report.txt
+  SECTOR_EDITED regulated accounting ar https://saiddigital.dpdns.org/blog/abonnement-comptabilite-maroc/
+  SECTOR_EDITED regulated accounting fr https://saiddigital.dpdns.org/fr/blog/abonnement-comptabilite-maroc/
+  SECTOR_EDITED regulated accounting en https://saiddigital.dpdns.org/en/blog/subscription-accounting-office/
+  SECTOR_EDITED regulated architect ar https://saiddigital.dpdns.org/blog/abonnement-architecte-bureau-etudes-maroc/
+  SECTOR_EDITED regulated architect fr https://saiddigital.dpdns.org/fr/blog/abonnement-architecte-bureau-etudes-maroc/
+  SECTOR_EDITED regulated architect en https://saiddigital.dpdns.org/en/blog/subscription-architect-design-office/
+  SECTOR_EDITED regulated bailiff ar https://saiddigital.dpdns.org/blog/abonnement-huissier-justice-maroc/
+  SECTOR_EDITED regulated bailiff fr https://saiddigital.dpdns.org/fr/blog/abonnement-huissier-justice-maroc/
+  SECTOR_EDITED regulated bailiff en https://saiddigital.dpdns.org/en/blog/subscription-bailiff-office/
+  SECTOR_EDITED regulated notary ar https://saiddigital.dpdns.org/blog/abonnement-notaire-maroc/
+  SECTOR_EDITED regulated notary fr https://saiddigital.dpdns.org/fr/blog/abonnement-notaire-maroc/
+  SECTOR_EDITED regulated notary en https://saiddigital.dpdns.org/en/blog/subscription-notary-office/
+  SECTOR_EDITED health dental ar https://saiddigital.dpdns.org/blog/abonnement-clinique-cabinet-dentaire-maroc/
+  SECTOR_EDITED health dental fr https://saiddigital.dpdns.org/fr/blog/abonnement-clinique-cabinet-dentaire-maroc/
+  SECTOR_EDITED health dental en https://saiddigital.dpdns.org/en/blog/subscription-clinic-dental-practice/
+  SECTOR_EDITED health pharmacy ar https://saiddigital.dpdns.org/blog/abonnement-pharmacie-parapharmacie-maroc/
+  SECTOR_EDITED health pharmacy fr https://saiddigital.dpdns.org/fr/blog/abonnement-pharmacie-parapharmacie-maroc/
+  SECTOR_EDITED health pharmacy en https://saiddigital.dpdns.org/en/blog/subscription-pharmacy-parapharmacy/
+  SECTOR_EDITED health optician ar https://saiddigital.dpdns.org/blog/abonnement-opticien-maroc/
+  SECTOR_EDITED health optician fr https://saiddigital.dpdns.org/fr/blog/abonnement-opticien-maroc/
+  SECTOR_EDITED health optician en https://saiddigital.dpdns.org/en/blog/subscription-optician/
+  SECTOR_EDITED health physio ar https://saiddigital.dpdns.org/blog/abonnement-kinesitherapeute-maroc/
+  SECTOR_EDITED health physio fr https://saiddigital.dpdns.org/fr/blog/abonnement-kinesitherapeute-maroc/
+  SECTOR_EDITED health physio en https://saiddigital.dpdns.org/en/blog/subscription-physiotherapy-clinic/
+  SECTOR_EDITED health speech ar https://saiddigital.dpdns.org/blog/abonnement-orthophoniste-maroc/
+  SECTOR_EDITED health speech fr https://saiddigital.dpdns.org/fr/blog/abonnement-orthophoniste-maroc/
+  SECTOR_EDITED health speech en https://saiddigital.dpdns.org/en/blog/subscription-speech-therapist/
+  SECTOR_EDITED health psychologist ar https://saiddigital.dpdns.org/blog/abonnement-psychologue-maroc/
+  SECTOR_EDITED health psychologist fr https://saiddigital.dpdns.org/fr/blog/abonnement-psychologue-maroc/
+  SECTOR_EDITED health psychologist en https://saiddigital.dpdns.org/en/blog/subscription-psychologist-clinic/
+  SECTOR_EDITED health dietitian ar https://saiddigital.dpdns.org/blog/abonnement-dieteticien-maroc/
+  SECTOR_EDITED health dietitian fr https://saiddigital.dpdns.org/fr/blog/abonnement-dieteticien-maroc/
+  SECTOR_EDITED health dietitian en https://saiddigital.dpdns.org/en/blog/subscription-dietitian/
+  SECTOR_EDITED health midwife ar https://saiddigital.dpdns.org/blog/abonnement-sage-femme-maroc/
+  SECTOR_EDITED health midwife fr https://saiddigital.dpdns.org/fr/blog/abonnement-sage-femme-maroc/
+  SECTOR_EDITED health midwife en https://saiddigital.dpdns.org/en/blog/subscription-midwife/
+  SECTOR_EDITED health laboratory ar https://saiddigital.dpdns.org/blog/abonnement-laboratoire-analyses-maroc/
+  SECTOR_EDITED health laboratory fr https://saiddigital.dpdns.org/fr/blog/abonnement-laboratoire-analyses-maroc/
+  SECTOR_EDITED health laboratory en https://saiddigital.dpdns.org/en/blog/subscription-medical-laboratory/
+  SECTOR_EDITED health veterinarian ar https://saiddigital.dpdns.org/blog/abonnement-veterinaire-animalerie-maroc/
+  SECTOR_EDITED health veterinarian fr https://saiddigital.dpdns.org/fr/blog/abonnement-veterinaire-animalerie-maroc/
+  SECTOR_EDITED health medical-equipment ar https://saiddigital.dpdns.org/blog/abonnement-materiel-medical-orthopedie-maroc/
+  SECTOR_EDITED health medical-equipment fr https://saiddigital.dpdns.org/fr/blog/abonnement-materiel-medical-orthopedie-maroc/
+  SECTOR_EDITED health medical-equipment en https://saiddigital.dpdns.org/en/blog/subscription-medical-equipment-shop/
+  SECTOR_EDITED health hearing ar https://saiddigital.dpdns.org/blog/abonnement-audioprothesiste-maroc/
+  SECTOR_EDITED health hearing fr https://saiddigital.dpdns.org/fr/blog/abonnement-audioprothesiste-maroc/
+  SECTOR_EDITED health hearing en https://saiddigital.dpdns.org/en/blog/subscription-hearing-aid-clinic/
+  LINKS_SECTOR_TO_MONEY 94 LINKS_MONEY_TO_SECTOR 36 IMG_PAGES_CHANGED 52 IMG_TAGS_ADDED 102
+  SECTOR_H1_COUNT 47 UNIQUE 47
+NOTEHITS seo-batch42-audit-before.txt
+   NOSRC https://saiddigital.dpdns.org/en/blog/cheap-subscriptions-morocco/
+   NOSRC https://saiddigital.dpdns.org/en/blog/subscriptions-international/
+  SECTOR slugs abonnement/subscription:
+  SECTOR count=370
+NOTEHITS seo-batch42-verify.txt
+  WA source_tag=14 nosrc=['https://saiddigital.dpdns.org/produits/', 'https://saiddigital.dpdns.org/fr/produits/', 'https://saiddigital.dpdns.org/fr/produits/chatgpt-plus-maroc/', 'https://saiddigital.dpdns.org/fr/produits/canva-pro-maroc/', 'https://saiddigital.dpdns.org/produits/capcut-pro-maroc/', 
+NOTEHITS seo-batch43-audit.txt
+  sector_slug_groups=2
+  sector_sim70=0/3 bylang={'ar': 0, 'fr': 0, 'en': 0}
+  sector_money_gap_ar=1 ['https://saiddigital.dpdns.org/blog/renouvellement-abonnement-chatgpt-canva-maroc/']
+  sector_money_gap_fr=0 []
+  sector_money_gap_en=0 []
+NOTEHITS seo-batch43-audit2.txt
+  BLOG en /en/blog/cheap-subscriptions-morocco/ maxsim=0.63 img=0 faq=1 og=category-guides.png H1=Cheap subscriptions in Morocco
+  BLOG en /en/blog/subscriptions-international/ maxsim=0.63 img=0 faq=1 og=category-guides.png H1=Digital subscriptions — worldwide
+NOTEHITS seo-batch43-audit3.txt
+   en cheap-subscriptions-morocco sim=0.63 H1=Cheap subscriptions in Morocco
+   en subscriptions-international sim=0.63 H1=Digital subscriptions — worldwide
+NOTEHITS seo-batch43-notes.txt
+  Why: largest remaining undifferentiated sector family after health, regulated trades and retail/food; 33/41 pages in a >=0.70 similarity pair at audit; repeated H1 question pattern (fr pattern family n=37 across blog, en n=22+17).
+NOTEHITS seo-batch43-verify.txt
+  tranche_money_gap_ar=0 [] sector_money_links_in_section=36
+  tranche_money_gap_fr=0 [] sector_money_links_in_section=36
+  tranche_money_gap_en=0 [] sector_money_links_in_section=10
+  money_pages_with_sector_section=6 money_sector_links=18
+NOTEHITS seo-batch44-audit.txt
+  PREFIXES [('abonnement-agence-bancaire-maroc', Counter({'ar': 1, 'fr': 1})), ('abonnement-agence-immobiliere-maroc', Counter({'ar': 1, 'fr': 1})), ('abonnement-agence-marketing-imprimerie-maroc', Counter({'ar': 1, 'fr': 1})), ('abonnement-agence-voyage-transport-maroc', Counter({'ar': 1, 'fr': 1})),
+   ENH1 /en/blog/cheap-subscriptions-morocco/ :: Cheap subscriptions in Morocco
+   ENH1 /en/blog/subscriptions-international/ :: Digital subscriptions — worldwide
+NOTEHITS seo-batch44-audit2.txt
+  MONEYTAIL /produits/chatgpt-plus-maroc/ len=18447 tail='="_blank">المصدر الرسمي: صفحة مساعدة OpenAI حول ChatGPT Plus</a></p></section><section data-batch38b="cluster"><h2>روابط ذات صلة</h2><p>آخر تحديث: 30 دجنبر 2026</p><ul><li><a href="/blog/chatgpt-plus-compte-prive-vs-partage-maroc/">رابط مفيد: C
+NOTEHITS seo-batch44-audit3.txt
+   ENOTHER /en/blog/cheap-subscriptions-morocco/ :: Cheap subscriptions in Morocco
+   ENOTHER /en/blog/subscriptions-international/ :: Digital subscriptions — worldwide
+NOTEHITS seo-batch44-notes.txt
+  Counts: {'images_existing': 14, 'outbound_men': 6, 'outbound_ar': 2, 'tranche_ar': 6, 'tranche_education': 9, 'sector_to_money_links': 36, 'sector_to_money_ar': 12, 'faq_questions': 36, 'outbound_fr': 2, 'tranche_fr': 6, 'sector_to_money_fr': 12, 'outbound_en': 2, 'tranche_en': 6, 'sector_to_money_e
+  Conversion gaps definition (tranche): sector pages with no same-language link to ChatGPT/Canva money pages. Before: all tranche pages (moneylinks empty in audit for education; counted in script as sector_to_money added). After: 0 tranche pages without both money links, by construction. Not a site-wi
+  Cannibalisation / merge proposals (notes only, nothing deleted/merged/created): (1) 551 blog sector pages share templates; similarity families in audit - propose future differentiation by profession clusters (health, regulated, retail, food, services) rather than merging, since each targets a distin
+  Fix2 counts: {'images_added': 12, 'images_added_fr': 6, 'tranche_fr': 6, 'sector_to_money': 24, 'sector_to_money_fr': 12, 'faq': 24, 'images_added_en': 6, 'tranche_en': 6, 'sector_to_money_en': 12, 'money_to_sector': 18, 'money_to_sector_fr': 6, 'money_to_sector_en': 12, 'meta_fixed': 2, 'files_date
+  Total tranche = 18 + 12 = 30. Sector-to-money total 36+24, money-to-sector total 36+18, FAQ questions total 36+24, images added total 4+12.
+NOTEHITS seo-batch45-notes.txt
+  TRANCHE_DONE faq_questions_added=60 sector_to_money_links=60 images_alt_added=30 official_outbound=30
+  money_to_sector_links=40
+  TRANCHE_DONE faq_added=60 sector_to_money=60 images_alt=30 outbound_official=30
+  money_to_sector_links=60
+NOTEHITS seo-batch46-notes.txt
+  Internal links sector->money: 30 money->sector: 30 money pages edited: 9
+NOTEHITS seo-batch47-audit.txt
+    en/blog/cheap-subscriptions-morocco/index.html Cheap subscriptions in Morocco — ChatGPT
+   internal_links ['/', '/blog/', '/blog/abonnements-algerie/', '/blog/abonnements-egypte/', '/blog/abonnements-golfe/', '/blog/abonnements-maroc/', '/blog/abonnements-tunisie/', '/comment-payer/', '/contact/', '/en/blog/cheap-subscriptions/', '/en/blog/subscriptions-international/', '/faq/', '/favico
+   internal_links ['/', '/blog/', '/blog/abonnements-algerie/', '/blog/abonnements-egypte/', '/blog/abonnements-golfe/', '/blog/abonnements-maroc/', '/blog/abonnements-tunisie/', '/comment-payer/', '/contact/', '/en/blog/cheap-subscriptions/', '/en/blog/subscriptions-international/', '/faq/', '/favico
+   internal_links ['/', '/blog/', '/blog/abonnements-algerie/', '/blog/abonnements-egypte/', '/blog/abonnements-golfe/', '/blog/abonnements-maroc/', '/blog/abonnements-tunisie/', '/comment-payer/', '/contact/', '/en/blog/cheap-subscriptions/', '/en/blog/subscriptions-international/', '/faq/', '/favico
+   internal_links ['/', '/blog/', '/blog/abonnements-algerie/', '/blog/abonnements-egypte/', '/blog/abonnements-golfe/', '/blog/abonnements-maroc/', '/blog/abonnements-tunisie/', '/comment-payer/', '/contact/', '/en/blog/cheap-subscriptions/', '/en/blog/subscriptions-international/', '/faq/', '/favico
+   internal_links ['/', '/blog/', '/blog/abonnements-algerie/', '/blog/abonnements-egypte/', '/blog/abonnements-golfe/', '/blog/abonnements-maroc/', '/blog/abonnements-tunisie/', '/comment-payer/', '/contact/', '/en/blog/cheap-subscriptions/', '/en/blog/subscriptions-international/', '/faq/', '/favico
+   internal_links ['/', '/blog/abonnements-algerie/', '/blog/abonnements-egypte/', '/blog/abonnements-golfe/', '/blog/abonnements-tunisie/', '/comment-payer/', '/contact/', '/en/blog/', '/en/blog/canva-pro-own-email-vs-team-invite/', '/en/blog/cheap-canva-pro/', '/en/blog/cheap-subscriptions-morocco/'
+   internal_links ['/', '/blog/abonnements-algerie/', '/blog/abonnements-egypte/', '/blog/abonnements-golfe/', '/blog/abonnements-tunisie/', '/en/blog/', '/en/blog/canva-pro-own-email-vs-team-invite/', '/en/blog/cheap-canva-pro-morocco/', '/en/blog/cheap-subscriptions-morocco/', '/en/blog/cheap-subscr
+   internal_links ['/', '/blog/abonnements-algerie/', '/blog/abonnements-egypte/', '/blog/abonnements-golfe/', '/blog/abonnements-tunisie/', '/comment-payer/', '/contact/', '/en/blog/', '/en/blog/cheap-subscriptions-morocco/', '/en/blog/cheap-subscriptions/', '/en/blog/subscriptions-international/', '
+   internal_links ['/', '/blog/abonnements-algerie/', '/blog/abonnements-egypte/', '/blog/abonnements-golfe/', '/blog/abonnements-tunisie/', '/en/blog/', '/en/blog/cheap-subscriptions-morocco/', '/en/blog/cheap-subscriptions/', '/en/blog/subscription-prices-developed-countries/', '/en/blog/subscriptio
+   internal_links ['/', '/blog/abonnements-algerie/', '/blog/abonnements-egypte/', '/blog/abonnements-golfe/', '/blog/abonnements-tunisie/', '/comment-payer/', '/contact/', '/en/blog/', '/en/blog/chatgpt-plus-private-vs-shared-account/', '/en/blog/cheap-chatgpt-plus/', '/en/blog/cheap-subscriptions-mo
+   internal_links ['/', '/blog/abonnements-algerie/', '/blog/abonnements-egypte/', '/blog/abonnements-golfe/', '/blog/abonnements-tunisie/', '/en/blog/', '/en/blog/chatgpt-plus-private-vs-shared-account/', '/en/blog/cheap-chatgpt-plus-morocco/', '/en/blog/cheap-subscriptions-morocco/', '/en/blog/cheap
+NOTEHITS seo-batch47-audit6.txt
+  TARGETPAGE en/blog/cheap-subscriptions-morocco/index.html 700count 2 349 0 wa ['https://wa.me/212726634456?text=Hello%20Said%20Digital%20(from%20/en/blog/cheap-subscriptions-morocco/)', 'https://wa.me/212726634456?text=Hello%20Said%20Digital%20(from%20/en/blog/cheap-subscriptions-morocco/)', 'https:
+  MONEY produits/chatgpt-plus-maroc/index.html True 19579 sectorlinks 29
+  MONEY produits/canva-pro-maroc/index.html True 18082 sectorlinks 36
+  MONEY prix-abonnements-maroc/index.html True 12998 sectorlinks 0
+  MONEY comment-payer/index.html True 13191 sectorlinks 0
+  MONEY garantie/index.html True 10118 sectorlinks 1
+  MONEY faq/index.html True 12401 sectorlinks 0
+NOTEHITS seo-batch47-notes.txt
+  Tranche family chosen: construction, home and property sector pages (largest remaining cluster after earlier families), 26 pages: carrelage, climatisation, desinsectisation, droguerie, electromenager, ferronnerie, jardinage-paysagiste, marbre-granit, materiaux-construction, piscine, quincaillerie-ou
+  Sector pages vs money pages: sector pages link to money pages with varied anchors; money pages link back to sector guides. Monitor whether sector pages start competing with money pages for generic subscription queries.
+NOTEHITS seo-batch47-tranche.txt
+  sector_to_money_links 104 money_to_sector_links 26
+NOTEHITS seo-batch48-audit.txt
+    https://saiddigital.dpdns.org/en/blog/cheap-subscriptions-morocco/
+   links_internal ['/', '/blog/', '/blog/abonnements-algerie/', '/blog/abonnements-egypte/', '/blog/abonnements-golfe/', '/blog/abonnements-maroc/', '/blog/abonnements-tunisie/', '/comment-payer/', '/contact/', '/en/blog/cheap-subscriptions/', '/en/blog/subscriptions-international/', '/faq/', '/favico
+   links_internal ['/', '/blog/', '/blog/abonnements-algerie/', '/blog/abonnements-egypte/', '/blog/abonnements-golfe/', '/blog/abonnements-maroc/', '/blog/abonnements-tunisie/', '/comment-payer/', '/contact/', '/en/blog/cheap-subscriptions/', '/en/blog/subscriptions-international/', '/faq/', '/favico
+   links_internal ['/', '/blog/', '/blog/abonnements-algerie/', '/blog/abonnements-egypte/', '/blog/abonnements-golfe/', '/blog/abonnements-maroc/', '/blog/abonnements-tunisie/', '/comment-payer/', '/contact/', '/en/blog/cheap-subscriptions/', '/en/blog/subscriptions-international/', '/faq/', '/favico
+   links_internal ['/', '/blog/', '/blog/abonnements-algerie/', '/blog/abonnements-egypte/', '/blog/abonnements-golfe/', '/blog/abonnements-maroc/', '/blog/abonnements-tunisie/', '/comment-payer/', '/contact/', '/en/blog/cheap-subscriptions/', '/en/blog/subscriptions-international/', '/faq/', '/favico
+   links_internal ['/', '/blog/', '/blog/abonnements-algerie/', '/blog/abonnements-egypte/', '/blog/abonnements-golfe/', '/blog/abonnements-maroc/', '/blog/abonnements-tunisie/', '/comment-payer/', '/contact/', '/en/blog/cheap-subscriptions/', '/en/blog/subscriptions-international/', '/faq/', '/favico
+   links_internal ['/', '/blog/', '/blog/abonnements-algerie/', '/blog/abonnements-egypte/', '/blog/abonnements-golfe/', '/blog/abonnements-maroc/', '/blog/abonnements-tunisie/', '/comment-payer/', '/contact/', '/en/blog/cheap-subscriptions/', '/en/blog/subscriptions-international/', '/faq/', '/favico
+   links_internal ['/', '/blog/', '/blog/abonnements-algerie/', '/blog/abonnements-egypte/', '/blog/abonnements-golfe/', '/blog/abonnements-maroc/', '/blog/abonnements-tunisie/', '/comment-payer/', '/contact/', '/en/blog/cheap-subscriptions/', '/en/blog/subscriptions-international/', '/faq/', '/favico
+   links_internal ['/', '/blog/', '/blog/abonnements-algerie/', '/blog/abonnements-egypte/', '/blog/abonnements-golfe/', '/blog/abonnements-maroc/', '/blog/abonnements-tunisie/', '/comment-payer/', '/contact/', '/en/blog/cheap-subscriptions/', '/en/blog/subscriptions-international/', '/faq/', '/favico
+   links_internal ['/', '/blog/', '/blog/abonnements-algerie/', '/blog/abonnements-egypte/', '/blog/abonnements-golfe/', '/blog/abonnements-maroc/', '/blog/abonnements-tunisie/', '/blog/chatgpt-gratuit-ou-plus-maroc/', '/blog/chatgpt-plus-compte-prive-vs-partage-maroc/', '/blog/compte-chatgpt-plus-pri
+   links_internal ['/', '/blog/', '/blog/abonnements-algerie/', '/blog/abonnements-egypte/', '/blog/abonnements-golfe/', '/blog/abonnements-maroc/', '/blog/abonnements-tunisie/', '/blog/claude-vs-chatgpt-maroc/', '/blog/limites-chatgpt-gratuit-maroc/', '/blog/prix-chatgpt-plus-maroc/', '/comment-payer
+   links_internal ['/', '/blog/abonnements-algerie/', '/blog/abonnements-egypte/', '/blog/abonnements-golfe/', '/blog/abonnements-tunisie/', '/comment-payer/', '/contact/', '/en/blog/', '/en/blog/chatgpt-plus-private-vs-shared-account/', '/en/blog/cheap-chatgpt-plus/', '/en/blog/cheap-subscriptions-mo
+   links_internal ['/', '/blog/abonnements-algerie/', '/blog/abonnements-egypte/', '/blog/abonnements-golfe/', '/blog/abonnements-tunisie/', '/comment-payer/', '/en/blog/cheap-subscriptions-morocco/', '/en/blog/cheap-subscriptions/', '/en/blog/subscriptions-international/', '/en/contact/', '/en/faq/',
+  <p class="countries"><a href="/en/blog/cheap-subscriptions-morocco/">Moroc
+   links_internal ['/', '/blog/abonnements-algerie/', '/blog/abonnements-egypte/', '/blog/abonnements-golfe/', '/blog/abonnements-tunisie/', '/comment-payer/', '/contact/', '/en/blog/', '/en/blog/canva-pro-own-email-vs-team-invite/', '/en/blog/cheap-canva-pro/', '/en/blog/cheap-subscriptions-morocco/'
+  <p class="countries"><a href="/en/blog/cheap-subscriptions-morocco/">
+   links_internal ['/', '/blog/abonnements-algerie/', '/blog/abonnements-egypte/', '/blog/abonnements-golfe/', '/blog/abonnements-tunisie/', '/en/blog/', '/en/blog/canva-pro-own-email-vs-team-invite/', '/en/blog/cheap-canva-pro-morocco/', '/en/blog/cheap-subscriptions-morocco/', '/en/blog/cheap-subscr
+  <p class="countries"><a href="/en/blog/cheap-subscriptions-morocco/">Morocco<
+   links_internal ['/', '/blog/abonnements-algerie/', '/blog/abonnements-egypte/', '/blog/abonnements-golfe/', '/blog/abonnements-tunisie/', '/comment-payer/', '/contact/', '/en/blog/', '/en/blog/cheap-subscriptions-morocco/', '/en/blog/cheap-subscriptions/', '/en/blog/subscriptions-international/', '
+   links_internal ['/', '/blog/abonnements-algerie/', '/blog/abonnements-egypte/', '/blog/abonnements-golfe/', '/blog/abonnements-tunisie/', '/comment-payer/', '/en/blog/cheap-subscriptions-morocco/', '/en/blog/cheap-subscriptions/', '/en/blog/subscriptions-international/', '/en/contact/', '/en/faq/',
+  <p class="countries"><a href="/en/blog/cheap-subscriptions-morocco/">Morocco
+   links_internal ['/', '/blog/abonnements-algerie/', '/blog/abonnements-egypte/', '/blog/abonnements-golfe/', '/blog/abonnements-tunisie/', '/comment-payer/', '/contact/', '/en/blog/', '/en/blog/cheap-subscriptions-morocco/', '/en/blog/cheap-subscriptions/', '/en/blog/subscriptions-international/', '
+   links_internal ['/', '/blog/abonnements-algerie/', '/blog/abonnements-egypte/', '/blog/abonnements-golfe/', '/blog/abonnements-tunisie/', '/comment-payer/', '/en/blog/cheap-subscriptions-morocco/', '/en/blog/cheap-subscriptions/', '/en/blog/subscriptions-international/', '/en/contact/', '/en/faq/',
+  <p class="countries"><a href="/en/blog/cheap-subscriptions-morocco/">Mo
+   links_internal ['/', '/blog/abonnements-algerie/', '/blog/abonnements-egypte/', '/blog/abonnements-golfe/', '/blog/abonnements-tunisie/', '/comment-payer/', '/contact/', '/en/blog/', '/en/blog/cheap-subscriptions-morocco/', '/en/blog/cheap-subscriptions/', '/en/blog/subscriptions-international/', '
+   links_internal ['/', '/blog/abonnements-algerie/', '/blog/abonnements-egypte/', '/blog/abonnements-golfe/', '/blog/abonnements-tunisie/', '/comment-payer/', '/en/blog/cheap-subscriptions-morocco/', '/en/blog/cheap-subscriptions/', '/en/blog/subscriptions-international/', '/en/contact/', '/en/faq/',
+  <p class="countries"><a href="/en/blog/cheap-subscriptions-morocco/">Mo
+   links_internal ['/', '/blog/abonnements-algerie/', '/blog/abonnements-egypte/', '/blog/abonnements-golfe/', '/blog/abonnements-tunisie/', '/comment-payer/', '/contact/', '/en/blog/', '/en/blog/cheap-subscriptions-morocco/', '/en/blog/cheap-subscriptions/', '/en/blog/subscriptions-international/', '
+   links_internal ['/', '/blog/abonnements-algerie/', '/blog/abonnements-egypte/', '/blog/abonnements-golfe/', '/blog/abonnements-tunisie/', '/en/blog/', '/en/blog/cheap-subscriptions-morocco/', '/en/blog/cheap-subscriptions/', '/en/blog/subscription-prices-developed-countries/', '/en/blog/subscriptio
+  <p class="countries"><a href="/en/blog/cheap-subscriptions-morocco/">Morocco</a
+   links_internal ['/', '/blog/abonnements-algerie/', '/blog/abonnements-egypte/', '/blog/abonnements-golfe/', '/blog/abonnements-tunisie/', '/comment-payer/', '/contact/', '/en/blog/', '/en/blog/cheap-subscriptions-morocco/', '/en/blog/cheap-subscriptions/', '/en/blog/subscriptions-international/', '
+   links_internal ['/', '/blog/abonnements-algerie/', '/blog/abonnements-egypte/', '/blog/abonnements-golfe/', '/blog/abonnements-tunisie/', '/comment-payer/', '/contact/', '/en/blog/cheap-subscriptions-morocco/', '/en/blog/cheap-subscriptions/', '/en/blog/subscriptions-international/', '/en/faq/', '/
+   links_internal ['/', '/blog/abonnements-algerie/', '/blog/abonnements-egypte/', '/blog/abonnements-golfe/', '/blog/abonnements-tunisie/', '/comment-payer/', '/contact/', '/en/blog/', '/en/blog/cheap-subscriptions-morocco/', '/en/blog/cheap-subscriptions/', '/en/blog/subscriptions-international/', '
+   links_internal ['/', '/blog/abonnements-algerie/', '/blog/abonnements-egypte/', '/blog/abonnements-golfe/', '/blog/abonnements-tunisie/', '/comment-payer/', '/contact/', '/en/blog/cheap-subscriptions-morocco/', '/en/blog/cheap-subscriptions/', '/en/blog/subscriptions-international/', '/en/faq/', '/
+  == en/blog/cheap-subscriptions-morocco/index.html bytes 9643 words 312 sha 4bc147b596c2
+   lang en canonical https://saiddigital.dpdns.org/en/blog/cheap-subscriptions-morocco/
+   links_internal ['/', '/blog/abonnements-algerie/', '/blog/abonnements-egypte/', '/blog/abonnements-golfe/', '/blog/abonnements-tunisie/', '/comment-payer/', '/contact/', '/en/blog/', '/en/blog/cheap-canva-pro-morocco/', '/en/blog/cheap-capcut-pro-morocco/', '/en/blog/cheap-chatgpt-plus-morocco/', '
+   wa ['https://wa.me/212726634456?text=Hello%20Said%20Digital%20(from%20/en/blog/cheap-subscriptions-morocco/)']
+   faq_snippet a Pro 30 MAD/year</div> <div>Price, availability and account type confirmed on WhatsApp before payment.</div> <a class="btn" href="https://wa.me/212726634456?text=Hello%20Said%20Digital%20(from%20/en/blog/cheap-subscriptions-morocco/)">Order on WhatsApp +212726634456</a></div> <h2>FAQ</
+  <header><a class="logo" href="/">Said <span>Digital</span></a><nav><a href="/en/blog/cheap-subscriptions/">Cheap subscriptions</a><a href="/en/products/">Products</a><a href="/en/faq/">FAQ</a><a href="https://wa.me/212726634456?text=Hello%20Said%20Digital%20(from%20/en/blog/cheap-subscriptions-moroc
+   links_internal ['/', '/blog/abonnements-algerie/', '/blog/abonnements-egypte/', '/blog/abonnements-golfe/', '/blog/abonnements-tunisie/', '/comment-payer/', '/contact/', '/en/blog/', '/en/blog/cheap-canva-pro/', '/en/blog/cheap-capcut-pro/', '/en/blog/cheap-chatgpt-plus/', '/en/blog/cheap-claude/',
+  SECTOR_MISSING /en/blog/subscription-tiling-contractor-morocco/
+  SECTOR_MISSING /en/blog/subscription-landscaping-gardener-morocco/
+  SECTOR_MISSING /en/blog/subscription-marble-granite-morocco/
+  SECTOR_MISSING /en/blog/subscription-event-hall-morocco/
+  SECTOR_MISSING /en/blog/subscription-dress-rental-morocco/
+  SECTOR_MISSING /en/blog/subscription-glazing-aluminium-morocco/
+  SECTOR_MISSING /en/blog/subscription-building-painting-morocco/
+  SECTOR_MISSING /en/blog/subscription-copy-shop-morocco/
+  SECTOR_MISSING /en/blog/subscription-internet-cafe-morocco/
+  SECTOR_MISSING /en/blog/subscription-appliance-shop-morocco/
+  SECTOR_MISSING /en/blog/subscription-air-conditioning-morocco/
+  SECTOR_MISSING /fr/blog/abonnement-pieces-detachees-auto-maroc/
+  SECTOR_MISSING /en/blog/subscription-auto-parts-morocco/
+  SECTOR_MISSING /blog/abonnement-pieces-detachees-auto-maroc/
+  SECTOR_MISSING /en/blog/subscription-butcher-morocco/
+  SECTOR_MISSING /en/blog/subscription-fishmonger-morocco/
+  SECTOR_MISSING /en/blog/subscription-haberdashery-morocco/
+  SECTOR_MISSING /en/blog/subscription-phone-shop-morocco/
+  SECTOR_EDITED 30 INTERNAL_LINKS_FROM_SECTOR 60
+NOTEHITS seo-batch5-20261228.txt
+  BEFORE en/products/capcut-pro/index.html words=259 inbound_ed=21 from=['en/blog/capcut-pro-account-vs-your-account/index.html', 'en/blog/cheap-canva-pro-morocco/index.html', 'en/blog/cheap-canva-pro/index.html', 'en/blog/cheap-capcut-pro-morocco/index.html', 'en/blog/cheap-capcut-pro/index.html', 'e
+  EDITED ['blog/abonnements-etudiants-maroc/index.html', 'blog/meilleurs-outils-ia-maroc/index.html', 'en/blog/cheap-canva-pro-morocco/index.html', 'en/blog/cheap-canva-pro/index.html', 'en/blog/cheap-capcut-pro-morocco/index.html', 'en/blog/cheap-capcut-pro/index.html', 'en/blog/cheap-chatgpt-plus-mo
+NOTEHITS seo-batch6-20261228.txt
+  en_blog_dirs=['buy-in-one-country-use-in-another', 'buy-without-sharing-password', 'buying-subscription-during-sale-promo', 'cancel-order-before-activation', 'cancel-refund-after-activation', 'canva-pro-own-email-vs-team-invite', 'capcut-pro-account-vs-your-account', 'change-email-after-activation',
+  MAP /blog/abonnements-maroc/ -> /en/blog/cheap-subscriptions-morocco/
+  sitemap_after=700 loc_set_same=True edited=['en/blog/cheap-canva-pro-morocco/index.html', 'en/blog/cheap-canva-pro/index.html', 'en/blog/cheap-capcut-pro-morocco/index.html', 'en/blog/cheap-capcut-pro/index.html', 'en/blog/cheap-chatgpt-plus-morocco/index.html', 'en/blog/cheap-chatgpt-plus/index.htm
+SAMPLE_MAIN blog/chatgpt-plus-gratuit-maroc/index.html
+<!doctype html>
+<html lang="ar-MA" dir="rtl">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="color-scheme" content="light" />
+<title>كيفاش تاخذ ChatGPT Plus مجاناً في المغرب؟ الحقيقة بلا نصب</title>
+<meta name="description" content="واش ChatGPT Plus مجاني في المغرب؟ الطريقة الرسمية المجانية أو التجربة، الحدود، وتحذير من الحسابات المسروقة، مع عرض Said Digital الصريح." />
+<link rel="canonical" href="https://saiddigital.dpdns.org/blog/chatgpt-plus-gratuit-maroc/" />
+<link rel="alternate" hreflang="ar-MA" href="https://saiddigital.dpdns.org/blog/chatgpt-plus-gratuit-maroc/" />
+<link rel="alternate" hreflang="x-default" href="https://saiddigital.dpdns.org/blog/chatgpt-plus-gratuit-maroc/" />
+<meta property="og:type" content="article" />
+<meta property="og:title" content="كيفاش تاخذ ChatGPT Plus مجاناً في المغرب؟ الحقيقة بلا نصب" />
+<meta property="og:description" content="واش ChatGPT Plus مجاني في المغرب؟ الطريقة الرسمية المجانية أو التجربة، الحدود، وتحذير من الحسابات المسروقة، مع عرض Said Digital الصريح." />
+<meta property="og:url" content="https://saiddigital.dpdns.org/blog/chatgpt-plus-gratuit-maroc/" />
+<meta property="og:image" content="https://saiddigital.dpdns.org/assets/logos/chatgpt.webp" />
+<meta property="og:image:width" content="192">
+<meta property="og:image:height" content="192">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "كيفاش تاخذ ChatGPT Plus مجاناً في المغرب؟", "description": "واش ChatGPT Plus مجاني في المغرب؟ الطريقة الرسمية المجانية أو التجربة، الحدود، وتحذير من الحسابات المسروقة، مع عرض Said Digital الصريح.", "inLanguage": "ar-MA", "dateModified": "2026-12-29", "author": {"@type": "Organization", "name": "Said Digital"}, "publisher": {"@type": "Organization", "name": "Said Digital", "logo": {"@type": "ImageObject", "url": "https://saiddigital.dpdns.org/favicon.png"}}, "image": "https://saiddigital.dpdns.org/assets/logos/chatgpt.webp", "mainEntityOfPage": {"@type": "WebPage", "@id": "https://saiddigital.dpdns.org/blog/chatgpt-plus-gratuit-maroc/"}}</script>
+<script type="application/ld+json">
+{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "واش ChatGPT Plus مجاني بالصح؟", "acceptedAnswer": {"@type": "Answer", "text": "ChatGPT عندو نسخة مجانية رسمية: كتدخل بحسابك وكتستعمل المحادثة والبحث والصور والملفات بحدود. Plus ماشي مجاني رسمياً، وما كاين حتى طريقة قانونية تخلي Plus دائم فابور."}}, {"@type": "Question", "name": "إمتى خاصني نخلص على ChatGPT Plus؟", "acceptedAnswer": {"@type": "Answer", "text": "غير ملي الحدود ديال المجاني كتولي تعطلك بانتظام. إلا كان الاستعمال قليل، المجاني كافي."}}, {"@type": "Question", "name": "كيفاش نطلب عند Said Digital؟", "acceptedAnswer": {"@type": "Answer", "text": "صيفط سمية الاشتراك والمدة في واتساب +212726634456، وغادي يتأكد ليك الثمن والتوفر ونوع الحساب قبل الخلاص."}}]}
+</script>
+<style>
+:root{--ink:#14142b;--muted:#5a5a72;--accent:#5b3df5;--accent2:#8b5cf6;--bg:#f7f7fc;--card:#fff;--line:#e6e6f2;--wa:#1faa55}
+*{box-sizing:border-box}body{margin:0;font-family:system-ui,"Segoe UI",Tahoma,Arial,sans-serif;background:var(--bg);color:var(--ink);line-height:1.75}
+.wrap{max-width:760px;margin:0 auto;padding:20px 16px 56px}
+header{display:flex;justify-content:space-between;align-items:center;padding:6px 0 18px;flex-wrap:wrap;gap:8px}
+.logo{font-weight:800;font-size:1.15rem;color:var(--ink);text-decoration:none}.logo span{color:var(--accent)}
+nav a{color:var(--muted);text-decoration:none;font-size:.95rem;margin-inline-start:14px}
+h1{font-size:1.7rem;line-height:1.45;margin:.4em 0 .3em}h2{font-size:1.25rem;margin:1.6em 0 .4em}
+.lead{color:var(--muted);font-size:1.05rem}
+.price-card{background:linear-gradient(135deg,var(--accent),var(--accent2));color:#fff;border-radius:18px;padding:22px;margin:20px 0}
+.price-card .big{font-size:1.4rem;font-weight:800}
+.btn{display:block;text-align:center;background:var(--wa);color:#fff;font-weight:700;font-size:1.1rem;padding:15px;border-radius:14px;text-decoration:none;margin-top:14px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px 20px;margin:14px 0}
+ul{padding-inline-start:20px;margin:.4em 0}li{margin:.35em 0}ol{padding-inline-start:20px}ol li{margin:.5em 0}
+details{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px 18px;margin:10px 0}
+summary{font-weight:700;cursor:pointer}
+table{width:100%;border-collapse:collapse;background:var(--card);border:1px solid var(--line)}th,td{padding:12px 14px;text-align:start;border-bottom:1px solid var(--line)}th{background:#efeaff}
+footer{color:var(--muted);font-size:.9rem;margin-top:36px;border-top:1px solid var(--line);padding-top:16px}a{color:var(--accent)}
+.countries{font-size:.92rem;color:var(--muted)}
+</style>
+<link rel="icon" href="/favicon.ico" sizes="any" />
+<link rel="icon" type="image/png" href="/favicon.png" />
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Said Digital", "item": "https://saiddigital.dpdns.org/"}, {"@type": "ListItem", "position": 2, "name": "المدونة", "item": "https://saiddigital.dpdns.org/blog/"}, {"@type": "ListItem", "position": 3, "name": "كيفاش تاخذ ChatGPT Plus مجاناً في المغرب؟", "item": "https://saiddigital.dpdns.org/blog/chatgpt-plus-gratuit-maroc/"}]}</script><meta name="twitter:card" content="summary_large_image"><meta name="twitter:image" content="https://saiddigital.dpdns.org/assets/logos/chatgpt.webp">
+<meta name="twitter:title" content="كيفاش تاخذ ChatGPT Plus مجاناً في المغرب؟ الحقيقة بلا نصب">
+<meta name="twitter:description" content="واش ChatGPT Plus مجاني في المغرب؟ الطريقة الرسمية المجانية أو التجربة، الحدود، وتحذير من الحسابات المسروقة، مع عرض Said Digital الصريح."><meta name="theme-color" content="#5b3df5"><link rel="manifest" href="/site.webmanifest"><link rel="apple-touch-icon" href="/favicon.png"></head>
+<body>
+<div class="wrap">
+<header><a class="logo" href="/">Said <span>Digital</span></a><nav><a href="/produits/">جميع الاشتراكات</a><a href="/comment-payer/">كيفاش تخلص</a><a href="/faq/">الأسئلة الشائعة</a><a href="https://wa.me/212726634456?text=%D8%B3%D9%84%D8%A7%D9%85%20Said%20Digital%20(from%20/blog/chatgpt-plus-gratuit-maroc/)">واتساب</a></nav></header>
+<p class="countries"><a href="/blog/abonnements-maroc/">المغرب</a> · <a href="/blog/abonnements-algerie/">الجزائر</a> · <a href="/blog/abonnements-tunisie/">تونس</a> · <a href="/blog/abonnements-egypte/">مصر</a> · <a href="/blog/abonnements-golfe/">الخليج</a> · <a href="/fr/blog/abonnements-europe-francophone/">Europe</a> · <a href="/en/blog/subscriptions-international/">Worldwide</a></p>
+<h1>كيفاش تاخذ ChatGPT Plus مجاناً في المغرب؟</h1>
+<p class="lead">إلا كنتي كتقلب على ChatGPT Plus فابور، هنا الجواب الصريح: شنو مجاني رسمياً، شنو غير تجربة، وشنو نصب خاصك تبعد منو.</p>
+<h2>شنو المجاني الرسمي؟</h2>
+<p>ChatGPT عندو نسخة مجانية رسمية: كتدخل بحسابك وكتستعمل المحادثة والبحث والصور والملفات بحدود. Plus ماشي مجاني رسمياً، وما كاين حتى طريقة قانونية تخلي Plus دائم فابور.</p>
+<p>الطريقة الآمنة هي تبدا من الموقع أو التطبيق الرسمي ديال الخدمة، بحسابك نتا، وتشوف شنو معروض لحسابك وبلدك. العروض كتبدل، فاللي كيبان في حسابك هو اللي كيتحسب.</p>
+<h2>فين كيوقف المجاني؟</h2>
+<p>الحدود كتبان في الصور والملفات والتحليل والنماذج المتقدمة والاستعمال المكثف، وكتقدر توقف في النص حتى يتجدد الحد.</p>
+<p>إلا كان استعمالك خفيف، خليك في المجاني وما تخلص والو. الاشتراك كيستاهل غير ملي الحدود كتولي تعطلك في الدراسة أو الخدمة أو صناعة المحتوى كل نهار.</p>
+<h2>تحذير قبل ما تقلب على الفابور</h2>
+<p>حذر من الحسابات المسروقة أو المشتركة بلا ما يتقال ليك، ومن المواقع اللي كتطلب كلمة السر أو كتوعد بلا حدود. الحساب المشترك يقدر يوقف، وتقدر محادثاتك أو خدمتك تبان لغيرك، والثمن الرخيص بزاف بلا شرح غالباً عندو سبب.</p>
+<p>ما تدخلش كلمة السر ديالك في مواقع غريبة، وما تحملش تطبيقات معدلة كتوعد بفتح المدفوع؛ تقدر تخسر حسابك أو جهازك.</p>
+<h2>إلا بغيتي المدفوع بلا بطاقة دولية</h2>
+<p>عند Said Digital: ChatGPT Plus حساب خاص جاهز، ماشي مشترك، بـ120 درهم/شهر، والخلاص بالدرهم بلا بطاقة دولية.</p>
+<p>الطلب في واتساب +212726634456: الثمن والتوفر ونوع الحساب كيتأكدو قبل الخلاص، والخلاص في المغرب بالدرهم بتحويل بنكي أو Cash Plus أو Wafacash. شوف حتى <a href="/comment-payer/">كيفاش تخلص</a> و<a href="/garantie/">الضمان</a> و<a href="/faq/">الأسئلة الشائعة</a>.</p>
+
+<div class="price-card"><div class="big">عند Said Digital: ChatGPT Plus حساب خاص جاهز، ماشي مشترك، بـ120 درهم/شهر، والخلاص بالدرهم بلا بطاقة دولية.</div>
+<div>الثمن والتوفر ونوع الحساب كيتأكدو في واتساب قبل الخلاص، بلا التزام.</div>
+<a class="btn" href="https://wa.me/212726634456?text=%D8%B3%D9%84%D8%A7%D9%85%20Said%20Digital%20(from%20/blog/chatgpt-plus-gratuit-maroc/)">طلب في واتساب +212726634456</a></div>
+<h2>أسئلة شائعة</h2>
+<details><summary>واش ChatGPT Plus مجاني بالصح؟</summary><p>ChatGPT عندو نسخة مجانية رسمية: كت
+SAMPLE_MAIN en/blog/cheap-chatgpt-plus-morocco/index.html
+<!doctype html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="color-scheme" content="light" />
+<title>Cheap ChatGPT Plus in Morocco — price and account type</title>
+<meta name="description" content="Looking for cheap ChatGPT Plus in Morocco? Official free option, limits, shared-account warnings, and Said Digital&#x27;s clear offer on WhatsApp." />
+<link rel="canonical" href="https://saiddigital.dpdns.org/en/blog/cheap-chatgpt-plus-morocco/" />
+<link rel="alternate" hreflang="en" href="https://saiddigital.dpdns.org/en/blog/cheap-chatgpt-plus-morocco/" />
+<link rel="alternate" hreflang="x-default" href="https://saiddigital.dpdns.org/en/blog/cheap-chatgpt-plus-morocco/" />
+<meta property="og:type" content="article" />
+<meta property="og:title" content="Cheap ChatGPT Plus in Morocco — price and account type" />
+<meta property="og:description" content="Looking for cheap ChatGPT Plus in Morocco? Official free option, limits, shared-account warnings, and Said Digital&#x27;s clear offer on WhatsApp." />
+<meta property="og:url" content="https://saiddigital.dpdns.org/en/blog/cheap-chatgpt-plus-morocco/" />
+<meta property="og:image" content="https://saiddigital.dpdns.org/assets/logos/chatgpt.webp" />
+<meta property="og:image:width" content="192">
+<meta property="og:image:height" content="192">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "Cheap ChatGPT Plus in Morocco", "description": "Looking for cheap ChatGPT Plus in Morocco? Official free option, limits, shared-account warnings, and Said Digital's clear offer on WhatsApp.", "inLanguage": "en", "dateModified": "2026-12-29", "author": {"@type": "Organization", "name": "Said Digital"}, "publisher": {"@type": "Organization", "name": "Said Digital", "logo": {"@type": "ImageObject", "url": "https://saiddigital.dpdns.org/favicon.png"}}, "image": "https://saiddigital.dpdns.org/assets/logos/chatgpt.webp", "mainEntityOfPage": {"@type": "WebPage", "@id": "https://saiddigital.dpdns.org/en/blog/cheap-chatgpt-plus-morocco/"}}</script>
+<script type="application/ld+json">
+{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "What is the cheapest safe way to get ChatGPT Plus?", "acceptedAnswer": {"@type": "Answer", "text": "ChatGPT has an official free tier for everyday chat, search, images and files with limits. Plus itself is a paid plan; there is no legitimate permanent free Plus."}}, {"@type": "Question", "name": "Is Said Digital the cheapest ChatGPT Plus seller?", "acceptedAnswer": {"@type": "Answer", "text": "We do not claim to be the cheapest in Morocco or the world without proof. We state the account type and confirmed price clearly before payment."}}, {"@type": "Question", "name": "How do I order?", "acceptedAnswer": {"@type": "Answer", "text": "Message WhatsApp +212726634456 with the subscription name and duration. Price, availability and account type are confirmed before you pay."}}]}
+</script>
+<style>
+:root{--ink:#14142b;--muted:#5a5a72;--accent:#5b3df5;--accent2:#8b5cf6;--bg:#f7f7fc;--card:#fff;--line:#e6e6f2;--wa:#1faa55}
+*{box-sizing:border-box}body{margin:0;font-family:system-ui,"Segoe UI",Tahoma,Arial,sans-serif;background:var(--bg);color:var(--ink);line-height:1.75}
+.wrap{max-width:760px;margin:0 auto;padding:20px 16px 56px}
+header{display:flex;justify-content:space-between;align-items:center;padding:6px 0 18px;flex-wrap:wrap;gap:8px}
+.logo{font-weight:800;font-size:1.15rem;color:var(--ink);text-decoration:none}.logo span{color:var(--accent)}
+nav a{color:var(--muted);text-decoration:none;font-size:.95rem;margin-inline-start:14px}
+h1{font-size:1.7rem;line-height:1.45;margin:.4em 0 .3em}h2{font-size:1.25rem;margin:1.6em 0 .4em}
+.lead{color:var(--muted);font-size:1.05rem}
+.price-card{background:linear-gradient(135deg,var(--accent),var(--accent2));color:#fff;border-radius:18px;padding:22px;margin:20px 0}
+.price-card .big{font-size:1.4rem;font-weight:800}
+.btn{display:block;text-align:center;background:var(--wa);color:#fff;font-weight:700;font-size:1.1rem;padding:15px;border-radius:14px;text-decoration:none;margin-top:14px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px 20px;margin:14px 0}
+ul{padding-inline-start:20px;margin:.4em 0}li{margin:.35em 0}ol{padding-inline-start:20px}ol li{margin:.5em 0}
+details{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px 18px;margin:10px 0}
+summary{font-weight:700;cursor:pointer}
+table{width:100%;border-collapse:collapse;background:var(--card);border:1px solid var(--line)}th,td{padding:12px 14px;text-align:start;border-bottom:1px solid var(--line)}th{background:#efeaff}
+footer{color:var(--muted);font-size:.9rem;margin-top:36px;border-top:1px solid var(--line);padding-top:16px}a{color:var(--accent)}
+.countries{font-size:.92rem;color:var(--muted)}
+</style>
+<link rel="icon" href="/favicon.ico" sizes="any" />
+<link rel="icon" type="image/png" href="/favicon.png" />
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Said Digital", "item": "https://saiddigital.dpdns.org/en/"}, {"@type": "ListItem", "position": 2, "name": "Blog", "item": "https://saiddigital.dpdns.org/en/blog/"}, {"@type": "ListItem", "position": 3, "name": "Cheap ChatGPT Plus in Morocco", "item": "https://saiddigital.dpdns.org/en/blog/cheap-chatgpt-plus-morocco/"}]}</script><meta name="twitter:card" content="summary_large_image"><meta name="twitter:image" content="https://saiddigital.dpdns.org/assets/logos/chatgpt.webp">
+<meta name="twitter:title" content="Cheap ChatGPT Plus in Morocco — price and account type">
+<meta name="twitter:description" content="Looking for cheap ChatGPT Plus in Morocco? Official free option, limits, shared-account warnings, and Said Digital&#x27;s clear offer on WhatsApp."><meta name="theme-color" content="#5b3df5"><link rel="manifest" href="/site.webmanifest"><link rel="apple-touch-icon" href="/favicon.png"></head>
+<body>
+<div class="wrap">
+<header><a class="logo" href="/">Said <span>Digital</span></a><nav><a href="/en/blog/cheap-subscriptions/">Cheap subscriptions</a><a href="/en/products/">Products</a><a href="/en/faq/">FAQ</a><a href="https://wa.me/212726634456?text=Hello%20Said%20Digital%20(from%20/en/blog/cheap-chatgpt-plus-morocco/)">WhatsApp</a></nav></header>
+<p class="countries"><a href="/en/blog/cheap-subscriptions-morocco/">Morocco</a> · <a href="/blog/abonnements-algerie/">Algeria</a> · <a href="/blog/abonnements-tunisie/">Tunisia</a> · <a href="/blog/abonnements-egypte/">Egypt</a> · <a href="/blog/abonnements-golfe/">Gulf</a> · <a href="/fr/blog/abonnements-europe-francophone/">Europe</a> · <a href="/en/blog/subscriptions-international/">Worldwide</a></p>
+<h1>Cheap ChatGPT Plus in Morocco</h1>
+<p class="lead">Cheap should not mean stolen, shared without telling you, or dead after two days. Here is the honest way to pay less for ChatGPT Plus in Morocco.</p>
+<h2>Start with the official free option</h2>
+<p>ChatGPT has an official free tier for everyday chat, search, images and files with limits. Plus itself is a paid plan; there is no legitimate permanent free Plus.</p>
+<p>Limits hit image creation, uploads, data analysis, advanced models and heavy daily use. If that is enough for you, do not pay anyone.</p>
+<h2>Why some cheap offers are risky</h2>
+<p>Beware stolen or undisclosed shared accounts and sites asking for your password or promising unlimited access. A shared account can stop working, other people may see your chats or work, and a price that is far too low without a clear account type usually has a reason.</p>
+<p>Before paying any seller, ask four things: private or shared account, activation on your email or a ready account, exact duration, and what happens if it stops.</p>
+<h2>Said Digital offer</h2>
+<p>At Said Digital: ChatGPT Plus as a private ready account, not shared, 120 MAD/month in Morocco. Outside Morocco, ask on WhatsApp for your country price and payment method before ordering.</p>
+<p>Order on WhatsApp +212726634456. Price, availability and account type are confirmed before payment. In Morocco you can pay in dirhams by bank transfer, Cash Plus or Wafacash, with no international card and no automatic renewal. See <a href="/comment-payer/">how to pay</a> and <a href="/en/guarantee/">guarantee</a>.</p>
+
+<div class="price-card"><div class="big">At Said Digital: ChatGPT Plus as a private ready account, not shared, 120 MAD/month in Morocco. Outside Morocco, ask on WhatsApp for your country price and payment method before ordering.</div>
+<div>Price, availability and account type confirmed on WhatsApp before payment.</div>
+<a class="btn" href="https://wa.me/212726634456?text=Hello%20Said%20Digital%20(from%20/en/blog/cheap-chatgpt-plus-morocco/)
+SAMPLE_MAIN en/blog/subscriptions-for-dentists-morocco/index.html
+
+frozen en/products/apple-tv-plus/index.html 525671480ae8c36a1feb9cc67447826895127224f291c0e428bd4327454c2921
+frozen en/products/peacock/index.html 30cab8c3389e81295a9389492a19aeab352b34559b09a628ddaf36d37e0e381b
+frozen fr/produits/apple-tv-plus-maroc/index.html 9ef7903c67a96b79f45de4eeb587ba348fc4b8f71b35a09bdec59e1f5c0cb0de
+frozen fr/produits/peacock-maroc/index.html 9a17d5c4694be48f52edd4a13103114fed416c7f55cd26694e0519f008496d24
+frozen produits/apple-tv-plus-maroc/index.html b11b1daff756069567ab2ad06953f0f26ea65139140d4b8f5d14ebdfe8df49be
+frozen produits/peacock-maroc/index.html 644b5945baf1b1108944145d2e81eea1d45c583b5c6f4a401f09991c5562a154
+pro500 []
+count349 0
+kw blog/ichtirak-netflix-maroc/index.html 400 0 90 0
+kw blog/netflix-gratuit-maroc/index.html 400 0 90 0
+kw blog/netflix-profil-pin-vs-compte-prive-maroc/index.html 400 0 90 0
+kw en/blog/cheap-netflix-morocco/index.html 400 0 90 0
+kw en/blog/cheap-netflix/index.html 400 0 90 0
+kw en/blog/netflix-profile-pin-vs-private-account/index.html 400 0 90 0
+kw en/products/netflix/index.html 400 0 90 0
+kw fr/blog/netflix-profil-pin-vs-compte-prive-maroc/index.html 400 0 90 0
+kw fr/blog/prix-netflix-maroc/index.html 400 0 90 0
+kw fr/produits/netflix-maroc/index.html 400 0 90 0
+kw produits/netflix-maroc/index.html 400 0 90 0
+kw en/products/shahid-vip/index.html 400 0 90 0
+kw fr/produits/shahid-vip-maroc/index.html 400 0 90 0
+kw produits/shahid-vip-maroc/index.html 400 0 90 0
+kw en/products/microsoft-365/index.html 400 0 90 0
+kw fr/produits/microsoft-365-maroc/index.html 400 0 90 0
+kw produits/microsoft-365-maroc/index.html 400 0 90 0
+exists comment-payer True
+exists garantie True
+exists prix-abonnements-maroc True
+exists faq True
+exists produits True
+exists en/how-to-pay True
+exists en/guarantee True
+exists en/prices True
+exists en/faq True
+produits ['produits/adobe-creative-cloud-maroc/index.html', 'produits/apple-music-maroc/index.html', 'produits/apple-tv-plus-maroc/index.html', 'produits/bitdefender-maroc/index.html', 'produits/canva-pro-maroc/index.html', 'produits/capcut-pro-maroc/index.html', 'produits/chatgpt-plus-maroc/index.html', 'produits/chatgpt-pro-maroc/index.html', 'produits/claude-max-5x-maroc/index.html', 'produits/claude-pro-maroc/index.html', 'produits/coursera-maroc/index.html', 'produits/crunchyroll-premium-maroc/index.html', 'produits/cursor-pro-maroc/index.html', 'produits/disney-plus-maroc/index.html', 'produits/duolingo-super-maroc/index.html', 'produits/edx-maroc/index.html', 'produits/figma-maroc/index.html', 'produits/gemini-maroc/index.html', 'produits/google-ai-plus-maroc/index.html', 'produits/google-ai-pro-maroc/index.html', 'produits/grammarly-maroc/index.html', 'produits/grok-maroc/index.html', 'produits/leonardo-ai-maroc/index.html', 'produits/lovable-pro-maroc/index.html', 'produits/malwarebytes-maroc/index.html', 'produits/microsoft-365-maroc/index.html', 'produits/midjourney-maroc/index.html', 'produits/netflix-maroc/index.html', 'produits/nordvpn-maroc/index.html', 'produits/notion-plus-maroc/index.html', 'produits/openart-ai-maroc/index.html', 'produits/osn-plus-maroc/index.html', 'produits/packs-abonnements-maroc/index.html', 'produits/peacock-maroc/index.html', 'produits/perplexity-pro-maroc/index.html', 'produits/prime-video-maroc/index.html', 'produits/shahid-vip-maroc/index.html', 'produits/spotify-premium-maroc/index.html', 'produits/surfshark-vpn-maroc/index.html', 'produits/tod-maroc/index.html', 'produits/youtube-premium-maroc/index.html']
+enproducts ['en/products/adobe-creative-cloud/index.html', 'en/products/apple-music/index.html', 'en/products/apple-tv-plus/index.html', 'en/products/bitdefender/index.html', 'en/products/canva-pro/index.html', 'en/products/capcut-pro/index.html', 'en/products/chatgpt-plus/index.html', 'en/products/chatgpt-pro/index.html', 'en/products/claude-max-5x/index.html', 'en/products/claude-pro/index.html', 'en/products/coursera/index.html', 'en/products/crunchyroll-premium/index.html', 'en/products/cursor-pro/index.html', 'en/products/disney-plus/index.html', 'en/products/duolingo-super/index.html', 'en/products/edx/index.html', 'en/products/figma/index.html', 'en/products/gemini/index.html', 'en/products/google-ai-plus/index.html', 'en/products/google-ai-pro/index.html', 'en/products/grammarly/index.html', 'en/products/grok/index.html', 'en/products/leonardo-ai/index.html', 'en/products/lovable-pro/index.html', 'en/products/malwarebytes/index.html', 'en/products/microsoft-365/index.html', 'en/products/midjourney/index.html', 'en/products/netflix/index.html', 'en/products/nordvpn/index.html', 'en/products/notion-plus/index.html', 'en/products/openart-ai/index.html', 'en/products/osn-plus/index.html', 'en/products/peacock/index.html', 'en/products/perplexity-pro/index.html', 'en/products/prime-video/index.html', 'en/products/shahid-vip/index.html', 'en/products/spotify-premium/index.html', 'en/products/subscription-bundles/index.html', 'en/products/surfshark-vpn/index.html', 'en/products/tod/index.html', 'en/products/youtube-premium/index.html']
