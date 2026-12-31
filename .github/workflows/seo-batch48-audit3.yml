@@ -1,0 +1,45 @@
+name: seo-batch48-audit3
+"on":
+  push:
+    paths: [".github/workflows/seo-batch48-audit3.yml"]
+permissions: {contents: write}
+jobs:
+  a:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          python3 - <<'PY'
+          import os,re,html,glob,collections
+          L=[]
+          def p(*a): L.append(' '.join(str(x) for x in a))
+          def read(f):
+           try: return open(f,encoding='utf-8',errors='ignore').read()
+           except: return ''
+          def main(s):
+           m=re.search(r'<main.*?</main>',s,re.S|re.I); return m.group(0) if m else ''
+          def clean(s): return html.unescape(re.sub(r'<[^>]+>',' ',re.sub(r'<script.*?</script>',' ',s,flags=re.S|re.I)))
+          def wc(s): return len(re.findall(r"[^\W_]+",clean(s).lower(),flags=re.UNICODE))
+          def strip(s): return html.unescape(re.sub(r'<[^>]+>','',s)).strip()
+          files=sorted(glob.glob('en/blog/*/index.html'))
+          p('en_blog',len(files))
+          for f in files:
+           s=read(f);m=main(s); slug=f.split('/')[2]
+           p('EB',slug,'mw',wc(m),'faq',s.count('<summary'),'img',len(re.findall(r'<img',m)),'ogcat',re.findall(r'category-([a-z]+)',s)[:1],'dm',re.findall(r'dateModified.: .([0-9-]+)',s)[:1],'h1',strip(re.search(r'<h1[^>]*>(.*?)</h1>',s,re.S).group(1))[:90] if '<h1' in s else '')
+          for f in sorted(glob.glob('seo-batch4*.txt')):
+           t=read(f)
+           if 'EN' in t or 'sector' in t.lower(): p('NOTE',f); p(t[:3500])
+          # sample: a page with category img and one without, from en/blog
+          done=[f for f in files if 'category-' in main(read(f))]
+          todo=[f for f in files if 'category-' not in main(read(f))]
+          p('with_category_img_in_main',len(done),done[:5]); p('without',len(todo))
+          for f in (done[:1]+todo[:2]):
+           p('SAMPLE',f); p(main(read(f))[:7000])
+          for f in ['blog/chatgpt-plus-gratuit-maroc/index.html','en/blog/cheap-chatgpt-plus-morocco/index.html']:
+           s=read(f); p('HEAD',f); p(s[:s.lower().find('</head>')][:5000])
+           p('MAINSTART',f); p(main(s)[:3500])
+          open('seo-batch48-audit3.txt','w',encoding='utf-8').write(chr(10).join(L)+chr(10))
+          PY
+      - run: |
+          git config user.name github-actions; git config user.email actions@github.com
+          git add seo-batch48-audit3.txt; git commit -m 'SEO batch48 audit3' || echo nothing; git push
