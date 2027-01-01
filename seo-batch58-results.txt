@@ -1,4 +1,50 @@
-  File "/home/runner/work/saiddigital.github.io/saiddigital.github.io/seo-batch58.py", line 81
-    nonlocal done
-    ^^^^^^^^^^^^^
-SyntaxError: no binding for nonlocal 'done' found
+BEFORE HTML 704
+BEFORE DIGITRUN 30 4981
+BEFORE DIGITRUN 120 4150
+BEFORE DIGITRUN 500 30
+BEFORE DIGITRUN 700 1561
+BEFORE DIGITRUN 349 0
+BEFORE LD 2257 INVALID 0
+BEFORE TITLE DUPVALUES 0 EMPTY 1
+BEFORE H1 DUPVALUES 1 EMPTY 3
+BEFORE META DUPVALUES 0 EMPTY 1
+BEFORE SIM ar 0.4394 438 453
+BEFORE SIM fr 0.5806 337 349
+BEFORE SIM en 0.5734 341 345
+BEFORE LINKAGE_TOTAL 12 LINKAGE_OUTSIDE6 0
+BEFORE SITEMAPLOCS 700
+BEFORE FILE produits/google-ai-plus-maroc/index.html Helium 3 Neon 0 Docs 1 officialanchors 1 disclaimer 'Said Digital متجر مستقل، ماشي موزع رسمي.'
+BEFORE FILE produits/google-ai-pro-maroc/index.html Helium 0 Neon 1 Docs 1 officialanchors 1 disclaimer 'Said Digital متجر مستقل، ماشي موزع رسمي.'
+BEFORE FILE fr/produits/google-ai-plus-maroc/index.html Helium 3 Neon 0 Docs 1 officialanchors 1 disclaimer 'Said Digital est une boutique indépendante, pas un distributeur officiel.'
+BEFORE FILE fr/produits/google-ai-pro-maroc/index.html Helium 0 Neon 1 Docs 1 officialanchors 1 disclaimer 'Said Digital est une boutique indépendante, pas un distributeur officiel.'
+BEFORE FILE en/products/google-ai-plus/index.html Helium 3 Neon 0 Docs 1 officialanchors 1 disclaimer 'Said Digital is an independent shop, not an official distributor.'
+BEFORE FILE en/products/google-ai-pro/index.html Helium 0 Neon 1 Docs 1 officialanchors 1 disclaimer 'Said Digital is an independent shop, not an official distributor.'
+FAQSYNC produits/google-ai-plus-maroc/index.html jsonquestions 7 visibleqa_exact True
+FAQSYNC produits/google-ai-pro-maroc/index.html jsonquestions 7 visibleqa_exact True
+FAQSYNC fr/produits/google-ai-plus-maroc/index.html jsonquestions 7 visibleqa_exact True
+FAQSYNC fr/produits/google-ai-pro-maroc/index.html jsonquestions 7 visibleqa_exact True
+FAQSYNC en/products/google-ai-plus/index.html jsonquestions 6 visibleqa_exact True
+FAQSYNC en/products/google-ai-pro/index.html jsonquestions 6 visibleqa_exact True
+AFTER HTML 704
+AFTER DIGITRUN 30 4981
+AFTER DIGITRUN 120 4150
+AFTER DIGITRUN 500 30
+AFTER DIGITRUN 700 1561
+AFTER DIGITRUN 349 0
+AFTER LD 2257 INVALID 0
+AFTER TITLE DUPVALUES 0 EMPTY 1
+AFTER H1 DUPVALUES 1 EMPTY 3
+AFTER META DUPVALUES 0 EMPTY 1
+AFTER SIM ar 0.3947 510 536
+AFTER SIM fr 0.532 395 394
+AFTER SIM en 0.5369 384 386
+AFTER LINKAGE_TOTAL 0 LINKAGE_OUTSIDE6 0
+CHANGED_HTML ['en/products/google-ai-plus/index.html', 'en/products/google-ai-pro/index.html', 'fr/produits/google-ai-plus-maroc/index.html', 'fr/produits/google-ai-pro-maroc/index.html', 'produits/google-ai-plus-maroc/index.html', 'produits/google-ai-pro-maroc/index.html']
+SITEMAP_CHANGED False SITEMAPLOCS 700
+AFTER FILE produits/google-ai-plus-maroc/index.html Helium 6 Neon 0 Docs 0 Gmail 7
+AFTER FILE produits/google-ai-pro-maroc/index.html Helium 0 Neon 2 Docs 2 Gmail 7
+AFTER FILE fr/produits/google-ai-plus-maroc/index.html Helium 6 Neon 0 Docs 0 Gmail 7
+AFTER FILE fr/produits/google-ai-pro-maroc/index.html Helium 0 Neon 2 Docs 2 Gmail 3
+AFTER FILE en/products/google-ai-plus/index.html Helium 6 Neon 0 Docs 0 Gmail 7
+AFTER FILE en/products/google-ai-pro/index.html Helium 0 Neon 2 Docs 2 Gmail 7
+APPLIED OK
