@@ -1,0 +1,30 @@
+arfix produits/bitdefender-maroc/index.html
+arfix produits/malwarebytes-maroc/index.html
+arfix produits/nordvpn-maroc/index.html
+arfix produits/surfshark-vpn-maroc/index.html
+bitdefender old h2 ['Ce qui est confirmé avant le paiement', 'Pourquoi le type de compte compte', 'Gratuit ou payant ?', 'Comment payer au Maroc ?', 'Vous voulez un prix confirmé tout de suite ?', 'VPN ou antivirus : comment choisir ?', 'Questions fréquentes']
+bitdefender nums {'120': 1, '700': 2, '349': 0, '500': 0, '30': 1} -> {'120': 1, '700': 2, '349': 0, '500': 0, '30': 1}
+bitdefender h2 ['Avant de payer Bitdefender : ce qui sera confirmé', 'Bitdefender, concrètement, protège quoi sur vos appareils ?', 'Bitdefender gratuit ou payant : la vraie différence', 'Payer un abonnement Bitdefender depuis le Maroc', 'À ne pas manquer : nos produits au prix confirmé', 'Bitdefender n’est pas un VPN : où s’arrête son rôle ?', 'Questions sur Bitdefender au Maroc']
+malwarebytes old h2 ['Ce qui est confirmé avant le paiement', 'Pourquoi le type de compte compte', 'Gratuit ou payant ?', 'Comment payer au Maroc ?', 'Vous voulez un prix confirmé tout de suite ?', 'VPN ou antivirus : comment choisir ?', 'Questions fréquentes']
+malwarebytes nums {'120': 1, '700': 2, '349': 0, '500': 0, '30': 1} -> {'120': 1, '700': 2, '349': 0, '500': 0, '30': 1}
+malwarebytes h2 ['Ce que nous confirmerons avant votre paiement Malwarebytes', 'Malwarebytes : le chasseur de malwares et de publicités intrusives', 'Malwarebytes sans payer : que donne l’analyse gratuite ?', 'Comment se paie Malwarebytes depuis le Maroc ?', 'D’autres prix confirmés à ajouter à votre protection', 'Quand Malwarebytes suffit, et quand il faut plus large', 'Questions fréquentes sur Malwarebytes']
+nordvpn old h2 ['Ce qui est confirmé avant le paiement', 'Pourquoi le type de compte compte', 'Gratuit ou payant ?', 'Comment payer au Maroc ?', 'Vous voulez un prix confirmé tout de suite ?', 'VPN ou antivirus : comment choisir ?', 'Questions fréquentes']
+nordvpn nums {'120': 1, '700': 2, '349': 0, '500': 0, '30': 1} -> {'120': 1, '700': 2, '349': 0, '500': 0, '30': 1}
+nordvpn h2 ['Avant de payer NordVPN : les points à confirmer', 'NordVPN : que fait le tunnel chiffré à votre connexion ?', 'NordVPN a-t-il une version gratuite ?', 'Payer NordVPN en dirhams depuis le Maroc', 'Autres produits Said Digital au prix connu', 'VPN ou antivirus ? La réponse vue depuis NordVPN', 'Questions sur NordVPN pour les Marocains']
+surfshark old h2 ['Ce qui est confirmé avant le paiement', 'Pourquoi le type de compte compte', 'Gratuit ou payant ?', 'Comment payer au Maroc ?', 'Vous voulez un prix confirmé tout de suite ?', 'VPN ou antivirus : comment choisir ?', 'Questions fréquentes']
+surfshark nums {'120': 2, '700': 2, '349': 0, '500': 0, '30': 1} -> {'120': 1, '700': 2, '349': 0, '500': 0, '30': 1}
+surfshark h2 ['Ce qui sera confirmé avant de prendre Surfshark', 'Surfshark : un VPN léger pour toute la famille', 'Surfshark : l’essai avant l’abonnement', 'Comment payer Surfshark en étant au Maroc ?', 'En plus de la protection : nos prix confirmés', 'Surfshark et ses limites : ce qu’il ne fera pas pour vous', 'Questions fréquentes sur Surfshark']
+before jaccard bitdefender malwarebytes 0.8032
+before jaccard bitdefender nordvpn 0.6854
+before jaccard bitdefender surfshark 0.5971
+before jaccard malwarebytes nordvpn 0.682
+before jaccard malwarebytes surfshark 0.6037
+before jaccard nordvpn surfshark 0.6628
+before mean 0.6724
+after jaccard bitdefender malwarebytes 0.4575
+after jaccard bitdefender nordvpn 0.4928
+after jaccard bitdefender surfshark 0.4301
+after jaccard malwarebytes nordvpn 0.4194
+after jaccard malwarebytes surfshark 0.427
+after jaccard nordvpn surfshark 0.4314
+after mean 0.443
