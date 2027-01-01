@@ -1,0 +1,58 @@
+name: seo-batch59-diag
+on:
+  push:
+    paths: ['.github/workflows/seo-batch59-diag.yml']
+permissions:
+  contents: write
+jobs:
+  diag:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Diagnose
+        run: |
+          python3 - <<'PY'
+          import re,glob,json,html
+          out=[]
+          files=sorted(glob.glob('**/index.html',recursive=True))
+          out.append(f'html_files={len(files)}')
+          for n in ['30','120','500','700','349']:
+              c=sum(len(re.findall(r'(?<!\d)'+n+r'(?!\d)',open(f,encoding='utf-8',errors='ignore').read())) for f in files)
+              out.append(f'price_digitrun_{n}={c}')
+          keys=['google-ai-plus','google-ai-pro','disney','prime-video','crunchyroll']
+          targets=[f for f in files if any(k in f for k in keys) and '/products/' in ('/'+f)]
+          out.append('TARGETS '+json.dumps(targets,ensure_ascii=False))
+          def text(s):
+              s=re.sub(r'<script.*?</script>',' ',s,flags=re.S|re.I);s=re.sub(r'<style.*?</style>',' ',s,flags=re.S|re.I)
+              return html.unescape(re.sub(r'<[^>]+>',' ',s))
+          def clean(s): return re.sub(r'\s+',' ',text(s)).strip()
+          texts={}
+          for f in targets:
+              s=open(f,encoding='utf-8').read();texts[f]=clean(s)
+              out.append('\n== '+f)
+              out.append('H2 '+json.dumps([clean(x) for x in re.findall(r'<h2[^>]*>(.*?)</h2>',s,re.S|re.I)],ensure_ascii=False))
+              out.append('SUMMARY '+json.dumps([clean(x) for x in re.findall(r'<summary[^>]*>(.*?)</summary>',s,re.S|re.I)],ensure_ascii=False))
+              out.append('EXT '+json.dumps(sorted(set(re.findall(r'href="(https?://[^"]+)"',s))),ensure_ascii=False))
+              out.append('DATEMOD '+json.dumps(re.findall(r'"dateModified":"([^"]+)"',s)))
+              out.append('VISIBLE_DATES '+json.dumps(re.findall(r'20\d\d-\d\d-\d\d',clean(s))[:10]))
+              out.append('JSONLD_BLOCKS '+str(len(re.findall(r'application/ld\+json',s))))
+              out.append('WORDS '+str(len(texts[f].split())))
+          def jac(a,b):
+              A=set(a.lower().split());B=set(b.lower().split());return round(len(A&B)/max(1,len(A|B)),4)
+          def tri(a,b):
+              w=a.lower().split();A=set(zip(w,w[1:],w[2:]));w=b.lower().split();B=set(zip(w,w[1:],w[2:]));return round(len(A&B)/max(1,len(A|B)),4)
+          for lang in ['','fr/','en/']:
+              def find(slug):
+                  m=[f for f in targets if f.startswith(lang+'products/') and slug in f];return m[0] if m else None
+              for a,b in [('google-ai-plus','google-ai-pro'),('disney','prime-video'),('disney','crunchyroll'),('prime-video','crunchyroll')]:
+                  fa,fb=find(a),find(b)
+                  if fa and fb: out.append(f'SIM lang={lang or "ar"} {a}<->{b} token={jac(texts[fa],texts[fb])} trigram={tri(texts[fa],texts[fb])}')
+          sm=open('sitemap.xml',encoding='utf-8').read();out.append('SITEMAP_URLS '+str(sm.count('<url>')))
+          open('seo-batch59-diag.txt','w',encoding='utf-8').write('\n'.join(out)+'\n')
+          PY
+          git config user.name github-actions
+          git config user.email actions@github.com
+          git rm -q .github/workflows/seo-batch59-diag.yml
+          git add seo-batch59-diag.txt
+          git commit -m 'seo batch59 diag'
+          git push
