@@ -95,7 +95,7 @@ jobs:
                       h=heads[i];end=heads[i+1].start() if i+1<len(heads) else len(s)
                       body='<p>'+data['sec'][i][1].replace('{SIB}',urltmpl.format(p=sib))+'</p>'
                       if i==0: body+='<p><a href="'+OFF+'" rel="noopener" target="_blank">'+data['off']+'</a></p>'
-                      body+=''.join(re.findall(r'<ul.*?</ul>',s[h.end():end],re.S));wa=re.search(r'href="(https://wa\.me/[^"]+)"',s[h.end():end])
+                      body+=''.join(re.findall(r'<ul.*?</ul>',s[h.end():end],re.S));body+=''.join(p for p in re.findall(r'<p.*?</p>',s[h.end():end],re.S) if re.search(r'(?<!\d)(?:30|120|500|700)(?!\d)',p));wa=re.search(r'href="(https://wa\.me/[^"]+)"',s[h.end():end])
                       if wa and i==4: body+='<p><a href="'+wa.group(1)+'">WhatsApp</a></p>'
                       s=s[:h.start()]+'<h2'+h.group(1)+'>'+html.escape(data['sec'][i][0])+'</h2>'+body+s[end:]
                   spans=list(re.finditer(r'<details[^>]*>.*?</details>',s,re.S|re.I));assert spans and '<h2' not in s[spans[0].start():spans[-1].end()],path
