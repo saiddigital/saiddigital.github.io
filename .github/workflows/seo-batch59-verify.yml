@@ -61,7 +61,7 @@ jobs:
               for b in re.findall(r'<script type="application/ld\+json">(.*?)</script>',s,re.S):
                   d=json.loads(b)
                   if d.get('@type')=='FAQPage': faq=[(x['name'],x['acceptedAnswer']['text']) for x in d['mainEntity']]
-              out.append(f'faq_match {f} visible={len(vis)} jsonld={len(faq)} equal={vis==faq} datemod={re.findall(chr(34)+"dateModified"+chr(34)+r"\s*:\s*"+chr(34)+"([^"]+)",s)}')
+              out.append(f'faq_match {f} visible={len(vis)} jsonld={len(faq)} equal={vis==faq} datemod={re.findall(chr(34)+"dateModified"+chr(34)+r"\s*:\s*"+chr(34)+"(.*)",s)}')
           log=subprocess.check_output(['git','log','--format=%H %s','-60'],text=True).splitlines()
           base=None
           for i,line in enumerate(log):
