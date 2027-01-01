@@ -50,10 +50,10 @@ jobs:
                   assert disc,(p,dtext[:300])
                   data=C[lang][prod];faq=[(q,a.replace('{D}',disc)) for q,a in data['faq']]
                   heads=list(re.finditer(r'<h2([^>]*)>(.*?)</h2>',s,re.S|re.I));assert len(heads)>=5,(p,len(heads))
-                  for i in range(3,-1,-1):
+                  for i in ([2,1,0] if clean(heads[3].group(2)).lower()=='faq' else [3,2,1,0]):
                       h=heads[i];end=heads[i+1].start();old=s[h.end():end]
                       txt=data['sec'][i][1].replace('{L1}',urltmpl.format(s=SLUG[others[0]])).replace('{L2}',urltmpl.format(s=SLUG[others[1]]))
-                      body='<p>'+txt+'</p>'
+                      body='<p>'+txt+'</p>'+('<h3>'+html.escape(data['sec'][3][0])+'</h3><p>'+data['sec'][3][1].replace('{L1}',urltmpl.format(s=SLUG[others[0]])).replace('{L2}',urltmpl.format(s=SLUG[others[1]]))+'</p>' if i==2 and clean(heads[3].group(2)).lower()=='faq' else '')
                       if i==0: body+='<p><a href="'+OFF[prod]+'" rel="noopener" target="_blank">'+data['off']+'</a></p>'
                       body+=''.join(re.findall(r'<ul.*?</ul>',old,re.S))
                       body+=''.join(x for x in re.findall(r'<p.*?</p>',old,re.S) if re.search(r'(?<!\d)(?:30|120|500|700)(?!\d)',x))
@@ -79,7 +79,7 @@ jobs:
                   s=re.sub(r'<script type="application/ld\+json">(.*?)</script>',repl,s,flags=re.S)
                   if '"dateModified"' in s: s=re.sub(r'"dateModified"\s*:\s*"[^"]+"','"dateModified":"2027-01-01"',s)
                   else: s=re.sub(r'("@type"\s*:\s*"Product"\s*,)',r'\1"dateModified":"2027-01-01",',s,count=1)
-                  s=re.sub(r'2026-12-\d\d','2027-01-01',s)
+                  s=re.sub(r'2026-12-\d\d','2027-01-01',s);s=s.replace('31 December 2026','1 January 2027')
                   print('CHECK',p,disc in clean(s),OFF[prod] in s,'2027-01-01' in s,repr(disc));assert disc in clean(s) and OFF[prod] in s and '2027-01-01' in s,p
                   open(p,'w',encoding='utf-8').write(s)
           sm=open('sitemap.xml',encoding='utf-8').read();changed=0
