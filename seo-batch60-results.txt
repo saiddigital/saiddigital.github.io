@@ -24,3 +24,8 @@ Audit seo-batch60-audit.txt: 102 broken elisions in 32 FR pages. No site generat
 
 GATES BEFORE PUBLISHING
 Trio similarity (visible text excluding disclaimer, token-set Jaccard and trigram) must fall vs live batch 59 in AR, FR and EN, token mean below pre-59 baseline AR 0.5295 / FR 0.6195 / EN 0.4057. If any gate fails, the workflow writes no page changes.
+OFFICIAL https://www.disneyplus.com/en-ma 200
+OFFICIAL https://www.primevideo.com/ 200
+OFFICIAL https://www.crunchyroll.com/ 403
+OFFICIAL https://help.disneyplus.com/en-GB/article/disneyplus-en-ma-price 200
+OFFICIAL https://help.crunchyroll.com/article/How-do-I-change-the-subtitle-language 200
