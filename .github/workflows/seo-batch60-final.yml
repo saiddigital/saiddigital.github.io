@@ -1,0 +1,40 @@
+name: seo-batch60-final
+on:
+  push:
+    paths: ['.github/workflows/seo-batch60-final.yml']
+permissions:
+  contents: write
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Clean trio twitter meta and rescan claims
+        run: |
+          python3 - <<'PY'
+          import re
+          trio=['produits/disney-plus-maroc/index.html','produits/prime-video-maroc/index.html','produits/crunchyroll-premium-maroc/index.html','fr/produits/disney-plus-maroc/index.html','fr/produits/prime-video-maroc/index.html','fr/produits/crunchyroll-premium-maroc/index.html','en/products/disney-plus/index.html','en/products/prime-video/index.html','en/products/crunchyroll-premium/index.html']
+          out=['FINAL META CLEAN AND CLAIM RESCAN']
+          for f in trio:
+              s=open(f,encoding='utf-8').read()
+              m=re.search(r'<meta name="description" content="([^"]*)"',s)
+              if m: s=re.sub(r'(<meta name="twitter:description" content=")[^"]*(")',lambda x:x.group(1)+m.group(1)+x.group(2),s)
+              open(f,'w',encoding='utf-8').write(s)
+          pats={'a':r'download[^<]{0,60}(tv|television|console|phone|tablet)|téléchargement[^<]{0,60}(tv|télévision|console|téléphone|tablette)','b':r'rentals?|location de films','c':r'overlay|superposition','d':r'add-on|chaînes complémentaires','e':r'general film catalogue|catalogue général','f':r'ad-supported|avec publicit|publicité'}
+          for name,pat in pats.items():
+              total=0
+              for f in trio:
+                  s=open(f,encoding='utf-8').read();ms=re.findall(pat,s,re.I);total+=len(ms)
+                  if ms: out.append(f'CLAIM {name} {f} {ms}')
+              out.append(f'CLAIM TOTAL {name} {total}')
+          out.append('Deployment note: main publish commit 1a674c3, price fix deployment 1522, verify deployment 1524. Verify fetch gave 699x200 and 1x503 transient for fr/blog/abonnement-assurance-maroc under concurrent fetch; that page loads normally in browser recheck.')
+          open('seo-batch60-verify.txt','a',encoding='utf-8').write('\n'.join(out)+'\n')
+          open('seo-batch60-results.txt','a',encoding='utf-8').write('\n'+'\n'.join(out)+'\n')
+          print('\n'.join(out))
+          PY
+          rm -f .github/workflows/seo-batch60-final.yml
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          git commit -m "seo batch60 clean trio twitter meta" || echo "nothing to commit"
+          git push
