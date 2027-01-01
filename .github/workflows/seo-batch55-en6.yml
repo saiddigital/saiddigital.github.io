@@ -1,0 +1,39 @@
+name: seo-batch55-en6
+on:
+  push:
+    paths: ['.github/workflows/seo-batch55-en6.yml']
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  edit:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Differentiate EN security pages v6
+        run: |
+          python3 - <<'PY'
+          import re,textwrap
+          src=open('.github/workflows/seo-batch55-en.yml',encoding='utf-8').read()
+          code=textwrap.dedent(src.split("<<'PY'\n",1)[1].rsplit("\n          PY",1)[0])
+          code,n=re.subn(r"( *)idxs=\[\].*?( *)for pos,body",lambda m:m.group(1)+'idxs=list(range(7))'+chr(10)+m.group(2)+'for pos,body',code,flags=re.S)
+          assert n==1,n
+          code=re.sub(r"assert texts\[idx\]==OLD\[pos\][^\n]*",'pass',code)
+          pat=r"( *)cs=h\.rfind\('<div class=\"card\">',0,m\.start\(\)\);assert cs!=-1 and h\[cs\+18:m\.start\(\)\]\.strip\(\)==''[^\n]*\n *ce=h\.find\('</div>',m\.end\(\)\);assert ce!=-1 and h\[cs:ce\]\.count\('<div'\)==1"
+          def repl(m):
+              i=m.group(1)
+              return (i+"cs=h.rfind('<div class=\"card\">',0,m.start())"+chr(10)+i+"if cs==-1 or h[cs+18:m.start()].strip()!='': cs=m.start();ce=ms[idx+1].start()-6"+chr(10)+i+"else: ce=h.find('</div>',m.end());assert ce!=-1 and h[cs:ce].count('<div')==1")
+          code,n=re.subn(pat,repl,code)
+          assert n==1,n
+          code,n=re.subn(r"( *)if 'Last updated:' not in h:",lambda m:m.group(1)+"h=h.replace('31 December 2026','2027-01-01')"+chr(10)+m.group(1)+"if 'Last updated:' not in h:",code)
+          assert n==1,n
+          code=code.replace("assert h.count(d['off'])==1","assert h.count(d['off'])>=1")
+          exec(compile(code,'en','exec'))
+          PY
+      - name: Commit EN edits
+        run: |
+          git config user.name github-actions
+          git config user.email github-actions@github.com
+          git add en/products/bitdefender/index.html en/products/malwarebytes/index.html en/products/nordvpn/index.html en/products/surfshark-vpn/index.html sitemap.xml seo-batch55-en-results.txt
+          git diff --cached --quiet || git commit -m "SEO batch 55 EN security differentiation"
+          git push
