@@ -40,3 +40,11 @@ FROZEN CHECK produits/peacock-maroc/index.html unchanged True
 OFFICIAL https://www.disneyplus.com/en-ma 200
 OFFICIAL https://www.primevideo.com/ 200
 OFFICIAL https://www.crunchyroll.com/ 403
+FINAL META CLEAN AND CLAIM RESCAN
+CLAIM TOTAL a 0
+CLAIM TOTAL b 0
+CLAIM TOTAL c 0
+CLAIM TOTAL d 0
+CLAIM TOTAL e 0
+CLAIM TOTAL f 0
+Deployment note: main publish commit 1a674c3, price fix deployment 1522, verify deployment 1524. Verify fetch gave 699x200 and 1x503 transient for fr/blog/abonnement-assurance-maroc under concurrent fetch; that page loads normally in browser recheck.
