@@ -24,3 +24,5 @@ sitemap lastmod updated entries=9 total urls=700
 official https://www.disneyplus.com/en-ma http=200
 official https://www.primevideo.com/ http=200
 official https://www.crunchyroll.com/ http=403
+
+Fix pass 2027-01-01: visible December 2026 dates on target pages set to 1 January 2027 (localised); duplicate official outbound links removed keeping first. Changed files: 9
