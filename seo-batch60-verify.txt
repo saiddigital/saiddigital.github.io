@@ -1,0 +1,42 @@
+SITEMAP live urls 700 lastmod 2027-01-01 count 63
+HTTP status counts {'200': 699, '503': 1}
+HTTP non-200 ['https://saiddigital.dpdns.org/fr/blog/abonnement-assurance-maroc/']
+DUP title duplicate values 0 empty 1
+DUP h1 duplicate values 0 empty 10
+DUP meta duplicate values 0 empty 1
+JSONLD total 2254 invalid 0 faq duplicate pages 0
+REPO html files 704 349 count 0 700 count 1561
+FR broken elisions live-repo scan 0 fr pages 219
+CLAIM a_download_device 0
+CLAIM b_rentals 0
+CLAIM c_overlay 0
+CLAIM d_addon 0
+CLAIM e_general_catalogue 0
+CLAIM f_ad_tier 0
+TRIO produits/disney-plus-maroc/index.html faq visible 5 jsonld 5 exact match True price CTA h2 1 ['بغيتي ثمن Disney+ الحالي مؤكد؟'] dateModified 2027-01-01 3 digits {'120': 1, '30': 1, '2027': 2, '01': 4, '212726634456': 1}
+TRIO links ['/', '/blog/', '/faq/', '/favicon.ico', '/favicon.png', '/garantie/', '/prix-abonnements-maroc/', '/produits/', '/produits/canva-pro-maroc/', '/produits/chatgpt-plus-maroc/', '/produits/crunchyroll-premium-maroc/', '/produits/prime-video-maroc/', '/site.webmanifest']
+TRIO produits/prime-video-maroc/index.html faq visible 5 jsonld 5 exact match True price CTA h2 1 ['بغيتي ثمن Prime Video الحالي مؤكد؟'] dateModified 2027-01-01 3 digits {'120': 1, '30': 1, '2027': 2, '01': 4, '212726634456': 1}
+TRIO links ['/', '/blog/', '/faq/', '/favicon.ico', '/favicon.png', '/garantie/', '/prix-abonnements-maroc/', '/produits/', '/produits/canva-pro-maroc/', '/produits/chatgpt-plus-maroc/', '/produits/crunchyroll-premium-maroc/', '/produits/disney-plus-maroc/', '/site.webmanifest']
+TRIO produits/crunchyroll-premium-maroc/index.html faq visible 5 jsonld 5 exact match True price CTA h2 1 ['بغيتي ثمن Crunchyroll Premium الحالي مؤكد؟'] dateModified 2027-01-01 3 digits {'120': 1, '30': 1, '2027': 2, '01': 4, '212726634456': 1}
+TRIO links ['/', '/blog/', '/faq/', '/favicon.ico', '/favicon.png', '/garantie/', '/prix-abonnements-maroc/', '/produits/', '/produits/canva-pro-maroc/', '/produits/chatgpt-plus-maroc/', '/produits/disney-plus-maroc/', '/produits/prime-video-maroc/', '/site.webmanifest']
+TRIO fr/produits/disney-plus-maroc/index.html faq visible 5 jsonld 5 exact match True price CTA h2 1 ['Vous voulez le prix actuel confirmé de Disney+ ?'] dateModified 2027-01-01 3 digits {'120': 1, '30': 1, '2027': 2, '01': 4, '212726634456': 1}
+TRIO links ['/favicon.ico', '/favicon.png', '/fr/', '/fr/blog/', '/fr/faq/', '/fr/garantie/', '/fr/prix-abonnements-maroc/', '/fr/produits/', '/fr/produits/canva-pro-maroc/', '/fr/produits/chatgpt-plus-maroc/', '/fr/produits/crunchyroll-premium-maroc/', '/fr/produits/prime-video-maroc/', '/site.webmanifest']
+TRIO fr/produits/prime-video-maroc/index.html faq visible 5 jsonld 5 exact match True price CTA h2 1 ['Vous voulez le prix actuel confirmé de Prime Video ?'] dateModified 2027-01-01 3 digits {'120': 1, '30': 1, '2027': 2, '01': 4, '212726634456': 1}
+TRIO links ['/favicon.ico', '/favicon.png', '/fr/', '/fr/blog/', '/fr/faq/', '/fr/garantie/', '/fr/prix-abonnements-maroc/', '/fr/produits/', '/fr/produits/canva-pro-maroc/', '/fr/produits/chatgpt-plus-maroc/', '/fr/produits/crunchyroll-premium-maroc/', '/fr/produits/disney-plus-maroc/', '/site.webmanifest']
+TRIO fr/produits/crunchyroll-premium-maroc/index.html faq visible 5 jsonld 5 exact match True price CTA h2 1 ['Vous voulez le prix actuel confirmé de Crunchyroll Premium ?'] dateModified 2027-01-01 3 digits {'120': 1, '30': 1, '2027': 2, '01': 4, '212726634456': 1}
+TRIO links ['/favicon.ico', '/favicon.png', '/fr/', '/fr/blog/', '/fr/faq/', '/fr/garantie/', '/fr/prix-abonnements-maroc/', '/fr/produits/', '/fr/produits/canva-pro-maroc/', '/fr/produits/chatgpt-plus-maroc/', '/fr/produits/disney-plus-maroc/', '/fr/produits/prime-video-maroc/', '/site.webmanifest']
+TRIO en/products/disney-plus/index.html faq visible 5 jsonld 5 exact match True price CTA h2 1 ['Want the current confirmed Disney+ price?'] dateModified 2027-01-01 2 digits {'2027': 1, '01': 2, '212726634456': 1}
+TRIO links ['/', '/en/', '/en/blog/', '/en/contact/', '/en/faq/', '/en/guarantee/', '/en/how-to-pay/', '/en/prices/', '/en/products/', '/en/products/crunchyroll-premium/', '/en/products/prime-video/', '/favicon.ico', '/favicon.png', '/fr/', '/site.webmanifest']
+TRIO en/products/prime-video/index.html faq visible 5 jsonld 5 exact match True price CTA h2 1 ['Want the current confirmed Prime Video price?'] dateModified 2027-01-01 2 digits {'15': 1, '120': 1, '9': 1, '30': 1, '2027': 1, '01': 2, '212726634456': 1}
+TRIO links ['/', '/en/', '/en/blog/', '/en/contact/', '/en/faq/', '/en/guarantee/', '/en/how-to-pay/', '/en/prices/', '/en/products/', '/en/products/canva-pro/', '/en/products/chatgpt-plus/', '/en/products/crunchyroll-premium/', '/en/products/disney-plus/', '/favicon.ico', '/favicon.png', '/fr/', '/site.webmanifest']
+TRIO en/products/crunchyroll-premium/index.html faq visible 5 jsonld 5 exact match True price CTA h2 1 ['Want the current confirmed Crunchyroll Premium price?'] dateModified 2027-01-01 2 digits {'120': 2, '30': 2, '15': 2, '9': 2, '2027': 2, '01': 2, '1': 1, '212726634456': 1}
+TRIO links ['/en/', '/en/blog/', '/en/faq/', '/en/guarantee/', '/en/prices/', '/en/products/', '/en/products/canva-pro/', '/en/products/chatgpt-plus/', '/en/products/disney-plus/', '/en/products/prime-video/', '/favicon.ico', '/favicon.png', '/site.webmanifest']
+FROZEN CHECK en/products/apple-tv-plus/index.html unchanged True
+FROZEN CHECK en/products/peacock/index.html unchanged True
+FROZEN CHECK fr/produits/apple-tv-plus-maroc/index.html unchanged True
+FROZEN CHECK fr/produits/peacock-maroc/index.html unchanged True
+FROZEN CHECK produits/apple-tv-plus-maroc/index.html unchanged True
+FROZEN CHECK produits/peacock-maroc/index.html unchanged True
+OFFICIAL https://www.disneyplus.com/en-ma 200
+OFFICIAL https://www.primevideo.com/ 200
+OFFICIAL https://www.crunchyroll.com/ 403
