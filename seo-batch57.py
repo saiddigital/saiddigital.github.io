@@ -33,7 +33,7 @@ for k,p in FILES.items():
     for href in re.findall(r'href="(/[^"]+)"',body):
         assert os.path.exists(href.lstrip('/')+'index.html'),href
     s=orig[k]
-    disclaimers=[x for x in re.findall(r'[^<>]{0,200}(?:independent|indépendant|مستقل)[^<>]{0,200}',s)]
+    disclaimers=[x for x in re.findall(r'[^<>]{0,200}(?:independent|indépendant|مستقل)[^<>]{0,200}',re.sub(r'<script.*?</script>',' ',s,flags=re.S))]
     i=s.index('<details'); h=s.rfind('<h2',0,i); assert h>0
     s=s[:h]+'<!-- seo-batch57 -->'+body+s[h:]
     faqhtml=''.join('<details><summary>'+html.escape(q)+'</summary><p>'+html.escape(a)+'</p></details>' for q,a in faqs)
