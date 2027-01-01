@@ -62,7 +62,7 @@ jobs:
                       s=s[:h.start()]+'<h2'+h.group(1)+'>'+html.escape(data['sec'][i][0])+'</h2>'+body+s[end:]
                   spans=list(re.finditer(r'<details[^>]*>.*?</details>',s,re.S|re.I));assert spans,p
                   newfaq=''.join('<details><summary>'+html.escape(q)+'</summary><p>'+html.escape(a)+'</p></details>' for q,a in faq)
-                  [exec("s=s[:sp.start()]+(newfaq if idx==0 else '')+s[sp.end():]",globals()) or True for idx,sp in reversed(list(enumerate(spans)))]
+                  for idx,sp in reversed(list(enumerate(spans))): s=s[:sp.start()]+(newfaq if idx==0 else '')+s[sp.end():]
                   heads=list(re.finditer(r'<h2([^>]*)>(.*?)</h2>',s,re.S|re.I));last=heads[-1];tail=s[last.end():]
                   short='<ul>'+''.join('<li>'+html.escape(x)+'</li>' for x in data['short'])+'</ul>'
                   m=re.search(r'<ul.*?</ul>',tail,re.S)
