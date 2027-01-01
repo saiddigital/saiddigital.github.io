@@ -1,0 +1,416 @@
+
+===FILE produits/chatgpt-pro-maroc/index.html exists True
+len 10461
+ MATCH <title>ChatGPT Pro في المغرب — بلا بطاقة دولية | Said Digital</title>
+ MATCH آخر تحديث: 2026-12-29
+ MATCH https://wa.me/212726634456?text=(from%20/produits/chatgpt-pro-maroc/)
+ MATCH https://wa.me/212726634456?text=%D8%B3%D9%84%D8%A7%D9%85%D8%8C%20%D8%A8%D8%BA%D9%8A%D8%AA%20ChatGPT%20Pro.%20%D8%A3%D9%86%D8%A7%20%D9%81%D9%8A%20%D8%A7%D9%84%D9%85%D8%BA%D8%B1%D8%A8%D8%8C%20%D8%B4%D9%86%D9%88%20%D8%A7%D9%84%D8%AB%D9%85%D9%86%20%D9%88%D8%A7%D9%84%D9%85%D8%AF%D8%A9%20%D9%88%D9%86%D9%8
+ MATCH https://wa.me/212726634456?text=(from%20/produits/chatgpt-pro-maroc/)
+---LINES---
+7 ChatGPT Pro في المغرب — بلا بطاقة دولية
+8 بغيتي ChatGPT Pro على قبل الاستعمال المكثف: نماذج Pro وحدود استعمال أكبر بزاف من Plus، للبحث والبرمجة والخدمة اليومية الثقيلة، وما عندكش بطاقة دولية؟ عند Said Digital كتطلب في واتساب وكتخلص بالدرهم. الثمن، المدة ونوع الحساب كيتأكدو ليك في و
+9 اطلب ChatGPT Pro في واتساب
+20 ChatGPT Pro ماشي خطة وحدة: كاينين مستويات استعمال مختلفة، وداكشي علاش المستوى بالضبط كيتكتب ليك قبل الخلاص، مع نوع الحساب: حساب خاص جاهز ماشي مشترك، ولا تفعيل على إيميلك إلا كان متوفر. الحساب الجاهز ماشي ملكك: محادثاتك وملفاتك مرتبطة بداك ا
+28 ChatGPT Plus: حساب خاص بيك، ماشي مشترك، 120 درهم فالشهر
+29 Canva Pro: على إيميلك، 30 درهم للعام كامل
+36 واش هادا بيع رسمي من ChatGPT Pro؟
+46 Said Digital متجر مستقل، ماشي تابع لـChatGPT Pro ولا موزع رسمي ديالها. ChatGPT Pro علامة ديال صاحبها.
+55 Grok في المغرب
+---H1/H2---
+ChatGPT Pro في المغرب — بلا بطاقة دولية
+شنو غادي يتأكد ليك قبل الخلاص؟
+علاش نوع الحساب مهم؟
+المجاني ولا المدفوع؟
+كيفاش تخلص في المغرب؟
+بغيتي ثمن مؤكد دابا؟
+أسئلة كتتعاود
+شنو تختار من أدوات الذكاء الاصطناعي؟
+---FAQ details 3
+FAQ واش الثمن معلن هنا؟ لا، حيت الثمن كيتبدل على حساب المدة ونوع الحساب والتوفر. كيتأكد ليك في واتساب قبل الخلاص، وإلا ما عجبكش ما كاين حتى التزام.
+FAQ واش خاصني بطاقة دولية؟ لا. الخلاص بالدرهم: تحويل بنكي، Cash Plus ولا Wafacash.
+FAQ واش هادا بيع رسمي من ChatGPT Pro؟ لا. Said Digital متجر مستقل، ماشي موزع رسمي. اللي كتشريه هو الاشتراك بنوعو الموصوف قبل الخلاص مع الضمان.
+
+===FILE fr/produits/chatgpt-pro-maroc/index.html exists True
+len 11296
+ MATCH <title>ChatGPT Pro au Maroc — sans carte internationale</title>
+ MATCH Dernière mise à jour : 2026-12-29 
+ MATCH https://wa.me/212726634456?text=(from%20/fr/produits/chatgpt-pro-maroc/)
+ MATCH https://wa.me/212726634456?text=Bonjour%2C%20je%20veux%20ChatGPT%20Pro.%20Je%20suis%20au%20Maroc%2C%20quel%20est%20le%20prix%2C%20la%20dur%C3%A9e%20et%20le%20type%20de%20compte%20%3F%20(from%20/fr/produits/chatgpt-pro-maroc/)
+ MATCH https://wa.me/212726634456?text=(from%20/fr/produits/chatgpt-pro-maroc/)
+---LINES---
+7 ChatGPT Pro au Maroc — sans carte internationale
+8 Vous voulez ChatGPT Pro pour un usage intensif : modèles Pro et limites d'utilisation bien plus grandes que Plus, pour recherche, code et travail quotidien lourd, sans carte internationale ? Chez Said Digital, vous commandez sur WhatsApp et
+9 Commander ChatGPT Pro sur WhatsApp
+20 ChatGPT Pro n'est pas un seul plan : il existe plusieurs niveaux d'utilisation, c'est pourquoi le niveau exact vous est écrit avant le paiement, avec le type de compte : compte privé prêt non partagé, ou activation sur votre e-mail si dispo
+22 La plupart des gens n'ont pas besoin de Pro : le gratuit pour essayer, et ChatGPT Plus en compte privé prêt non partagé à 120 dirhams par mois chez Said Digital suffit pour un usage quotidien régulier. Pro ne vaut le coup que si vous atteig
+28 ChatGPT Plus : compte privé prêt à l'emploi, pas partagé, 120 MAD/mois
+29 Canva Pro : sur votre e-mail, 30 MAD/an
+36 Est-ce une vente officielle de ChatGPT Pro ?
+46 Said Digital est une boutique indépendante, non affiliée à ChatGPT Pro et pas son distributeur officiel. ChatGPT Pro est une marque de son propriétaire.
+55 Grok au Maroc
+---H1/H2---
+ChatGPT Pro au Maroc — sans carte internationale
+Ce qui est confirmé avant le paiement
+Pourquoi le type de compte compte
+Gratuit ou payant ?
+Comment payer au Maroc ?
+Vous voulez un prix confirmé tout de suite ?
+Questions fréquentes
+Quelle IA choisir ?
+---FAQ details 3
+FAQ Le prix est-il affiché ici ? Non, car il dépend de la durée, du type de compte et de la disponibilité. Il est confirmé sur WhatsApp avant le paiement, sans engagement si cela ne vous convient pas.
+FAQ Faut-il une carte internationale ? Non. Paiement en dirhams : virement bancaire, Cash Plus ou Wafacash.
+FAQ Est-ce une vente officielle de ChatGPT Pro ? Non. Said Digital est une boutique indépendante, pas un distributeur officiel. Vous achetez l'abonnement au type décrit avant le paiement, avec garantie.
+
+===FILE en/products/chatgpt-pro-morocco/index.html exists False
+
+===FILE prix-abonnements-maroc/index.html exists True
+len 12998
+ MATCH <title>أثمنة الاشتراكات الرقمية في المغرب بالدرهم | Said Digital</title>
+ MATCH آخر تحديث للأثمنة: 31 دجنبر 2026. الثمن النهائي و
+ MATCH آخر تحديث: 31 دجنبر 2026 · الطلب والدعم: 
+ MATCH https://wa.me/212726634456?text=%D8%B3%D9%84%D8%A7%D9%85%20Said%20Digital%20(from%20/prix-abonnements-maroc/)
+ MATCH https://wa.me/212726634456?text=%D8%B3%D9%84%D8%A7%D9%85%20Said%20Digital%20(from%20/prix-abonnements-maroc/)
+ MATCH https://wa.me/212726634456?text=%D8%B3%D9%84%D8%A7%D9%85%D8%8C%20%D8%A8%D8%BA%D9%8A%D8%AA%20%D9%86%D8%B9%D8%B1%D9%81%20%D8%AB%D9%85%D9%86%20%D8%A7%D8%B4%D8%AA%D8%B1%D8%A7%D9%83%20(from%20/prix-abonnements-maroc/)
+ MATCH https://wa.me/212726634456?text=%D8%B3%D9%84%D8%A7%D9%85%20Said%20Digital%20(from%20/prix-abonnements-maroc/)
+---LINES---
+14 120 درهم / شهر أو 700 درهم / سنة
+18 30 درهم
+54 120 درهم/شهر، حساب خاص جاهز ماشي مشترك، مع ضمان طوال الشهر.
+56 30 درهم لعام كامل، والتفعيل على إيميلك نتا.
+---H1/H2---
+أثمنة الاشتراكات الرقمية في المغرب بالدرهم — Prix des abonnements au Maroc
+علاش نوع الحساب مهم قبل ما تقارن الثمن؟
+الضمان والخلاص
+خارج المغرب: الدول المتقدمة وباقي الدول
+أسئلة شائعة
+شوف حتى
+شوف حتى هادو
+كورسات جامعية وشهادات مهنية
+---FAQ details 4
+FAQ شحال ثمن ChatGPT Plus في المغرب عند Said Digital؟ 120 درهم/شهر، حساب خاص جاهز ماشي مشترك، مع ضمان طوال الشهر.
+FAQ شحال ثمن Canva Pro في المغرب عند Said Digital؟ 30 درهم لعام كامل، والتفعيل على إيميلك نتا.
+FAQ علاش باقي الاشتراكات ما عندهاش ثمن في هاد الصفحة؟ حيت ما كننشروش ثمن ما تأكدش. صيفط اسم الاشتراك في واتساب وغادي يتأكد ليك الثمن ونوع الحساب قبل الخلاص.
+FAQ واش كاين تجديد تلقائي؟ لا، حتى كارطة ما مربوطة. كل مدة كتقرر نتا واش تعاود تطلب.
+
+===FILE fr/prix-abonnements-maroc/index.html exists True
+len 12728
+ MATCH <title>Prix des abonnements au Maroc | Said Digital</title>
+ MATCH Dernière mise à jour des prix : 31 décembre 2026. Le prix fi
+ MATCH Dernière mise à jour : 31 décembre 2026 · Commande et suppor
+ MATCH https://wa.me/212726634456?text=Bonjour%20Said%20Digital%20(from%20/fr/prix-abonnements-maroc/)
+ MATCH https://wa.me/212726634456?text=Bonjour%20Said%20Digital%20(from%20/fr/prix-abonnements-maroc/)
+ MATCH https://wa.me/212726634456?text=Bonjour%20Said%20Digital%20(from%20/fr/prix-abonnements-maroc/)
+ MATCH https://wa.me/212726634456?text=Bonjour%20Said%20Digital%20(from%20/fr/prix-abonnements-maroc/)
+---LINES---
+15 120 DH/mois ou 700 DH/an
+19 30 DH
+29 ChatGPT Plus 120 DH/mois · 700 DH/an · Canva Pro 30 DH/an
+53 120 DH/mois, compte privé prêt à l'emploi, non partagé, garantie pendant tout le mois.
+55 30 DH pour une année complète, activation sur l'e-mail du client.
+---H1/H2---
+Prix des abonnements digitaux au Maroc en dirhams
+Pourquoi le type de compte compte avant de comparer le prix
+Garantie et paiement
+Hors du Maroc : pays développés et autres pays
+Questions fréquentes
+À voir aussi
+Cours universitaires et certificats professionnels
+---FAQ details 3
+FAQ Quel est le prix de ChatGPT Plus au Maroc chez Said Digital ? 120 DH/mois, compte privé prêt à l'emploi, non partagé, garantie pendant tout le mois.
+FAQ Quel est le prix de Canva Pro au Maroc chez Said Digital ? 30 DH pour une année complète, activation sur l'e-mail du client.
+FAQ Pourquoi les autres abonnements n'ont-ils pas de prix publié ? Nous ne publions pas de prix non confirmé : prix et type de compte sont confirmés sur WhatsApp avant le paiement.
+
+===FILE en/prices/index.html exists True
+len 14557
+ MATCH <title>ChatGPT Plus & Canva Pro Prices | Said Digital</title>
+ MATCH Last updated: 31 December 2026
+ MATCH Last updated 31 December 2026.
+ MATCH https://wa.me/212726634456?text=Hello%20Said%20Digital%20(from%20/en/prices/)
+ MATCH https://wa.me/212726634456?text=Hello%20Said%2C%20what%20is%20the%20price%20in%20my%20country%3F%20My%20country%20is%3A%20(from%20%2Fen%2Fprices%2F)
+ MATCH https://wa.me/212726634456?text=Hello%20Said%2C%20what%20is%20the%20price%20in%20my%20country%3F%20My%20country%20is%3A%20(from%20%2Fen%2Fprices%2F)
+ MATCH https://wa.me/212726634456?text=Hello%20Said%2C%20what%20is%20the%20price%20in%20my%20country%3F%20My%20country%20is%3A%20%20(from%20/en/prices/)
+---LINES---
+24 120 MAD/month or 700 MAD/year
+27 30 MAD/year
+50 with other buyers: 120 MAD/month in Morocco, 15 in your local currency (USD, EUR or GBP) per month in developed countries. Canva Pro is activated on
+52 : 30 MAD/year in Morocco, 9 per year in developed countries. For any other product, the account type — private, profile or shared — is stated on WhatsApp before you pay, so you know exactly what you are buying.
+58 15 in your local currency (USD, EUR or GBP) per month for a private ready-to-use account, not shared, against the official 20 USD/month (OpenAI Help Center, checked December 2026). In Morocco it is 120 MAD/month.
+60 9 USD/EUR/GBP per year on your own email. In Morocco it is 30 MAD/year.
+85 Grok in Morocco
+---H1/H2---
+Subscription prices by country
+Developed countries (USD / EUR / GBP)
+Morocco (MAD)
+Algeria, Tunisia, Egypt, Gulf and the rest of the world
+How to get your exact price
+Private account or shared account?
+Why prices differ by country
+Frequently asked questions
+University courses and professional certificates
+Product pages to compare before you order
+---FAQ details 3
+FAQ How much is ChatGPT Plus in developed countries? 15 in your local currency (USD, EUR or GBP) per month for a private ready-to-use account, not shared, against the official 20 USD/month (OpenAI Help Center, checked December 2026). In Morocco it is 120 MAD/month.
+FAQ How much is Canva Pro in developed countries? 9 USD/EUR/GBP per year on your own email. In Morocco it is 30 MAD/year.
+FAQ What about Algeria, Tunisia, Egypt or the Gulf? The price depends on your country and is confirmed on WhatsApp before payment, with availability and the payment method.
+
+===FILE produits/grok-maroc/index.html exists True
+len 14840
+ MATCH <title>Grok في المغرب: التوفر والاستعمال المجاني والمدفوع | Said Digital</title>
+ MATCH dateModified": "2026-12-31"
+ MATCH آخر تحديث مكتوب أسفلها. ما كنبيعوش حسابات جاهزة و
+ MATCH آخر تحديث: 31 دجنبر 2026
+ MATCH آخر تحديث: 2026-12-29
+ MATCH https://wa.me/212726634456?text=(from%20/produits/grok-maroc/)
+ MATCH https://wa.me/212726634456?text=(from%20/produits/grok-maroc/)
+ MATCH https://wa.me/212726634456?text=(from%20/produits/grok-maroc/)
+ MATCH https://wa.me/212726634456?text=(from%20/produits/grok-maroc/)
+---LINES---
+7 أخبار Grok وتوفره في المغرب: ماذا يمكن استعماله اليوم؟
+8 Grok من الأسماء اللي كتتردد بزاف في أخبار الذكاء الاصطناعي، والسؤال اللي كيوصلنا من المغرب ماشي هو شنو ثمنو، بل واش متوفر عندنا أصلا، وشنو نقدر نستعمل منو اليوم بلا ما نتفاجأ بحدود أو شروط ما كنتش عارفها. هاد الصفحة متابعة إخبارية عملية: شن
+9 سولنا على توفر Grok في المغرب عبر واتساب
+10 شنو هو Grok ومنين جا؟
+11 Grok هو مساعد ذكاء اصطناعي طورته شركة xAI، مصمم للمحادثة والبحث وإنشاء المحتوى. كتقدر تسولو، تطلب منو يلخص، يصيغ نصا، يقترح أفكارا، أو يساعدك في فهم موضوع معقد بلغة بسيطة. بحال المساعدين الآخرين، جودة الجواب كتتعلق بجودة السؤال وبالسياق الل
+12 اللي كيميز النقاش حول Grok هو ارتباطو بمنصة X وبأسلوب أجوبة كيوصف غالبا بأنه مباشر وأقل تحفظا من مساعدين آخرين. هاد الأسلوب قد يعجب بعض المستعملين وينفر آخرين، خصوصا في المواضيع الحساسة أو المهنية. الحكم الحقيقي كيكون بالتجربة على مهامك أنت
+18 الخطط المدفوعة كتولي منطقية إلا وليتي كتستعمل المساعد كل يوم في خدمة حقيقية: صياغة، بحث، برمجة، أو خدمة زبناء. ولكن قبل ما تفكر في الدفع، خاصك تأكد من جوج حوايج: واش الخطة متوفرة لحسابك في المغرب، وشنو هي الحدود الفعلية ماشي غير العناوين ال
+23 المغاربة كيسولو غالبا واش Grok حسن من المساعدين المعروفين. الجواب الصادق: كيختلف حسب المهمة. مساعد قد يتفوق في الكتابة الطويلة، وآخر في البحث، وثالث في البرمجة أو تحليل المستندات. إلا كنتي كتقلب على مساعد رئيسي للخدمة اليومية، راجع
+30 ما تشريش جوج اشتراكات في نفس الوقت بدافع الفضول. اختر مساعدا واحدا، استعملو شهرا في مهام حقيقية، ثم قرر واش خاصك بديل أو مكمل. وGrok، ما دام التوفر ديالو كيتبدل، الأحسن تعامل معاه كخيار كتتابعو وتجربو مجانا قبل أي التزام مالي.
+32 صيفط لينا ثلاثة أشياء: شنو باغي تدير بGrok بالضبط، واش جربتي الدخول وشنو ظهر ليك، وواش عندك حساب في منصة X أو لا. بهاد المعلومات كنقدرو نجاوبوك على التوفر الحالي وخيارات الوصول من المغرب بلا وعود عامة. وإلا ما كانش متوفرا بالطريقة اللي باغي
+33 هاد الصفحة غادي تتحدث كلما تبدل وضع التوفر بشكل مؤكد، وتاريخ آخر تحديث مكتوب أسفلها. ما كنبيعوش حسابات جاهزة ولا كنطلبو كلمة السر ديالك؛ أي حساب خاصو يبقى باسمك وبريدك، ودورنا هو الإرشاد وتسهيل ما يمكن تسهيله من المغرب بوسائل دفع محلية عند 
+34 أسئلة شائعة حول Grok في المغرب
+35 شنو هو Grok بالضبط؟
+36 Grok هو مساعد ذكاء اصطناعي للمحادثة والبحث وإنشاء المحتوى، طورته شركة xAI. كيستعمل للإجابة على الأسئلة، تلخيص المعلومات، صياغة النصوص، والمساعدة في مهام يومية ومهنية متنوعة.
+37 واش Grok متوفر في المغرب؟
+41 واش عندكم ثمن محدد لGrok؟
+42 لا، ما كنعلنوش ثمنا لGrok في هاد الصفحة حيث التوفر والخطط كيتبدلو. إلا بغيتي تعرف الإمكانية الحالية، تواصل عبر واتساب وغادي نجاوبوك بالمعلومة المؤكدة في داك الوقت بلا التزام.
+45 أكد معانا توفر Grok قبل ما تعتمد عليه
+47 Said Digital متجر مستقل، ماشي تابع لـGrok ولا موزع رسمي ديالها. Grok علامة ديال صاحبها.
+57 ChatGPT Pro في المغرب
+59 قبل ما تختار Grok فكر في الخدمة اللي غادي تستعملها كل نهار ماشي غير في الاسم المشهور عند الناس.
+63 ما تشاركش كلمة السر ديالك مع حتى واحد، وما تبعثش معلومات حساسة إلا في القناة اللي تأكدتي منها بنفسك.
+---H1/H2---
+أخبار Grok وتوفره في المغرب: ماذا يمكن استعماله اليوم؟
+شنو هو Grok ومنين جا؟
+التوفر في المغرب: علاش الجواب ماشي نعم أو لا بسيطة؟
+المجاني مقابل المدفوع: شنو كيتبدل فعلا؟
+شنو تقدر تجرب به اليوم؟
+المقارنة مع مساعدين آخرين بلا مبالغة
+شنو تأكد معانا عبر واتساب؟
+أسئلة شائعة حول Grok في المغرب
+شنو تختار من أدوات الذكاء الاصطناعي؟
+كيفاش تختار وتأكد قبل ما تخلص؟
+---FAQ details 5
+FAQ شنو هو Grok بالضبط؟ Grok هو مساعد ذكاء اصطناعي للمحادثة والبحث وإنشاء المحتوى، طورته شركة xAI. كيستعمل للإجابة على الأسئلة، تلخيص المعلومات، صياغة النصوص، والمساعدة في مهام يومية ومهنية متنوعة.
+FAQ واش Grok متوفر في المغرب؟ التوفر كيتبدل حسب المنصة والخطة والبلد، وداكشي علاش ما كنعطيوش وعدا عاما. صيفط لينا عبر واتساب شنو باغي تستعمل بالضبط، وكنأكدو معاك الوضع الحالي قبل ما تعتمد عليه في خدمة أو مشروع.
+FAQ شنو الفرق بين المجاني والمدفوع؟ الاستعمال المجاني كيكون عادة محدودا في عدد الرسائل أو الميزات، بينما الخطط المدفوعة كتوسع الحدود وكتفتح قدرات إضافية حسب المنصة. الحدود والميزات كتتغير مع الوقت، لذلك تحقق من العرض الحالي قبل أي قرار.
+FAQ واش عندكم ثمن محدد لGrok؟ لا، ما كنعلنوش ثمنا لGrok في هاد الصفحة حيث التوفر والخطط كيتبدلو. إلا بغيتي تعرف الإمكانية الحالية، تواصل عبر واتساب وغادي نجاوبوك بالمعلومة المؤكدة في داك الوقت بلا التزام.
+FAQ كيفاش نتأكد قبل ما نعتمد عليه؟ جرب الاستعمال المجاني أولا في مهام حقيقية من خدمتك، قارن جودة الأجوبة مع مساعدين آخرين، وتحقق من حدود الاستعمال واللغة العربية. إلا ناسبك، سولنا على خيارات الوصول المتوفرة من المغرب في داك الوقت.
+
+===ROOT seo-batch files===
+seo-batch-20261228c.txt
+seo-batch-20261228d.txt
+seo-batch10-report-20261228.txt
+seo-batch10a-audit-20261228.txt
+seo-batch11-report-20261228.txt
+seo-batch12-report-20261228.txt
+seo-batch13-audit-20261228.txt
+seo-batch15-audit.txt
+seo-batch15-fix-report.txt
+seo-batch15-report.txt
+seo-batch16-report.txt
+seo-batch17-audit.txt
+seo-batch17-audit2.txt
+seo-batch17-move.txt
+seo-batch17-report.txt
+seo-batch18-audit.txt
+seo-batch18-final.txt
+seo-batch18.txt
+seo-batch19-audit.txt
+seo-batch19-audit2.txt
+seo-batch19-report.txt
+seo-batch2-20261228c.txt
+seo-batch2-20261228d.txt
+seo-batch20-audit.txt
+seo-batch20-final.txt
+seo-batch21-audit.txt
+seo-batch21-report.txt
+seo-batch21-trim.txt
+seo-batch21-verify.txt
+seo-batch22-report.txt
+seo-batch23-report.txt
+seo-batch24-audit.txt
+seo-batch24-fix.txt
+seo-batch24-fix2.txt
+seo-batch24-report.txt
+seo-batch25-audit.txt
+seo-batch25-report.txt
+seo-batch25b-audit.txt
+seo-batch25b-audit2.txt
+seo-batch25b-report.txt
+seo-batch25b-verify.txt
+seo-batch26-report.txt
+seo-batch26b-report.txt
+seo-batch27-audit.txt
+seo-batch27-report.txt
+seo-batch27-verify.txt
+seo-batch28-audit.txt
+seo-batch28-report.txt
+seo-batch28-verify.txt
+seo-batch29-audit.txt
+seo-batch29-report.txt
+seo-batch29-verify.txt
+seo-batch3-20261228c.txt
+seo-batch30-audit.txt
+seo-batch30-audit2.txt
+seo-batch30-report.txt
+seo-batch30-verify.txt
+seo-batch31-audit.txt
+seo-batch31-report.txt
+seo-batch31-verify.txt
+seo-batch32-audit.txt
+seo-batch32-report.txt
+seo-batch32-verify.txt
+seo-batch33-audit.txt
+seo-batch33-paths.txt
+seo-batch33-result.txt
+seo-batch33-verify.txt
+seo-batch34-audit.txt
+seo-batch34-result.txt
+seo-batch34-verify.txt
+seo-batch35-audit.txt
+seo-batch35-result.txt
+seo-batch35-verify.txt
+seo-batch36-audit.txt
+seo-batch36-verify.txt
+seo-batch36.txt
+seo-batch38-audit.txt
+seo-batch38-audit2.txt
+seo-batch38-verify.txt
+seo-batch38.txt
+seo-batch38b.txt
+seo-batch40-audit.txt
+seo-batch40-audit2.txt
+seo-batch40-audit3.txt
+seo-batch40-cannibalisation.md
+seo-batch40-report.txt
+seo-batch40-report2.txt
+seo-batch40-report3.txt
+seo-batch40-verify.txt
+seo-batch41-audit.txt
+seo-batch41-notes.txt
+seo-batch41-report.txt
+seo-batch41-report2.txt
+seo-batch41-report3.txt
+seo-batch41-verify.txt
+seo-batch42-audit-before.txt
+seo-batch42-audit2.txt
+seo-batch42-audit3.txt
+seo-batch42-log-a.txt
+seo-batch42-log-b.txt
+seo-batch42-log-c.txt
+seo-batch42-log-d.txt
+seo-batch42-notes.txt
+seo-batch42-verify.txt
+seo-batch43-audit.txt
+seo-batch43-audit2.txt
+seo-batch43-audit3.txt
+seo-batch43-audit4.txt
+seo-batch43-notes.txt
+seo-batch43-verify.txt
+seo-batch44-audit.txt
+seo-batch44-audit2.txt
+seo-batch44-audit3.txt
+seo-batch44-notes.txt
+seo-batch44-verify.txt
+seo-batch45-live.txt
+seo-batch45-notes.txt
+seo-batch46-audit.txt
+seo-batch46-notes.txt
+seo-batch46-verify.txt
+seo-batch47-audit.txt
+seo-batch47-audit2.txt
+seo-batch47-audit4.txt
+seo-batch47-audit5.txt
+seo-batch47-audit6.txt
+seo-batch47-cheap.txt
+seo-batch47-city.txt
+seo-batch47-datefix.txt
+seo-batch47-fix.txt
+seo-batch47-notes.txt
+seo-batch47-tranche.txt
+seo-batch47-verify.txt
+seo-batch48-audit.txt
+seo-batch48-audit2.txt
+seo-batch48-audit3.txt
+seo-batch48-notes.txt
+seo-batch48-verify.txt
+seo-batch49-audit.txt
+seo-batch49-notes.txt
+seo-batch49-verify.py
+seo-batch49-verify.txt
+seo-batch49.py
+seo-batch5-20261228.txt
+seo-batch50-notes.txt
+seo-batch50-verify.py
+seo-batch50-verify.txt
+seo-batch50.py
+seo-batch51-audit.txt
+seo-batch51-notes.txt
+seo-batch51-verify.txt
+seo-batch52-audit.txt
+seo-batch52-notes.txt
+seo-batch52-verify.py
+seo-batch52-verify.txt
+seo-batch52.py
+seo-batch52b.py
+seo-batch53-apply-results.txt
+seo-batch53-audit-before.txt
+seo-batch53-verify-results.txt
+seo-batch54-recon.py
+seo-batch6-20261228.txt
+seo-batch7-20261228.txt
+seo-batch8-20261228.txt
+seo-batch9-report-20261228.txt
+
+===AR produits===
+produits/adobe-creative-cloud-maroc/index.html
+produits/apple-music-maroc/index.html
+produits/apple-tv-plus-maroc/index.html
+produits/bitdefender-maroc/index.html
+produits/canva-pro-maroc/index.html
+produits/capcut-pro-maroc/index.html
+produits/chatgpt-plus-maroc/index.html
+produits/chatgpt-pro-maroc/index.html
+produits/claude-max-5x-maroc/index.html
+produits/claude-pro-maroc/index.html
+produits/coursera-maroc/index.html
+produits/crunchyroll-premium-maroc/index.html
+produits/cursor-pro-maroc/index.html
+produits/disney-plus-maroc/index.html
+produits/duolingo-super-maroc/index.html
+produits/edx-maroc/index.html
+produits/figma-maroc/index.html
+produits/gemini-maroc/index.html
+produits/google-ai-plus-maroc/index.html
+produits/google-ai-pro-maroc/index.html
+produits/grammarly-maroc/index.html
+produits/grok-maroc/index.html
+produits/leonardo-ai-maroc/index.html
+produits/lovable-pro-maroc/index.html
+produits/malwarebytes-maroc/index.html
+produits/microsoft-365-maroc/index.html
+produits/midjourney-maroc/index.html
+produits/netflix-maroc/index.html
+produits/nordvpn-maroc/index.html
+produits/notion-plus-maroc/index.html
+produits/openart-ai-maroc/index.html
+produits/osn-plus-maroc/index.html
+produits/packs-abonnements-maroc/index.html
+produits/peacock-maroc/index.html
+produits/perplexity-pro-maroc/index.html
+produits/prime-video-maroc/index.html
+produits/shahid-vip-maroc/index.html
+produits/spotify-premium-maroc/index.html
+produits/surfshark-vpn-maroc/index.html
+produits/tod-maroc/index.html
+produits/youtube-premium-maroc/index.html
