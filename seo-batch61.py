@@ -78,8 +78,8 @@ def transform(s,c):
   parts[bi]=body
  s=''.join(parts)
  dets=re.findall(r'(?is)<details.*?</details>',s)
- if len(dets)!=5: raise ValueError('faq count %d expected 5'%len(dets))
- fi=iter(c['faq'][:5])
+ if len(dets) not in (5,6): raise ValueError('faq count %d'%len(dets))
+ fi=iter(c['faq'][:len(dets)])
  def drepl(m):
   q,a=next(fi); block=m.group(0)
   block=re.sub(r'(?is)(<summary[^>]*>).*?(</summary>)',lambda x:x.group(1)+q+x.group(2),block,count=1)
