@@ -63,7 +63,7 @@ jobs:
           sec=[k for k in DATA if k.startswith('fr/produits/') and 'chatgpt' not in k]
           before_sim=sim([allhtml[k] for k in sec]); before_sim_ex=sim([allhtml[k] for k in sec],True)
           before_prices=prices(allhtml)
-          faq_re=re.compile(r'(<h2[^>]*>.*?(?:Questions fréquentes|الأسئلة الشائعة|Frequently asked questions|FAQ).*?</h2>)',re.S|re.I)
+          faq_re=re.compile(r'(<h2[^>]*>.*?(?:Questions fréquentes|Questions sur|الأسئلة الشائعة|Frequently asked questions|FAQ).*?</h2>)',re.S|re.I)
           changed=[]
           for path,(section,faqs) in DATA.items():
               s=allhtml[path]; orig=s
