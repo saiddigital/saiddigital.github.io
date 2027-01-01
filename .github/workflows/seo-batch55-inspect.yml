@@ -1,0 +1,70 @@
+name: seo-batch55-inspect
+on:
+  push:
+    paths: ['.github/workflows/seo-batch55-inspect.yml']
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  inspect:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Inspect security family
+        run: |
+          python3 - <<'PY'
+          import re,glob,hashlib,itertools,os
+          out=[]
+          def log(*a): out.append(' '.join(str(x) for x in a))
+          files=['produits/bitdefender-maroc/index.html','produits/malwarebytes-maroc/index.html','produits/nordvpn-maroc/index.html','produits/surfshark-vpn-maroc/index.html']
+          log('batch files:',sorted(glob.glob('seo-batch5*')))
+          log('workflows:',sorted(os.listdir('.github/workflows')))
+          for pat in ['**/*bitdefender*','**/*malwarebytes*','**/*nordvpn*','**/*surfshark*','**/*apple*tv*','**/*peacock*','**/*europe-francophone*','**/*eviter-arnaque*']:
+              log(pat,sorted(glob.glob(pat,recursive=True))[:20])
+          sm=open('sitemap.xml',encoding='utf-8').read()
+          urls=re.findall(r'<loc>([^<]+)</loc>',sm)
+          log('sitemap urls',len(urls))
+          for i,u in enumerate(urls):
+              if any(k in u for k in ['bitdefender','malwarebytes','nordvpn','surfshark']):
+                  seg=sm[sm.find(u):sm.find(u)+300]
+                  log('sitemap entry',i,u,re.findall(r'<lastmod>([^<]+)</lastmod>',seg))
+          def strip(h):
+              h=re.sub(r'<script.*?</script>',' ',h,flags=re.S|re.I)
+              h=re.sub(r'<style.*?</style>',' ',h,flags=re.S|re.I)
+              h=re.sub(r'<[^>]+>',' ',h)
+              return re.sub(r'\s+',' ',h).strip()
+          toks={}
+          for f in files:
+              h=open(f,encoding='utf-8').read(); t=strip(h)
+              toks[f]=set(w for w in re.split(r'[^\w]+',t.lower()) if len(w)>2)
+              log('\n===',f,'bytes',len(h.encode()),'sha',hashlib.sha256(h.encode()).hexdigest()[:16],'tokens',len(toks[f]))
+              log('title',re.findall(r'<title>(.*?)</title>',h,re.S))
+              log('h1',[strip(x) for x in re.findall(r'<h1[^>]*>(.*?)</h1>',h,re.S)])
+              log('h2',[strip(x) for x in re.findall(r'<h2[^>]*>(.*?)</h2>',h,re.S)])
+              log('h3',[strip(x) for x in re.findall(r'<h3[^>]*>(.*?)</h3>',h,re.S)])
+              log('meta desc',re.findall(r'name="description" content="([^"]*)"',h))
+              log('dates',re.findall(r'20\d\d-\d\d-\d\d',h))
+              log('counts',[(n,len(re.findall(r'(?<!\d)'+n+r'(?!\d)',h))) for n in ['120','700','349','500','30']])
+              for m in re.finditer(r'.{0,90}(?<!\d)(120|700|500)(?!\d).{0,90}',t):
+                  log(' numctx',m.group(0))
+              log('ext links',sorted(set(re.findall(r'href="(https?://[^"]+)"',h))))
+              log('int links',sorted(set(re.findall(r'href="(/[^"]*)"',h))))
+              log('jsonld types',re.findall(r'"@type"\s*:\s*"([^"]+)"',h))
+              log('tags class',re.findall(r'<(section|article|main|div)[^>]*class="([^"]*)"',h)[:40])
+              for s in re.split(r'(?=<h2)',h):
+                  m=re.search(r'<h2[^>]*>(.*?)</h2>',s,re.S)
+                  if m: log(' SECTION',strip(m.group(1)),'| chars',len(strip(s)),'|',strip(s)[:220])
+          for a,b in itertools.combinations(files,2):
+              log('jaccard',a.split('/')[1],b.split('/')[1],round(len(toks[a]&toks[b])/len(toks[a]|toks[b]),4))
+          for f in ['index.html','fr/index.html','en/index.html']:
+              if os.path.exists(f): log('home',f,hashlib.sha256(open(f,'rb').read()).hexdigest()[:16])
+          open('seo-batch55-inspect-results.txt','w',encoding='utf-8').write('\n'.join(out))
+          print('\n'.join(out)[:2000])
+          PY
+      - name: Commit results
+        run: |
+          git config user.name github-actions
+          git config user.email github-actions@github.com
+          git add seo-batch55-inspect-results.txt
+          git diff --cached --quiet || git commit -m "SEO batch 55 inspect results"
+          git push
