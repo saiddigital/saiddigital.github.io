@@ -1,0 +1,18 @@
+SEO batch 56 results (2027-01-01)
+Files changed (7 HTML + sitemap.xml):
+- produits/chatgpt-pro-maroc/index.html
+- fr/produits/chatgpt-pro-maroc/index.html
+- en/products/chatgpt-pro/index.html
+- fr/produits/bitdefender-maroc/index.html
+- fr/produits/malwarebytes-maroc/index.html
+- fr/produits/nordvpn-maroc/index.html
+- fr/produits/surfshark-vpn-maroc/index.html
+- sitemap.xml (lastmod 2027-01-01 for the 7 edited URLs only; 700 URLs, same set and order)
+Official source read 2027-01-01: https://chatgpt.com/pricing
+Verified Plus vs Pro figures used: GPT Instant context 54K vs 128K; GPT Instant input about 40 vs about 250 pages; GPT Reasoning context 256K vs 400K; GPT Reasoning input about 320 vs about 680 pages; response times Fast vs Ultrafast; Codex Yes vs Expanded; ChatGPT Space No vs Yes; monthly API credits No vs Yes depending on tier; Pro choice of 3 usage tiers; more weekly usage and longer sessions for Pro.
+Omitted deliberately: exact API-credit dollar amounts (verified on the official page) to avoid adding any new price-like figure to the product pages; no competitor prices published.
+Internal links added: 3 (one Pro-to-Plus link in the new comparison section of each AR/FR/EN Pro page, varied anchor text). Plus pages not edited.
+FAQ added: 3 per edited file (21 total), visible text identical to FAQPage JSON-LD.
+FR security similarity (mean pairwise Jaccard of visible-text token sets, 4 FR files, 6 pairs): before 0.4728, after 0.4220; excluding disclaimer paragraphs: before 0.4598, after 0.4115.
+Price-number counts across all HTML files (standalone numbers): before {'30': 4981, '120': 4150, '500': 30, '700': 1561, '349': 0}, after {'30': 4981, '120': 4150, '500': 30, '700': 1561, '349': 0}.
+Dates: visible last-updated and dateModified set to 2027-01-01 on edited files. Disclaimer paragraphs verified unchanged in script. No new/deleted pages; notes file not in sitemap.
