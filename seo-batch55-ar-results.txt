@@ -1,0 +1,26 @@
+bitdefender old h2 ['شنو غادي يتأكد ليك قبل الخلاص؟', 'علاش نوع الحساب مهم؟', 'المجاني ولا المدفوع؟', 'كيفاش تخلص في المغرب؟', 'بغيتي ثمن مؤكد دابا؟', 'كيف تختار بين VPN ومضاد الفيروسات؟', 'أسئلة كتتعاود']
+bitdefender nums before {'120': 1, '700': 2, '349': 0, '500': 0, '30': 1} after {'120': 1, '700': 2, '349': 0, '500': 0, '30': 1}
+bitdefender h2 ['قبل ما تخلص على Bitdefender: شنو غادي يتأكد؟', 'Bitdefender شنو كيحمي بالضبط في الحاسوب والهاتف؟', 'حساب Bitdefender Central والترخيص: شنو غادي يوصلك؟', 'الخلاص من المغرب لاشتراك Bitdefender', 'بلا ما تنسى: منتجات بثمن مؤكد عندنا', 'Bitdefender ماشي VPN: فين كيوقف دورو وفين كيبدا دور آخر؟', 'أسئلة على Bitdefender في المغرب']
+malwarebytes old h2 ['شنو غادي يتأكد ليك قبل الخلاص؟', 'علاش نوع الحساب مهم؟', 'المجاني ولا المدفوع؟', 'كيفاش تخلص في المغرب؟', 'بغيتي ثمن مؤكد دابا؟', 'كيف تختار بين VPN ومضاد الفيروسات؟', 'أسئلة كتتعاود']
+malwarebytes nums before {'120': 1, '700': 2, '349': 0, '500': 0, '30': 1} after {'120': 1, '700': 2, '349': 0, '500': 0, '30': 1}
+malwarebytes h2 ['شنو غادي نأكدو ليك قبل خلاص Malwarebytes؟', 'Malwarebytes: صياد البرمجيات الخبيثة والإعلانات المزعجة', 'تفعيل Malwarebytes: المفتاح والحساب والأجهزة', 'كيفاش كيتم خلاص Malwarebytes من المغرب؟', 'أسعار مؤكدة أخرى تقدر تزيدها مع الحماية', 'إمتى يكفي Malwarebytes وإمتى تحتاج حماية أوسع؟', 'أسئلة متكررة على Malwarebytes']
+nordvpn old h2 ['شنو غادي يتأكد ليك قبل الخلاص؟', 'علاش نوع الحساب مهم؟', 'المجاني ولا المدفوع؟', 'كيفاش تخلص في المغرب؟', 'بغيتي ثمن مؤكد دابا؟', 'كيف تختار بين VPN ومضاد الفيروسات؟', 'أسئلة كتتعاود']
+nordvpn nums before {'120': 1, '700': 2, '349': 0, '500': 0, '30': 1} after {'120': 1, '700': 2, '349': 0, '500': 0, '30': 1}
+nordvpn h2 ['قبل خلاص NordVPN: النقاط اللي غادي تتأكد', 'NordVPN: شنو كيدير النفق المشفر لاتصالك؟', 'حساب NordVPN: الدخول والأجهزة المتصلة', 'خلاص NordVPN بالدرهم من المغرب', 'منتجات أخرى عند Said Digital بثمن معروف', 'VPN ولا مضاد فيروسات؟ الجواب من زاوية NordVPN', 'أسئلة على NordVPN للمغاربة']
+surfshark old h2 ['شنو غادي يتأكد ليك قبل الخلاص؟', 'علاش نوع الحساب مهم؟', 'المجاني ولا المدفوع؟', 'كيفاش تخلص في المغرب؟', 'بغيتي ثمن مؤكد دابا؟', 'كيف تختار بين VPN ومضاد الفيروسات؟', 'أسئلة كتتعاود']
+surfshark nums before {'120': 2, '700': 2, '349': 0, '500': 0, '30': 1} after {'120': 1, '700': 2, '349': 0, '500': 0, '30': 1}
+surfshark h2 ['شنو غادي يتأكد ليك قبل ما تاخد Surfshark؟', 'Surfshark: VPN خفيف للعائلة كاملة', 'حساب Surfshark واحد: كيفاش كيتقسم في الدار؟', 'كيفاش تخلص Surfshark وانت في المغرب؟', 'زيادة على الحماية: أثمنة مؤكدة عند Said Digital', 'Surfshark وحدودو: شنو ما كيديرش ليك؟', 'أسئلة شائعة على Surfshark']
+before jaccard bitdefender malwarebytes 0.5513
+before jaccard bitdefender nordvpn 0.5079
+before jaccard bitdefender surfshark 0.4568
+before jaccard malwarebytes nordvpn 0.5093
+before jaccard malwarebytes surfshark 0.4872
+before jaccard nordvpn surfshark 0.5115
+before mean 0.504
+after jaccard bitdefender malwarebytes 0.4039
+after jaccard bitdefender nordvpn 0.4171
+after jaccard bitdefender surfshark 0.4056
+after jaccard malwarebytes nordvpn 0.3884
+after jaccard malwarebytes surfshark 0.4023
+after jaccard nordvpn surfshark 0.4092
+after mean 0.4044
