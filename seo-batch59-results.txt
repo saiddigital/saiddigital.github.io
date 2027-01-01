@@ -1,0 +1,11 @@
+SEO BATCH 59 RESULTS
+Date: 2027-01-01
+Similarity definition (executor): Jaccard of visible-text token sets (script/style stripped, lowercased) and word-trigram sets; Instinct baseline differs.
+Instinct baseline AI-core: AR 0.3418 FR 0.4311 EN 0.4467; streaming pairs 0.5627/0.5270/0.4988 mean 0.5295.
+TASK1 Google AI Plus/Pro: 6 files, first 5 shared H2 blocks rewritten product-specifically, FAQ replaced (Pro single YouTube Premium Lite question), visible FAQ = JSON-LD FAQ, official link https://one.google.com/about/google-ai-plans/, dates/dateModified 2027-01-01, varied Plus-Pro anchors.
+google plus<->pro ar before token=0.3778 trigram=0.2475 after token=0.3386 trigram=0.1756
+google plus<->pro fr before token=0.4984 trigram=0.2964 after token=0.4338 trigram=0.2041
+google plus<->pro en before token=0.5201 trigram=0.3197 after token=0.4404 trigram=0.2038
+price digit-runs HTML before={'30': 4977, '120': 4146, '500': 30, '700': 1560, '349': 0} after={'30': 4977, '120': 4146, '500': 30, '700': 1560, '349': 0}
+sitemap lastmod updated entries=6 total urls=700
+official google http=200
