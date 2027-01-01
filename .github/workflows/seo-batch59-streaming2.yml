@@ -19,9 +19,9 @@ jobs:
           code=src[src.index('C={'):src.index('FILES=')]
           for attempt in range(4):
               try:
-                  exec(code);break
-              except SyntaxError as e: print('SYNTAX',e,repr(code[:160]),repr(code[-160:]))
-                  code=code.rstrip()
+                  exec(code,globals());break
+              except SyntaxError as e:
+                  print('SYNTAX',e,repr(code[-200:]));code=code.rstrip()
                   if code.endswith('}'): code=code[:-1]
                   else: code=code+'}'
           assert set(C)=={'en','fr','ar'},C.keys()
