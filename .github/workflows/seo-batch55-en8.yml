@@ -1,0 +1,29 @@
+name: seo-batch55-en8
+on:
+  push:
+    paths: ['.github/workflows/seo-batch55-en8.yml']
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  edit:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Differentiate EN security pages v8
+        run: |
+          python3 - <<'PY'
+          import textwrap
+          src=open('.github/workflows/seo-batch55-en7.yml',encoding='utf-8').read()
+          code=textwrap.dedent(src.split("<<'PY'\n",1)[1].rsplit("\n          PY",1)[0])
+          assert 'return fallback' in code
+          code=code.replace('return fallback','return min(fallback,len(texts)-1)')
+          exec(compile(code,'en','exec'))
+          PY
+      - name: Commit EN edits
+        run: |
+          git config user.name github-actions
+          git config user.email github-actions@github.com
+          git add en/products/bitdefender/index.html en/products/malwarebytes/index.html en/products/nordvpn/index.html en/products/surfshark-vpn/index.html sitemap.xml seo-batch55-en-results.txt
+          git diff --cached --quiet || git commit -m "SEO batch 55 EN security differentiation"
+          git push
