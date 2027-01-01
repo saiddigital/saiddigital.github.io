@@ -1,0 +1,103 @@
+name: seo-batch55-ar
+on:
+  push:
+    paths: ['.github/workflows/seo-batch55-ar.yml']
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  edit:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Differentiate AR security pages
+        run: |
+          python3 - <<'PY'
+          import re,json,itertools
+          OLD=['شنو غادي يتأكد ليك قبل ما تخلص؟','واش كاين نسخة مجانية ولا تجريبية؟','شنو نوع الحساب اللي غادي تستلم؟','كيفاش كتخلص من المغرب؟','منتجات أخرى بثمن مؤكد عند Said Digital','كيف تختار بين VPN ومضاد الفيروسات؟','أسئلة شائعة']
+          P={
+          'bitdefender':dict(file='produits/bitdefender-maroc/index.html',url='https://saiddigital.dpdns.org/produits/bitdefender-maroc/',off='https://www.bitdefender.com/',
+           heads=['قبل ما تخلص على Bitdefender: شنو غادي يتأكد؟','Bitdefender شنو كيحمي بالضبط في الحاسوب والهاتف؟','حساب Bitdefender Central والترخيص: شنو غادي يوصلك؟','الخلاص من المغرب لاشتراك Bitdefender','بلا ما تنسى: منتجات بثمن مؤكد عندنا','Bitdefender ماشي VPN: فين كيوقف دورو وفين كيبدا دور آخر؟','أسئلة على Bitdefender في المغرب'],
+           a='''<p>Bitdefender في الأصل مضاد فيروسات وحزمة حماية للأجهزة، ماشي خدمة VPN مستقلة. الخدمة ديالو هي يراقب الملفات والبرامج اللي كتحملها، يوقف البرمجيات الخبيثة وبرامج الفدية قبل ما تشفر ليك التصاور والوثائق، وينبهك ملي موقع كيحاول يسرق كلمة السر ديالك بصفحة مزورة. إلا كنت كتخدم من الدار في المغرب وكتحمل ملفات من عند الزبناء ولا كتفتح مرفقات كثيرة في الإيميل، هاد المراقبة في الوقت الحقيقي هي القيمة الحقيقية ديالو.</p><ul><li>حماية من الفيروسات وبرامج الفدية على الحاسوب والهاتف</li><li>تنبيهات على المواقع والروابط الاحتيالية أثناء التصفح</li><li>فحص الثغرات: برامج قديمة وكلمات سر ضعيفة في الجهاز</li></ul><p>باش تشوف الخطط والمزايا من المصدر، دخل للموقع الرسمي: <a href="https://www.bitdefender.com/" target="_blank" rel="noopener">bitdefender.com</a>. وإلا كان المشكل ديالك هو الإعلانات والبرامج المزعجة أكثر من الفيروسات، قارن مع <a href="/produits/malwarebytes-maroc/">Malwarebytes لتنظيف الجهاز</a>.</p>''',
+           b='''<p>بزاف ديال الناس كيخلطو: مضاد الفيروسات كيحمي الجهاز نفسه من ملفات خبيثة، أما VPN كيشفر الاتصال وكيبدل العنوان اللي كيبان بيه على الشبكة. Bitdefender ما غاديش يخليك تبان في بلد آخر وما غاديش يخفي نشاطك على مزود الإنترنت، وهادشي ماشي عيب فيه، غير ماشي الخدمة ديالو. إلا كنت محتاج تبدل الموقع الظاهري ولا تخدم من شبكة واي فاي عمومية في مقهى ولا مطار، شوف <a href="/produits/nordvpn-maroc/">NordVPN للنفق المشفر</a> ولا <a href="/produits/surfshark-vpn-maroc/">Surfshark للعائلة</a>، وخلي Bitdefender للحماية من الملفات الخبيثة. وتقدر تزيد حتى <a href="/produits/chatgpt-plus-maroc/">ChatGPT Plus</a> ولا <a href="/produits/canva-pro-maroc/">Canva Pro</a> من عندنا بأثمنة مؤكدة.</p>''',
+           pay='الخلاص هنا على اشتراك Bitdefender فقط، والثمن والمدة غادي يتأكدو ليك في واتساب قبل أي تحويل.',
+           faq=('واش Bitdefender كيبدل ليا بلد الاتصال بحال VPN؟','لا. Bitdefender كيحمي الجهاز من الفيروسات والروابط الاحتيالية، وما كيبدلش الموقع الظاهري ديال الاتصال. إلا كنت محتاج هاد الميزة، خاصك خدمة VPN مستقلة بحال NordVPN ولا Surfshark.')),
+          'malwarebytes':dict(file='produits/malwarebytes-maroc/index.html',url='https://saiddigital.dpdns.org/produits/malwarebytes-maroc/',off='https://www.malwarebytes.com/',
+           heads=['شنو غادي نأكدو ليك قبل خلاص Malwarebytes؟','Malwarebytes: صياد البرمجيات الخبيثة والإعلانات المزعجة','تفعيل Malwarebytes: المفتاح والحساب والأجهزة','كيفاش كيتم خلاص Malwarebytes من المغرب؟','أسعار مؤكدة أخرى تقدر تزيدها مع الحماية','إمتى يكفي Malwarebytes وإمتى تحتاج حماية أوسع؟','أسئلة متكررة على Malwarebytes'],
+           a='''<p>Malwarebytes معروف تاريخيا كأداة تنظيف: كيلقى البرمجيات الخبيثة، برامج الإعلانات اللي كتفتح نوافذ بوحدها، ومختطفي المتصفح اللي كيبدلو صفحة البداية ومحرك البحث. إلا كان الحاسوب ديالك ولا ثقيل، المتصفح عامر بإضافات ما عرفتيش منين جات، ولا كتطلع ليك إعلانات غريبة، فهادا هو السيناريو اللي تصمم ليه. النسخ المدفوعة كتزيد مراقبة مستمرة وحماية أثناء التصفح، ماشي غير فحص عند الطلب.</p><ul><li>تنظيف البرامج المزعجة والإعلانات المتطفلة</li><li>كشف التهديدات اللي كتفوت بعض مضادات الفيروسات التقليدية</li><li>واجهة خفيفة مناسبة للحاسوب اللي ما فيهش موارد كثيرة</li></ul><p>التفاصيل الرسمية على الخطط كاينة عند <a href="https://www.malwarebytes.com/" target="_blank" rel="noopener">malwarebytes.com</a>. وإلا كنت باغي حزمة حماية شاملة من الأول، قارن مع <a href="/produits/bitdefender-maroc/">Bitdefender كحزمة متكاملة</a>.</p>''',
+           b='''<p>الحدود بصراحة: Malwarebytes ما كيشفرش اتصالك وما كيبدلش بلدك الظاهري، وحمايته مركزة على الجهاز والتصفح. إلا كنت كتستعمل واي فاي عمومي بزاف ولا باغي تفتح خدمات مقيدة جغرافيا، غادي تحتاج VPN بحال <a href="/produits/surfshark-vpn-maroc/">Surfshark</a> ولا <a href="/produits/nordvpn-maroc/">NordVPN</a> زيادة عليه، ماشي بديل عليه. والعكس صحيح: VPN بوحدو ما غاديش ينظف ليك جهاز مصاب. قبل ما تقرر، حدد المشكل: جهاز مريض ولا اتصال مكشوف؟ وتقدر تجمع الطلب مع <a href="/produits/canva-pro-maroc/">Canva Pro للتصميم</a> ولا <a href="/produits/chatgpt-plus-maroc/">اشتراك ChatGPT Plus</a> بثمن مؤكد.</p>''',
+           pay='الثمن والمدة ديال Malwarebytes غادي يتأكدو في واتساب، والخلاص كيكون من المغرب بلا بطاقة دولية.',
+           faq=('الحاسوب ديالي عامر إعلانات، واش Malwarebytes هو الحل؟','غالبا نعم، حيت التخصص ديالو هو برامج الإعلانات ومختطفو المتصفح والبرمجيات الخبيثة اللي كتثقل الجهاز. من بعد التنظيف، خلي المراقبة المستمرة خدامة باش ما يرجعش المشكل.')),
+          'nordvpn':dict(file='produits/nordvpn-maroc/index.html',url='https://saiddigital.dpdns.org/produits/nordvpn-maroc/',off='https://support.nordvpn.com/',
+           heads=['قبل خلاص NordVPN: النقاط اللي غادي تتأكد','NordVPN: شنو كيدير النفق المشفر لاتصالك؟','حساب NordVPN: الدخول والأجهزة المتصلة','خلاص NordVPN بالدرهم من المغرب','منتجات أخرى عند Said Digital بثمن معروف','VPN ولا مضاد فيروسات؟ الجواب من زاوية NordVPN','أسئلة على NordVPN للمغاربة'],
+           a='''<p>NordVPN خدمة VPN: كيدوز اتصالك من نفق مشفر حتى لخادم في بلد كتختارو، فكيبان عنوان آخر وكيولي صعيب على الشبكة المحلية تقرا شنو كتصيفط. هادشي مفيد ملي كتخدم من واي فاي فندق ولا مقهى، ملي كتسافر، ولا ملي خدمة كتحصر المحتوى ديالها جغرافيا. زيد على ذلك حظر بعض الإعلانات والمتعقبات في التطبيق، ولكن القلب ديال الخدمة هو النفق والخوادم، ماشي تنظيف الجهاز.</p><ul><li>تشفير الاتصال على الشبكات العمومية</li><li>اختيار بلد الخادم حسب الخدمة اللي باغي تفتح</li><li>تطبيقات للهاتف والحاسوب والتلفاز الذكي</li></ul><p>إلا وقع ليك مشكل في الإعداد، مركز المساعدة الرسمي هو <a href="https://support.nordvpn.com/" target="_blank" rel="noopener">support.nordvpn.com</a>. وإلا كنت باغي VPN للدار كاملة بأجهزة كثيرة، قارن مع <a href="/produits/surfshark-vpn-maroc/">Surfshark</a>.</p>''',
+           b='''<p>من زاوية NordVPN، السؤال ماشي شكون حسن، بل شنو الخطر اللي عندك. VPN كيحمي الطريق اللي كيدوز منها اتصالك، ومضاد الفيروسات كيحمي الجهاز اللي في آخر الطريق. NordVPN ما غاديش يمسح فيروس من حاسوبك ولا يوقف برنامج فدية حملتيه بنفسك، وهنا كيدخل <a href="/produits/bitdefender-maroc/">Bitdefender</a> ولا <a href="/produits/malwarebytes-maroc/">Malwarebytes</a>. بزاف ديال المغاربة اللي كيخدمو عن بعد كيستعملو بجوج: VPN للاتصال وحماية للجهاز. وتقدر تزيد <a href="/produits/chatgpt-plus-maroc/">ChatGPT Plus للخدمة</a> ولا <a href="/produits/canva-pro-maroc/">Canva Pro</a> من نفس الطلب.</p>''',
+           pay='خلاص NordVPN من المغرب كيتم بالوسائل المحلية، والثمن والمدة كيتأكدو قبل التحويل.',
+           faq=('واش NordVPN كيحميني من الفيروسات؟','لا، NordVPN كيشفر الاتصال وكيبدل العنوان الظاهري، ولكن ما كينظفش الجهاز من البرمجيات الخبيثة. للحماية من الفيروسات خاصك مضاد فيروسات زيادة عليه.')),
+          'surfshark':dict(file='produits/surfshark-vpn-maroc/index.html',url='https://saiddigital.dpdns.org/produits/surfshark-vpn-maroc/',off='https://surfshark.com/',
+           heads=['شنو غادي يتأكد ليك قبل ما تاخد Surfshark؟','Surfshark: VPN خفيف للعائلة كاملة','حساب Surfshark واحد: كيفاش كيتقسم في الدار؟','كيفاش تخلص Surfshark وانت في المغرب؟','زيادة على الحماية: أثمنة مؤكدة عند Said Digital','Surfshark وحدودو: شنو ما كيديرش ليك؟','أسئلة شائعة على Surfshark'],
+           a='''<p>Surfshark VPN موجه للناس اللي عندهم أجهزة كثيرة في الدار: هواتف الوالدين، حاسوب الخدمة، لوحة الأطفال والتلفاز. النقطة اللي كتميزو في السوق هي أن الحساب الواحد كيتستعمل على أجهزة كثيرة في نفس الوقت، فالعائلة كاملة تقدر تستافد بلا ما كل واحد يشري اشتراك بوحدو. التطبيق بسيط، وفيه حظر للإعلانات والمتعقبات، ووضع التمويه للشبكات اللي كتحاول تحبس VPN.</p><ul><li>حساب واحد لأجهزة الدار كاملة</li><li>تشفير الاتصال على الواي فاي العمومي</li><li>حظر الإعلانات والمتعقبات أثناء التصفح</li></ul><p>شوف المزايا من المصدر عند <a href="https://surfshark.com/" target="_blank" rel="noopener">surfshark.com</a>. وإلا كنت باغي تقارن مع منافس مباشر، شوف <a href="/produits/nordvpn-maroc/">NordVPN</a> قبل ما تقرر.</p>''',
+           b='''<p>الحدود واضحة: Surfshark ما غاديش يصلح حاسوب مصاب، وما غاديش يمنعك تحمل ملف خبيث بنفسك، والسرعة تقدر تنقص شوية حيت الاتصال كيدوز من خادم بعيد. إلا كان الجهاز ديالك مريض بالإعلانات والبرامج المزعجة، بدا بـ<a href="/produits/malwarebytes-maroc/">Malwarebytes للتنظيف</a>، وإلا بغيتي حماية شاملة شوف <a href="/produits/bitdefender-maroc/">Bitdefender</a>. Surfshark كيعالج خصوصية الاتصال والموقع الظاهري، وهادا دور مختلف. وتقدر تجمعو مع <a href="/produits/canva-pro-maroc/">Canva Pro</a> ولا <a href="/produits/chatgpt-plus-maroc/">ChatGPT Plus</a> بأثمنة مؤكدة عندنا.</p>''',
+           pay='الخلاص على Surfshark من المغرب بلا بطاقة دولية، والثمن والمدة غادي يتأكدو في واتساب أولا.',
+           faq=('واش حساب Surfshark واحد يكفي للعائلة كاملة؟','نعم، هادي هي النقطة القوية ديال Surfshark: الحساب الواحد كيتستعمل على أجهزة كثيرة في نفس الوقت، فتقدر تحمي هواتف وحاسوبات الدار كاملة باشتراك واحد.'))}
+          def strip(h):
+              h=re.sub(r'<script.*?</script>',' ',h,flags=re.S|re.I);h=re.sub(r'<style.*?</style>',' ',h,flags=re.S|re.I);h=re.sub(r'<[^>]+>',' ',h);return re.sub(r'\s+',' ',h).strip()
+          def toks(h): return set(w for w in re.split(r'[^\w]+',strip(h).lower()) if len(w)>2)
+          def nums(h): return {n:len(re.findall(r'(?<!\d)'+n+r'(?!\d)',h)) for n in ['120','700','349','500','30']}
+          before={};after={};log=[]
+          for name,d in P.items():
+              h=open(d['file'],encoding='utf-8').read();before[name]=toks(h);n0=nums(h)
+              for old in OLD: assert h.count('<h2>'+old+'</h2>')==1,(name,old)
+              for idx,body in [(1,d['a']),(5,d['b'])]:
+                  pat=re.compile(r'<div class="card"><h2>'+re.escape(OLD[idx])+r'</h2>.*?</div>',re.S)
+                  m=pat.search(h);assert m,(name,idx);assert m.group(0).count('<div')==1,(name,idx,'nested')
+                  h=pat.sub(lambda _: '<div class="card"><h2>'+d['heads'][idx]+'</h2>'+body+'</div>',h,count=1)
+              for i,old in enumerate(OLD):
+                  if i in (1,5): continue
+                  h=h.replace('<h2>'+old+'</h2>','<h2>'+d['heads'][i]+'</h2>',1)
+              h=h.replace('<h2>'+d['heads'][3]+'</h2>','<h2>'+d['heads'][3]+'</h2><p>'+d['pay']+'</p>',1)
+              q,a=d['faq']
+              assert '</details>' in h
+              pos=h.rfind('</details>')+len('</details>')
+              h=h[:pos]+'<details><summary>'+q+'</summary><p>'+a+'</p></details>'+h[pos:]
+              def fixld(m):
+                  try: obj=json.loads(m.group(1))
+                  except Exception: return m.group(0)
+                  if obj.get('@type')=='FAQPage': obj['mainEntity'].append({'@type':'Question','name':q,'acceptedAnswer':{'@type':'Answer','text':a}})
+                  elif obj.get('@type')=='Product': obj['dateModified']='2027-01-01'
+                  else: return m.group(0)
+                  return '<script type="application/ld+json">'+json.dumps(obj,ensure_ascii=False)+'</script>'
+              h=re.sub(r'<script type="application/ld\+json">(.*?)</script>',fixld,h,flags=re.S)
+              assert '2026-12-29' in h;h=h.replace('2026-12-29','2027-01-01')
+              if name=='surfshark':
+                  parts=h.split('شوف حتى',1);assert len(parts)==2
+                  tail=re.sub(r'<a href="/produits/chatgpt-plus-maroc/">[^<]*120[^<]*</a>\s*·\s*','',parts[1],count=1)
+                  assert tail!=parts[1];h=parts[0]+'شوف حتى'+tail
+              assert h.count(d['off'])==1,(name,'official')
+              assert '349' not in h and 'dateModified' in h and '2027-01-01' in h
+              n1=nums(h);log.append(name+' nums before '+str(n0)+' after '+str(n1))
+              for k in n0:
+                  if name=='surfshark' and k=='120': assert n1[k]==n0[k]-1
+                  else: assert n1[k]==n0[k],(name,k,n0,n1)
+              open(d['file'],'w',encoding='utf-8').write(h);after[name]=toks(h)
+              log.append(name+' h2 '+str([strip(x) for x in re.findall(r'<h2[^>]*>(.*?)</h2>',h,re.S)]))
+          sm=open('sitemap.xml',encoding='utf-8').read()
+          for d in P.values():
+              pat=re.compile(r'(<loc>'+re.escape(d['url'])+r'</loc>\s*<lastmod>)[^<]+(</lastmod>)')
+              sm,n=pat.subn(r'\g<1>2027-01-01\g<2>',sm);assert n==1,d['url']
+          open('sitemap.xml','w',encoding='utf-8').write(sm)
+          for label,t in [('before',before),('after',after)]:
+              vals=[]
+              for x,y in itertools.combinations(P,2):
+                  v=len(t[x]&t[y])/len(t[x]|t[y]);vals.append(v);log.append(label+' jaccard '+x+' '+y+' '+str(round(v,4)))
+              log.append(label+' mean '+str(round(sum(vals)/len(vals),4)))
+          open('seo-batch55-ar-results.txt','w',encoding='utf-8').write('\n'.join(log))
+          print('\n'.join(log))
+          PY
+      - name: Commit AR edits
+        run: |
+          git config user.name github-actions
+          git config user.email github-actions@github.com
+          git add produits/bitdefender-maroc/index.html produits/malwarebytes-maroc/index.html produits/nordvpn-maroc/index.html produits/surfshark-vpn-maroc/index.html sitemap.xml seo-batch55-ar-results.txt
+          git diff --cached --quiet || git commit -m "SEO batch 55 AR security differentiation"
+          git push
