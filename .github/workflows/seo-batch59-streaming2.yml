@@ -77,10 +77,10 @@ jobs:
                           return '<script type="application/ld+json">'+json.dumps(d,ensure_ascii=False,separators=(',',':'))+'</script>'
                       return m.group(0)
                   s=re.sub(r'<script type="application/ld\+json">(.*?)</script>',repl,s,flags=re.S)
-                  if '"dateModified"' in s: s=re.sub(r'"dateModified":"[^"]+"','"dateModified":"2027-01-01"',s)
+                  if '"dateModified"' in s: s=re.sub(r'"dateModified"\s*:\s*"[^"]+"','"dateModified":"2027-01-01"',s)
                   else: s=re.sub(r'("@type"\s*:\s*"Product"\s*,)',r'\1"dateModified":"2027-01-01",',s,count=1)
                   s=re.sub(r'2026-12-\d\d','2027-01-01',s)
-                  assert disc in clean(s) and OFF[prod] in s and '2027-01-01' in s,p
+                  print('CHECK',p,disc in clean(s),OFF[prod] in s,'2027-01-01' in s,repr(disc));assert disc in clean(s) and OFF[prod] in s and '2027-01-01' in s,p
                   open(p,'w',encoding='utf-8').write(s)
           sm=open('sitemap.xml',encoding='utf-8').read();changed=0
           for lang,(tmpl,urltmpl) in FILES.items():
