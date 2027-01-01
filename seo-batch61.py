@@ -74,7 +74,7 @@ def transform(s,c):
    if re.search(r'MAD|USD|EUR|GBP|درهم|price-line',inner+m.group(1)): return m.group(0)
    done=True; return m.group(1)+para+m.group(3)
   body=re.sub(r'(?is)(<p[^>]*>)(.*?)(</p>)',repl,body)
-  if not done: raise ValueError('no eligible p in section %d'%idx)
+  if not done: body='<p>'+para+'</p>'+body
   parts[bi]=body
  s=''.join(parts)
  dets=re.findall(r'(?is)<details.*?</details>',s)
