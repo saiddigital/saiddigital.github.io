@@ -1,0 +1,92 @@
+produits/chatgpt-pro-maroc/index.html price para + WA CTA 1
+produits/chatgpt-pro-maroc/index.html visible FAQ1 1
+produits/chatgpt-pro-maroc/index.html JSON FAQ1 1
+produits/chatgpt-pro-maroc/index.html date replace 2026-12-29 1
+produits/chatgpt-pro-maroc/index.html dateModified replaced 0
+produits/chatgpt-pro-maroc/index.html dateModified inserted into FAQPage 1
+fr/produits/chatgpt-pro-maroc/index.html price para + WA CTA 1
+fr/produits/chatgpt-pro-maroc/index.html visible FAQ1 1
+fr/produits/chatgpt-pro-maroc/index.html JSON FAQ1 1
+fr/produits/chatgpt-pro-maroc/index.html date replace 2026-12-29 1
+fr/produits/chatgpt-pro-maroc/index.html dateModified replaced 0
+fr/produits/chatgpt-pro-maroc/index.html dateModified inserted into FAQPage 1
+en/products/chatgpt-pro/index.html price para + WA CTA 1
+en/products/chatgpt-pro/index.html visible FAQ1 1
+en/products/chatgpt-pro/index.html JSON FAQ1 1
+en/products/chatgpt-pro/index.html dateModified replaced 0
+en/products/chatgpt-pro/index.html dateModified inserted into FAQPage 1
+prix-abonnements-maroc/index.html prices line before first h2 1
+prix-abonnements-maroc/index.html date replace 31 دجنبر 2026 2
+prix-abonnements-maroc/index.html dateModified replaced 0
+prix-abonnements-maroc/index.html dateModified inserted into FAQPage 1
+fr/prix-abonnements-maroc/index.html prices line before first h2 1
+fr/prix-abonnements-maroc/index.html date replace 31 décembre 2026 2
+fr/prix-abonnements-maroc/index.html dateModified replaced 0
+fr/prix-abonnements-maroc/index.html dateModified inserted into FAQPage 1
+en/prices/index.html prices line before first h2 1
+en/prices/index.html date replace 31 December 2026 2
+en/prices/index.html date replace 2026-12-31 1
+en/prices/index.html dateModified replaced 0
+en/prices/index.html dateModified inserted into FAQPage 1
+produits/grok-maroc/index.html bad sentence count 1
+produits/grok-maroc/index.html date replace 31 دجنبر 2026 1
+produits/grok-maroc/index.html date replace 2026-12-29 1
+produits/grok-maroc/index.html date replace 2026-12-31 1
+produits/grok-maroc/index.html dateModified replaced 1
+WROTE produits/chatgpt-pro-maroc/index.html 10580
+WROTE fr/produits/chatgpt-pro-maroc/index.html 11497
+WROTE en/products/chatgpt-pro/index.html 11217
+WROTE prix-abonnements-maroc/index.html 13175
+WROTE fr/prix-abonnements-maroc/index.html 12905
+WROTE en/prices/index.html 14729
+WROTE produits/grok-maroc/index.html 14813
+
+AUDIT security/VPN AR pages
+PAGE produits/bitdefender-maroc/index.html H2count 7 tokens_full_set 333 tokens_main_set 333
+ H2 شنو غادي يتأكد ليك قبل الخلاص؟
+ H2 علاش نوع الحساب مهم؟
+ H2 المجاني ولا المدفوع؟
+ H2 كيفاش تخلص في المغرب؟
+ H2 بغيتي ثمن مؤكد دابا؟
+ H2 كيف تختار بين vpn ومضاد الفيروسات؟
+ H2 أسئلة كتتعاود
+ NUMLINE ChatGPT Plus: حساب خاص بيك، ماشي مشترك، 120 درهم فالشهر Canva Pro: على إيميلك، 30 درهم للعام كامل (ثمن هاد المنتوج كيتأكد فواتساب قبل ما تخلص.) كيف تختار بين VPN ومضاد الفيروسات؟
+ NUMLINE آخر تحديث: 2026-12-29 WhatsApp +212726634456 قبل ما تطلب: تواصل معانا .
+PAGE produits/malwarebytes-maroc/index.html H2count 7 tokens_full_set 317 tokens_main_set 317
+ H2 شنو غادي يتأكد ليك قبل الخلاص؟
+ H2 علاش نوع الحساب مهم؟
+ H2 المجاني ولا المدفوع؟
+ H2 كيفاش تخلص في المغرب؟
+ H2 بغيتي ثمن مؤكد دابا؟
+ H2 كيف تختار بين vpn ومضاد الفيروسات؟
+ H2 أسئلة كتتعاود
+ NUMLINE ChatGPT Plus: حساب خاص بيك، ماشي مشترك، 120 درهم فالشهر Canva Pro: على إيميلك، 30 درهم للعام كامل (ثمن هاد المنتوج كيتأكد فواتساب قبل ما تخلص.) كيف تختار بين VPN ومضاد الفيروسات؟
+ NUMLINE آخر تحديث: 2026-12-29 WhatsApp +212726634456 قبل ما تطلب: تواصل معانا .
+PAGE produits/nordvpn-maroc/index.html H2count 7 tokens_full_set 332 tokens_main_set 332
+ H2 شنو غادي يتأكد ليك قبل الخلاص؟
+ H2 علاش نوع الحساب مهم؟
+ H2 المجاني ولا المدفوع؟
+ H2 كيفاش تخلص في المغرب؟
+ H2 بغيتي ثمن مؤكد دابا؟
+ H2 كيف تختار بين vpn ومضاد الفيروسات؟
+ H2 أسئلة كتتعاود
+ NUMLINE ChatGPT Plus: حساب خاص بيك، ماشي مشترك، 120 درهم فالشهر Canva Pro: على إيميلك، 30 درهم للعام كامل (ثمن هاد المنتوج كيتأكد فواتساب قبل ما تخلص.) كيف تختار بين VPN ومضاد الفيروسات؟
+ NUMLINE آخر تحديث: 2026-12-29 WhatsApp +212726634456 قبل ما تطلب: تواصل معانا .
+PAGE produits/surfshark-vpn-maroc/index.html H2count 7 tokens_full_set 324 tokens_main_set 324
+ H2 شنو غادي يتأكد ليك قبل الخلاص؟
+ H2 علاش نوع الحساب مهم؟
+ H2 المجاني ولا المدفوع؟
+ H2 كيفاش تخلص في المغرب؟
+ H2 بغيتي ثمن مؤكد دابا؟
+ H2 كيف تختار بين vpn ومضاد الفيروسات؟
+ H2 أسئلة كتتعاود
+ NUMLINE ChatGPT Plus: حساب خاص بيك، ماشي مشترك، 120 درهم فالشهر Canva Pro: على إيميلك، 30 درهم للعام كامل (ثمن هاد المنتوج كيتأكد فواتساب قبل ما تخلص.) كيف تختار بين VPN ومضاد الفيروسات؟
+ NUMLINE آخر تحديث: 2026-12-29 واتساب +212726634456 قبل ما تطلب: تواصل معانا .
+shared H2 all4 7 ['أسئلة كتتعاود', 'المجاني ولا المدفوع؟', 'بغيتي ثمن مؤكد دابا؟', 'شنو غادي يتأكد ليك قبل الخلاص؟', 'علاش نوع الحساب مهم؟', 'كيف تختار بين vpn ومضاد الفيروسات؟', 'كيفاش تخلص في المغرب؟']
+PAIR bitdefender-maroc malwarebytes-maroc full_jac 0.5513 main_jac 0.5513 full_dice 0.7108 containment_min 0.7287 cosine 0.8928 shingle5_full 0.3516 shingle5_main 0.3516 h2_jac 1.0000 h2_shared 7
+PAIR bitdefender-maroc nordvpn-maroc full_jac 0.5079 main_jac 0.5079 full_dice 0.6737 containment_min 0.6747 cosine 0.8703 shingle5_full 0.2999 shingle5_main 0.2999 h2_jac 1.0000 h2_shared 7
+PAIR bitdefender-maroc surfshark-vpn-maroc full_jac 0.4568 main_jac 0.4568 full_dice 0.6271 containment_min 0.6358 cosine 0.8588 shingle5_full 0.2597 shingle5_main 0.2597 h2_jac 1.0000 h2_shared 7
+PAIR malwarebytes-maroc nordvpn-maroc full_jac 0.5093 main_jac 0.5093 full_dice 0.6749 containment_min 0.6909 cosine 0.8659 shingle5_full 0.2945 shingle5_main 0.2945 h2_jac 1.0000 h2_shared 7
+PAIR malwarebytes-maroc surfshark-vpn-maroc full_jac 0.4872 main_jac 0.4872 full_dice 0.6552 containment_min 0.6625 cosine 0.8558 shingle5_full 0.2727 shingle5_main 0.2727 h2_jac 1.0000 h2_shared 7
+PAIR nordvpn-maroc surfshark-vpn-maroc full_jac 0.5115 main_jac 0.5115 full_dice 0.6768 containment_min 0.6852 cosine 0.8890 shingle5_full 0.2724 shingle5_main 0.2724 h2_jac 1.0000 h2_shared 7
+RECONCILE produits/coursera-maroc/index.html produits/edx-maroc/index.html full_jac 0.2333 main_jac 0.2333 dice 0.3784 containment 0.3787 shingle5 0.0238 h2_jac 0.0000 h2_shared 0 7 7
