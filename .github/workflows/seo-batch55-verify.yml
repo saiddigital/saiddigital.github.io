@@ -1,0 +1,99 @@
+name: seo-batch55-verify
+on:
+  push:
+    paths: ['.github/workflows/seo-batch55-verify.yml']
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: Verify batch 55 live
+        run: |
+          python3 - <<'PY'
+          import re,json,itertools,subprocess,urllib.request,concurrent.futures,collections
+          UA={'User-Agent':'Mozilla/5.0'}
+          def fetch(u):
+              try:
+                  with urllib.request.urlopen(urllib.request.Request(u,headers=UA),timeout=30) as r:
+                      return u,r.status,r.read().decode('utf-8','ignore')
+              except Exception as e:
+                  return u,getattr(e,'code',0) or str(e),''
+          def strip(h):
+              h=re.sub(r'<script.*?</script>',' ',h,flags=re.S|re.I);h=re.sub(r'<style.*?</style>',' ',h,flags=re.S|re.I);h=re.sub(r'<[^>]+>',' ',h);return re.sub(r'\s+',' ',h).strip()
+          log=[]
+          _,st,sm=fetch('https://saiddigital.dpdns.org/sitemap.xml')
+          urls=re.findall(r'<loc>([^<]+)</loc>',sm)
+          base=subprocess.check_output(['git','show','bfb3db7:sitemap.xml'],text=True)
+          burls=re.findall(r'<loc>([^<]+)</loc>',base)
+          log.append(f'sitemap live status {st} urls {len(urls)} baseline {len(burls)} same_set {set(urls)==set(burls)} same_order {urls==burls}')
+          with concurrent.futures.ThreadPoolExecutor(20) as ex: pages=list(ex.map(fetch,urls))
+          ok=sum(1 for _,s,_ in pages if s==200);log.append(f'live http200 {ok}/{len(urls)} non200 {[(u,s) for u,s,_ in pages if s!=200][:10]}')
+          titles=[];h1s=[];metas=[];ld=0;ldbad=0;c349=0;contra=[]
+          for u,s,h in pages:
+              t=re.findall(r'<title>(.*?)</title>',h,re.S);titles.append(strip(t[0]) if t else '')
+              x=re.findall(r'<h1[^>]*>(.*?)</h1>',h,re.S);h1s.append(strip(x[0]) if x else '')
+              m=re.findall(r'name="description" content="([^"]*)"',h);metas.append(m[0] if m else '')
+              for b in re.findall(r'<script type="application/ld\+json">(.*?)</script>',h,re.S):
+                  ld+=1
+                  try: json.loads(b)
+                  except Exception: ldbad+=1
+              c349+=len(re.findall(r'(?<!\d)349(?!\d)',h))
+              body=strip(re.sub(r'<head.*?</head>',' ',h,flags=re.S|re.I))
+              nums=set(re.findall(r'(?<!\d)\d+(?!\d)',(titles[-1]+' '+metas[-1])))
+              missing=[n for n in nums if not re.search(r'(?<!\d)'+n+r'(?!\d)',body)]
+              if missing: contra.append((u,missing))
+          for label,vals in [('title',titles),('h1',h1s),('meta',metas)]:
+              dup=[k for k,c in collections.Counter(vals).items() if c>1]
+              log.append(f'{label} unique {len(set(vals))}/{len(vals)} dup_groups {len(dup)} empty {vals.count(chr(39)+chr(39)) if False else sum(1 for v in vals if not v)}')
+          log.append(f'jsonld blocks {ld} invalid {ldbad}')
+          log.append(f'349 occurrences {c349}')
+          log.append(f'title/meta number contradictions {len(contra)}/{len(urls)} examples {contra[:5]}')
+          changed=subprocess.check_output(['git','diff','--name-only','bfb3db7','HEAD'],text=True).splitlines()
+          intended_html={'produits/bitdefender-maroc/index.html','produits/malwarebytes-maroc/index.html','produits/nordvpn-maroc/index.html','produits/surfshark-vpn-maroc/index.html','fr/produits/bitdefender-maroc/index.html','fr/produits/malwarebytes-maroc/index.html','fr/produits/nordvpn-maroc/index.html','fr/produits/surfshark-vpn-maroc/index.html','en/products/bitdefender/index.html','en/products/malwarebytes/index.html','en/products/nordvpn/index.html','en/products/surfshark-vpn/index.html'}
+          other=[f for f in changed if f not in intended_html and f!='sitemap.xml' and not f.startswith('seo-batch55') and not f.startswith('.github/workflows/seo-batch55')]
+          log.append(f'changed files vs bfb3db7 total {len(changed)}')
+          log.append('changed list '+str(changed))
+          log.append(f'html intended changed {len([f for f in changed if f in intended_html])}/12 frozen_or_other_changed {other}')
+          fams={'ar':['produits/bitdefender-maroc/','produits/malwarebytes-maroc/','produits/nordvpn-maroc/','produits/surfshark-vpn-maroc/'],'fr':['fr/produits/bitdefender-maroc/','fr/produits/malwarebytes-maroc/','fr/produits/nordvpn-maroc/','fr/produits/surfshark-vpn-maroc/'],'en':['en/products/bitdefender/','en/products/malwarebytes/','en/products/nordvpn/','en/products/surfshark-vpn/']}
+          offs=['https://www.bitdefender.com/','https://www.malwarebytes.com/','https://support.nordvpn.com/','https://surfshark.com/']
+          pagemap={u:h for u,s,h in pages}
+          for lang,paths in fams.items():
+              toks=[]
+              for p,off in zip(paths,offs):
+                  u='https://saiddigital.dpdns.org/'+p;h=pagemap.get(u,'')
+                  toks.append(set(w for w in re.split(r'[^\w]+',strip(h).lower()) if len(w)>2))
+                  h2=[strip(x) for x in re.findall(r'<h2[^>]*>(.*?)</h2>',h,re.S)]
+                  summaries=[strip(x) for x in re.findall(r'<summary[^>]*>(.*?)</summary>',h,re.S)]
+                  faq=[]
+                  for b in re.findall(r'<script type="application/ld\+json">(.*?)</script>',h,re.S):
+                      try:
+                          o=json.loads(b)
+                          if o.get('@type')=='FAQPage': faq=[q.get('name','') for q in o.get('mainEntity',[])]
+                      except Exception: pass
+                  log.append(f'{lang} {p} h2={h2}')
+                  log.append(f'{lang} {p} official_count={h.count(off)} date2027={h.count(chr(50)+"027-01-01")} dateModified={"dateModified" in h} faq_visible={len(summaries)} faq_schema={len(faq)} faq_sync={set(summaries)==set(faq)}')
+              vals=[]
+              for a,b in itertools.combinations(range(4),2):
+                  v=len(toks[a]&toks[b])/len(toks[a]|toks[b]);vals.append(v);log.append(f'{lang} after jaccard {paths[a]} {paths[b]} {round(v,4)}')
+              log.append(f'{lang} after mean {round(sum(vals)/len(vals),4)}')
+              try:
+                  prev=open(f'seo-batch55-{lang}-results.txt',encoding='utf-8').read()
+                  log.append(lang+' before/after from edit run: '+str([l for l in prev.splitlines() if 'mean' in l or 'jaccard' in l]))
+              except Exception as e: log.append(lang+' prev results missing '+str(e))
+          for off in offs:
+              u,s,_=fetch(off);log.append(f'official link {off} status {s}')
+          open('seo-batch55-security-differentiation-results.txt','w',encoding='utf-8').write('\n'.join(log))
+          print('\n'.join(log))
+          PY
+      - name: Commit verify results
+        run: |
+          git config user.name github-actions
+          git config user.email github-actions@github.com
+          git add seo-batch55-security-differentiation-results.txt
+          git diff --cached --quiet || git commit -m "SEO batch 55 verify results"
+          git push
