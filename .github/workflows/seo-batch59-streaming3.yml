@@ -49,7 +49,7 @@ jobs:
           src=open('.github/workflows/seo-batch59-streaming2.yml',encoding='utf-8').read()
           logic=src[src.index(chr(10)+'          FILES={')+11:]
           logic=logic[:logic.index('\n          PY')]
-          exec(textwrap.dedent(logic),globals())
+          exec(chr(10).join(x[10:] if x.startswith('          ') else x for x in logic.splitlines()),globals())
           PY
           for u in https://www.disneyplus.com/en-ma https://www.primevideo.com/ https://www.crunchyroll.com/; do echo "official $u http=$(curl -L -s -o /dev/null -w '%{http_code}' "$u")" >> seo-batch59-results.txt; done
           git config user.name github-actions
