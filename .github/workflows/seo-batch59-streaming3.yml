@@ -47,7 +47,7 @@ jobs:
                   vals=dict(n=n,cat=cat,chk=chk,**{'not':notinc},extra=extra,a1=F[lang][others[0]][6],a2=F[lang][others[1]][6])
                   C[lang][prod]={'sec':[(h.format(**vals),b.format(**vals)) for h,b in T[lang]['sec']],'faq':[(q.format(**vals),a.format(**vals)) for q,a in T[lang]['faq']],'short':[x.format(**vals) for x in T[lang]['short']],'off':off}
           src=open('.github/workflows/seo-batch59-streaming2.yml',encoding='utf-8').read()
-          logic=src[src.index('FILES='):]
+          logic=src[src.index(chr(10)+'          FILES={')+11:]
           logic=logic[:logic.index('\n          PY')]
           exec(textwrap.dedent(logic),globals())
           PY
