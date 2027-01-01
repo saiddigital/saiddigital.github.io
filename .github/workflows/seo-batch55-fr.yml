@@ -1,0 +1,113 @@
+name: seo-batch55-fr
+on:
+  push:
+    paths: ['.github/workflows/seo-batch55-fr.yml']
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  edit:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Differentiate FR security pages and AR heading fix
+        run: |
+          python3 - <<'PY'
+          import re,json,itertools
+          def strip(h):
+              h=re.sub(r'<script.*?</script>',' ',h,flags=re.S|re.I);h=re.sub(r'<style.*?</style>',' ',h,flags=re.S|re.I);h=re.sub(r'<[^>]+>',' ',h);return re.sub(r'\s+',' ',h).strip()
+          def toks(h): return set(w for w in re.split(r'[^\w]+',strip(h).lower()) if len(w)>2)
+          def nums(h): return {n:len(re.findall(r'(?<!\d)'+n+r'(?!\d)',h)) for n in ['120','700','349','500','30']}
+          log=[]
+          ARFIX={'produits/bitdefender-maroc/index.html':('Bitdefender المجاني ولا المدفوع: الفرق الحقيقي','بالنسبة للحساب: غادي تستلم تفاصيل الترخيص باش تفعّل Bitdefender على أجهزتك، ونوع الحساب والمدة كيتأكدو قبل الخلاص.'),'produits/malwarebytes-maroc/index.html':('Malwarebytes بلا خلاص: شنو كيعطيك الفحص المجاني؟','بالنسبة للحساب: مفتاح التفعيل وعدد الأجهزة المسموح بيها كيتأكدو ليك قبل ما تخلص على Malwarebytes.'),'produits/nordvpn-maroc/index.html':('NordVPN عندو نسخة مجانية؟','بالنسبة للحساب: غادي توصلك بيانات الدخول لحساب NordVPN، وعدد الأجهزة والمدة كيتأكدو قبل الخلاص.'),'produits/surfshark-vpn-maroc/index.html':('Surfshark: التجربة قبل الاشتراك','بالنسبة للحساب: حساب Surfshark واحد كيتقسم على أجهزة الدار، والمدة كتتأكد ليك قبل الخلاص.')}
+          for f,(fh,acc) in ARFIX.items():
+              h=open(f,encoding='utf-8').read();ms=list(re.finditer(r'<h2[^>]*>.*?</h2>',h,re.S));assert len(ms)==7
+              ce=h.find('</div>',ms[1].end());assert ce!=-1
+              h=h[:ce]+'<p>'+acc+'</p>'+h[ce:]
+              ms=list(re.finditer(r'<h2[^>]*>.*?</h2>',h,re.S))
+              h=h[:ms[2].start()]+'<h2>'+fh+'</h2>'+h[ms[2].end():]
+              open(f,'w',encoding='utf-8').write(h);log.append('arfix '+f)
+          P={
+          'bitdefender':dict(file='fr/produits/bitdefender-maroc/index.html',url='https://saiddigital.dpdns.org/fr/produits/bitdefender-maroc/',off='https://www.bitdefender.com/',
+           heads=['Avant de payer Bitdefender : ce qui sera confirmé','Bitdefender, concrètement, protège quoi sur vos appareils ?','Bitdefender gratuit ou payant : la vraie différence','Payer un abonnement Bitdefender depuis le Maroc','À ne pas manquer : nos produits au prix confirmé','Bitdefender n’est pas un VPN : où s’arrête son rôle ?','Questions sur Bitdefender au Maroc'],
+           a='''<p>Bitdefender est d’abord un antivirus et une suite de protection des appareils, pas un VPN autonome. Il surveille les fichiers que vous téléchargez, bloque les rançongiciels avant qu’ils ne chiffrent vos photos et documents, et vous alerte quand un site imite votre banque pour voler votre mot de passe. Pour un Marocain qui travaille de chez lui et ouvre beaucoup de pièces jointes, cette surveillance en temps réel est sa vraie valeur. Côté compte, vous recevrez les détails de la licence à activer sur vos appareils, confirmés avant paiement.</p><ul><li>Protection contre virus et rançongiciels, PC et mobile</li><li>Alertes sur les sites et liens frauduleux</li><li>Analyse des vulnérabilités : logiciels anciens, mots de passe faibles</li></ul><p>Les formules officielles sont sur <a href="https://www.bitdefender.com/" target="_blank" rel="noopener">bitdefender.com</a>. Si votre souci est surtout les publicités et programmes indésirables, comparez avec <a href="/fr/produits/malwarebytes-maroc/">Malwarebytes pour nettoyer l’appareil</a>.</p>''',
+           b='''<p>La confusion est fréquente : un antivirus protège l’appareil contre les fichiers malveillants, un VPN chiffre la connexion et change l’adresse visible sur le réseau. Bitdefender ne vous fera pas apparaître dans un autre pays et ne masquera pas votre activité à votre fournisseur d’accès, ce n’est simplement pas son métier. Pour le Wi-Fi d’un café ou d’un aéroport, regardez <a href="/fr/produits/nordvpn-maroc/">NordVPN et son tunnel chiffré</a> ou <a href="/fr/produits/surfshark-vpn-maroc/">Surfshark pour la famille</a>. Vous pouvez ajouter <a href="/fr/produits/chatgpt-plus-maroc/">ChatGPT Plus</a> ou <a href="/fr/produits/canva-pro-maroc/">Canva Pro</a> au prix confirmé.</p>''',
+           pay='Ici, le paiement concerne uniquement l’abonnement Bitdefender ; prix et durée sont confirmés sur WhatsApp avant tout transfert.',
+           faq=('Bitdefender change-t-il mon pays de connexion comme un VPN ?','Non. Bitdefender protège l’appareil contre les virus et les liens frauduleux, sans changer le pays apparent de la connexion. Pour cela, il faut un VPN autonome comme NordVPN ou Surfshark.')),
+          'malwarebytes':dict(file='fr/produits/malwarebytes-maroc/index.html',url='https://saiddigital.dpdns.org/fr/produits/malwarebytes-maroc/',off='https://www.malwarebytes.com/',
+           heads=['Ce que nous confirmerons avant votre paiement Malwarebytes','Malwarebytes : le chasseur de malwares et de publicités intrusives','Malwarebytes sans payer : que donne l’analyse gratuite ?','Comment se paie Malwarebytes depuis le Maroc ?','D’autres prix confirmés à ajouter à votre protection','Quand Malwarebytes suffit, et quand il faut plus large','Questions fréquentes sur Malwarebytes'],
+           a='''<p>Malwarebytes est né comme outil de nettoyage : il traque les malwares, les programmes publicitaires qui ouvrent des fenêtres tout seuls et les pirates de navigateur qui changent votre page de démarrage. Si votre PC est devenu lent, plein d’extensions inconnues et de publicités étranges, c’est exactement son terrain. Les versions payantes ajoutent une surveillance continue et une protection pendant la navigation. Côté compte, la clé d’activation et le nombre d’appareils sont confirmés avant paiement.</p><ul><li>Nettoyage des programmes indésirables et publicités intrusives</li><li>Détection de menaces qui échappent à certains antivirus classiques</li><li>Interface légère, adaptée aux machines modestes</li></ul><p>Détails officiels sur <a href="https://www.malwarebytes.com/" target="_blank" rel="noopener">malwarebytes.com</a>. Pour une suite complète dès le départ, comparez avec <a href="/fr/produits/bitdefender-maroc/">Bitdefender en protection intégrée</a>.</p>''',
+           b='''<p>Ses limites, honnêtement : Malwarebytes ne chiffre pas votre connexion et ne change pas votre pays apparent. Si vous utilisez souvent des Wi-Fi publics ou voulez ouvrir des services restreints géographiquement, il faudra un VPN comme <a href="/fr/produits/surfshark-vpn-maroc/">Surfshark</a> ou <a href="/fr/produits/nordvpn-maroc/">NordVPN</a> en plus, pas à la place. Et inversement, un VPN seul ne nettoiera pas un appareil infecté. Commencez par le diagnostic : appareil malade ou connexion exposée ? Vous pouvez grouper avec <a href="/fr/produits/canva-pro-maroc/">Canva Pro pour le design</a> ou <a href="/fr/produits/chatgpt-plus-maroc/">un abonnement ChatGPT Plus</a> au prix confirmé.</p>''',
+           pay='Prix et durée de Malwarebytes sont confirmés sur WhatsApp, paiement depuis le Maroc sans carte internationale.',
+           faq=('Mon PC est plein de publicités, Malwarebytes est-il la solution ?','Très probablement, car sa spécialité est justement les programmes publicitaires, les pirates de navigateur et les malwares qui ralentissent la machine. Après le nettoyage, laissez la surveillance continue active pour éviter le retour du problème.')),
+          'nordvpn':dict(file='fr/produits/nordvpn-maroc/index.html',url='https://saiddigital.dpdns.org/fr/produits/nordvpn-maroc/',off='https://support.nordvpn.com/',
+           heads=['Avant de payer NordVPN : les points à confirmer','NordVPN : que fait le tunnel chiffré à votre connexion ?','NordVPN a-t-il une version gratuite ?','Payer NordVPN en dirhams depuis le Maroc','Autres produits Said Digital au prix connu','VPN ou antivirus ? La réponse vue depuis NordVPN','Questions sur NordVPN pour les Marocains'],
+           a='''<p>NordVPN est un service VPN : votre connexion passe par un tunnel chiffré jusqu’à un serveur du pays choisi, votre adresse visible change et le réseau local ne peut plus lire ce que vous envoyez. C’est utile sur le Wi-Fi d’un hôtel ou d’un café, en voyage, ou face à un service qui limite son contenu par pays. L’application bloque aussi certaines publicités et traqueurs, mais le cœur du service reste le tunnel et les serveurs. Côté compte, vous recevrez vos identifiants NordVPN, appareils et durée confirmés avant paiement.</p><ul><li>Connexion chiffrée sur les réseaux publics</li><li>Choix du pays du serveur selon le service visé</li><li>Applications mobile, ordinateur et TV connectée</li></ul><p>En cas de souci d’installation, l’aide officielle est sur <a href="https://support.nordvpn.com/" target="_blank" rel="noopener">support.nordvpn.com</a>. Pour toute la maison avec beaucoup d’appareils, comparez avec <a href="/fr/produits/surfshark-vpn-maroc/">Surfshark</a>.</p>''',
+           b='''<p>Vu depuis NordVPN, la question n’est pas qui est meilleur, mais quel est votre risque. Le VPN protège la route de votre connexion, l’antivirus protège l’appareil au bout de la route. NordVPN n’effacera pas un virus de votre PC et n’arrêtera pas un rançongiciel que vous avez téléchargé : c’est le rôle de <a href="/fr/produits/bitdefender-maroc/">Bitdefender</a> ou <a href="/fr/produits/malwarebytes-maroc/">Malwarebytes</a>. Beaucoup de télétravailleurs marocains combinent les deux. Ajoutez <a href="/fr/produits/chatgpt-plus-maroc/">ChatGPT Plus pour le travail</a> ou <a href="/fr/produits/canva-pro-maroc/">Canva Pro</a> dans la même commande si besoin.</p>''',
+           pay='Le paiement de NordVPN depuis le Maroc se fait par les moyens locaux, prix et durée confirmés avant le transfert.',
+           faq=('NordVPN me protège-t-il contre les virus ?','Non, NordVPN chiffre la connexion et change l’adresse apparente, mais il ne nettoie pas l’appareil des malwares. Pour les virus, il faut un antivirus en plus.')),
+          'surfshark':dict(file='fr/produits/surfshark-vpn-maroc/index.html',url='https://saiddigital.dpdns.org/fr/produits/surfshark-vpn-maroc/',off='https://surfshark.com/',
+           heads=['Ce qui sera confirmé avant de prendre Surfshark','Surfshark : un VPN léger pour toute la famille','Surfshark : l’essai avant l’abonnement','Comment payer Surfshark en étant au Maroc ?','En plus de la protection : nos prix confirmés','Surfshark et ses limites : ce qu’il ne fera pas pour vous','Questions fréquentes sur Surfshark'],
+           a='''<p>Surfshark vise les foyers avec beaucoup d’appareils : téléphones des parents, PC de travail, tablette des enfants et télévision. Son argument distinctif sur le marché est qu’un seul compte s’utilise sur de nombreux appareils en même temps, donc toute la famille en profite sans multiplier les abonnements. L’application est simple, bloque publicités et traqueurs, et propose un mode camouflage pour les réseaux qui tentent de bloquer les VPN. Côté compte, un seul compte Surfshark se partage à la maison, durée confirmée avant paiement.</p><ul><li>Un compte pour tous les appareils du foyer</li><li>Connexion chiffrée sur Wi-Fi public</li><li>Blocage des publicités et traqueurs pendant la navigation</li></ul><p>Voyez les fonctions à la source sur <a href="https://surfshark.com/" target="_blank" rel="noopener">surfshark.com</a>. Pour comparer avec un concurrent direct, regardez <a href="/fr/produits/nordvpn-maroc/">NordVPN</a> avant de décider.</p>''',
+           b='''<p>Les limites sont claires : Surfshark ne réparera pas un PC infecté, ne vous empêchera pas de télécharger vous-même un fichier malveillant, et la vitesse peut baisser un peu car la connexion passe par un serveur distant. Si votre appareil souffre de publicités et de programmes indésirables, commencez par <a href="/fr/produits/malwarebytes-maroc/">Malwarebytes pour le nettoyage</a> ; pour une protection complète, voyez <a href="/fr/produits/bitdefender-maroc/">Bitdefender</a>. Surfshark traite la confidentialité de la connexion et le pays apparent, un rôle différent. Groupez-le avec <a href="/fr/produits/canva-pro-maroc/">Canva Pro</a> ou <a href="/fr/produits/chatgpt-plus-maroc/">ChatGPT Plus</a> au prix confirmé chez nous.</p>''',
+           pay='Paiement de Surfshark depuis le Maroc sans carte internationale, prix et durée confirmés d’abord sur WhatsApp.',
+           faq=('Un seul compte Surfshark suffit-il pour toute la famille ?','Oui, c’est le point fort de Surfshark : un compte s’utilise sur de nombreux appareils en même temps, vous pouvez donc protéger téléphones et ordinateurs de la maison avec un seul abonnement.'))}
+          before={};after={}
+          for name,d in P.items():
+              h=open(d['file'],encoding='utf-8').read();before[name]=toks(h);n0=nums(h)
+              ms=list(re.finditer(r'<h2[^>]*>.*?</h2>',h,re.S));assert len(ms)==7,(name,len(ms),[strip(m.group(0)) for m in ms])
+              log.append(name+' old h2 '+str([strip(m.group(0)) for m in ms]))
+              for idx,body in [(5,d['b']),(1,d['a'])]:
+                  m=ms[idx]
+                  if idx==1:
+                      seg=h[m.start():ms[2].start()];assert '<div' not in seg and '<details' not in seg,(name,seg[:200])
+                      h=h[:m.start()]+'<div class="card"><h2>'+d['heads'][idx]+'</h2>'+body+'</div>'+h[ms[2].start():]
+                  else:
+                      cs=h.rfind('<div class="card">',0,m.start());assert cs!=-1 and h[cs+18:m.start()].strip()=='',(name,h[cs:m.start()][:200])
+                      ce=h.find('</div>',m.end());assert ce!=-1 and h[cs:ce].count('<div')==1
+                      h=h[:cs]+'<div class="card"><h2>'+d['heads'][idx]+'</h2>'+body+'</div>'+h[ce+6:]
+              ms=list(re.finditer(r'<h2[^>]*>.*?</h2>',h,re.S));assert len(ms)==7
+              for i in [6,4,3,2,0]:
+                  m=ms[i];extra='<p>'+d['pay']+'</p>' if i==3 else ''
+                  h=h[:m.start()]+'<h2>'+d['heads'][i]+'</h2>'+extra+h[m.end():]
+              q,a=d['faq'];pos=h.rfind('</details>');assert pos!=-1;pos+=len('</details>')
+              h=h[:pos]+'<details><summary>'+q+'</summary><p>'+a+'</p></details>'+h[pos:]
+              def fixld(m):
+                  try: obj=json.loads(m.group(1))
+                  except Exception: return m.group(0)
+                  if obj.get('@type')=='FAQPage': obj['mainEntity'].append({'@type':'Question','name':q,'acceptedAnswer':{'@type':'Answer','text':a}})
+                  elif obj.get('@type')=='Product': obj['dateModified']='2027-01-01'
+                  else: return m.group(0)
+                  return '<script type="application/ld+json">'+json.dumps(obj,ensure_ascii=False)+'</script>'
+              h=re.sub(r'<script type="application/ld\+json">(.*?)</script>',fixld,h,flags=re.S)
+              assert '2026-12-29' in h;h=h.replace('2026-12-29','2027-01-01')
+              if name=='surfshark':
+                  mm=re.search(r'Voir aussi|À voir aussi',h);assert mm
+                  tail=re.sub(r'<a href="/fr/produits/chatgpt-plus-maroc/">[^<]*120[^<]*</a>\s*·\s*','',h[mm.start():],count=1)
+                  assert tail!=h[mm.start():];h=h[:mm.start()]+tail
+              assert h.count(d['off'])==1 and '349' not in h and 'dateModified' in h
+              n1=nums(h);log.append(name+' nums '+str(n0)+' -> '+str(n1))
+              for k in n0:
+                  assert n1[k]==(n0[k]-1 if name=='surfshark' and k=='120' else n0[k]),(name,k)
+              open(d['file'],'w',encoding='utf-8').write(h);after[name]=toks(h)
+              log.append(name+' h2 '+str([strip(x) for x in re.findall(r'<h2[^>]*>(.*?)</h2>',h,re.S)]))
+          sm=open('sitemap.xml',encoding='utf-8').read()
+          for d in P.values():
+              pat=re.compile(r'(<loc>'+re.escape(d['url'])+r'</loc>\s*<lastmod>)[^<]+(</lastmod>)')
+              sm,n=pat.subn(r'\g<1>2027-01-01\g<2>',sm);assert n==1,d['url']
+          open('sitemap.xml','w',encoding='utf-8').write(sm)
+          for label,t in [('before',before),('after',after)]:
+              vals=[]
+              for x,y in itertools.combinations(P,2):
+                  v=len(t[x]&t[y])/len(t[x]|t[y]);vals.append(v);log.append(label+' jaccard '+x+' '+y+' '+str(round(v,4)))
+              log.append(label+' mean '+str(round(sum(vals)/len(vals),4)))
+          open('seo-batch55-fr-results.txt','w',encoding='utf-8').write('\n'.join(log))
+          print('\n'.join(log))
+          PY
+      - name: Commit FR edits
+        run: |
+          git config user.name github-actions
+          git config user.email github-actions@github.com
+          git add fr/produits/bitdefender-maroc/index.html fr/produits/malwarebytes-maroc/index.html fr/produits/nordvpn-maroc/index.html fr/produits/surfshark-vpn-maroc/index.html produits/bitdefender-maroc/index.html produits/malwarebytes-maroc/index.html produits/nordvpn-maroc/index.html produits/surfshark-vpn-maroc/index.html sitemap.xml seo-batch55-fr-results.txt
+          git diff --cached --quiet || git commit -m "SEO batch 55 FR security differentiation"
+          git push
