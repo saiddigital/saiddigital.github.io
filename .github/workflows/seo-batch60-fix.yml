@@ -1,0 +1,29 @@
+name: seo-batch60-fix
+on:
+  push:
+    paths: ['.github/workflows/seo-batch60-fix.yml']
+permissions:
+  contents: write
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Restore confirmed price sentence EN Crunchyroll
+        run: |
+          python3 - <<'PY'
+          p='en/products/crunchyroll-premium/index.html'
+          s=open(p,encoding='utf-8').read()
+          sent='<p>Confirmed prices elsewhere in the shop: ChatGPT Plus 120 MAD/month, Canva Pro 30 MAD/year, developed-country subscriptions from 15/9 MAD.</p>'
+          if sent not in s:
+              assert '<ul' in s
+              s=s.replace('<ul',sent+'<ul',1)
+              open(p,'w',encoding='utf-8').write(s)
+          print('done')
+          PY
+          rm -f .github/workflows/seo-batch60-fix.yml
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          git commit -m "seo batch60 restore confirmed price sentence" || echo "nothing to commit"
+          git push
