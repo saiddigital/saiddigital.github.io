@@ -1,0 +1,40 @@
+DIFF_SINCE_84f5101
+.github/workflows/seo-batch58-verify.yml
+.github/workflows/seo-batch58.yml
+en/products/google-ai-plus/index.html
+en/products/google-ai-pro/index.html
+fr/produits/google-ai-plus-maroc/index.html
+fr/produits/google-ai-pro-maroc/index.html
+produits/google-ai-plus-maroc/index.html
+produits/google-ai-pro-maroc/index.html
+seo-batch58-results.txt
+seo-batch58-verify.py
+seo-batch58.py
+
+LIVE SITEMAP 200 LOCS 700
+LASTMOD https://saiddigital.dpdns.org/produits/google-ai-plus-maroc/ 2027-01-01
+LASTMOD https://saiddigital.dpdns.org/produits/google-ai-pro-maroc/ 2027-01-01
+LASTMOD https://saiddigital.dpdns.org/fr/produits/google-ai-plus-maroc/ 2027-01-01
+LASTMOD https://saiddigital.dpdns.org/fr/produits/google-ai-pro-maroc/ 2027-01-01
+LASTMOD https://saiddigital.dpdns.org/en/products/google-ai-plus/ 2027-01-01
+LASTMOD https://saiddigital.dpdns.org/en/products/google-ai-pro/ 2027-01-01
+STATUS Counter({200: 700})
+NON200 []
+LIVE DIGITRUN 30 4977
+LIVE DIGITRUN 120 4145
+LIVE DIGITRUN 500 30
+LIVE DIGITRUN 700 1560
+LIVE DIGITRUN 349 0
+LIVE LD 2257 INVALID 0
+LIVE TITLE DUPVALUES 0 DUPPAGES 0 EMPTY 0
+LIVE H1 DUPVALUES 0 DUPPAGES 0 EMPTY 0
+LIVE META DUPVALUES 0 DUPPAGES 0 EMPTY 0
+LIVE LINKAGE 0
+EDITED https://saiddigital.dpdns.org/produits/google-ai-plus-maroc/ len 14853 Helium 6 Neon 0 Docs 0 Gmail 7 officialanchors 1 visdate True datemod True
+EDITED https://saiddigital.dpdns.org/produits/google-ai-pro-maroc/ len 15052 Helium 0 Neon 2 Docs 2 Gmail 7 officialanchors 1 visdate True datemod True
+EDITED https://saiddigital.dpdns.org/fr/produits/google-ai-plus-maroc/ len 16097 Helium 6 Neon 0 Docs 0 Gmail 7 officialanchors 1 visdate True datemod True
+EDITED https://saiddigital.dpdns.org/fr/produits/google-ai-pro-maroc/ len 16046 Helium 0 Neon 2 Docs 2 Gmail 3 officialanchors 1 visdate True datemod True
+EDITED https://saiddigital.dpdns.org/en/products/google-ai-plus/ len 15510 Helium 6 Neon 0 Docs 0 Gmail 7 officialanchors 1 visdate True datemod True
+EDITED https://saiddigital.dpdns.org/en/products/google-ai-pro/ len 15462 Helium 0 Neon 2 Docs 2 Gmail 7 officialanchors 1 visdate True datemod True
+OFFICIAL LINK STATUS 200 len 455086
+VERIFYDONE
