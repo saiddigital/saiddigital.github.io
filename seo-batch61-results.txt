@@ -17,5 +17,7 @@ ar shared H2 verbatim: أسئلة كتتعاود | المجاني ولا الم�
 CLAIMS REMOVED (unsourced / duplicate): Claude message-count estimates (about 200 messages per window, 1000+ per week and language equivalents) replaced by sourced 5x allowance wording; duplicate FAQ questions in the trailing AI section replaced with unique questions now included in JSON-LD; any unlimited-messages phrasing in replaced paragraphs removed. Table/context claims retained only where the official pricing pages read today support them.
 en/products/chatgpt-pro/index.html faq pairs=5 unique_q=5
 en/products/claude-max-5x/index.html faq pairs=5 unique_q=5
-TRANSFORM FAIL: ValueError('faq count 6 expected 5')
+fr/produits/chatgpt-pro-maroc/index.html faq pairs=6 unique_q=6
+fr/produits/claude-max-5x-maroc/index.html faq pairs=6 unique_q=6
+TRANSFORM FAIL: ValueError('no eligible p in section 3')
 GATE RESULT: FAIL - NOT PUBLISHING
