@@ -20,7 +20,7 @@ jobs:
           for attempt in range(4):
               try:
                   exec(code);break
-              except SyntaxError:
+              except SyntaxError as e: print('SYNTAX',e,repr(code[:160]),repr(code[-160:]))
                   code=code.rstrip()
                   if code.endswith('}'): code=code[:-1]
                   else: code=code+'}'
