@@ -1,0 +1,51 @@
+name: seo-batch55-ar3
+on:
+  push:
+    paths: ['.github/workflows/seo-batch55-ar3.yml']
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  edit:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Differentiate AR security pages v3
+        run: |
+          python3 - <<'PY'
+          import re,textwrap
+          src=open('.github/workflows/seo-batch55-ar.yml',encoding='utf-8').read()
+          code=src.split("<<'PY'\n",1)[1].rsplit("\n          PY",1)[0]
+          code=textwrap.dedent(code)
+          start=code.index('    for old in OLD: assert')
+          endline=[l for l in code.splitlines() if "d['heads'][3]" in l and 'h=h.replace' in l][0]
+          end=code.index(endline)+len(endline)
+          new='''    ms=list(re.finditer(r'<h2[^>]*>.*?</h2>',h,re.S))
+              assert len(ms)==7,(name,len(ms),[strip(m.group(0)) for m in ms])
+              log.append(name+' old h2 '+str([strip(m.group(0)) for m in ms]))
+              for idx,body in [(5,d['b']),(1,d['a'])]:
+                  m=ms[idx]
+                  if idx==1:
+                      seg=h[m.start():ms[2].start()]
+                      assert '<div' not in seg and '<details' not in seg,(name,seg[:200])
+                      h=h[:m.start()]+'<div class="card"><h2>'+d['heads'][idx]+'</h2>'+body+'</div>\'+h[ms[2].start():]
+                  else:
+                      cs=h.rfind('<div class="card">',0,m.start())
+                      assert cs!=-1 and h[cs+18:m.start()].strip()=='',(name,idx,h[cs:m.start()][:200])
+                      ce=h.find('</div>',m.end());assert ce!=-1
+                      assert h[cs:ce].count('<div')==1,(name,idx)
+                      h=h[:cs]+'<div class="card"><h2>'+d['heads'][idx]+'</h2>'+body+'</div>'+h[ce+6:]
+              ms=list(re.finditer(r'<h2[^>]*>.*?</h2>',h,re.S));assert len(ms)==7
+              for i in [6,4,3,2,0]:
+                  m=ms[i];extra='<p>'+d['pay']+'</p>' if i==3 else ''
+                  h=h[:m.start()]+'<h2>'+d['heads'][i]+'</h2>'+extra+h[m.end():]'''
+          code=code[:start]+new+code[end:]
+          exec(compile(code,'ar','exec'))
+          PY
+      - name: Commit AR edits
+        run: |
+          git config user.name github-actions
+          git config user.email github-actions@github.com
+          git add produits/bitdefender-maroc/index.html produits/malwarebytes-maroc/index.html produits/nordvpn-maroc/index.html produits/surfshark-vpn-maroc/index.html sitemap.xml seo-batch55-ar-results.txt
+          git diff --cached --quiet || git commit -m "SEO batch 55 AR security differentiation"
+          git push
