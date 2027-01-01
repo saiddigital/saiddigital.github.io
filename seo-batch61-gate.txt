@@ -1,0 +1,19 @@
+SEO BATCH 61 RESULTS 2027-01-01
+SOURCES READ TODAY BEFORE PUBLISHING:
+- https://help.openai.com/en/articles/9793128-about-chatgpt-pro-tiers supports: Pro choice of usage tiers, weekly usage, monthly API credits, extra Codex usage, ChatGPT Space, cancel anytime.
+- https://chatgpt.com/pricing/ supports: Pro tiers, expanded Codex, maximum memory/context, maximum deep research, Instant 128K and Reasoning 400K context, input about 250 and about 680 pages, ChatGPT Space, monthly API credits.
+- https://support.claude.com/en/articles/11049741-what-is-the-max-plan supports: Max 5x/20x Pro usage every 5 hours and weekly, priority access, early access, larger output limits, Claude Code.
+- https://claude.com/pricing supports: Max 5x Pro usage, context up to 1M tokens varying by model across tiers, Projects, Research, Claude Code.
+SHARED TEMPLATE BLOCKS IDENTIFIED BEFORE WRITING:
+en chatgpt H2: Pro or Plus: the measurable differences | Confirmed before you pay | Why the account type matters | Free or paid? | How do I pay? | Want a confirmed price right now? | Common questions | Which AI tool should you choose?
+en claude H2: Confirmed before you pay | Why the account type matters | Free or paid? | How do I pay? | Want a confirmed price right now? | What the 5x in Claude Max actually measures | Check the tier name before you buy | Common questions | How to choose between these services
+en shared H2 verbatim: Common questions | Confirmed before you pay | Free or paid? | How do I pay? | Want a confirmed price right now? | Why the account type matters
+fr chatgpt H2: Pro ou Plus : les différences mesurables | Ce qui est confirmé avant le paiement | Pourquoi le type de compte compte | Gratuit ou payant ? | Comment payer au Maroc ? | Vous voulez un prix confirmé tout de suite ? | Questions fréquentes | Quelle IA choisir ?
+fr claude H2: Ce qui est confirmé avant le paiement | Pourquoi le type de compte compte | Gratuit ou payant ? | Comment payer au Maroc ? | Vous voulez un prix confirmé tout de suite ? | Ce que mesure vraiment le 5x de Claude Max | Vérifiez le nom du niveau avant d'acheter | Questions fréquentes | Comment choisir entre ces services ?
+fr shared H2 verbatim: Ce qui est confirmé avant le paiement | Comment payer au Maroc ? | Gratuit ou payant ? | Pourquoi le type de compte compte | Questions fréquentes | Vous voulez un prix confirmé tout de suite ?
+ar chatgpt H2: Pro ولا Plus؟ شنو الفرق الحقيقي قبل ما تختار | شنو غادي يتأكد ليك قبل الخلاص؟ | علاش نوع الحساب مهم؟ | المجاني ولا المدفوع؟ | كيفاش تخلص في المغرب؟ | بغيتي ثمن مؤكد دابا؟ | أسئلة كتتعاود | شنو تختار من أدوات الذكاء الاصطناعي؟
+ar claude H2: شنو غادي يتأكد ليك قبل الخلاص؟ | علاش نوع الحساب مهم؟ | المجاني ولا المدفوع؟ | كيفاش تخلص في المغرب؟ | بغيتي ثمن مؤكد دابا؟ | شنو كيعني بالضبط 5x في Claude Max | تأكد من اسم المستوى قبل ما تشري | أسئلة كتتعاود | كيفاش تختار بين هاد الخدمات؟ | كيفاش تختار وشنو تراجع قبل ما تطلب؟
+ar shared H2 verbatim: أسئلة كتتعاود | المجاني ولا المدفوع؟ | بغيتي ثمن مؤكد دابا؟ | شنو غادي يتأكد ليك قبل الخلاص؟ | علاش نوع الحساب مهم؟ | كيفاش تخلص في المغرب؟
+CLAIMS REMOVED (unsourced / duplicate): Claude message-count estimates (about 200 messages per window, 1000+ per week and language equivalents) replaced by sourced 5x allowance wording; duplicate FAQ questions in the trailing AI section replaced with unique questions now included in JSON-LD; any unlimited-messages phrasing in replaced paragraphs removed. Table/context claims retained only where the official pricing pages read today support them.
+TRANSFORM FAIL: ValueError('faq count 5 expected 7')
+GATE RESULT: FAIL - NOT PUBLISHING
