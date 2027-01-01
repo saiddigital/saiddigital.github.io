@@ -1,0 +1,58 @@
+sitemap status 200 urls 700 unique 700
+live200 700 / 700 non200 []
+titles unique 700 dup_values 0 empty 0
+h1 unique 700 dup_values 0 empty 0
+meta unique 700 dup_values 0 empty 0
+jsonld blocks 2257 invalid 0
+349 pages 0
+title/meta contradictions 0 / 700 []
+
+EDITED https://saiddigital.dpdns.org/produits/chatgpt-pro-maroc/
+ 500LINE ثمن ChatGPT Pro عند Said Digital هو 500 درهم لشهر واحد فقط.
+ 500LINE ثمن ChatGPT Pro عند Said Digital هو 500 درهم لشهر واحد فقط.
+ visible2027-01-01 1 dateModified ['2027-01-01']
+ wa500 ['https://wa.me/212669855751?text=%D8%B3%D9%84%D8%A7%D9%85%D8%8C%20%D8%A8%D8%BA%D9%8A%D8%AA%20ChatGPT%20Pro%20%D8%A8%D9%80500%20%D8%AF%D8%B1%D9%87%D9%85%20%D9%84%D8%B4%D9%87%D8%B1%20%D9%88%D8%A7%D8%AD%D8%AF%20%D9%81%D9%82%']
+
+EDITED https://saiddigital.dpdns.org/fr/produits/chatgpt-pro-maroc/
+ 500LINE Le prix de ChatGPT Pro chez Said Digital est de 500 MAD pour un mois seulement.
+ 500LINE Vous voulez un prix confirmé tout de suite ? ChatGPT Plus : compte privé prêt à l'emploi, pas partagé, 120 MAD/mois Canva Pro : sur votre e-mail, 30 MAD/an (Le prix de ce produit est confirmé sur WhatsApp avant le paiement.) Questions fréquentes Quel est le prix de ChatGPT Pro au Maroc ? Le prix de 
+ visible2027-01-01 1 dateModified ['2027-01-01']
+ wa500 ['https://wa.me/212669855751?text=Bonjour%2C%20je%20veux%20ChatGPT%20Pro%20%C3%A0%20500%20MAD%20pour%20un%20mois%20seulement.%20%28from%20/fr/produits/chatgpt-pro-maroc/%29']
+
+EDITED https://saiddigital.dpdns.org/en/products/chatgpt-pro/
+ 500LINE ChatGPT Pro at Said Digital costs 500 MAD for one month only.
+ 500LINE (This product's price is confirmed on WhatsApp before you pay.) Common questions How much is ChatGPT Pro in Morocco? ChatGPT Pro at Said Digital costs 500 MAD for one month only.
+ visible2027-01-01 1 dateModified ['2027-01-01']
+ wa500 ['https://wa.me/212669855751?text=Hello%2C%20I%20want%20ChatGPT%20Pro%20for%20500%20MAD%20for%20one%20month%20only.%20%28from%20/en/products/chatgpt-pro/%29']
+
+EDITED https://saiddigital.dpdns.org/prix-abonnements-maroc/
+ 500LINE سول في واتساب +212726634456 ChatGPT Pro في المغرب: 500 درهم لشهر واحد فقط عند Said Digital.
+ visible2027-01-01 2 dateModified ['2027-01-01']
+ wa500 []
+
+EDITED https://saiddigital.dpdns.org/fr/prix-abonnements-maroc/
+ 500LINE Commander sur WhatsApp +212726634456 ChatGPT Pro au Maroc : 500 MAD pour un mois seulement chez Said Digital.
+ visible2027-01-01 2 dateModified ['2027-01-01']
+ wa500 []
+
+EDITED https://saiddigital.dpdns.org/en/prices/
+ 500LINE ChatGPT Pro in Morocco: 500 MAD for one month only at Said Digital.
+ visible2027-01-01 2 dateModified ['2027-01-01']
+ wa500 []
+
+EDITED https://saiddigital.dpdns.org/produits/grok-maroc/
+ visible2027-01-01 2 dateModified ['2027-01-01']
+ wa500 []
+ grok bad sentence present False neutral present True
+
+500 visible repo html files:
+ 500FILE en/prices/index.html
+ 500FILE en/products/chatgpt-pro/index.html
+ 500FILE fr/prix-abonnements-maroc/index.html
+ 500FILE fr/produits/chatgpt-pro-maroc/index.html
+ 500FILE prix-abonnements-maroc/index.html
+ 500FILE produits/chatgpt-pro-maroc/index.html
+SECSTRUCT produits/bitdefender-maroc/index.html has_main False has_footer True footer_in_body_text 173
+SECSTRUCT produits/malwarebytes-maroc/index.html has_main False has_footer True footer_in_body_text 175
+SECSTRUCT produits/nordvpn-maroc/index.html has_main False has_footer True footer_in_body_text 165
+SECSTRUCT produits/surfshark-vpn-maroc/index.html has_main False has_footer True footer_in_body_text 167
