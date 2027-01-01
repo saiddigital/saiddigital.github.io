@@ -100,7 +100,7 @@ def build(lang,prod,orig):
     faq=''.join(f'<details><summary>{html.escape(q)}</summary><p>{html.escape(a)}</p></details>' for q,a in d['f'])
     fh={'EN':'Frequently asked questions','FR':'Questions fréquentes','AR':'أسئلة شائعة'}[lang]
     body.append(f'<section><h2>{fh}</h2>{faq}</section>')
-        cross=d['c']
+    cross=d['c']
     hrefs=re.findall(r'href="([^"]+)"',orig)
     def find(*keys):
         for k in keys:
