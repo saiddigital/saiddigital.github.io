@@ -76,18 +76,18 @@ for i,p in enumerate(FILES):
   j=s.rfind('</details>')
   if j<0: errors.append(p+' no details')
   else: s=s[:j+10]+det+s[j+10:]
-  done=False
+  done=[False]
   def repl(m):
-   nonlocal done
+   pass
    try: data=json.loads(m.group(1))
    except Exception: return m.group(0)
-   if isinstance(data,dict) and data.get('@type')=='FAQPage' and not done:
+   if isinstance(data,dict) and data.get('@type')=='FAQPage' and not done[0]:
     if q not in [e.get('name') for e in data.get('mainEntity',[])]:
      data['mainEntity'].append({'@type':'Question','name':q,'acceptedAnswer':{'@type':'Answer','text':a}})
-    done=True; return '<script type="application/ld+json">'+json.dumps(data,ensure_ascii=False,separators=(',',':'))+'</script>'
+    done[0]=True; return '<script type="application/ld+json">'+json.dumps(data,ensure_ascii=False,separators=(',',':'))+'</script>'
    return m.group(0)
   s=re.sub(r'<script[^>]*application/ld\+json[^>]*>(.*?)</script>',repl,s,flags=re.S|re.I)
-  if not done: errors.append(p+' no FAQPage')
+  if not done[0]: errors.append(p+' no FAQPage')
  s=re.sub(r'("dateModified"\s*:\s*")\d{4}-\d{2}-\d{2}',r'\g<1>2027-01-01',s)
  contents[p]=s
 sm=sm0
