@@ -1,0 +1,63 @@
+name: seo-batch55-final
+on:
+  push:
+    paths: ['.github/workflows/seo-batch55-final.yml']
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  final:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: Final EN date and FAQ sync fix
+        run: |
+          python3 - <<'PY'
+          import re,json,html
+          log=['FINAL FIX']
+          def strip(h):
+              h=re.sub(r'<script.*?</script>',' ',h,flags=re.S|re.I);h=re.sub(r'<style.*?</style>',' ',h,flags=re.S|re.I);h=re.sub(r'<[^>]+>',' ',h);return re.sub(r'\s+',' ',html.unescape(h)).strip()
+          files=['en/products/bitdefender/index.html','en/products/malwarebytes/index.html','en/products/nordvpn/index.html','en/products/surfshark-vpn/index.html']
+          for f in files:
+              h=open(f,encoding='utf-8').read()
+              log.append(f+' date contexts '+str([strip(h[max(0,m.start()-60):m.start()+60]) for m in re.finditer(r'2026|December|Last updated|Updated on',h)][:6]))
+              h=re.sub(r'Last updated:\s*[^<]{0,40}', 'Last updated: 2027-01-01', h)
+              h=re.sub(r'Updated on\s+[^<]{0,40}', 'Updated on 2027-01-01', h)
+              for old in ['31 December 2026','31 Dec 2026','December 31, 2026','Dec 31, 2026']:
+                  h=h.replace(old,'2027-01-01')
+              summaries=[strip(x) for x in re.findall(r'<summary[^>]*>(.*?)</summary>',h,re.S)]
+              faq=[]
+              for b in re.findall(r'<script type="application/ld\+json">(.*?)</script>',h,re.S):
+                  try:
+                      o=json.loads(b)
+                      if o.get('@type')=='FAQPage': faq=o.get('mainEntity',[])
+                  except Exception: pass
+              log.append(f+' summaries '+str(summaries))
+              log.append(f+' schema q '+str([q.get('name') for q in faq]))
+              for q in faq:
+                  if q.get('name') not in summaries:
+                      ans=q.get('acceptedAnswer',{}).get('text','')
+                      pos=h.rfind('</details>')+len('</details>')
+                      h=h[:pos]+'<details><summary>'+html.escape(q.get('name',''))+'</summary><p>'+html.escape(ans)+'</p></details>'+h[pos:]
+                      log.append(f+' added visible FAQ '+str(q.get('name')))
+              if h.count('2027-01-01')<2:
+                  anchor=h.find('<footer')
+                  if anchor==-1: anchor=h.rfind('</body>')
+                  h=h[:anchor]+'<p>Last updated: 2027-01-01</p>'+h[anchor:]
+                  log.append(f+' inserted visible date')
+              open(f,'w',encoding='utf-8').write(h)
+              summaries=[strip(x) for x in re.findall(r'<summary[^>]*>(.*?)</summary>',h,re.S)]
+              log.append(f+' after date2027 count '+str(h.count('2027-01-01'))+' faq_sync '+str(set(summaries)==set(q.get('name') for q in faq)))
+          with open('seo-batch55-security-differentiation-results.txt','a',encoding='utf-8') as fh:
+              fh.write(chr(10)+'\n'.join(log))
+          print('\n'.join(log))
+          PY
+      - name: Commit final fix
+        run: |
+          git config user.name github-actions
+          git config user.email github-actions@github.com
+          git add en/products/bitdefender/index.html en/products/malwarebytes/index.html en/products/nordvpn/index.html en/products/surfshark-vpn/index.html seo-batch55-security-differentiation-results.txt
+          git diff --cached --quiet || git commit -m "SEO batch 55 final EN date FAQ sync"
+          git push
