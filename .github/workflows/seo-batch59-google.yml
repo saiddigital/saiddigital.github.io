@@ -1,0 +1,145 @@
+name: seo-batch59-google
+on:
+  push:
+    paths: ['.github/workflows/seo-batch59-google.yml']
+permissions:
+  contents: write
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Google AI Plus Pro differentiation
+        run: |
+          python3 - <<'PY'
+          import re,glob,json,html,os
+          OFF='https://one.google.com/about/google-ai-plans/'
+          C={
+          'en':{
+          'plus':{'sec':[
+          ('What we confirm for Google AI Plus before you pay','Before any payment we check the exact Google account, the plan name Google AI Plus, the duration you want and whether the 400 GB storage tier fits your Drive, Gmail and Photos use. Plus is the everyday tier: Gemini Helium in the Gemini app and Gemini inside Gmail, so tell us if your main need is email drafting, summaries and quick questions rather than document production.'),
+          ('Why your Google account type matters for Plus','A personal Google account and a Google Workspace account do not follow the same route, and country or existing storage can change what can be activated. If your mailbox is managed by a school or employer, say so first: we confirm whether Plus can be attached to that account or whether a personal account is the safer path.'),
+          ('Google AI Plus or staying with a free Google account?','Staying free keeps basic Gemini access and your current storage, but it does not add the 400 GB pool or the Plus level of Gemini Helium access. Choose Plus when Gmail help and extra room for photos and files solve a weekly problem; if you mainly need AI inside Docs and Sheets, that is a Pro feature, not a Plus one.'),
+          ('Paying for Google AI Plus from Morocco','Once the account and duration are confirmed, payment in Morocco can be arranged through Cash Plus or Wafacash as agreed on WhatsApp. Send the payment reference only after we repeat back the account email, the Plus plan and the period, so a transfer is never matched to the wrong Google account.'),
+          ('Want the current Google AI Plus price confirmed?','Message us with your account type, how much storage you use today and whether Gmail is your main workspace, and we confirm the current Plus price before you commit. If your files already overflow a smaller pool, compare <a href="{SIB}">when the larger Google AI Pro plan makes more sense</a> instead of paying twice.')],
+          'faq':[('How much storage does Google AI Plus include?','Google AI Plus includes 400 GB of storage shared across Google Drive, Gmail and Google Photos, as shown on the official Google AI plans page.'),('Which Gemini model comes with Google AI Plus?','Plus gives access to Gemini Helium in the Gemini app, with higher limits than the free experience.'),('Does Google AI Plus put Gemini in Docs and Sheets?','No. For Plus, Gemini in Google apps means Gmail; Gemini inside Docs, Sheets, Drive and Slides belongs to Google AI Pro.'),('Can Google AI Plus go on a Workspace account?','Tell us whether the account is personal or Workspace before paying, because the activation route and eligibility can differ.'),('How do I order Google AI Plus in Morocco?','Contact Said Digital on WhatsApp, confirm the account, plan and duration, then pay through Cash Plus or Wafacash as agreed.'),('Is Said Digital an official Google distributor?','{D} We help customers in Morocco confirm the right plan before payment.')],
+          'anchor':'when the larger Google AI Pro plan makes more sense','off':'Google official Google AI plans page'},
+          'pro':{'sec':[
+          ('What we confirm for Google AI Pro before you pay','Before any payment we verify the exact Google account, the Google AI Pro tier, the duration and whether the 5 TB storage pool matches your Drive, Gmail and Photos archives. Pro is the work tier: Gemini Neon plus Gemini inside Docs, Sheets, Drive and Slides, so tell us which documents and spreadsheets you expect AI to help with.'),
+          ('Why account type can block a Pro activation','Workspace accounts, school accounts and personal accounts are handled differently, and an existing storage plan or country setting can affect activation. For Pro especially, check who administers the account first: an admin-managed mailbox may need a different route from a personal Gmail address.'),
+          ('Google AI Pro or the free Google experience?','The free experience does not include the 5 TB pool, Gemini Neon access at Pro level, or Gemini working inside Docs, Sheets, Drive and Slides. Pro earns its place when long documents, data tables, presentations and large file libraries are part of your week, not when you only ask occasional questions.'),
+          ('Paying for Google AI Pro from Morocco','After we confirm the account, duration and Pro features you need, payment in Morocco can be arranged through Cash Plus or Wafacash as agreed on WhatsApp. Keep the transfer reference and the confirmed account email together, because Pro activations are matched to one specific Google account.'),
+          ('Want the current Google AI Pro price confirmed?','Send us your account type, current storage use and the Google apps you work in, and we confirm the current Pro price before any transfer. If Gmail help and a smaller storage pool already cover your routine, read <a href="{SIB}">why Google AI Plus may be enough for everyday use</a> before choosing the bigger tier.')],
+          'faq':[('How much storage does Google AI Pro include?','Google AI Pro includes 5 TB of storage shared across Google Drive, Gmail and Google Photos, as shown on the official Google AI plans page.'),('Which Gemini model comes with Google AI Pro?','Pro gives access to Gemini Neon in the Gemini app, at a higher level than Plus.'),('Where does Gemini work with Google AI Pro?','With Pro, Gemini is available inside Docs, Sheets, Drive and Slides, as well as Gmail and the Gemini app.'),('Does Google AI Pro include YouTube Premium Lite?','YouTube Premium Lite is included with Google AI Pro only in select countries, so confirm availability for your account country before paying; it is not guaranteed everywhere.'),('How do I order Google AI Pro in Morocco?','Contact Said Digital on WhatsApp, confirm the account, plan and duration, then pay through Cash Plus or Wafacash as agreed.'),('Is Said Digital an official Google distributor?','{D} We help customers in Morocco confirm the right plan before payment.')],
+          'anchor':'why Google AI Plus may be enough for everyday use','off':'Google official Google AI plans page'}},
+          'fr':{
+          'plus':{'sec':[
+          ('Ce que nous confirmons pour Google AI Plus avant le paiement','Avant tout paiement, nous vérifions le compte Google exact, le forfait Google AI Plus, la durée souhaitée et si les 400 Go conviennent à votre usage de Drive, Gmail et Photos. Plus est le niveau du quotidien : Gemini Helium dans l application Gemini et Gemini dans Gmail, idéal pour rédiger des e-mails, résumer et poser des questions rapides.'),
+          ('Pourquoi le type de compte Google compte pour Plus','Un compte Google personnel et un compte Google Workspace ne suivent pas le même parcours, et le pays ou le stockage existant peuvent changer l activation. Si votre messagerie est gérée par une école ou un employeur, dites-le dès le départ afin de confirmer la bonne voie.'),
+          ('Google AI Plus ou rester sur le compte Google gratuit ?','Le gratuit garde un accès de base à Gemini et votre stockage actuel, sans les 400 Go ni le niveau Plus de Gemini Helium. Choisissez Plus si Gmail et un espace supplémentaire pour photos et fichiers règlent un besoin hebdomadaire ; l IA dans Docs et Sheets relève de Pro, pas de Plus.'),
+          ('Payer Google AI Plus depuis le Maroc','Une fois le compte et la durée confirmés, le paiement au Maroc peut se faire par Cash Plus ou Wafacash comme convenu sur WhatsApp. Envoyez la référence seulement après que nous avons répété l e-mail du compte, le forfait Plus et la période.'),
+          ('Vous voulez le prix actuel de Google AI Plus confirmé ?','Écrivez-nous avec votre type de compte, votre stockage actuel et votre usage de Gmail, et nous confirmons le prix Plus avant tout engagement. Si vos fichiers débordent déjà, comparez <a href="{SIB}">quand Google AI Pro vaut davantage le coup</a> plutôt que de payer deux fois.')],
+          'faq':[('Combien de stockage inclut Google AI Plus ?','Google AI Plus inclut 400 Go partagés entre Google Drive, Gmail et Google Photos, selon la page officielle des forfaits Google AI.'),('Quel modèle Gemini accompagne Google AI Plus ?','Plus donne accès à Gemini Helium dans l application Gemini, avec des limites supérieures au gratuit.'),('Google AI Plus met-il Gemini dans Docs et Sheets ?','Non. Pour Plus, Gemini dans les applications Google signifie Gmail ; Gemini dans Docs, Sheets, Drive et Slides appartient à Google AI Pro.'),('Google AI Plus peut-il aller sur un compte Workspace ?','Indiquez si le compte est personnel ou Workspace avant de payer, car le parcours d activation et l éligibilité peuvent différer.'),('Comment commander Google AI Plus au Maroc ?','Contactez Said Digital sur WhatsApp, confirmez le compte, le forfait et la durée, puis payez par Cash Plus ou Wafacash comme convenu.'),('Said Digital est-il un distributeur officiel Google ?','{D} Nous aidons les clients au Maroc à confirmer le bon forfait avant le paiement.')],
+          'anchor':'quand Google AI Pro vaut davantage le coup','off':'page officielle des forfaits Google AI'},
+          'pro':{'sec':[
+          ('Ce que nous confirmons pour Google AI Pro avant le paiement','Avant tout paiement, nous vérifions le compte Google exact, le niveau Google AI Pro, la durée et si les 5 To correspondent à vos archives Drive, Gmail et Photos. Pro est le niveau travail : Gemini Neon et Gemini dans Docs, Sheets, Drive et Slides, pour les documents et tableaux que vous produisez chaque semaine.'),
+          ('Pourquoi le type de compte peut bloquer Pro','Comptes Workspace, comptes scolaires et comptes personnels ne sont pas traités de la même façon, et un stockage existant ou le pays du compte peuvent affecter l activation. Pour Pro, vérifiez d abord qui administre le compte : une messagerie gérée par un administrateur peut exiger une autre voie.'),
+          ('Google AI Pro ou l expérience Google gratuite ?','Le gratuit n inclut ni les 5 To, ni Gemini Neon au niveau Pro, ni Gemini dans Docs, Sheets, Drive et Slides. Pro se justifie quand longs documents, tableaux de données, présentations et grosses bibliothèques de fichiers font partie de votre semaine.'),
+          ('Payer Google AI Pro depuis le Maroc','Après confirmation du compte, de la durée et des fonctions Pro utiles, le paiement au Maroc peut se faire par Cash Plus ou Wafacash comme convenu sur WhatsApp. Gardez la référence du transfert avec l e-mail confirmé, car l activation Pro est liée à un compte précis.'),
+          ('Vous voulez le prix actuel de Google AI Pro confirmé ?','Envoyez-nous votre type de compte, votre stockage actuel et les applications Google de votre travail, et nous confirmons le prix Pro avant tout transfert. Si Gmail et un espace plus petit suffisent, lisez <a href="{SIB}">pourquoi Google AI Plus peut suffire au quotidien</a> avant le grand niveau.')],
+          'faq':[('Combien de stockage inclut Google AI Pro ?','Google AI Pro inclut 5 To partagés entre Google Drive, Gmail et Google Photos, selon la page officielle des forfaits Google AI.'),('Quel modèle Gemini accompagne Google AI Pro ?','Pro donne accès à Gemini Neon dans l application Gemini, à un niveau supérieur à Plus.'),('Où Gemini travaille-t-il avec Google AI Pro ?','Avec Pro, Gemini est disponible dans Docs, Sheets, Drive et Slides, ainsi que dans Gmail et l application Gemini.'),('Google AI Pro inclut-il YouTube Premium Lite ?','YouTube Premium Lite est inclus avec Google AI Pro uniquement dans certains pays ; confirmez la disponibilité pour le pays de votre compte avant de payer.'),('Comment commander Google AI Pro au Maroc ?','Contactez Said Digital sur WhatsApp, confirmez le compte, le forfait et la durée, puis payez par Cash Plus ou Wafacash comme convenu.'),('Said Digital est-il un distributeur officiel Google ?','{D} Nous aidons les clients au Maroc à confirmer le bon forfait avant le paiement.')],
+          'anchor':'pourquoi Google AI Plus peut suffire au quotidien','off':'page officielle des forfaits Google AI'}},
+          'ar':{
+          'plus':{'sec':[
+          ('شنو كنأكدو ليك في Google AI Plus قبل ما تخلص','قبل أي خلاص كنراجعو حساب Google بالضبط، خطة Google AI Plus، المدة اللي بغيتي، وواش 400 GB كافية لاستعمالك في Drive وGmail وPhotos. Plus هي خطة كل نهار: Gemini Helium في تطبيق Gemini وGemini داخل Gmail، مناسبة لكتابة الإيميلات والتلخيص والأسئلة السريعة.'),
+          ('علاش نوع حساب Google مهم في Plus','الحساب الشخصي وحساب Google Workspace ما كيتبعوش نفس الطريق، والبلد أو التخزين اللي عندك دابا يقدر يبدل التفعيل. إلا كان الإيميل ديالك مسير من مدرسة ولا شركة، قولها لينا من الأول باش نأكدو الطريق الصحيح.'),
+          ('Google AI Plus ولا تبقى بالحساب المجاني؟','المجاني كيبقى فيه Gemini الأساسي والتخزين الحالي، بلا 400 GB وبلا مستوى Plus من Gemini Helium. ختار Plus إلا كان Gmail ومساحة زايدة للصور والملفات كيحلو ليك مشكل كل أسبوع؛ الذكاء داخل Docs وSheets ديال Pro ماشي Plus.'),
+          ('كيفاش تخلص Google AI Plus من المغرب','من بعد ما نأكدو الحساب والمدة، الخلاص في المغرب يقدر يكون بـ Cash Plus ولا Wafacash كيف ما نتافقو في WhatsApp. صيفط مرجع الخلاص غير من بعد ما نعاودو ليك إيميل الحساب وخطة Plus والمدة.'),
+          ('بغيتي ثمن Google AI Plus الحالي مؤكد؟','صيفط لينا نوع الحساب، شحال كتستعمل من التخزين، وواش Gmail هو بلاصة خدمتك، ونأكدو ليك ثمن Plus قبل ما تلتزم. إلا كانت ملفاتك كتفوت مساحة صغيرة، قارن <a href="{SIB}">إمتى Google AI Pro كيكون أنسب</a> بلاصة ما تخلص جوج مرات.')],
+          'faq':[('شحال ديال التخزين في Google AI Plus؟','Google AI Plus فيه 400 GB مشتركة بين Google Drive وGmail وGoogle Photos، كيف ما باين في الصفحة الرسمية لخطط Google AI.'),('شنو موديل Gemini اللي مع Google AI Plus؟','Plus كيعطي Gemini Helium في تطبيق Gemini، بحدود أعلى من المجاني.'),('واش Google AI Plus كيدخل Gemini لـ Docs وSheets؟','لا. في Plus، Gemini داخل تطبيقات Google كيعني Gmail؛ Gemini داخل Docs وSheets وDrive وSlides ديال Google AI Pro.'),('واش Google AI Plus يقدر يمشي لحساب Workspace؟','قول لينا واش الحساب شخصي ولا Workspace قبل الخلاص، حيت طريق التفعيل والأهلية يقدرو يختلفو.'),('كيفاش نطلب Google AI Plus في المغرب؟','تواصل مع Said Digital في WhatsApp، أكد الحساب والخطة والمدة، ومن بعد خلص بـ Cash Plus ولا Wafacash كيف ما نتافقو.'),('واش Said Digital موزع رسمي ديال Google؟','{D} كنعاونو الزبناء في المغرب يأكدو الخطة الصحيحة قبل الخلاص.')],
+          'anchor':'إمتى Google AI Pro كيكون أنسب','off':'الصفحة الرسمية لخطط Google AI'},
+          'pro':{'sec':[
+          ('شنو كنأكدو ليك في Google AI Pro قبل ما تخلص','قبل أي خلاص كنراجعو حساب Google بالضبط، مستوى Google AI Pro، المدة، وواش 5 TB مناسبة لأرشيف Drive وGmail وPhotos ديالك. Pro هي خطة الخدمة: Gemini Neon وGemini داخل Docs وSheets وDrive وSlides، للوثائق والجداول اللي كتخدم بيهم كل أسبوع.'),
+          ('علاش نوع الحساب يقدر يوقف تفعيل Pro','حسابات Workspace والمدرسة والحسابات الشخصية ما كيتعاملوش بنفس الطريقة، والتخزين الموجود ولا بلد الحساب يقدر يأثر على التفعيل. في Pro بالخصوص، شوف شكون كيسير الحساب أولا: إيميل مسير من إدارة يقدر يحتاج طريق آخر.'),
+          ('Google AI Pro ولا التجربة المجانية ديال Google؟','المجاني ما فيهش 5 TB، ولا Gemini Neon بمستوى Pro، ولا Gemini خدام داخل Docs وSheets وDrive وSlides. Pro كيستاهل ملي الوثائق الطويلة وجداول البيانات والعروض ومكتبات الملفات الكبيرة جزء من أسبوعك.'),
+          ('كيفاش تخلص Google AI Pro من المغرب','من بعد ما نأكدو الحساب والمدة ومزايا Pro اللي محتاج، الخلاص في المغرب يقدر يكون بـ Cash Plus ولا Wafacash كيف ما نتافقو في WhatsApp. خلي مرجع التحويل مع إيميل الحساب المؤكد، حيت تفعيل Pro مربوط بحساب واحد محدد.'),
+          ('بغيتي ثمن Google AI Pro الحالي مؤكد؟','صيفط لينا نوع الحساب والتخزين الحالي وتطبيقات Google اللي كتخدم بيهم، ونأكدو ليك ثمن Pro قبل أي تحويل. إلا كان Gmail ومساحة صغر كافيين لروتينك، قرا <a href="{SIB}">علاش Google AI Plus يقدر يكفيك كل نهار</a> قبل الخطة الكبيرة.')],
+          'faq':[('شحال ديال التخزين في Google AI Pro؟','Google AI Pro فيه 5 TB مشتركة بين Google Drive وGmail وGoogle Photos، كيف ما باين في الصفحة الرسمية لخطط Google AI.'),('شنو موديل Gemini اللي مع Google AI Pro؟','Pro كيعطي Gemini Neon في تطبيق Gemini، بمستوى أعلى من Plus.'),('فين كيخدم Gemini مع Google AI Pro؟','مع Pro، Gemini متوفر داخل Docs وSheets وDrive وSlides، وزيد Gmail وتطبيق Gemini.'),('واش Google AI Pro فيه YouTube Premium Lite؟','YouTube Premium Lite داخل مع Google AI Pro غير في بلدان مختارة، فأكد التوفر لبلد حسابك قبل الخلاص؛ ماشي مضمون في كل بلاصة.'),('كيفاش نطلب Google AI Pro في المغرب؟','تواصل مع Said Digital في WhatsApp، أكد الحساب والخطة والمدة، ومن بعد خلص بـ Cash Plus ولا Wafacash كيف ما نتافقو.'),('واش Said Digital موزع رسمي ديال Google؟','{D} كنعاونو الزبناء في المغرب يأكدو الخطة الصحيحة قبل الخلاص.')],
+          'anchor':'علاش Google AI Plus يقدر يكفيك كل نهار','off':'الصفحة الرسمية لخطط Google AI'}}}
+          FILES={'ar':('produits/google-ai-{p}-maroc/index.html','/produits/google-ai-{p}-maroc/'),'fr':('fr/produits/google-ai-{p}-maroc/index.html','/fr/produits/google-ai-{p}-maroc/'),'en':('en/products/google-ai-{p}/index.html','/en/products/google-ai-{p}/')}
+          def clean(s):
+              s=re.sub(r'<script.*?</script>',' ',s,flags=re.S|re.I);s=re.sub(r'<style.*?</style>',' ',s,flags=re.S|re.I)
+              return re.sub(r'\s+',' ',html.unescape(re.sub(r'<[^>]+>',' ',s))).strip()
+          def prices():
+              fs=glob.glob('**/index.html',recursive=True);return {n:sum(len(re.findall(r'(?<!\d)'+n+r'(?!\d)',open(f,encoding='utf-8',errors='ignore').read())) for f in fs) for n in ['30','120','500','700','349']}
+          def sim(a,b):
+              A=set(a.lower().split());B=set(b.lower().split());t=round(len(A&B)/max(1,len(A|B)),4)
+              w=a.lower().split();X=set(zip(w,w[1:],w[2:]));w=b.lower().split();Y=set(zip(w,w[1:],w[2:]));return t,round(len(X&Y)/max(1,len(X|Y)),4)
+          before_p=prices();before={};paths=[]
+          for lang in FILES:
+              for p in ['plus','pro']: paths.append(FILES[lang][0].format(p=p))
+          for lang in FILES:
+              a=clean(open(FILES[lang][0].format(p='plus'),encoding='utf-8').read());b=clean(open(FILES[lang][0].format(p='pro'),encoding='utf-8').read());before[lang]=sim(a,b)
+          for lang,(tmpl,urltmpl) in FILES.items():
+              for prod in ['plus','pro']:
+                  sib='pro' if prod=='plus' else 'plus';path=tmpl.format(p=prod);s=open(path,encoding='utf-8').read();orig=s
+                  details=re.findall(r'<details[^>]*>(.*?)</details>',s,re.S|re.I);assert details,path
+                  dtext=clean(' '.join(details));disc=None
+                  for sent in re.split(r'(?<=[.!؟])\s+',dtext):
+                      if 'Said Digital' in sent and any(k in sent for k in ['independent','indépendant','مستقل']): disc=sent.strip();break
+                  assert disc,(path,dtext[:300])
+                  data=C[lang][prod];faq=[(q,a.replace('{D}',disc)) for q,a in data['faq']]
+                  assert len([q for q,a in faq if 'YouTube Premium Lite' in q])==(1 if prod=='pro' else 0)
+                  heads=list(re.finditer(r'<h2([^>]*)>(.*?)</h2>',s,re.S|re.I));assert len(heads)>=5,(path,len(heads))
+                  for i in range(4,-1,-1):
+                      h=heads[i];end=heads[i+1].start() if i+1<len(heads) else len(s)
+                      body='<p>'+data['sec'][i][1].replace('{SIB}',urltmpl.format(p=sib))+'</p>'
+                      if i==0: body+='<p><a href="'+OFF+'" rel="noopener" target="_blank">'+data['off']+'</a></p>'
+                      wa=re.search(r'href="(https://wa\.me/[^"]+)"',s[h.end():end])
+                      if wa and i==4: body+='<p><a href="'+wa.group(1)+'">WhatsApp</a></p>'
+                      s=s[:h.start()]+'<h2'+h.group(1)+'>'+html.escape(data['sec'][i][0])+'</h2>'+body+s[end:]
+                  spans=list(re.finditer(r'<details[^>]*>.*?</details>',s,re.S|re.I));assert spans and '<h2' not in s[spans[0].start():spans[-1].end()],path
+                  newfaq=''.join('<details><summary>'+html.escape(q)+'</summary><p>'+html.escape(a)+'</p></details>' for q,a in faq)
+                  s=s[:spans[0].start()]+newfaq+s[spans[-1].end():]
+                  def repl(m):
+                      try: d=json.loads(m.group(1))
+                      except Exception: return m.group(0)
+                      if d.get('@type')=='FAQPage':
+                          d['mainEntity']=[{'@type':'Question','name':q,'acceptedAnswer':{'@type':'Answer','text':a}} for q,a in faq]
+                          return '<script type="application/ld+json">'+json.dumps(d,ensure_ascii=False,separators=(',',':'))+'</script>'
+                      return m.group(0)
+                  s=re.sub(r'<script type="application/ld\+json">(.*?)</script>',repl,s,flags=re.S)
+                  s=re.sub(r'"dateModified":"[^"]+"','"dateModified":"2027-01-01"',s)
+                  s=s.replace('2026-12-29','2027-01-01')
+                  assert disc in clean(s) and OFF in s and '2027-01-01' in s,path
+                  open(path,'w',encoding='utf-8').write(s)
+          sm=open('sitemap.xml',encoding='utf-8').read();changed=0
+          for lang,(tmpl,urltmpl) in FILES.items():
+              for prod in ['plus','pro']:
+                  u='https://saiddigital.dpdns.org'+urltmpl.format(p=prod)
+                  pat=re.compile(r'(<url>\s*<loc>'+re.escape(u)+r'</loc>)(.*?)(</url>)',re.S)
+                  def r2(m):
+                      global changed;changed+=1;mid=m.group(2)
+                      mid=re.sub(r'<lastmod>[^<]*</lastmod>','<lastmod>2027-01-01</lastmod>',mid) if '<lastmod>' in mid else mid+'<lastmod>2027-01-01</lastmod>'
+                      return m.group(1)+mid+m.group(3)
+                  sm,n=pat.subn(r2,sm);assert n==1,(u,n)
+          open('sitemap.xml','w',encoding='utf-8').write(sm)
+          after_p=prices();assert before_p==after_p,(before_p,after_p)
+          lines=['SEO BATCH 59 RESULTS','Date: 2027-01-01','Similarity definition (executor): Jaccard of visible-text token sets (script/style stripped, lowercased) and word-trigram sets; Instinct baseline differs.','Instinct baseline AI-core: AR 0.3418 FR 0.4311 EN 0.4467; streaming pairs 0.5627/0.5270/0.4988 mean 0.5295.','TASK1 Google AI Plus/Pro: 6 files, first 5 shared H2 blocks rewritten product-specifically, FAQ replaced (Pro single YouTube Premium Lite question), visible FAQ = JSON-LD FAQ, official link '+OFF+', dates/dateModified 2027-01-01, varied Plus-Pro anchors.']
+          for lang in FILES:
+              a=clean(open(FILES[lang][0].format(p='plus'),encoding='utf-8').read());b=clean(open(FILES[lang][0].format(p='pro'),encoding='utf-8').read())
+              lines.append(f'google plus<->pro {lang} before token={before[lang][0]} trigram={before[lang][1]} after token={sim(a,b)[0]} trigram={sim(a,b)[1]}')
+          lines.append(f'price digit-runs HTML before={before_p} after={after_p}')
+          lines.append(f'sitemap lastmod updated entries={changed} total urls={sm.count(chr(60)+"url>")}')
+          open('seo-batch59-results.txt','w',encoding='utf-8').write('\n'.join(lines)+'\n')
+          print('\n'.join(lines))
+          PY
+          code=$(curl -L -s -o /dev/null -w '%{http_code}' https://one.google.com/about/google-ai-plans/)
+          echo "official google http=$code" >> seo-batch59-results.txt
+          git config user.name github-actions
+          git config user.email actions@github.com
+          git rm -q .github/workflows/seo-batch59-google.yml seo-batch59-diag.txt seo-batch59-diag2.txt
+          git add -A
+          git status --short
+          git commit -m 'seo batch59 google ai plus pro differentiation'
+          git push
