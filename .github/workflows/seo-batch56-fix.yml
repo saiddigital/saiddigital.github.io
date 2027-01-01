@@ -1,0 +1,28 @@
+name: SEO batch 56 fix
+on:
+  push:
+    paths:
+      - '.github/workflows/seo-batch56-fix.yml'
+permissions:
+  contents: write
+jobs:
+  fix:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Fix apostrophes
+        run: |
+          python3 - <<'PY'
+          import re, pathlib
+          p=pathlib.Path('.github/workflows/seo-batch56.yml')
+          s=p.read_text(encoding='utf-8')
+          s2,n=re.subn(r"([a-zà-ÿ])'([a-zà-ÿ])", r'\1’\2', s)
+          print('replacements',n)
+          assert n>0
+          p.write_text(s2,encoding='utf-8')
+          PY
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add .github/workflows/seo-batch56.yml
+          git commit -m 'Fix apostrophes in batch 56 workflow'
+          git push
