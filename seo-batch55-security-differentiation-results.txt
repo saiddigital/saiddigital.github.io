@@ -1,0 +1,63 @@
+sitemap live status 200 urls 700 baseline 700 same_set True same_order True
+live http200 700/700 non200 []
+title unique 700/700 dup_groups 0 empty 0
+h1 unique 700/700 dup_groups 0 empty 0
+meta unique 700/700 dup_groups 0 empty 0
+jsonld blocks 2257 invalid 0
+349 occurrences 0
+title/meta number contradictions 21/700 examples [('https://saiddigital.dpdns.org/fr/blog/eviter-arnaque-abonnement-maroc/', ['27']), ('https://saiddigital.dpdns.org/en/blog/cheap-canva-pro-morocco/', ['27']), ('https://saiddigital.dpdns.org/en/blog/cheap-netflix-morocco/', ['27']), ('https://saiddigital.dpdns.org/fr/produits/openart-ai-maroc/', ['27']), ('https://saiddigital.dpdns.org/fr/blog/fin-abonnement-que-se-passe-t-il-maroc/', ['27'])]
+changed files vs bfb3db7 total 33
+changed list ['.github/workflows/seo-batch55-ar.yml', '.github/workflows/seo-batch55-ar2.yml', '.github/workflows/seo-batch55-ar3.yml', '.github/workflows/seo-batch55-en.yml', '.github/workflows/seo-batch55-en3.yml', '.github/workflows/seo-batch55-en4.yml', '.github/workflows/seo-batch55-en5.yml', '.github/workflows/seo-batch55-en6.yml', '.github/workflows/seo-batch55-en7.yml', '.github/workflows/seo-batch55-en8.yml', '.github/workflows/seo-batch55-eninspect.yml', '.github/workflows/seo-batch55-fr.yml', '.github/workflows/seo-batch55-inspect.yml', '.github/workflows/seo-batch55-inspect2.yml', '.github/workflows/seo-batch55-verify.yml', 'en/products/bitdefender/index.html', 'en/products/malwarebytes/index.html', 'en/products/nordvpn/index.html', 'en/products/surfshark-vpn/index.html', 'fr/produits/bitdefender-maroc/index.html', 'fr/produits/malwarebytes-maroc/index.html', 'fr/produits/nordvpn-maroc/index.html', 'fr/produits/surfshark-vpn-maroc/index.html', 'produits/bitdefender-maroc/index.html', 'produits/malwarebytes-maroc/index.html', 'produits/nordvpn-maroc/index.html', 'produits/surfshark-vpn-maroc/index.html', 'seo-batch55-ar-results.txt', 'seo-batch55-en-results.txt', 'seo-batch55-fr-results.txt', 'seo-batch55-inspect-results.txt', 'seo-batch55-inspect2-results.txt', 'sitemap.xml']
+html intended changed 12/12 frozen_or_other_changed []
+ar produits/bitdefender-maroc/ h2=['قبل ما تخلص على Bitdefender: شنو غادي يتأكد؟', 'Bitdefender شنو كيحمي بالضبط في الحاسوب والهاتف؟', 'Bitdefender المجاني ولا المدفوع: الفرق الحقيقي', 'الخلاص من المغرب لاشتراك Bitdefender', 'بلا ما تنسى: منتجات بثمن مؤكد عندنا', 'Bitdefender ماشي VPN: فين كيوقف دورو وفين كيبدا دور آخر؟', 'أسئلة على Bitdefender في المغرب']
+ar produits/bitdefender-maroc/ official_count=1 date2027=2 dateModified=True faq_visible=4 faq_schema=4 faq_sync=True
+ar produits/malwarebytes-maroc/ h2=['شنو غادي نأكدو ليك قبل خلاص Malwarebytes؟', 'Malwarebytes: صياد البرمجيات الخبيثة والإعلانات المزعجة', 'Malwarebytes بلا خلاص: شنو كيعطيك الفحص المجاني؟', 'كيفاش كيتم خلاص Malwarebytes من المغرب؟', 'أسعار مؤكدة أخرى تقدر تزيدها مع الحماية', 'إمتى يكفي Malwarebytes وإمتى تحتاج حماية أوسع؟', 'أسئلة متكررة على Malwarebytes']
+ar produits/malwarebytes-maroc/ official_count=1 date2027=2 dateModified=True faq_visible=4 faq_schema=4 faq_sync=True
+ar produits/nordvpn-maroc/ h2=['قبل خلاص NordVPN: النقاط اللي غادي تتأكد', 'NordVPN: شنو كيدير النفق المشفر لاتصالك؟', 'NordVPN عندو نسخة مجانية؟', 'خلاص NordVPN بالدرهم من المغرب', 'منتجات أخرى عند Said Digital بثمن معروف', 'VPN ولا مضاد فيروسات؟ الجواب من زاوية NordVPN', 'أسئلة على NordVPN للمغاربة']
+ar produits/nordvpn-maroc/ official_count=1 date2027=2 dateModified=True faq_visible=4 faq_schema=4 faq_sync=True
+ar produits/surfshark-vpn-maroc/ h2=['شنو غادي يتأكد ليك قبل ما تاخد Surfshark؟', 'Surfshark: VPN خفيف للعائلة كاملة', 'Surfshark: التجربة قبل الاشتراك', 'كيفاش تخلص Surfshark وانت في المغرب؟', 'زيادة على الحماية: أثمنة مؤكدة عند Said Digital', 'Surfshark وحدودو: شنو ما كيديرش ليك؟', 'أسئلة شائعة على Surfshark']
+ar produits/surfshark-vpn-maroc/ official_count=1 date2027=2 dateModified=True faq_visible=4 faq_schema=4 faq_sync=True
+ar after jaccard produits/bitdefender-maroc/ produits/malwarebytes-maroc/ 0.4026
+ar after jaccard produits/bitdefender-maroc/ produits/nordvpn-maroc/ 0.4167
+ar after jaccard produits/bitdefender-maroc/ produits/surfshark-vpn-maroc/ 0.4027
+ar after jaccard produits/malwarebytes-maroc/ produits/nordvpn-maroc/ 0.3856
+ar after jaccard produits/malwarebytes-maroc/ produits/surfshark-vpn-maroc/ 0.3995
+ar after jaccard produits/nordvpn-maroc/ produits/surfshark-vpn-maroc/ 0.4043
+ar after mean 0.4019
+ar before/after from edit run: ['before jaccard bitdefender malwarebytes 0.5513', 'before jaccard bitdefender nordvpn 0.5079', 'before jaccard bitdefender surfshark 0.4568', 'before jaccard malwarebytes nordvpn 0.5093', 'before jaccard malwarebytes surfshark 0.4872', 'before jaccard nordvpn surfshark 0.5115', 'before mean 0.504', 'after jaccard bitdefender malwarebytes 0.4039', 'after jaccard bitdefender nordvpn 0.4171', 'after jaccard bitdefender surfshark 0.4056', 'after jaccard malwarebytes nordvpn 0.3884', 'after jaccard malwarebytes surfshark 0.4023', 'after jaccard nordvpn surfshark 0.4092', 'after mean 0.4044']
+fr fr/produits/bitdefender-maroc/ h2=['Avant de payer Bitdefender : ce qui sera confirmé', 'Bitdefender, concrètement, protège quoi sur vos appareils ?', 'Bitdefender gratuit ou payant : la vraie différence', 'Payer un abonnement Bitdefender depuis le Maroc', 'À ne pas manquer : nos produits au prix confirmé', 'Bitdefender n’est pas un VPN : où s’arrête son rôle ?', 'Questions sur Bitdefender au Maroc']
+fr fr/produits/bitdefender-maroc/ official_count=1 date2027=2 dateModified=True faq_visible=4 faq_schema=4 faq_sync=True
+fr fr/produits/malwarebytes-maroc/ h2=['Ce que nous confirmerons avant votre paiement Malwarebytes', 'Malwarebytes : le chasseur de malwares et de publicités intrusives', 'Malwarebytes sans payer : que donne l’analyse gratuite ?', 'Comment se paie Malwarebytes depuis le Maroc ?', 'D’autres prix confirmés à ajouter à votre protection', 'Quand Malwarebytes suffit, et quand il faut plus large', 'Questions fréquentes sur Malwarebytes']
+fr fr/produits/malwarebytes-maroc/ official_count=1 date2027=2 dateModified=True faq_visible=4 faq_schema=4 faq_sync=True
+fr fr/produits/nordvpn-maroc/ h2=['Avant de payer NordVPN : les points à confirmer', 'NordVPN : que fait le tunnel chiffré à votre connexion ?', 'NordVPN a-t-il une version gratuite ?', 'Payer NordVPN en dirhams depuis le Maroc', 'Autres produits Said Digital au prix connu', 'VPN ou antivirus ? La réponse vue depuis NordVPN', 'Questions sur NordVPN pour les Marocains']
+fr fr/produits/nordvpn-maroc/ official_count=1 date2027=2 dateModified=True faq_visible=4 faq_schema=4 faq_sync=True
+fr fr/produits/surfshark-vpn-maroc/ h2=['Ce qui sera confirmé avant de prendre Surfshark', 'Surfshark : un VPN léger pour toute la famille', 'Surfshark : l’essai avant l’abonnement', 'Comment payer Surfshark en étant au Maroc ?', 'En plus de la protection : nos prix confirmés', 'Surfshark et ses limites : ce qu’il ne fera pas pour vous', 'Questions fréquentes sur Surfshark']
+fr fr/produits/surfshark-vpn-maroc/ official_count=1 date2027=2 dateModified=True faq_visible=4 faq_schema=4 faq_sync=True
+fr after jaccard fr/produits/bitdefender-maroc/ fr/produits/malwarebytes-maroc/ 0.4575
+fr after jaccard fr/produits/bitdefender-maroc/ fr/produits/nordvpn-maroc/ 0.4928
+fr after jaccard fr/produits/bitdefender-maroc/ fr/produits/surfshark-vpn-maroc/ 0.4301
+fr after jaccard fr/produits/malwarebytes-maroc/ fr/produits/nordvpn-maroc/ 0.4194
+fr after jaccard fr/produits/malwarebytes-maroc/ fr/produits/surfshark-vpn-maroc/ 0.427
+fr after jaccard fr/produits/nordvpn-maroc/ fr/produits/surfshark-vpn-maroc/ 0.4314
+fr after mean 0.443
+fr before/after from edit run: ['before jaccard bitdefender malwarebytes 0.8032', 'before jaccard bitdefender nordvpn 0.6854', 'before jaccard bitdefender surfshark 0.5971', 'before jaccard malwarebytes nordvpn 0.682', 'before jaccard malwarebytes surfshark 0.6037', 'before jaccard nordvpn surfshark 0.6628', 'before mean 0.6724', 'after jaccard bitdefender malwarebytes 0.4575', 'after jaccard bitdefender nordvpn 0.4928', 'after jaccard bitdefender surfshark 0.4301', 'after jaccard malwarebytes nordvpn 0.4194', 'after jaccard malwarebytes surfshark 0.427', 'after jaccard nordvpn surfshark 0.4314', 'after mean 0.443']
+en en/products/bitdefender/ h2=['Before you pay for Bitdefender: what will be confirmed', 'Bitdefender in practice: what does it protect on your devices?', 'Bitdefender free or paid: the real difference', 'Paying for a Bitdefender subscription from Morocco', 'Do not miss: our confirmed-price products', 'Bitdefender is not a VPN: where its job ends', 'Questions about Bitdefender in Morocco', 'When a laptop holds client files, not just photos', 'Worth knowing']
+en en/products/bitdefender/ official_count=2 date2027=3 dateModified=True faq_visible=3 faq_schema=4 faq_sync=False
+en en/products/malwarebytes/ h2=['What we will confirm before your Malwarebytes payment', 'Malwarebytes: the hunter of malware and intrusive ads', 'Malwarebytes without paying: what the free scan gives you', 'How Malwarebytes is paid for from Morocco', 'Other confirmed prices to add to your protection', 'When Malwarebytes is enough, and when you need broader cover', 'Common questions about Malwarebytes']
+en en/products/malwarebytes/ official_count=1 date2027=1 dateModified=True faq_visible=3 faq_schema=3 faq_sync=True
+en en/products/nordvpn/ h2=['Before paying for NordVPN: the points to confirm', 'NordVPN: what the encrypted tunnel does to your connection', 'Does NordVPN have a free version?', 'Paying for NordVPN in dirhams from Morocco', 'Other Said Digital products at a known price', 'VPN or antivirus? The answer from the NordVPN side', 'Questions about NordVPN for Moroccans', 'Public Wi-Fi, travel and streaming libraries', 'Questions readers ask']
+en en/products/nordvpn/ official_count=1 date2027=3 dateModified=True faq_visible=3 faq_schema=4 faq_sync=False
+en en/products/surfshark-vpn/ h2=['What will be confirmed before you take Surfshark', 'Surfshark: a light VPN for the whole family', 'Surfshark: trying before subscribing', 'How to pay for Surfshark while in Morocco', 'Surfshark and its limits: what it will not do for you', 'Common questions about Surfshark']
+en en/products/surfshark-vpn/ official_count=1 date2027=1 dateModified=True faq_visible=3 faq_schema=3 faq_sync=True
+en after jaccard en/products/bitdefender/ en/products/malwarebytes/ 0.4103
+en after jaccard en/products/bitdefender/ en/products/nordvpn/ 0.4064
+en after jaccard en/products/bitdefender/ en/products/surfshark-vpn/ 0.3377
+en after jaccard en/products/malwarebytes/ en/products/nordvpn/ 0.3908
+en after jaccard en/products/malwarebytes/ en/products/surfshark-vpn/ 0.4061
+en after jaccard en/products/nordvpn/ en/products/surfshark-vpn/ 0.3821
+en after mean 0.3889
+en before/after from edit run: ['before jaccard bitdefender malwarebytes 0.5738', 'before jaccard bitdefender nordvpn 0.4702', 'before jaccard bitdefender surfshark 0.4156', 'before jaccard malwarebytes nordvpn 0.511', 'before jaccard malwarebytes surfshark 0.5547', 'before jaccard nordvpn surfshark 0.4721', 'before mean 0.4996', 'after jaccard bitdefender malwarebytes 0.4103', 'after jaccard bitdefender nordvpn 0.4064', 'after jaccard bitdefender surfshark 0.3377', 'after jaccard malwarebytes nordvpn 0.3908', 'after jaccard malwarebytes surfshark 0.4061', 'after jaccard nordvpn surfshark 0.3821', 'after mean 0.3889']
+official link https://www.bitdefender.com/ status 200
+official link https://www.malwarebytes.com/ status 200
+official link https://support.nordvpn.com/ status 200
+official link https://surfshark.com/ status 200
