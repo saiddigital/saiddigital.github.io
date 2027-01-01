@@ -1,0 +1,57 @@
+html_files=702
+price_digitrun_30=4977
+price_digitrun_120=4146
+price_digitrun_500=30
+price_digitrun_700=1560
+price_digitrun_349=0
+TARGETS ["en/products/crunchyroll-premium/index.html", "en/products/disney-plus/index.html", "en/products/google-ai-plus/index.html", "en/products/google-ai-pro/index.html", "en/products/prime-video/index.html"]
+
+== en/products/crunchyroll-premium/index.html
+H2 ["Confirmed before you pay", "Why the account type matters", "Free or paid?", "How do I pay?", "Want a confirmed price right now?", "Common questions", "Choosing between creating and watching", "Other subscriptions you may also like"]
+SUMMARY ["Is the price shown here?", "Is this an official Crunchyroll Premium sale?"]
+EXT ["https://saiddigital.dpdns.org/en/products/crunchyroll-premium/", "https://saiddigital.dpdns.org/fr/produits/crunchyroll-premium-maroc/", "https://saiddigital.dpdns.org/produits/crunchyroll-premium-maroc/", "https://wa.me/212726634456?text=(from%20/en/products/crunchyroll-premium/)", "https://wa.me/212726634456?text=Hello%2C%20I%20want%20Crunchyroll%20Premium.%20My%20country%20is%3A%20___.%20What%20is%20the%20price%2C%20duration%20and%20account%20type%3F%20(from%20/en/products/crunchyroll-premium/)"]
+DATEMOD []
+VISIBLE_DATES []
+JSONLD_BLOCKS 4
+WORDS 609
+
+== en/products/disney-plus/index.html
+H2 ["Confirmed before you pay", "Why the account format matters", "Free or paid?", "FAQ", "Choosing between creating and watching", "Before you choose Disney+", "Family film nights and franchise marathons", "Worth knowing"]
+SUMMARY ["Why is no price shown here?", "Is this an official Disney+ sale?"]
+EXT ["https://saiddigital.dpdns.org/en/products/disney-plus/", "https://saiddigital.dpdns.org/fr/produits/disney-plus-maroc/", "https://saiddigital.dpdns.org/produits/disney-plus-maroc/", "https://wa.me/212726634456?text=(from%20/en/products/disney-plus/)", "https://wa.me/212726634456?text=Hello%2C%20I%20want%20Disney%2B.%20My%20country%20is%3A%20%E2%80%94%20what%20is%20the%20price%2C%20duration%20and%20account%20type%3F%20(from%20/en/products/disney-plus/)", "https://www.disneyplus.com/"]
+DATEMOD []
+VISIBLE_DATES []
+JSONLD_BLOCKS 5
+WORDS 844
+
+== en/products/google-ai-plus/index.html
+H2 ["Confirmed before you pay", "Why the account type matters", "Free or paid?", "How do I pay?", "Want a confirmed price right now?", "How to choose between these subscriptions", "400 GB first: who Google AI Plus is built for", "Storage or AI? A simple test before ordering", "Who Google AI Plus is enough for, and who should not upgrade", "Common questions"]
+SUMMARY ["Is the price shown here?", "Is this an official Google AI Plus sale?", "How much storage does Google AI Plus include?", "Which Gemini model comes with Plus?", "When should I choose Pro instead of Plus?", "Where does Gemini work with Google AI Plus?"]
+EXT ["https://one.google.com/about/google-ai-plans/", "https://saiddigital.dpdns.org/en/products/google-ai-plus/", "https://saiddigital.dpdns.org/fr/produits/google-ai-plus-maroc/", "https://saiddigital.dpdns.org/produits/google-ai-plus-maroc/", "https://wa.me/212726634456?text=(from%20/en/products/google-ai-plus/)", "https://wa.me/212726634456?text=Hello%2C%20I%20want%20Google%20AI%20Plus.%20My%20country%20is%3A%20___.%20What%20is%20the%20price%2C%20duration%20and%20account%20type%3F%20(from%20/en/products/google-ai-plus/)"]
+DATEMOD ["2027-01-01"]
+VISIBLE_DATES ["2027-01-01", "2027-01-01"]
+JSONLD_BLOCKS 4
+WORDS 1148
+
+== en/products/google-ai-pro/index.html
+H2 ["Confirmed before you pay", "Why the account type matters", "Free or paid?", "How do I pay?", "Want a confirmed price right now?", "5 TB and expanded Gemini: the workspace-heavy option", "When Plus would feel too small", "Who actually needs Google AI Pro", "Common questions", "How to choose between these services"]
+SUMMARY ["Is the price shown here?", "Is this an official Google AI Pro sale?", "How much storage does Google AI Pro include?", "What context window does Pro list for Gemini?", "Is YouTube Premium Lite included with Pro everywhere?", "Is YouTube Premium Lite included everywhere with Google AI Pro?"]
+EXT ["https://one.google.com/about/google-ai-plans/", "https://saiddigital.dpdns.org/en/products/google-ai-pro/", "https://saiddigital.dpdns.org/fr/produits/google-ai-pro-maroc/", "https://saiddigital.dpdns.org/produits/google-ai-pro-maroc/", "https://wa.me/212726634456?text=(from%20/en/products/google-ai-pro/)", "https://wa.me/212726634456?text=Hello%2C%20I%20want%20Google%20AI%20Pro.%20My%20country%20is%3A%20___.%20What%20is%20the%20price%2C%20duration%20and%20account%20type%3F%20(from%20/en/products/google-ai-pro/)"]
+DATEMOD ["2027-01-01"]
+VISIBLE_DATES ["2027-01-01", "2027-01-01"]
+JSONLD_BLOCKS 4
+WORDS 1144
+
+== en/products/prime-video/index.html
+H2 ["Confirmed before you pay", "Why the account format matters", "Free or paid?", "Want a confirmed price right now?", "FAQ", "Choosing between creating and watching", "Before you choose Prime Video", "Films, football nights and channels in one app", "Common questions, short answers"]
+SUMMARY ["Why is no price shown here?", "Is this an official Prime Video sale?"]
+EXT ["https://saiddigital.dpdns.org/en/products/prime-video/", "https://saiddigital.dpdns.org/fr/produits/prime-video-maroc/", "https://saiddigital.dpdns.org/produits/prime-video-maroc/", "https://wa.me/212726634456?text=(from%20/en/products/prime-video/)", "https://wa.me/212726634456?text=Hello%2C%20I%20want%20Prime%20Video.%20My%20country%20is%3A%20%E2%80%94%20what%20is%20the%20price%2C%20duration%20and%20account%20type%3F%20(from%20/en/products/prime-video/)", "https://www.primevideo.com/"]
+DATEMOD []
+VISIBLE_DATES []
+JSONLD_BLOCKS 5
+WORDS 841
+SIM lang=en/ google-ai-plus<->google-ai-pro token=0.5201 trigram=0.3197
+SIM lang=en/ disney<->prime-video token=0.4309 trigram=0.2709
+SIM lang=en/ disney<->crunchyroll token=0.3301 trigram=0.1213
+SIM lang=en/ prime-video<->crunchyroll token=0.3963 trigram=0.1768
+SITEMAP_URLS 700
