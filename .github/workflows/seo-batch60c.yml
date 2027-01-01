@@ -1,0 +1,27 @@
+name: seo-batch60c
+on:
+  push:
+    paths: ['.github/workflows/seo-batch60c.yml']
+permissions:
+  contents: write
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Fix indentation and run batch 60
+        run: |
+          python3 - <<'PY'
+          s=open('seo-batch60.py',encoding='utf-8').read()
+          s=s.replace("\n        cross=d['c']", "\n    cross=d['c']")
+          open('seo-batch60.py','w',encoding='utf-8').write(s)
+          import py_compile; py_compile.compile('seo-batch60.py',doraise=True); print('compile ok')
+          PY
+          python3 seo-batch60.py > seo-batch60-run.log 2>&1 || echo "SCRIPT ERROR - see log" >> seo-batch60-gate.txt
+          cat seo-batch60-run.log >> seo-batch60-gate.txt 2>/dev/null || true
+          rm -f .github/workflows/seo-batch60c.yml seo-batch60-run.log
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          git commit -m "seo batch60 trio correction and french elisions" || echo "nothing to commit"
+          git push
