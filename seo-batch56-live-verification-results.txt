@@ -1,0 +1,25 @@
+SEO batch 56 live verification (2027-01-01)
+Edited content live before crawl: True
+Sitemap live URLs: 700; same set and order as repo: True
+HTTP statuses: {'200': 700}
+Titles: 700 total, 700 unique, duplicate values 0 []
+H1: 700 total, 700 unique, duplicate values 0 []
+Meta descriptions: 700 total, 700 unique, duplicate values 0 []
+JSON-LD blocks: 2257; invalid: 0
+Standalone 349 occurrences across live sitemap pages: 0
+Edited pages: {"https://saiddigital.dpdns.org/fr/produits/surfshark-vpn-maroc/": {"batch56_marker": true, "dateModified_2027-01-01": true, "status": 200}, "https://saiddigital.dpdns.org/fr/produits/nordvpn-maroc/": {"batch56_marker": true, "dateModified_2027-01-01": true, "status": 200}, "https://saiddigital.dpdns.org/fr/produits/bitdefender-maroc/": {"batch56_marker": true, "dateModified_2027-01-01": true, "status": 200}, "https://saiddigital.dpdns.org/fr/produits/malwarebytes-maroc/": {"batch56_marker": true, "dateModified_2027-01-01": true, "status": 200}, "https://saiddigital.dpdns.org/produits/chatgpt-pro-maroc/": {"batch56_marker": true, "dateModified_2027-01-01": true, "status": 200}, "https://saiddigital.dpdns.org/fr/produits/chatgpt-pro-maroc/": {"batch56_marker": true, "dateModified_2027-01-01": true, "status": 200}, "https://saiddigital.dpdns.org/en/products/chatgpt-pro/": {"batch56_marker": true, "dateModified_2027-01-01": true, "status": 200}}
+Git diff vs pre-batch56 baseline (c5685a8^) name list:
+.github/workflows/seo-batch56-apply.yml
+.github/workflows/seo-batch56-fix.yml
+.github/workflows/seo-batch56-verify.yml
+.github/workflows/seo-batch56.yml
+en/products/chatgpt-pro/index.html
+fr/produits/bitdefender-maroc/index.html
+fr/produits/chatgpt-pro-maroc/index.html
+fr/produits/malwarebytes-maroc/index.html
+fr/produits/nordvpn-maroc/index.html
+fr/produits/surfshark-vpn-maroc/index.html
+produits/chatgpt-pro-maroc/index.html
+seo-batch56-results.txt
+sitemap.xml
+
