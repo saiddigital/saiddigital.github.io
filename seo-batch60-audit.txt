@@ -1,0 +1,252 @@
+
+=== TRIO AR produits/disney-plus-maroc/index.html exists True
+bytes 17314 sha 0a9532cba055
+title Disney+ في المغرب — بلا بطاقة دولية | Said Digital
+H1 ['Disney+ في المغرب — بلا بطاقة دولية']
+H2 ['شنو كنأكدو ليك في Disney+ قبل ما تخلص', 'حساب Disney+ والبروفايلات والشاشات والأجهزة', 'Disney+ ولا تريلرات ووصول محدود مجاني؟', 'بغيتي ثمن Disney+ الحالي مؤكد؟', 'بغيتي ثمن مؤكد دابا؟', 'أسئلة كتتعاود', 'الاختيار بين الإنشاء والمشاهدة']
+H3 []
+summary ['شنو نوع كتالوج Disney+؟', 'شنو خاصني نراجع قبل طلب Disney+؟', 'شنو ماشي داخل مع Disney+؟', 'واش Disney+ خدام في أجهزتي؟', 'كيفاش نطلب Disney+ في المغرب؟', 'واش Said Digital موزع رسمي ديال Disney+؟']
+details_count 6
+JSONLD type FAQPage dateModified None
+JSONLD FAQ Q ['شنو نوع كتالوج Disney+؟', 'شنو خاصني نراجع قبل طلب Disney+؟', 'شنو ماشي داخل مع Disney+؟', 'واش Disney+ خدام في أجهزتي؟', 'كيفاش نطلب Disney+ في المغرب؟', 'واش Said Digital موزع رسمي ديال Disney+؟']
+JSONLD type Product dateModified 2027-01-01
+JSONLD type BreadcrumbList dateModified None
+JSONLD type Organization dateModified None
+KW مستقل 3 ['us ولا Wafacash كيف ما نتافقو. واش Said Digital موزع رسمي ديال Disney+؟ Said Digital متجر مستقل، ماشي موزع رسمي. كنعاونو الزبناء في المغرب يأكدو الخطة الصحيحة قبل الخلاص. شوف حتى: Netflix في المغرب: بروفايل ولا حساب كامل؟ · اشتراك Netflix في المغرب · YouTube Premium في ', 'ليت والكونسول. ماشي داخل: الكراء والعناوين خارج كتالوج Disney+ في بلدك. Said Digital متجر مستقل، ماشي تابع لـDisney+ ولا موزع رسمي ديالها. Disney+ علامة ديال صاحبها. آخر تحديث: 2027-01-01 واتساب +212726634456 بروفايل داخل حساب مشترك ولا حساب كامل باسمك؟ البروفايل داخل ح', 'د الدار والبروفايلات كما هي معلنة عند مقدم الخدمة، وما تعتبرش البروفايل المشترك بحال حساب مستقل. وإلا كانت الاستقلالية مهمة عندك، راه كاينة طريقة رسمية للاشتراك مباشرة عند مقدم الخدمة، وتقدر تقارنها بهدوء مع أي عرض آخر قبل ما تقرر. سول دائما قبل الخلاص: واش غادي تاخد بر']
+KW بغيتي ثمن 2 ['ional Geographic. والوصول بالخلاص ما كيشملش الكراء والعناوين خارج كتالوج Disney+ في بلدك. بغيتي ثمن Disney+ الحالي مؤكد؟ صيفط لينا بلدك وأجهزتك واحتياجات المشاهدة، ونأكدو ليك ثمن Disney+ قبل الخلاص. كتقارن؟ شوف كيفاش Prime Video مختلف للأفلام والمسلسلات و إمتى Crunchyro', 'رن؟ شوف كيفاش Prime Video مختلف للأفلام والمسلسلات و إمتى Crunchyroll أنسب لعشاق الأنمي . بغيتي ثمن مؤكد دابا؟ ChatGPT Plus: حساب خاص بيك، ماشي مشترك، 120 درهم فالشهر Canva Pro: على إيميلك، 30 درهم للعام كامل (ثمن هاد المنتوج كيتأكد فواتساب قبل ما تخلص.) أسئلة كتتعاود ش']
+KW آخر تحديث 1 [' Digital متجر مستقل، ماشي تابع لـDisney+ ولا موزع رسمي ديالها. Disney+ علامة ديال صاحبها. آخر تحديث: 2027-01-01 واتساب +212726634456 بروفايل داخل حساب مشترك ولا حساب كامل باسمك؟ البروفايل داخل حساب مشترك كيعطيك بلاصتك الخاصة للمشاهدة داخل حساب كيديرو شخص آخر، ولكن ما كي']
+KW 2027-01-01 1 ['جر مستقل، ماشي تابع لـDisney+ ولا موزع رسمي ديالها. Disney+ علامة ديال صاحبها. آخر تحديث: 2027-01-01 واتساب +212726634456 بروفايل داخل حساب مشترك ولا حساب كامل باسمك؟ البروفايل داخل حساب مشترك كيعطيك بلاصتك الخاصة للمشاهدة داخل حساب كيديرو شخص آخر، ولكن ما كيعطيكش التحك']
+wa_links ['https://wa.me/212726634456?text=(from%20/produits/disney-plus-maroc/)', 'https://wa.me/212726634456?text=%D8%B3%D9%84%D8%A7%D9%85%D8%8C%20%D8%A8%D8%BA%D9%8A%D8%AA%20Disney%2B.%20%D8%A3%D9%86%D8%A7%20%D9%81%D9%8A%20%D8%A7%D9%84%D9%85%D8%BA%D8%B1%D8%A8%D8%8C%20%D8%B4%D9%86%D9%88%20%D8%A7%D9%84%D8%AB%D9%85%D9%86%20%D9%88%D8%A7%D9%84%D9%85%D8%AF%D8%A9%20%D9%88%D9%86%D9%88%D8%B9%20%D8%A7%D9%84%D8%AD%D8%B3%D8%A7%D8%A8%D8%9F%20(from%20/produits/disney-plus-maroc/)', 'https://wa.me/212726634456?text=(from%20/produits/disney-plus-maroc/)']
+ext_links ['https://saiddigital.dpdns.org/en/products/disney-plus/', 'https://saiddigital.dpdns.org/fr/produits/disney-plus-maroc/', 'https://saiddigital.dpdns.org/produits/disney-plus-maroc/', 'https://wa.me/212726634456?text=%D8%B3%D9%84%D8%A7%D9%85%D8%8C%20%D8%A8%D8%BA%D9%8A%D8%AA%20Disney%2B.%20%D8%A3%D9%86%D8%A7%20%D9%81%D9%8A%20%D8%A7%D9%84%D9%85%D8%BA%D8%B1%D8%A8%D8%8C%20%D8%B4%D9%86%D9%88%20%D8%A7%D9%84%D8%AB%D9%85%D9%86%20%D9%88%D8%A7%D9%84%D9%85%D8%AF%D8%A9%20%D9%88%D9%86%D9%88%D8%B9%20%D8%A7%D9%84%D8%AD%D8%B3%D8%A7%D8%A8%D8%9F%20(from%20/produits/disney-plus-maroc/)', 'https://wa.me/212726634456?text=(from%20/produits/disney-plus-maroc/)', 'https://www.disneyplus.com/en-ma']
+sections ['seo-batch23-cross']
+main_tag False footer True
+
+=== TRIO AR produits/prime-video-maroc/index.html exists True
+bytes 16761 sha 7aa17c67b760
+title Prime Video في المغرب — بلا بطاقة دولية | Said Digital
+H1 ['Prime Video في المغرب — بلا بطاقة دولية']
+H2 ['شنو كنأكدو ليك في Prime Video قبل ما تخلص', 'حساب Prime Video والبروفايلات والشاشات والأجهزة', 'Prime Video ولا تريلرات ووصول محدود مجاني؟', 'بغيتي ثمن Prime Video الحالي مؤكد؟', 'بغيتي ثمن مؤكد دابا؟', 'أسئلة كتتعاود', 'الاختيار بين الإنشاء والمشاهدة']
+H3 []
+summary ['شنو نوع كتالوج Prime Video؟', 'شنو خاصني نراجع قبل طلب Prime Video؟', 'شنو ماشي داخل مع Prime Video؟', 'واش Prime Video خدام في أجهزتي؟', 'كيفاش نطلب Prime Video في المغرب؟', 'واش Said Digital موزع رسمي ديال Prime Video؟']
+details_count 6
+JSONLD type FAQPage dateModified None
+JSONLD FAQ Q ['شنو نوع كتالوج Prime Video؟', 'شنو خاصني نراجع قبل طلب Prime Video؟', 'شنو ماشي داخل مع Prime Video؟', 'واش Prime Video خدام في أجهزتي؟', 'كيفاش نطلب Prime Video في المغرب؟', 'واش Said Digital موزع رسمي ديال Prime Video؟']
+JSONLD type Product dateModified 2027-01-01
+JSONLD type BreadcrumbList dateModified None
+JSONLD type Organization dateModified None
+KW مستقل 2 ['لا Wafacash كيف ما نتافقو. واش Said Digital موزع رسمي ديال Prime Video؟ Said Digital متجر مستقل، ماشي موزع رسمي. كنعاونو الزبناء في المغرب يأكدو الخطة الصحيحة قبل الخلاص. شوف حتى: Netflix في المغرب · Disney+ في المغرب · Shahid VIP في المغرب · كل الاشتراكات · الأسئلة الش', 'شي داخل: الكراء والشراء والقنوات الزايدة، ومزايا توصيل Prime بلا تأكيد. Said Digital متجر مستقل، ماشي تابع لـPrime Video ولا موزع رسمي ديالها. Prime Video علامة ديال صاحبها. آخر تحديث: 2027-01-01 واتساب +212726634456 بروفايل ولا حساب كامل، وشنو داخل في الاشتراك؟ البروفا']
+KW بغيتي ثمن 2 [' والوصول بالخلاص ما كيشملش الكراء والشراء والقنوات الزايدة، ومزايا توصيل Prime بلا تأكيد. بغيتي ثمن Prime Video الحالي مؤكد؟ صيفط لينا بلدك وأجهزتك واحتياجات المشاهدة، ونأكدو ليك ثمن Prime Video قبل الخلاص. كتقارن؟ شوف علاش Disney+ مناسب لكتالوج العائلة و إمتى Crunchyro', 'اص. كتقارن؟ شوف علاش Disney+ مناسب لكتالوج العائلة و إمتى Crunchyroll أنسب لعشاق الأنمي . بغيتي ثمن مؤكد دابا؟ ChatGPT Plus: حساب خاص بيك، ماشي مشترك، 120 درهم فالشهر Canva Pro: على إيميلك، 30 درهم للعام كامل (ثمن هاد المنتوج كيتأكد فواتساب قبل ما تخلص.) أسئلة كتتعاود ش']
+KW آخر تحديث 1 [' متجر مستقل، ماشي تابع لـPrime Video ولا موزع رسمي ديالها. Prime Video علامة ديال صاحبها. آخر تحديث: 2027-01-01 واتساب +212726634456 بروفايل ولا حساب كامل، وشنو داخل في الاشتراك؟ البروفايل داخل حساب مشترك كيخليك تتفرج من بلاصتك الخاصة، ولكن التحكم في الحساب والخلاص والإ']
+KW 2027-01-01 1 ['، ماشي تابع لـPrime Video ولا موزع رسمي ديالها. Prime Video علامة ديال صاحبها. آخر تحديث: 2027-01-01 واتساب +212726634456 بروفايل ولا حساب كامل، وشنو داخل في الاشتراك؟ البروفايل داخل حساب مشترك كيخليك تتفرج من بلاصتك الخاصة، ولكن التحكم في الحساب والخلاص والإعدادات كيبق']
+wa_links ['https://wa.me/212726634456?text=(from%20/produits/prime-video-maroc/)', 'https://wa.me/212726634456?text=%D8%B3%D9%84%D8%A7%D9%85%D8%8C%20%D8%A8%D8%BA%D9%8A%D8%AA%20Prime%20Video.%20%D8%A3%D9%86%D8%A7%20%D9%81%D9%8A%20%D8%A7%D9%84%D9%85%D8%BA%D8%B1%D8%A8%D8%8C%20%D8%B4%D9%86%D9%88%20%D8%A7%D9%84%D8%AB%D9%85%D9%86%20%D9%88%D8%A7%D9%84%D9%85%D8%AF%D8%A9%20%D9%88%D9%86%D9%88%D8%B9%20%D8%A7%D9%84%D8%AD%D8%B3%D8%A7%D8%A8%D8%9F%20(from%20/produits/prime-video-maroc/)', 'https://wa.me/212726634456?text=(from%20/produits/prime-video-maroc/)']
+ext_links ['https://saiddigital.dpdns.org/en/products/prime-video/', 'https://saiddigital.dpdns.org/fr/produits/prime-video-maroc/', 'https://saiddigital.dpdns.org/produits/prime-video-maroc/', 'https://wa.me/212726634456?text=%D8%B3%D9%84%D8%A7%D9%85%D8%8C%20%D8%A8%D8%BA%D9%8A%D8%AA%20Prime%20Video.%20%D8%A3%D9%86%D8%A7%20%D9%81%D9%8A%20%D8%A7%D9%84%D9%85%D8%BA%D8%B1%D8%A8%D8%8C%20%D8%B4%D9%86%D9%88%20%D8%A7%D9%84%D8%AB%D9%85%D9%86%20%D9%88%D8%A7%D9%84%D9%85%D8%AF%D8%A9%20%D9%88%D9%86%D9%88%D8%B9%20%D8%A7%D9%84%D8%AD%D8%B3%D8%A7%D8%A8%D8%9F%20(from%20/produits/prime-video-maroc/)', 'https://wa.me/212726634456?text=(from%20/produits/prime-video-maroc/)', 'https://www.primevideo.com/']
+sections ['seo-batch23-cross']
+main_tag False footer True
+
+=== TRIO AR produits/crunchyroll-premium-maroc/index.html exists True
+bytes 16998 sha 3b110b7658bd
+title Crunchyroll Premium في المغرب — بلا بطاقة دولية
+H1 ['Crunchyroll Premium في المغرب — بلا بطاقة دولية']
+H2 ['شنو كنأكدو ليك في Crunchyroll قبل ما تخلص', 'حساب Crunchyroll والبروفايلات والشاشات والأجهزة', 'Crunchyroll ولا تريلرات ووصول محدود مجاني؟', 'بغيتي ثمن Crunchyroll الحالي مؤكد؟', 'بغيتي ثمن مؤكد دابا؟', 'أسئلة كتتعاود', 'Fan ولا Mega Fan؟ شنو تختار قبل ما تخلص', 'الاختيار بين الإنشاء والمشاهدة', 'اشتراكات أخرى قد تهمك']
+H3 []
+summary ['شنو نوع كتالوج Crunchyroll؟', 'شنو خاصني نراجع قبل طلب Crunchyroll؟', 'شنو ماشي داخل مع Crunchyroll؟', 'واش Crunchyroll خدام في أجهزتي؟', 'كيفاش نطلب Crunchyroll في المغرب؟', 'واش Said Digital موزع رسمي ديال Crunchyroll؟']
+details_count 6
+JSONLD type FAQPage dateModified None
+JSONLD FAQ Q ['شنو نوع كتالوج Crunchyroll؟', 'شنو خاصني نراجع قبل طلب Crunchyroll؟', 'شنو ماشي داخل مع Crunchyroll؟', 'واش Crunchyroll خدام في أجهزتي؟', 'كيفاش نطلب Crunchyroll في المغرب؟', 'واش Said Digital موزع رسمي ديال Crunchyroll؟']
+JSONLD type Product dateModified 2027-01-01
+JSONLD type BreadcrumbList dateModified None
+JSONLD type Organization dateModified None
+KW مستقل 2 ['لا Wafacash كيف ما نتافقو. واش Said Digital موزع رسمي ديال Crunchyroll؟ Said Digital متجر مستقل، ماشي موزع رسمي. كنعاونو الزبناء في المغرب يأكدو الخطة الصحيحة قبل الخلاص. شوف حتى: كل الاشتراكات · الأثمنة في المغرب · كيفاش تخلص · الأسئلة الشائعة عندك سؤال قبل ما تطلب؟ شو', 'والأجهزة. ماشي داخل: كتالوج أفلام عام، ومسلسلات ولا لغات غايبة في بلدك. Said Digital متجر مستقل، ماشي تابع لـCrunchyroll Premium ولا موزع رسمي ديالها. Crunchyroll Premium علامة ديال صاحبها. آخر تحديث: 2027-01-01 WhatsApp +212726634456']
+KW بغيتي ثمن 2 ['ان والمنطقة. والوصول بالخلاص ما كيشملش كتالوج أفلام عام، ومسلسلات ولا لغات غايبة في بلدك. بغيتي ثمن Crunchyroll الحالي مؤكد؟ صيفط لينا بلدك وأجهزتك واحتياجات المشاهدة، ونأكدو ليك ثمن Crunchyroll قبل الخلاص. كتقارن؟ شوف علاش Disney+ مناسب لكتالوج العائلة و كيفاش Prime Vi', 'رن؟ شوف علاش Disney+ مناسب لكتالوج العائلة و كيفاش Prime Video مختلف للأفلام والمسلسلات . بغيتي ثمن مؤكد دابا؟ ChatGPT Plus: حساب خاص بيك، ماشي مشترك، 120 درهم فالشهر Canva Pro: على إيميلك، 30 درهم للعام كامل (ثمن هاد المنتوج كيتأكد فواتساب قبل ما تخلص.) أسئلة كتتعاود ش']
+KW آخر تحديث 1 ['ي تابع لـCrunchyroll Premium ولا موزع رسمي ديالها. Crunchyroll Premium علامة ديال صاحبها. آخر تحديث: 2027-01-01 WhatsApp +212726634456']
+KW 2027-01-01 1 ['unchyroll Premium ولا موزع رسمي ديالها. Crunchyroll Premium علامة ديال صاحبها. آخر تحديث: 2027-01-01 WhatsApp +212726634456']
+wa_links ['https://wa.me/212726634456?text=(from%20/produits/crunchyroll-premium-maroc/)', 'https://wa.me/212726634456?text=%D8%B3%D9%84%D8%A7%D9%85%D8%8C%20%D8%A8%D8%BA%D9%8A%D8%AA%20Crunchyroll%20Premium.%20%D8%A3%D9%86%D8%A7%20%D9%81%D9%8A%20%D8%A7%D9%84%D9%85%D8%BA%D8%B1%D8%A8%D8%8C%20%D8%B4%D9%86%D9%88%20%D8%A7%D9%84%D8%AB%D9%85%D9%86%20%D9%88%D8%A7%D9%84%D9%85%D8%AF%D8%A9%20%D9%88%D9%86%D9%88%D8%B9%20%D8%A7%D9%84%D8%AD%D8%B3%D8%A7%D8%A8%D8%9F%20(from%20/produits/crunchyroll-premium-maroc/)', 'https://wa.me/212726634456?text=(from%20/produits/crunchyroll-premium-maroc/)']
+ext_links ['https://saiddigital.dpdns.org/en/products/crunchyroll-premium/', 'https://saiddigital.dpdns.org/fr/produits/crunchyroll-premium-maroc/', 'https://saiddigital.dpdns.org/produits/crunchyroll-premium-maroc/', 'https://wa.me/212726634456?text=%D8%B3%D9%84%D8%A7%D9%85%D8%8C%20%D8%A8%D8%BA%D9%8A%D8%AA%20Crunchyroll%20Premium.%20%D8%A3%D9%86%D8%A7%20%D9%81%D9%8A%20%D8%A7%D9%84%D9%85%D8%BA%D8%B1%D8%A8%D8%8C%20%D8%B4%D9%86%D9%88%20%D8%A7%D9%84%D8%AB%D9%85%D9%86%20%D9%88%D8%A7%D9%84%D9%85%D8%AF%D8%A9%20%D9%88%D9%86%D9%88%D8%B9%20%D8%A7%D9%84%D8%AD%D8%B3%D8%A7%D8%A8%D8%9F%20(from%20/produits/crunchyroll-premium-maroc/)', 'https://wa.me/212726634456?text=(from%20/produits/crunchyroll-premium-maroc/)', 'https://www.crunchyroll.com/']
+sections ['seo-batch23-cross']
+main_tag False footer True
+
+=== TRIO FR fr/produits/disney-plus-maroc/index.html exists True
+bytes 13803 sha 99624970a6b3
+title Disney+ au Maroc — sans carte internationale | Said Digital
+H1 ['Disney+ au Maroc — sans carte internationale']
+H2 ['Ce que nous confirmons pour Disney+ avant le paiement', 'Compte Disney+, profils, écrans et appareils', 'Disney+ ou bandes-annonces et accès limité gratuits ?', 'Vous voulez le prix actuel de Disney+ confirmé ?', 'Vous voulez un prix confirmé tout de suite ?', 'Questions fréquentes', 'Choisir entre créer et regarder']
+H3 []
+summary ['Quel catalogue propose Disney+ ?', 'Que vérifier avant de commander Disney+ ?', 'Qu’est-ce qui n’est pas inclus avec Disney+ ?', 'Disney+ fonctionne-t-il sur mes appareils ?', 'Comment commander Disney+ au Maroc ?', 'Said Digital est-il un distributeur officiel Disney+ ?']
+details_count 6
+JSONLD type FAQPage dateModified None
+JSONLD FAQ Q ['Quel catalogue propose Disney+ ?', 'Que vérifier avant de commander Disney+ ?', 'Qu’est-ce qui n’est pas inclus avec Disney+ ?', 'Disney+ fonctionne-t-il sur mes appareils ?', 'Comment commander Disney+ au Maroc ?', 'Said Digital est-il un distributeur officiel Disney+ ?']
+JSONLD type Product dateModified 2027-01-01
+JSONLD type BreadcrumbList dateModified None
+JSONLD type Organization dateModified None
+KW indépendant 2 ['enu. Said Digital est-il un distributeur officiel Disney+ ? Said Digital est une boutique indépendante, pas un distributeur officiel. Nous aidons les clients au Maroc à confirmer le bon forfait avant le paiement. Voir aussi : Netflix au Maroc : profil ou compte complet ', 'ocations et titres hors du catalogue Disney+ de votre pays. Said Digital est une boutique indépendante, pas un distributeur officiel de Disney+. Disney+ est la marque de son propriétaire. Dernière mise à jour : 2027-01-01 WhatsApp +212726634456 Lecture associée : découv']
+KW Dernière mise à jour 1 ['ante, pas un distributeur officiel de Disney+. Disney+ est la marque de son propriétaire. Dernière mise à jour : 2027-01-01 WhatsApp +212726634456 Lecture associée : découvrez Prime Video au Maroc avant de choisir l’abonnement qui vous convient.']
+KW 2027-01-01 1 ['ur officiel de Disney+. Disney+ est la marque de son propriétaire. Dernière mise à jour : 2027-01-01 WhatsApp +212726634456 Lecture associée : découvrez Prime Video au Maroc avant de choisir l’abonnement qui vous convient.']
+wa_links ['https://wa.me/212726634456?text=(from%20/fr/produits/disney-plus-maroc/)', 'https://wa.me/212726634456?text=Bonjour%2C%20je%20veux%20Disney%2B.%20Je%20suis%20au%20Maroc%2C%20quel%20est%20le%20prix%2C%20la%20dur%C3%A9e%20et%20le%20type%20de%20compte%20%3F%20(from%20/fr/produits/disney-plus-maroc/)', 'https://wa.me/212726634456?text=(from%20/fr/produits/disney-plus-maroc/)']
+ext_links ['https://saiddigital.dpdns.org/en/products/disney-plus/', 'https://saiddigital.dpdns.org/fr/produits/disney-plus-maroc/', 'https://saiddigital.dpdns.org/produits/disney-plus-maroc/', 'https://wa.me/212726634456?text=(from%20/fr/produits/disney-plus-maroc/)', 'https://wa.me/212726634456?text=Bonjour%2C%20je%20veux%20Disney%2B.%20Je%20suis%20au%20Maroc%2C%20quel%20est%20le%20prix%2C%20la%20dur%C3%A9e%20et%20le%20type%20de%20compte%20%3F%20(from%20/fr/produits/disney-plus-maroc/)', 'https://www.disneyplus.com/en-ma']
+sections ['seo-batch23-cross']
+main_tag False footer True
+
+=== TRIO FR fr/produits/prime-video-maroc/index.html exists True
+bytes 13464 sha 029cbf7272a9
+title Prime Video au Maroc — sans carte internationale
+H1 ['Prime Video au Maroc — sans carte internationale']
+H2 ['Ce que nous confirmons pour Prime Video avant le paiement', 'Compte Prime Video, profils, écrans et appareils', 'Prime Video ou bandes-annonces et accès limité gratuits ?', 'Vous voulez le prix actuel de Prime Video confirmé ?', 'Vous voulez un prix confirmé tout de suite ?', 'Questions fréquentes', 'Choisir entre créer et regarder']
+H3 []
+summary ['Quel catalogue propose Prime Video ?', 'Que vérifier avant de commander Prime Video ?', 'Qu’est-ce qui n’est pas inclus avec Prime Video ?', 'Prime Video fonctionne-t-il sur mes appareils ?', 'Comment commander Prime Video au Maroc ?', 'Said Digital est-il un distributeur officiel Prime Video ?']
+details_count 6
+JSONLD type FAQPage dateModified None
+JSONLD FAQ Q ['Quel catalogue propose Prime Video ?', 'Que vérifier avant de commander Prime Video ?', 'Qu’est-ce qui n’est pas inclus avec Prime Video ?', 'Prime Video fonctionne-t-il sur mes appareils ?', 'Comment commander Prime Video au Maroc ?', 'Said Digital est-il un distributeur officiel Prime Video ?']
+JSONLD type Product dateModified 2027-01-01
+JSONLD type BreadcrumbList dateModified None
+JSONLD type Organization dateModified None
+KW indépendant 2 [' Said Digital est-il un distributeur officiel Prime Video ? Said Digital est une boutique indépendante, pas un distributeur officiel. Nous aidons les clients au Maroc à confirmer le bon forfait avant le paiement. Voir aussi : Netflix au Maroc · Disney+ au Maroc · Shahid', 'aînes additionnelles, et livraison Prime sans confirmation. Said Digital est une boutique indépendante, pas un distributeur officiel de Prime Video. Prime Video est la marque de son propriétaire. Dernière mise à jour : 2027-01-01 WhatsApp +212726634456']
+KW Dernière mise à jour 1 ['s un distributeur officiel de Prime Video. Prime Video est la marque de son propriétaire. Dernière mise à jour : 2027-01-01 WhatsApp +212726634456']
+KW 2027-01-01 1 ['iel de Prime Video. Prime Video est la marque de son propriétaire. Dernière mise à jour : 2027-01-01 WhatsApp +212726634456']
+wa_links ['https://wa.me/212726634456?text=(from%20/fr/produits/prime-video-maroc/)', 'https://wa.me/212726634456?text=Bonjour%2C%20je%20veux%20Prime%20Video.%20Je%20suis%20au%20Maroc%2C%20quel%20est%20le%20prix%2C%20la%20dur%C3%A9e%20et%20le%20type%20de%20compte%20%3F%20(from%20/fr/produits/prime-video-maroc/)', 'https://wa.me/212726634456?text=(from%20/fr/produits/prime-video-maroc/)']
+ext_links ['https://saiddigital.dpdns.org/en/products/prime-video/', 'https://saiddigital.dpdns.org/fr/produits/prime-video-maroc/', 'https://saiddigital.dpdns.org/produits/prime-video-maroc/', 'https://wa.me/212726634456?text=(from%20/fr/produits/prime-video-maroc/)', 'https://wa.me/212726634456?text=Bonjour%2C%20je%20veux%20Prime%20Video.%20Je%20suis%20au%20Maroc%2C%20quel%20est%20le%20prix%2C%20la%20dur%C3%A9e%20et%20le%20type%20de%20compte%20%3F%20(from%20/fr/produits/prime-video-maroc/)', 'https://www.primevideo.com/']
+sections ['seo-batch23-cross']
+main_tag False footer True
+
+=== TRIO FR fr/produits/crunchyroll-premium-maroc/index.html exists True
+bytes 14439 sha 9f3dbf25152c
+title Crunchyroll Premium au Maroc — sans carte internationale
+H1 ['Crunchyroll Premium au Maroc — sans carte internationale']
+H2 ['Ce que nous confirmons pour Crunchyroll avant le paiement', 'Compte Crunchyroll, profils, écrans et appareils', 'Crunchyroll ou bandes-annonces et accès limité gratuits ?', 'Vous voulez le prix actuel de Crunchyroll confirmé ?', 'Vous voulez un prix confirmé tout de suite ?', 'Questions fréquentes', 'Choisir entre créer et regarder', 'Avant de choisir Crunchyroll Premium', 'Autres abonnements qui pourraient vous intéresser']
+H3 []
+summary ['Quel catalogue propose Crunchyroll ?', 'Que vérifier avant de commander Crunchyroll ?', 'Qu’est-ce qui n’est pas inclus avec Crunchyroll ?', 'Crunchyroll fonctionne-t-il sur mes appareils ?', 'Comment commander Crunchyroll au Maroc ?', 'Said Digital est-il un distributeur officiel Crunchyroll ?']
+details_count 6
+JSONLD type FAQPage dateModified None
+JSONLD FAQ Q ['Quel catalogue propose Crunchyroll ?', 'Que vérifier avant de commander Crunchyroll ?', 'Qu’est-ce qui n’est pas inclus avec Crunchyroll ?', 'Crunchyroll fonctionne-t-il sur mes appareils ?', 'Comment commander Crunchyroll au Maroc ?', 'Said Digital est-il un distributeur officiel Crunchyroll ?']
+JSONLD type Product dateModified 2027-01-01
+JSONLD type BreadcrumbList dateModified None
+JSONLD type Organization dateModified None
+KW indépendant 2 [' Said Digital est-il un distributeur officiel Crunchyroll ? Said Digital est une boutique indépendante, pas un distributeur officiel. Nous aidons les clients au Maroc à confirmer le bon forfait avant le paiement. Voir aussi : tous les abonnements · prix au Maroc · comme', 'aliste, et séries ou langues indisponibles dans votre pays. Said Digital est une boutique indépendante, non affiliée à Crunchyroll Premium et pas son distributeur officiel. Crunchyroll Premium est une marque de son propriétaire. Dernière mise à jour : 2027-01-01 WhatsAp']
+KW Dernière mise à jour 1 ['et pas son distributeur officiel. Crunchyroll Premium est une marque de son propriétaire. Dernière mise à jour : 2027-01-01 WhatsApp +212726634456']
+KW 2027-01-01 1 [' officiel. Crunchyroll Premium est une marque de son propriétaire. Dernière mise à jour : 2027-01-01 WhatsApp +212726634456']
+wa_links ['https://wa.me/212726634456?text=(from%20/fr/produits/crunchyroll-premium-maroc/)', 'https://wa.me/212726634456?text=Bonjour%2C%20je%20veux%20Crunchyroll%20Premium.%20Je%20suis%20au%20Maroc%2C%20quel%20est%20le%20prix%2C%20la%20dur%C3%A9e%20et%20le%20type%20de%20compte%20%3F%20(from%20/fr/produits/crunchyroll-premium-maroc/)', 'https://wa.me/212726634456?text=(from%20/fr/produits/crunchyroll-premium-maroc/)']
+ext_links ['https://saiddigital.dpdns.org/en/products/crunchyroll-premium/', 'https://saiddigital.dpdns.org/fr/produits/crunchyroll-premium-maroc/', 'https://saiddigital.dpdns.org/produits/crunchyroll-premium-maroc/', 'https://wa.me/212726634456?text=(from%20/fr/produits/crunchyroll-premium-maroc/)', 'https://wa.me/212726634456?text=Bonjour%2C%20je%20veux%20Crunchyroll%20Premium.%20Je%20suis%20au%20Maroc%2C%20quel%20est%20le%20prix%2C%20la%20dur%C3%A9e%20et%20le%20type%20de%20compte%20%3F%20(from%20/fr/produits/crunchyroll-premium-maroc/)', 'https://www.crunchyroll.com/']
+sections ['seo-batch23-cross', 'seo-batch23-guide']
+main_tag False footer True
+
+=== TRIO EN en/products/disney-plus/index.html exists True
+bytes 17496 sha dfb04905e015
+title Disney+ subscription — price by country | Said Digital
+H1 ['Disney+ subscription — price by country']
+H2 ['What we confirm for Disney+ before you pay', 'Disney+ account, profiles, screens and devices', 'Disney+ or free trailers and limited access?', 'FAQ', 'Choosing between creating and watching', 'Before you choose Disney+', 'Family film nights and franchise marathons', 'Worth knowing']
+H3 ['Want the current Disney+ price confirmed?', 'Are parental controls included?', 'Can films be downloaded for travel?', 'How many people can watch at the same time?']
+summary ['What kind of catalogue does Disney+ have?', 'What should I check before ordering Disney+?', 'What is not included with Disney+?', 'Does Disney+ work on my devices?', 'How do I order Disney+ in Morocco?', 'Is Said Digital an official Disney+ distributor?']
+details_count 6
+JSONLD type FAQPage dateModified None
+JSONLD FAQ Q ['What kind of catalogue does Disney+ have?', 'What should I check before ordering Disney+?', 'What is not included with Disney+?', 'Does Disney+ work on my devices?', 'How do I order Disney+ in Morocco?', 'Is Said Digital an official Disney+ distributor?']
+JSONLD type Product dateModified 2027-01-01
+JSONLD type BreadcrumbList dateModified None
+JSONLD type Organization dateModified None
+JSONLD type FAQPage dateModified None
+JSONLD FAQ Q ['What kind of catalogue does Disney+ have?', 'What should I check before ordering Disney+?', 'What is not included with Disney+?', 'Does Disney+ work on my devices?', 'How do I order Disney+ in Morocco?', 'Is Said Digital an official Disney+ distributor?']
+KW independent 2 ['r Wafacash as agreed. Is Said Digital an official Disney+ distributor? Said Digital is an independent shop, not an official distributor. We help customers in Morocco confirm the right plan before payment. See also: Netflix: profile or full account? · cheap Netflix · You', 'to how many screens your household really uses. Updated on 1 January 2027. Said Digital — independent shop for digital subscriptions, Agadir, Morocco. Ordering and support on WhatsApp +212726634456. Not an official distributor of Disney+; the brand belongs to its owner.']
+KW Last updated 1 [' how access is delivered, and keep the confirmation message somewhere easy to find again. Last updated: 1 January 2027 · Orders and support: WhatsApp Family film nights and franchise marathons Disney+ is the easiest streaming pitch in a house with children: Pixar, class']
+wa_links ['https://wa.me/212726634456?text=(from%20/en/products/disney-plus/)', 'https://wa.me/212726634456?text=Hello%2C%20I%20want%20Disney%2B.%20My%20country%20is%3A%20%E2%80%94%20what%20is%20the%20price%2C%20duration%20and%20account%20type%3F%20(from%20/en/products/disney-plus/)']
+ext_links ['https://saiddigital.dpdns.org/en/products/disney-plus/', 'https://saiddigital.dpdns.org/fr/produits/disney-plus-maroc/', 'https://saiddigital.dpdns.org/produits/disney-plus-maroc/', 'https://wa.me/212726634456?text=(from%20/en/products/disney-plus/)', 'https://wa.me/212726634456?text=Hello%2C%20I%20want%20Disney%2B.%20My%20country%20is%3A%20%E2%80%94%20what%20is%20the%20price%2C%20duration%20and%20account%20type%3F%20(from%20/en/products/disney-plus/)', 'https://www.disneyplus.com/en-ma']
+sections ['seo-batch23-cross', 'seo-batch23-guide']
+main_tag False footer True
+
+=== TRIO EN en/products/prime-video/index.html exists True
+bytes 17359 sha 5ba6458fe27d
+title Prime Video subscription — price by country | Said Digital
+H1 ['Prime Video subscription — price by country']
+H2 ['What we confirm for Prime Video before you pay', 'Prime Video account, profiles, screens and devices', 'Prime Video or free trailers and limited access?', 'Want the current Prime Video price confirmed?', 'FAQ', 'Choosing between creating and watching', 'Before you choose Prime Video', 'Films, football nights and channels in one app', 'Common questions, short answers']
+H3 ['Is everything on Prime Video included?', 'Can I watch offline?', 'What is X-Ray?']
+summary ['What kind of catalogue does Prime Video have?', 'What should I check before ordering Prime Video?', 'What is not included with Prime Video?', 'Does Prime Video work on my devices?', 'How do I order Prime Video in Morocco?', 'Is Said Digital an official Prime Video distributor?']
+details_count 6
+JSONLD type FAQPage dateModified None
+JSONLD FAQ Q ['What kind of catalogue does Prime Video have?', 'What should I check before ordering Prime Video?', 'What is not included with Prime Video?', 'Does Prime Video work on my devices?', 'How do I order Prime Video in Morocco?', 'Is Said Digital an official Prime Video distributor?']
+JSONLD type Product dateModified 2027-01-01
+JSONLD type BreadcrumbList dateModified None
+JSONLD type Organization dateModified None
+JSONLD type FAQPage dateModified None
+JSONLD FAQ Q ['What kind of catalogue does Prime Video have?', 'What should I check before ordering Prime Video?', 'What is not included with Prime Video?', 'Does Prime Video work on my devices?', 'How do I order Prime Video in Morocco?', 'Is Said Digital an official Prime Video distributor?']
+KW independent 2 ['facash as agreed. Is Said Digital an official Prime Video distributor? Said Digital is an independent shop, not an official distributor. We help customers in Morocco confirm the right plan before payment. See also: Netflix · Disney+ · Shahid VIP · all products · prices ', 'uarterly; forgotten trials are a quiet drain. Page checked 1 January 2027. Said Digital — independent shop for digital subscriptions, Agadir, Morocco. Ordering and support on WhatsApp +212726634456. Not an official distributor of Prime Video; the brand belongs to its ow']
+KW Last updated 1 ['ticularly when several people watch together and reading speeds differ across the family. Last updated: 1 January 2027 · Orders and support: WhatsApp Films, football nights and channels in one app Prime Video often arrives as part of a wider Prime membership, then quiet']
+wa_links ['https://wa.me/212726634456?text=(from%20/en/products/prime-video/)', 'https://wa.me/212726634456?text=Hello%2C%20I%20want%20Prime%20Video.%20My%20country%20is%3A%20%E2%80%94%20what%20is%20the%20price%2C%20duration%20and%20account%20type%3F%20(from%20/en/products/prime-video/)']
+ext_links ['https://saiddigital.dpdns.org/en/products/prime-video/', 'https://saiddigital.dpdns.org/fr/produits/prime-video-maroc/', 'https://saiddigital.dpdns.org/produits/prime-video-maroc/', 'https://wa.me/212726634456?text=(from%20/en/products/prime-video/)', 'https://wa.me/212726634456?text=Hello%2C%20I%20want%20Prime%20Video.%20My%20country%20is%3A%20%E2%80%94%20what%20is%20the%20price%2C%20duration%20and%20account%20type%3F%20(from%20/en/products/prime-video/)', 'https://www.primevideo.com/']
+sections ['seo-batch23-cross', 'seo-batch23-guide']
+main_tag False footer True
+
+=== TRIO EN en/products/crunchyroll-premium/index.html exists True
+bytes 13762 sha 60889de4df1b
+title Cheap Crunchyroll Premium subscription — price by country
+H1 ['Crunchyroll Premium subscription — honest account type, price by country']
+H2 ['What we confirm for Crunchyroll before you pay', 'Crunchyroll account, profiles, screens and devices', 'Crunchyroll or free trailers and limited access?', 'Want the current Crunchyroll price confirmed?', 'Want a confirmed price right now?', 'Common questions', 'Choosing between creating and watching', 'Other subscriptions you may also like']
+H3 []
+summary ['What kind of catalogue does Crunchyroll have?', 'What should I check before ordering Crunchyroll?', 'What is not included with Crunchyroll?', 'Does Crunchyroll work on my devices?', 'How do I order Crunchyroll in Morocco?', 'Is Said Digital an official Crunchyroll distributor?']
+details_count 6
+JSONLD type FAQPage dateModified None
+JSONLD FAQ Q ['What kind of catalogue does Crunchyroll have?', 'What should I check before ordering Crunchyroll?', 'What is not included with Crunchyroll?', 'Does Crunchyroll work on my devices?', 'How do I order Crunchyroll in Morocco?', 'Is Said Digital an official Crunchyroll distributor?']
+JSONLD type Product dateModified 2027-01-01
+JSONLD type BreadcrumbList dateModified None
+JSONLD type Organization dateModified None
+KW independent 2 ['facash as agreed. Is Said Digital an official Crunchyroll distributor? Said Digital is an independent shop, not an official distributor. We help customers in Morocco confirm the right plan before payment. See also: all subscriptions · prices by country · how to pay · FA', 'l film catalogue, and series or languages unavailable in your country. Said Digital is an independent shop, not affiliated with Crunchyroll Premium and not its official distributor. Crunchyroll Premium is a trademark of its owner. Last updated: 1 January 2027 · Orders a']
+KW Last updated 1 ['remium and not its official distributor. Crunchyroll Premium is a trademark of its owner. Last updated: 1 January 2027 · Orders and support: WhatsApp +212726634456']
+wa_links ['https://wa.me/212726634456?text=(from%20/en/products/crunchyroll-premium/)', 'https://wa.me/212726634456?text=Hello%2C%20I%20want%20Crunchyroll%20Premium.%20My%20country%20is%3A%20___.%20What%20is%20the%20price%2C%20duration%20and%20account%20type%3F%20(from%20/en/products/crunchyroll-premium/)', 'https://wa.me/212726634456?text=(from%20/en/products/crunchyroll-premium/)']
+ext_links ['https://saiddigital.dpdns.org/en/products/crunchyroll-premium/', 'https://saiddigital.dpdns.org/fr/produits/crunchyroll-premium-maroc/', 'https://saiddigital.dpdns.org/produits/crunchyroll-premium-maroc/', 'https://wa.me/212726634456?text=(from%20/en/products/crunchyroll-premium/)', 'https://wa.me/212726634456?text=Hello%2C%20I%20want%20Crunchyroll%20Premium.%20My%20country%20is%3A%20___.%20What%20is%20the%20price%2C%20duration%20and%20account%20type%3F%20(from%20/en/products/crunchyroll-premium/)', 'https://www.crunchyroll.com/']
+sections ['seo-batch23-cross']
+main_tag False footer True
+SIM AR token [0.6, 0.542, 0.5619] mean 0.5679 trigram [0.6679, 0.6196, 0.626] mean 0.6378 words [695, 665, 668]
+SIM FR token [0.7765, 0.6838, 0.6588] mean 0.7064 trigram [0.7828, 0.7331, 0.7121] mean 0.7427 words [712, 706, 788]
+SIM EN token [0.487, 0.4522, 0.4939] mean 0.4777 trigram [0.662, 0.5857, 0.6315] mean 0.6264 words [1076, 1071, 781]
+
+FR broken total 104 pages 33
+FRPAGE 8 fr/produits/google-ai-pro-maroc/index.html
+FRPAGE 7 fr/produits/google-ai-plus-maroc/index.html
+FRPAGE 7 fr/blog/abonnement-huissier-justice-maroc/index.html
+FRPAGE 6 fr/produits/claude-pro-maroc/index.html
+FRPAGE 6 fr/blog/abonnement-materiel-medical-orthopedie-maroc/index.html
+FRPAGE 6 fr/blog/abonnement-clinique-cabinet-dentaire-maroc/index.html
+FRPAGE 4 fr/blog/abonnement-assurance-maroc/index.html
+FRPAGE 4 fr/blog/abonnement-entreprise-petite-equipe-maroc/index.html
+FRPAGE 4 fr/blog/abonnement-avocat-comptable-cabinet-maroc/index.html
+FRPAGE 4 fr/blog/abonnement-comptabilite-maroc/index.html
+FRPAGE 4 fr/blog/abonnement-traducteur-assermente-maroc/index.html
+FRPAGE 4 fr/blog/abonnements-entreprise-equipe-maroc/index.html
+FRPAGE 3 fr/blog/abonnement-agence-marketing-imprimerie-maroc/index.html
+FRPAGE 3 fr/blog/abonnement-veterinaire-animalerie-maroc/index.html
+FRPAGE 3 fr/blog/abonnement-aluminium-vitrerie-maroc/index.html
+FRPAGE 3 fr/blog/abonnement-dieteticien-maroc/index.html
+FRPAGE 3 fr/blog/abonnement-agriculture-maroc/index.html
+FRPAGE 3 fr/blog/abonnement-kinesitherapeute-maroc/index.html
+FRPAGE 2 fr/produits/canva-pro-maroc/index.html
+FRPAGE 2 fr/blog/index.html
+FRPAGE 2 fr/blog/abonnements-createur-contenu-maroc/index.html
+FRPAGE 2 fr/blog/abonnement-notaire-maroc/index.html
+FRPAGE 2 fr/blog/abonnement-opticien-maroc/index.html
+FRPAGE 2 fr/blog/abonnement-orthophoniste-maroc/index.html
+FRPAGE 2 fr/blog/abonnement-audioprothesiste-maroc/index.html
+FRPAGE 1 fr/produits/chatgpt-plus-maroc/index.html
+FRPAGE 1 fr/blog/abonnement-magasin-instruments-musique-maroc/index.html
+FRPAGE 1 fr/blog/abonnement-podologue-maroc/index.html
+FRPAGE 1 fr/blog/abonnement-laboratoire-analyses-maroc/index.html
+FRPAGE 1 fr/blog/prix-abonnements-pays-developpes/index.html
+FRPAGE 1 fr/blog/abonnement-pharmacie-parapharmacie-maroc/index.html
+FRPAGE 1 fr/blog/abonnement-magasin-vetements-maroc/index.html
+FRPAGE 1 fr/blog/abonnement-architecte-bureau-etudes-maroc/index.html
+FR examples [('l emploi', 34), ('d un', 7), ('d aide', 7), ('l abonnement', 5), ('l application', 4), ('l activation', 3), ('d actes', 3), ('d appareils', 3), ('l e-mail', 2), ('d activation', 2), ('qu un', 2), ('l image', 2), ('d une', 2), ('d exercices', 2), ('d abord', 1), ('l expérience', 1), ('n inclut', 1), ('l ouvrez', 1), ('L abonnement', 1), ('l ia', 1), ('l éligibilité', 1), ('l adresse', 1), ('d exécution', 1), ('d animaux', 1), ('d alimentation', 1), ('l animal', 1), ('d hygiène', 1), ('d analyses', 1), ('d identité', 1), ('d assiettes', 1), ('l ajustage', 1), ('l ordonnance', 1), ('d entraînement', 1), ('S à', 1), ('l aide', 1), ('l essayage', 1), ('l état', 1), ('l appareil', 1), ('l équipe', 1), ('l heure', 1)]
+
+TOTAL files 955 html 704
+non-html sample ['audit-meta3-20261228.txt', 'seo-batch35-result.txt', 'seo-batch-20261228c.txt', 'seo-batch52-audit.txt', 'seo-batch2-20261228c.txt', 'seo-batch24-fix.txt', 'seo-batch43-audit3.txt', 'seo-batch49-notes.txt', 'seo-batch47-city.txt', 'seo-batch24-report.txt', 'seo-batch42-audit-before.txt', 'seo-batch55-en-results.txt', 'audit-tech-20261228-0902.txt', 'seo-batch40-audit3.txt', 'seo-batch29-audit.txt', 'seo-batch17-audit.txt', 'seo-batch3-20261228c.txt', 'seo-batch36-verify.txt', 'seo-batch43-verify.txt', 'seo-batch42-notes.txt', 'favicon.ico', 'seo-batch30-verify.txt', 'seo-batch55-fr-results.txt', 'seo-batch47-notes.txt', 'seo-batch55-security-differentiation-results.txt', 'seo-batch52.py', 'seo-batch28-report.txt', 'seo-batch43-audit4.txt', 'seo-batch33-result.txt', 'seo-batch5-20261228.txt', 'seo-batch36.txt', 'seo-batch22-report.txt', 'seo-batch51-notes.txt', 'seo-batch27-verify.txt', 'seo-batch31-verify.txt', 'seo-batch34-audit.txt', 'seo-batch19-audit2.txt', 'seo-batch54-results.txt', 'seo-batch30-audit2.txt', 'seo-batch54-verify-results.txt', 'seo-batch52-verify.py', 'seo-batch40-audit.txt', 'seo-batch18-audit.txt', 'seo-batch47-audit4.txt', 'seo-batch31-report.txt', 'seo-batch25b-verify.txt', 'seo-batch42-audit3.txt', 'audit-meta2-20261228.txt', 'seo-batch38b.txt', 'seo-batch51-verify.txt', 'favicon.png', 'seo-batch42-log-a.txt', 'seo-batch58-verify.txt', 'fix-batch7.txt', 'seo-batch25-audit.txt', 'seo-batch48-audit2.txt', 'seo-batch55-inspect2-results.txt', 'seo-batch56-results.txt', 'seo-batch24-fix2.txt', 'seo-batch33-verify.txt', 'seo-batch12-report-20261228.txt', 'seo-batch50-verify.py', 'seo-batch23-report.txt', 'seo-batch24-audit.txt', 'seo-batch38.txt', 'seo-batch27-report.txt', 'seo-batch44-notes.txt', 'seo-batch47-audit2.txt', 'seo-batch58-results.txt', 'seo-batch49-audit.txt', 'seo-batch17-move.txt', 'seo-batch38-verify.txt', 'seo-batch21-trim.txt', 'audit-meta-20261228b.txt', 'seo-batch28-verify.txt', 'seo-batch41-audit.txt', 'seo-batch32-report.txt', 'audit-lovable-20261228.txt', 'seo-batch42-audit2.txt', 'hreflang-fix-20261228.txt', 'seo-batch52-notes.txt', 'seo-batch28-audit.txt', 'seo-batch41-report2.txt', 'fix-batch6.txt', 'seo-batch17-audit2.txt', 'site.webmanifest', 'seo-batch41-verify.txt', 'seo-batch8-20261228.txt', 'seo-batch47-cheap.txt', 'seo-batch43-audit2.txt', 'og-said-digital.jpg', 'seo-batch43-notes.txt', 'seo-batch51-audit.txt', 'seo-batch54-recon-results.txt', 'seo-batch33-audit.txt', 'seo-batch31-audit.txt', 'seo-batch49-verify.py', 'seo-batch44-audit.txt', 'seo-batch40-report3.txt', 'fix-batch4.txt', 'seo-batch55-inspect-results.txt', 'seo-batch42-verify.txt', 'seo-batch15-fix-report.txt', 'seo-batch47-audit6.txt', 'fix-batch5b.txt', 'feed.xml', 'seo-batch41-report.txt', 'seo-batch50-verify.txt', 'seo-batch20-audit.txt', 'seo-batch30-audit.txt', 'seo-batch27-audit.txt', 'seo-batch38-audit.txt', 'seo-batch49.py', 'seo-batch26-report.txt', 'seo-batch11-report-20261228.txt', 'seo-batch-20261228d.txt', 'seo-batch25b-audit2.txt', 'fix-batch5.txt', 'seo-langlinks-20261228.txt', 'seo-batch19-audit.txt', 'seo-batch25b-report.txt', 'seo-batch49-verify.txt', 'seo-batch36-audit.txt', 'seo-batch52-verify.txt', 'seo-batch50.py', 'seo-batch48-audit3.txt', 'seo-batch46-audit.txt', 'seo-batch53-verify-results.txt', 'seo-batch42-log-d.txt', 'seo-batch55-ar-results.txt', 'seo-batch25b-audit.txt', 'seo-batch40-cannibalisation.md', 'seo-batch21-report.txt', 'seo-batch59-results.txt', 'seo-batch52b.py', 'seo-batch7-20261228.txt', 'seo-batch45-live.txt', 'seo-batch56-live-verification-results.txt', 'CNAME', 'seo-batch44-verify.txt', 'seo-batch41-report3.txt', 'seo-batch53-audit-before.txt', 'seo-batch45-notes.txt', 'seo-batch42-log-b.txt', 'seo-batch47-fix.txt', 'seo-batch40-verify.txt', 'seo-audit-20261228c.txt', 'seo-batch48-verify.txt', 'seo-batch38-audit2.txt', 'seo-batch10-report-20261228.txt', 'seo-batch2-20261228d.txt', 'seo-batch59-verify.txt', 'seo-batch15-report.txt', 'seo-batch47-datefix.txt', 'seo-batch34-result.txt', 'seo-batch9-report-20261228.txt', 'seo-batch19-report.txt', 'seo-batch32-verify.txt', 'seo-batch34-verify.txt', 'seo-batch18-final.txt', 'seo-batch32-audit.txt', 'seo-batch44-audit2.txt', 'seo-batch47-audit.txt', 'seo-audit5-20261228.txt', 'seo-batch54-fix-results.txt', 'seo-batch17-report.txt', 'seo-batch47-verify.txt', 'seo-batch43-audit.txt', 'seo-batch46-verify.txt', 'dry-batch5.txt', 'seo-batch35-verify.txt', 'seo-batch10a-audit-20261228.txt', 'seo-batch42-log-c.txt', 'seo-batch16-report.txt', 'seo-batch46-notes.txt', 'sitemap.xml', 'seo-batch47-audit5.txt', 'seo-batch47-tranche.txt', 'seo-batch33-paths.txt', 'llms.txt', 'seo-batch29-report.txt', 'seo-batch13-audit-20261228.txt', 'seo-batch21-audit.txt', 'seo-batch35-audit.txt', 'seo-batch40-report2.txt', 'seo-batch48-audit.txt', 'seo-batch25-report.txt', 'seo-batch15-audit.txt', 'seo-batch44-audit3.txt', 'seo-batch53-apply-results.txt', 'seo-batch48-notes.txt', 'seo-batch6-20261228.txt', 'fix-meta-hub-20261228.txt', 'seo-audit2-20261228d.txt', 'seo-batch40-report.txt', 'seo-batch26b-report.txt', 'seo-batch20-final.txt', 'seo-batch29-verify.txt', 'seo-lovable-20261228.txt', 'seo-batch50-notes.txt']
+script-like ['seo-batch52.py', 'seo-batch52-verify.py', 'seo-batch50-verify.py', 'seo-batch49-verify.py', 'seo-batch49.py', 'seo-batch50.py', 'seo-batch52b.py', 'en/products/subscription-bundles/index.html', 'en/blog/subscription-speech-therapist/index.html', 'en/blog/subscription-furniture-store/index.html', 'en/blog/subscription-curtains-blinds-shop/index.html', 'en/blog/invoice-receipt-for-subscription/index.html', 'en/blog/subscription-lawyer-accountant-firm/index.html', 'en/blog/subscription-psychologist-clinic/index.html', 'en/blog/subscription-offline-without-internet/index.html', 'en/blog/gift-subscription-chosen-date/index.html', 'en/blog/subscription-marble-granite-workshop/index.html', 'en/blog/subscription-bailiff-office/index.html', 'en/blog/subscription-wedding-event-photographer/index.html', 'en/blog/subscription-droguerie-shop/index.html', 'en/blog/subscription-perfume-cosmetics-shop/index.html', 'en/blog/subscription-minor-parental-consent/index.html', 'en/blog/subscription-real-estate-agency/index.html', 'en/blog/subscription-travel-agency-transport/index.html', 'en/blog/subscription-auto-parts-shop/index.html', 'en/blog/subscription-activated-wrong-email/index.html', 'en/blog/company-team-subscriptions/index.html', 'en/blog/cheap-subscriptions/index.html', 'en/blog/subscription-optician/index.html', 'en/blog/subscription-dry-cleaner-laundry/index.html', 'en/blog/subscription-small-association-ngo/index.html', 'en/blog/subscription-metalwork-workshop/index.html', 'en/blog/subscription-supermarket/index.html', 'en/blog/subscription-architect-design-office/index.html', 'en/blog/subscription-dental-clinic/index.html', 'en/blog/subscription-shoe-shop/index.html', 'en/blog/subscription-car-rental/index.html', 'en/blog/subscription-carpet-shop/index.html', 'en/blog/forgot-password-locked-out-subscription/index.html', 'en/blog/subscription-toy-shop/index.html', 'en/blog/subscription-medical-laboratory/index.html', 'en/blog/subscription-optician-shop/index.html', 'en/blog/subscription-carpentry-workshop/index.html', 'en/blog/subscriptions-international/index.html', 'en/blog/subscription-medical-equipment-shop/index.html', 'en/blog/subscription-car-wash/index.html', 'en/blog/subscription-farm-agriculture/index.html', 'en/blog/subscription-for-parent-elderly-relative/index.html', 'en/blog/subscription-phone-shop/index.html', 'en/blog/subscription-sworn-translator/index.html', 'en/blog/chatgpt-canva-subscription-renewal/index.html', 'en/blog/subscription-clothing-shop/index.html', 'en/blog/subscription-bedding-shop/index.html', 'en/blog/subscription-riad-hotel-guesthouse/index.html', 'en/blog/subscription-prices-developed-countries/index.html', 'en/blog/cheap-subscriptions-morocco/index.html', 'en/blog/subscription-landscaping-gardening-company/index.html', 'en/blog/subscription-hair-beauty-salon/index.html', 'en/blog/what-happens-when-subscription-ends/index.html', 'en/blog/subscription-hardware-tool-shop/index.html', 'en/blog/subscription-notary-office/index.html', 'en/blog/subscription-clinic-dental-practice/index.html', 'en/blog/subscription-sports-shop/index.html', 'en/blog/subscription-no-auto-renewal/index.html', 'en/blog/subscription-second-person-second-device/index.html', 'en/blog/subscription-building-painting-company/index.html', 'en/blog/subscription-multiple-devices/index.html', 'en/blog/subscription-building-material-shop/index.html', 'en/blog/subscription-bank-branch/index.html', 'en/blog/subscription-security-guard-company/index.html', 'en/blog/subscription-florist/index.html', 'en/blog/subscription-aluminium-glazing-workshop/index.html', 'en/blog/subscription-tobacco-newsagent/index.html', 'en/blog/subscription-podiatrist/index.html', 'en/blog/subscription-bookshop-stationery/index.html', 'en/blog/losing-conversations-designs-subscription/index.html', 'en/blog/subscription-locksmith/index.html', 'en/blog/subscription-hearing-aid-clinic/index.html', 'en/blog/subscription-for-company-small-team/index.html', 'en/blog/whatsapp-number-change-subscription/index.html', 'en/blog/subscription-butcher/index.html', 'en/blog/subscription-air-conditioning-company/index.html', 'en/blog/subscription-pest-control/index.html', 'en/blog/subscription-tiling-company/index.html', 'en/blog/subscription-internet-cafe/index.html', 'en/blog/gift-a-subscription/index.html', 'en/blog/subscription-fishmonger/index.html', 'en/blog/subscription-accounting-office/index.html', 'en/blog/subscription-plumber-electrician/index.html', 'en/blog/subscription-bakery/index.html', 'en/blog/subscription-physiotherapy-clinic/index.html', 'en/blog/subscription-garage-car-repair/index.html', 'en/blog/subscription-copy-shop/index.html', 'en/blog/subscription-driving-school-training-centre/index.html', 'en/blog/subscription-moving-company/index.html', 'en/blog/subscription-for-freelancer-solo-worker/index.html', 'en/blog/subscription-dress-rental/index.html', 'en/blog/subscription-logistics-company/index.html', 'en/blog/subscription-insurance-agency/index.html', 'en/blog/subscription-for-school-university-class/index.html', 'en/blog/subscription-gym-fitness-coach/index.html', 'en/blog/subscription-haberdashery/index.html', 'en/blog/subscription-pharmacy-parapharmacy/index.html', 'en/blog/subscription-cleaning-company/index.html', 'en/blog/subscription-appliance-shop/index.html', 'en/blog/subscription-catering-bakery/index.html', 'en/blog/subscription-job-search-cv-interview/index.html', 'en/blog/subscription-electronics-shop/index.html', 'en/blog/subscription-music-instrument-shop/index.html', 'en/blog/subscription-event-hall/index.html', 'en/blog/subscription-garden-centre/index.html', 'en/blog/paid-but-subscription-not-activated/index.html', 'en/blog/moroccan-card-declined-online-subscription/index.html', 'en/blog/one-month-only-pause-subscription/index.html', 'en/blog/subscription-leather-goods-shop/index.html', 'en/blog/changing-phone-keeping-subscription/index.html', 'en/blog/pause-subscription-holiday/index.html', 'en/blog/buying-subscription-during-sale-promo/index.html', 'en/blog/subscription-lingerie-shop/index.html', 'en/blog/subscription-marketing-agency-print-shop/index.html', 'en/blog/subscription-swimming-pool-company/index.html', 'en/blog/subscription-restaurant-cafe/index.html', 'en/blog/student-teacher-subscription/index.html', 'en/blog/subscription-ramadan-eid/index.html', 'en/blog/subscription-grocery/index.html', 'en/blog/paid-wrong-beneficiary-subscription/index.html', 'en/blog/subscription-shoe-repair/index.html', 'en/blog/subscription-travel-moving-country/index.html', 'en/blog/subscription-vet-pet-shop/index.html', 'en/blog/subscription-solar-panel-company/index.html', 'en/blog/family-plan-verification-subscription/index.html', 'en/blog/subscription-architecture-interior-design/index.html', 'en/blog/renew-subscription-before-it-ends/index.html', 'en/blog/subscription-dietitian/index.html', 'en/blog/phone-lost-stolen-subscription/index.html', 'en/blog/subscription-jewellery-watch-shop/index.html', 'en/blog/subscription-herbalist-shop/index.html', 'en/blog/subscription-midwife/index.html', 'en/blog/subscription-private-school-nursery/index.html']
+APOS candidate seo-batch52.py
+APOS candidate seo-batch52-verify.py
+APOS candidate seo-batch50-verify.py
+APOS candidate seo-batch49-verify.py
+APOS candidate seo-batch49.py
+APOS candidate seo-batch50.py
+APOS candidate seo-batch52b.py
+FROZEN produits/apple-tv-plus-maroc/index.html True b11b1daff756069567ab2ad06953f0f26ea65139140d4b8f5d14ebdfe8df49be
+FROZEN produits/peacock-premium-maroc/index.html False -
+FROZEN fr/produits/apple-tv-plus-maroc/index.html True 9ef7903c67a96b79f45de4eeb587ba348fc4b8f71b35a09bdec59e1f5c0cb0de
+FROZEN fr/produits/peacock-premium-maroc/index.html False -
+FROZEN en/products/apple-tv-plus/index.html True 525671480ae8c36a1feb9cc67447826895127224f291c0e428bd4327454c2921
+FROZEN en/products/peacock-premium/index.html False -
+sitemap urls 700
+349 total 0
+700 total html 1561
