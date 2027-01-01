@@ -15,5 +15,6 @@ ar chatgpt H2: Pro ولا Plus؟ شنو الفرق الحقيقي قبل ما ت
 ar claude H2: شنو غادي يتأكد ليك قبل الخلاص؟ | علاش نوع الحساب مهم؟ | المجاني ولا المدفوع؟ | كيفاش تخلص في المغرب؟ | بغيتي ثمن مؤكد دابا؟ | شنو كيعني بالضبط 5x في Claude Max | تأكد من اسم المستوى قبل ما تشري | أسئلة كتتعاود | كيفاش تختار بين هاد الخدمات؟ | كيفاش تختار وشنو تراجع قبل ما تطلب؟
 ar shared H2 verbatim: أسئلة كتتعاود | المجاني ولا المدفوع؟ | بغيتي ثمن مؤكد دابا؟ | شنو غادي يتأكد ليك قبل الخلاص؟ | علاش نوع الحساب مهم؟ | كيفاش تخلص في المغرب؟
 CLAIMS REMOVED (unsourced / duplicate): Claude message-count estimates (about 200 messages per window, 1000+ per week and language equivalents) replaced by sourced 5x allowance wording; duplicate FAQ questions in the trailing AI section replaced with unique questions now included in JSON-LD; any unlimited-messages phrasing in replaced paragraphs removed. Table/context claims retained only where the official pricing pages read today support them.
-TRANSFORM FAIL: ValueError('faq count 5 expected 7')
+en/products/chatgpt-pro/index.html faq pairs=5 unique_q=5
+TRANSFORM FAIL: ValueError("h2 count 9: ['Confirmed before you pay', 'Why the account type matters', 'Free or paid?', 'How do I pay?', 'Want a confirmed price right now?', 'What the 5x in Claude Max actually measures', 'Check the tier name before you buy', 'Common questions', 'How to choose between these services']")
 GATE RESULT: FAIL - NOT PUBLISHING
