@@ -100,7 +100,17 @@ def build(lang,prod,orig):
     faq=''.join(f'<details><summary>{html.escape(q)}</summary><p>{html.escape(a)}</p></details>' for q,a in d['f'])
     fh={'EN':'Frequently asked questions','FR':'Questions fréquentes','AR':'أسئلة شائعة'}[lang]
     body.append(f'<section><h2>{fh}</h2>{faq}</section>')
-    body.append(d['c'])
+        cross=d['c']
+    hrefs=re.findall(r'href="([^"]+)"',orig)
+    def find(*keys):
+        for k in keys:
+            for h in hrefs:
+                if k in h: return h
+        return None
+    for old,keys in [('/prix/',('athman','prix-abonnements-maroc','/prices/','prix')),('/fr/prix/',('prix-abonnements-maroc','prix')),('/en/prices/',('/prices/',)),('/faq/',('faq',)),('/fr/faq/',('faq',)),('/en/faq/',('faq',)),('/garantie/',('garantie','daman','guarantee')),('/fr/garantie/',('garantie',)),('/en/guarantee/',('guarantee',))]:
+        found=find(*keys)
+        if found: cross=cross.replace('href="'+old+'"','href="'+found+'"')
+    body.append(cross)
     body.append(f'<p><a href="{OFFICIAL[prod]}" rel="noopener" target="_blank">{html.escape(d["o"])}</a></p>')
     body.append(f'<p class="disclaimer">{html.escape(disc)}</p>')
     body.append(f"<p>{html.escape(d['u'])}: {DATE}</p>")
@@ -168,7 +178,7 @@ def main():
     fr_after=sum(broken_elisions(visible(fr_cand[p])) for p in fr_files)
     report.append(f'FR broken before {fr_before} after {fr_after} pages fixed {len(fr_fixed)}: {fr_fixed}')
     if fr_after: ok=False;report.append('GATE FAIL fr elisions')
-    frozen=['produits/apple-tv-plus-maroc/index.html','produits/peacock-premium-maroc/index.html','fr/produits/apple-tv-plus-maroc/index.html','fr/produits/peacock-premium-maroc/index.html','en/products/apple-tv-plus/index.html','en/products/peacock-premium/index.html']
+    frozen=sorted(p for p in glob.glob('**/index.html',recursive=True) if 'apple-tv' in p or 'peacock' in p)
     for path in frozen: report.append('FROZEN '+path+' '+hashlib.sha256(open(path,'rb').read()).hexdigest())
     if not ok:
         open('seo-batch60-gate.txt','w',encoding='utf-8').write('\n'.join(report)+'\nNOT PUBLISHED: gate failed.\n');print('\n'.join(report));return

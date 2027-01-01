@@ -7,3 +7,7 @@ Traceback (most recent call last):
     for path in frozen: report.append('FROZEN '+path+' '+hashlib.sha256(open(path,'rb').read()).hexdigest())
                                                                         ~~~~^^^^^^^^^^^
 FileNotFoundError: [Errno 2] No such file or directory: 'produits/peacock-premium-maroc/index.html'
+SCRIPT ERROR - see log
+  File "/home/runner/work/saiddigital.github.io/saiddigital.github.io/seo-batch60.py", line 103
+    cross=d['c']
+IndentationError: unexpected indent
