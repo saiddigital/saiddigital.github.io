@@ -1,0 +1,109 @@
+name: seo-batch55-en
+on:
+  push:
+    paths: ['.github/workflows/seo-batch55-en.yml']
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  edit:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Differentiate EN security pages
+        run: |
+          python3 - <<'PY'
+          import re,json,itertools
+          def strip(h):
+              h=re.sub(r'<script.*?</script>',' ',h,flags=re.S|re.I);h=re.sub(r'<style.*?</style>',' ',h,flags=re.S|re.I);h=re.sub(r'<[^>]+>',' ',h);return re.sub(r'\s+',' ',h).strip()
+          def toks(h): return set(w for w in re.split(r'[^\w]+',strip(h).lower()) if len(w)>2)
+          def nums(h): return {n:len(re.findall(r'(?<!\d)'+n+r'(?!\d)',h)) for n in ['120','700','349','500','30']}
+          OLD=['What is confirmed before you pay','Why the account type matters','Free or paid?','How to pay from Morocco','Other products with a confirmed price at Said Digital','VPN or antivirus: how to choose?','Frequently asked questions']
+          sm0=open('sitemap.xml',encoding='utf-8').read()
+          for p in ['/en/products/chatgpt-plus/','/en/products/canva-pro/']: assert p in sm0,p
+          P={
+          'bitdefender':dict(file='en/products/bitdefender/index.html',url='https://saiddigital.dpdns.org/en/products/bitdefender/',off='https://www.bitdefender.com/',
+           heads=['Before you pay for Bitdefender: what will be confirmed','Bitdefender in practice: what does it protect on your devices?','Bitdefender free or paid: the real difference','Paying for a Bitdefender subscription from Morocco','Do not miss: our confirmed-price products','Bitdefender is not a VPN: where its job ends','Questions about Bitdefender in Morocco'],
+           a='''<p>Bitdefender is first an antivirus and device-protection suite, not a standalone VPN. It watches the files you download, stops ransomware before it encrypts your photos and documents, and warns you when a site imitates your bank to steal your password. For a Moroccan working from home and opening many email attachments, that real-time watch is its real value. On the account side, you will receive the licence details to activate on your devices, confirmed before payment.</p><ul><li>Virus and ransomware protection for PC and mobile</li><li>Warnings on fraudulent sites and links</li><li>Vulnerability checks: old software, weak passwords</li></ul><p>Official plans are at <a href="https://www.bitdefender.com/" target="_blank" rel="noopener">bitdefender.com</a>. If your problem is mainly ads and unwanted programs, compare <a href="/en/products/malwarebytes/">Malwarebytes for cleaning the device</a>.</p>''',
+           b='''<p>The confusion is common: an antivirus protects the device from malicious files, a VPN encrypts the connection and changes the address visible on the network. Bitdefender will not make you appear in another country or hide your activity from your provider; that is simply not its job. For cafe or airport Wi-Fi, look at <a href="/en/products/nordvpn/">NordVPN and its encrypted tunnel</a> or <a href="/en/products/surfshark-vpn/">Surfshark for the family</a>. You can add <a href="/en/products/chatgpt-plus/">ChatGPT Plus</a> or <a href="/en/products/canva-pro/">Canva Pro</a> at a confirmed price.</p>''',
+           pay='Here the payment is only for the Bitdefender subscription; price and duration are confirmed on WhatsApp before any transfer.',
+           faq=('Does Bitdefender change my connection country like a VPN?','No. Bitdefender protects the device against viruses and fraudulent links, without changing the apparent country of the connection. For that you need a standalone VPN such as NordVPN or Surfshark.')),
+          'malwarebytes':dict(file='en/products/malwarebytes/index.html',url='https://saiddigital.dpdns.org/en/products/malwarebytes/',off='https://www.malwarebytes.com/',
+           heads=['What we will confirm before your Malwarebytes payment','Malwarebytes: the hunter of malware and intrusive ads','Malwarebytes without paying: what the free scan gives you','How Malwarebytes is paid for from Morocco','Other confirmed prices to add to your protection','When Malwarebytes is enough, and when you need broader cover','Common questions about Malwarebytes'],
+           a='''<p>Malwarebytes started as a cleaning tool: it hunts malware, adware that opens windows by itself, and browser hijackers that change your start page and search engine. If your PC has become slow, full of unknown extensions and strange ads, that is exactly its ground. Paid versions add continuous monitoring and protection while browsing. On the account side, the activation key and number of devices are confirmed before payment.</p><ul><li>Cleaning of unwanted programs and intrusive ads</li><li>Detection of threats some classic antiviruses miss</li><li>A light interface suited to modest machines</li></ul><p>Official details are at <a href="https://www.malwarebytes.com/" target="_blank" rel="noopener">malwarebytes.com</a>. For a complete suite from the start, compare <a href="/en/products/bitdefender/">Bitdefender as integrated protection</a>.</p>''',
+           b='''<p>Its limits, honestly: Malwarebytes does not encrypt your connection or change your apparent country. If you often use public Wi-Fi or want to open geographically restricted services, you will need a VPN such as <a href="/en/products/surfshark-vpn/">Surfshark</a> or <a href="/en/products/nordvpn/">NordVPN</a> in addition, not instead. And conversely, a VPN alone will not clean an infected device. Start with the diagnosis: sick device or exposed connection? You can combine it with <a href="/en/products/canva-pro/">Canva Pro for design</a> or <a href="/en/products/chatgpt-plus/">a ChatGPT Plus subscription</a> at a confirmed price.</p>''',
+           pay='Malwarebytes price and duration are confirmed on WhatsApp, paid from Morocco without an international card.',
+           faq=('My PC is full of ads, is Malwarebytes the answer?','Very probably, because its speciality is exactly adware, browser hijackers and the malware that slows a machine down. After cleaning, keep continuous monitoring on so the problem does not return.')),
+          'nordvpn':dict(file='en/products/nordvpn/index.html',url='https://saiddigital.dpdns.org/en/products/nordvpn/',off='https://support.nordvpn.com/',
+           heads=['Before paying for NordVPN: the points to confirm','NordVPN: what the encrypted tunnel does to your connection','Does NordVPN have a free version?','Paying for NordVPN in dirhams from Morocco','Other Said Digital products at a known price','VPN or antivirus? The answer from the NordVPN side','Questions about NordVPN for Moroccans'],
+           a='''<p>NordVPN is a VPN service: your connection travels through an encrypted tunnel to a server in the country you choose, your visible address changes, and the local network can no longer read what you send. That helps on hotel or cafe Wi-Fi, when travelling, or facing a service that limits content by country. The app also blocks some ads and trackers, but the core of the service is the tunnel and the servers. On the account side, you will receive your NordVPN login, with devices and duration confirmed before payment.</p><ul><li>Encrypted connection on public networks</li><li>Choice of server country for the service you want</li><li>Apps for mobile, computer and smart TV</li></ul><p>For setup problems, official help is at <a href="https://support.nordvpn.com/" target="_blank" rel="noopener">support.nordvpn.com</a>. For a whole house with many devices, compare <a href="/en/products/surfshark-vpn/">Surfshark</a>.</p>''',
+           b='''<p>From the NordVPN side, the question is not which is better, but what your risk is. A VPN protects the road your connection travels; an antivirus protects the device at the end of the road. NordVPN will not erase a virus from your PC or stop ransomware you downloaded yourself: that is the job of <a href="/en/products/bitdefender/">Bitdefender</a> or <a href="/en/products/malwarebytes/">Malwarebytes</a>. Many Moroccan remote workers combine both. Add <a href="/en/products/chatgpt-plus/">ChatGPT Plus for work</a> or <a href="/en/products/canva-pro/">Canva Pro</a> to the same order if needed.</p>''',
+           pay='NordVPN payment from Morocco uses local methods, with price and duration confirmed before the transfer.',
+           faq=('Does NordVPN protect me against viruses?','No, NordVPN encrypts the connection and changes the apparent address, but it does not clean the device of malware. For viruses you need an antivirus as well.')),
+          'surfshark':dict(file='en/products/surfshark-vpn/index.html',url='https://saiddigital.dpdns.org/en/products/surfshark-vpn/',off='https://surfshark.com/',
+           heads=['What will be confirmed before you take Surfshark','Surfshark: a light VPN for the whole family','Surfshark: trying before subscribing','How to pay for Surfshark while in Morocco','On top of protection: our confirmed prices','Surfshark and its limits: what it will not do for you','Common questions about Surfshark'],
+           a='''<p>Surfshark targets homes with many devices: parents phones, work PC, children tablet and television. Its distinctive selling point is that one account can be used on many devices at the same time, so the whole family benefits without multiplying subscriptions. The app is simple, blocks ads and trackers, and offers a camouflage mode for networks that try to block VPNs. On the account side, one Surfshark account is shared around the house, duration confirmed before payment.</p><ul><li>One account for every device at home</li><li>Encrypted connection on public Wi-Fi</li><li>Ad and tracker blocking while browsing</li></ul><p>See the features at the source on <a href="https://surfshark.com/" target="_blank" rel="noopener">surfshark.com</a>. To compare with a direct rival, look at <a href="/en/products/nordvpn/">NordVPN</a> before deciding.</p>''',
+           b='''<p>The limits are clear: Surfshark will not repair an infected PC, will not stop you downloading a malicious file yourself, and speed can dip a little because the connection passes through a distant server. If your device suffers from ads and unwanted programs, start with <a href="/en/products/malwarebytes/">Malwarebytes for cleaning</a>; for complete protection, see <a href="/en/products/bitdefender/">Bitdefender</a>. Surfshark handles connection privacy and apparent country, a different role. Combine it with <a href="/en/products/canva-pro/">Canva Pro</a> or <a href="/en/products/chatgpt-plus/">ChatGPT Plus</a> at confirmed prices from us.</p>''',
+           pay='Surfshark payment from Morocco needs no international card; price and duration are confirmed on WhatsApp first.',
+           faq=('Is one Surfshark account enough for the whole family?','Yes, that is Surfshark strong point: one account works on many devices at the same time, so you can protect the phones and computers at home with a single subscription.'))}
+          before={};after={};log=[]
+          for name,d in P.items():
+              h=open(d['file'],encoding='utf-8').read();before[name]=toks(h);n0=nums(h)
+              ms=list(re.finditer(r'<h2[^>]*>.*?</h2>',h,re.S));texts=[strip(m.group(0)) for m in ms]
+              log.append(name+' old h2 '+str(texts))
+              idxs=[]
+              for o in OLD:
+                  assert o in texts,(name,o,texts);idxs.append(texts.index(o))
+              for pos,body in [(5,d['b']),(1,d['a'])]:
+                  idx=idxs[pos];m=ms[idx]
+                  if pos==1:
+                      nxt=ms[idx+1].start();seg=h[m.start():nxt];assert '<div' not in seg and '<details' not in seg,(name,seg[:200])
+                      h=h[:m.start()]+'<div class="card"><h2>'+d['heads'][pos]+'</h2>'+body+'</div>'+h[nxt:]
+                  else:
+                      cs=h.rfind('<div class="card">',0,m.start());assert cs!=-1 and h[cs+18:m.start()].strip()=='',(name,h[cs:m.start()][:200])
+                      ce=h.find('</div>',m.end());assert ce!=-1 and h[cs:ce].count('<div')==1
+                      h=h[:cs]+'<div class="card"><h2>'+d['heads'][pos]+'</h2>'+body+'</div>'+h[ce+6:]
+              ms=list(re.finditer(r'<h2[^>]*>.*?</h2>',h,re.S));texts=[strip(m.group(0)) for m in ms]
+              for pos in [6,4,3,2,0]:
+                  idx=idxs[pos];m=ms[idx];assert texts[idx]==OLD[pos],(name,pos,texts)
+                  extra='<p>'+d['pay']+'</p>' if pos==3 else ''
+                  h=h[:m.start()]+'<h2>'+d['heads'][pos]+'</h2>'+extra+h[m.end():]
+              q,a=d['faq'];pos=h.rfind('</details>');assert pos!=-1;pos+=len('</details>')
+              h=h[:pos]+'<details><summary>'+q+'</summary><p>'+a+'</p></details>'+h[pos:]
+              def fixld(m):
+                  try: obj=json.loads(m.group(1))
+                  except Exception: return m.group(0)
+                  if obj.get('@type')=='FAQPage': obj['mainEntity'].append({'@type':'Question','name':q,'acceptedAnswer':{'@type':'Answer','text':a}})
+                  elif obj.get('@type')=='Product': obj['dateModified']='2027-01-01'
+                  else: return m.group(0)
+                  return '<script type="application/ld+json">'+json.dumps(obj,ensure_ascii=False)+'</script>'
+              h=re.sub(r'<script type="application/ld\+json">(.*?)</script>',fixld,h,flags=re.S)
+              if 'Last updated:' not in h:
+                  anchor=h.find('<footer')
+                  if anchor==-1: anchor=h.rfind('</body>')
+                  assert anchor!=-1;h=h[:anchor]+'<p>Last updated: 2027-01-01</p>'+h[anchor:]
+              assert h.count(d['off'])==1 and '349' not in h and 'dateModified' in h and '2027-01-01' in h
+              n1=nums(h);log.append(name+' nums '+str(n0)+' -> '+str(n1))
+              for k in n0: assert n1[k]==n0[k],(name,k)
+              open(d['file'],'w',encoding='utf-8').write(h);after[name]=toks(h)
+              log.append(name+' h2 '+str([strip(x) for x in re.findall(r'<h2[^>]*>(.*?)</h2>',h,re.S)]))
+          sm=open('sitemap.xml',encoding='utf-8').read()
+          for d in P.values():
+              pat=re.compile(r'(<loc>'+re.escape(d['url'])+r'</loc>\s*<lastmod>)[^<]+(</lastmod>)')
+              sm,n=pat.subn(r'\g<1>2027-01-01\g<2>',sm);assert n==1,d['url']
+          open('sitemap.xml','w',encoding='utf-8').write(sm)
+          for label,t in [('before',before),('after',after)]:
+              vals=[]
+              for x,y in itertools.combinations(P,2):
+                  v=len(t[x]&t[y])/len(t[x]|t[y]);vals.append(v);log.append(label+' jaccard '+x+' '+y+' '+str(round(v,4)))
+              log.append(label+' mean '+str(round(sum(vals)/len(vals),4)))
+          open('seo-batch55-en-results.txt','w',encoding='utf-8').write('\n'.join(log))
+          print('\n'.join(log))
+          PY
+      - name: Commit EN edits
+        run: |
+          git config user.name github-actions
+          git config user.email github-actions@github.com
+          git add en/products/bitdefender/index.html en/products/malwarebytes/index.html en/products/nordvpn/index.html en/products/surfshark-vpn/index.html sitemap.xml seo-batch55-en-results.txt
+          git diff --cached --quiet || git commit -m "SEO batch 55 EN security differentiation"
+          git push
