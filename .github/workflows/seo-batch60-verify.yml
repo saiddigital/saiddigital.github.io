@@ -1,0 +1,86 @@
+name: seo-batch60-verify
+on:
+  push:
+    paths: ['.github/workflows/seo-batch60-verify.yml']
+permissions:
+  contents: write
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Verify batch 60 live
+        run: |
+          python3 - <<'PY'
+          import re,json,html,glob,hashlib,urllib.request,concurrent.futures
+          from collections import Counter
+          out=[]
+          def log(*a): out.append(' '.join(str(x) for x in a))
+          def clean(s): return re.sub(r'\s+',' ',html.unescape(re.sub(r'<[^>]+>',' ',s))).strip()
+          def visible(s):
+              s=re.sub(r'<script.*?</script>',' ',s,flags=re.S|re.I);s=re.sub(r'<style.*?</style>',' ',s,flags=re.S|re.I)
+              return clean(s)
+          sm=urllib.request.urlopen('https://saiddigital.dpdns.org/sitemap.xml',timeout=30).read().decode('utf-8','ignore')
+          locs=re.findall(r'<loc>(.*?)</loc>',sm)
+          log('SITEMAP live urls',len(locs),'lastmod 2027-01-01 count',sm.count('<lastmod>2027-01-01</lastmod>'))
+          def fetch(u):
+              try:
+                  r=urllib.request.urlopen(urllib.request.Request(u,headers={'User-Agent':'Mozilla/5.0'}),timeout=25)
+                  return u,r.status,r.read().decode('utf-8','ignore')
+              except Exception as e: return u,getattr(e,'code',str(e)),''
+          with concurrent.futures.ThreadPoolExecutor(24) as ex: pages=list(ex.map(fetch,locs))
+          log('HTTP status counts',dict(Counter(str(p[1]) for p in pages)))
+          log('HTTP non-200',[p[0] for p in pages if p[1]!=200][:20])
+          titles=[];h1s=[];metas=[];ld_total=0;ld_bad=0;faq_dup_pages=0
+          for u,st,s in pages:
+              m=re.search(r'<title>(.*?)</title>',s,re.S);titles.append(clean(m.group(1)) if m else '')
+              m=re.search(r'<h1[^>]*>(.*?)</h1>',s,re.S);h1s.append(clean(m.group(1)) if m else '')
+              m=re.search(r'<meta name="description" content="([^"]*)"',s);metas.append(html.unescape(m.group(1)) if m else '')
+              for b in re.findall(r'<script type="application/ld\+json">(.*?)</script>',s,re.S):
+                  ld_total+=1
+                  try: json.loads(b)
+                  except Exception: ld_bad+=1
+              qs=[clean(x) for x in re.findall(r'<summary[^>]*>(.*?)</summary>',s,re.S|re.I)]
+              if len(qs)!=len(set(qs)): faq_dup_pages+=1
+          for name,vals in [('title',titles),('h1',h1s),('meta',metas)]:
+              c=Counter(v for v in vals if v);log('DUP',name,'duplicate values',sum(1 for v,n in c.items() if n>1),'empty',vals.count(''))
+          log('JSONLD total',ld_total,'invalid',ld_bad,'faq duplicate pages',faq_dup_pages)
+          htmls=sorted(glob.glob('**/*.html',recursive=True))
+          allhtml='\n'.join(open(f,encoding='utf-8',errors='ignore').read() for f in htmls)
+          log('REPO html files',len(htmls),'349 count',allhtml.count('349'),'700 count',allhtml.count('700'))
+          EL=re.compile(r"(?<![\w'’])(l|d|n|j|qu|jusqu|lorsqu|puisqu|c|m|t) (?=[aeiouyàâäéèêëîïôöùûüÿhæœ])",re.I)
+          fr=sorted(glob.glob('fr/**/*.html',recursive=True))
+          log('FR broken elisions live-repo scan',sum(len(EL.findall(visible(open(f,encoding='utf-8',errors='ignore').read()))) for f in fr),'fr pages',len(fr))
+          trio=['produits/disney-plus-maroc/index.html','produits/prime-video-maroc/index.html','produits/crunchyroll-premium-maroc/index.html','fr/produits/disney-plus-maroc/index.html','fr/produits/prime-video-maroc/index.html','fr/produits/crunchyroll-premium-maroc/index.html','en/products/disney-plus/index.html','en/products/prime-video/index.html','en/products/crunchyroll-premium/index.html']
+          BANNED={'a_download_device':r'downloads? on (a )?(tv|television|console)|téléchargements? sur (une )?(tv|télévision|console)','b_rentals':r'\brentals?\b|location de films','c_overlay':r'overlay|superposition','d_addon':r'add-on channels?|chaînes complémentaires','e_general_catalogue':r'general film catalogue|catalogue général de films','f_ad_tier':r'ad-supported|avec publicit'}
+          for name,pat in BANNED.items():
+              log('CLAIM',name,sum(len(re.findall(pat,open(f,encoding='utf-8').read(),re.I)) for f in trio))
+          for f in trio:
+              s=open(f,encoding='utf-8').read();v=visible(s)
+              qs=[clean(x) for x in re.findall(r'<summary[^>]*>(.*?)</summary>',s,re.S|re.I)]
+              jq=[]
+              for b in re.findall(r'<script type="application/ld\+json">(.*?)</script>',s,re.S):
+                  try:
+                      o=json.loads(b)
+                      if o.get('@type')=='FAQPage': jq=[q['name'] for q in o['mainEntity']]
+                  except Exception: pass
+              h2=[clean(x) for x in re.findall(r'<h2[^>]*>(.*?)</h2>',s,re.S|re.I)]
+              price_h2=[x for x in h2 if re.search(r'price|prix|ثمن',x,re.I)]
+              log('TRIO',f,'faq visible',len(qs),'jsonld',len(jq),'exact match',qs==jq,'price CTA h2',len(price_h2),price_h2,'dateModified 2027-01-01',s.count('2027-01-01'),'digits',dict(Counter(re.findall(r'\d+',v))))
+              log('TRIO links',sorted(set(re.findall(r'href="(/[^"]*)"',s))))
+          gate=open('seo-batch60-gate.txt',encoding='utf-8').read() if glob.glob('seo-batch60-gate.txt') else ''
+          for line in gate.splitlines():
+              if line.startswith('FROZEN'):
+                  parts=line.split();path=parts[1];h=hashlib.sha256(open(path,'rb').read()).hexdigest()
+                  log('FROZEN CHECK',path,'unchanged',h==parts[2])
+          for u in ['https://www.disneyplus.com/en-ma','https://www.primevideo.com/','https://www.crunchyroll.com/']:
+              log('OFFICIAL',u,fetch(u)[1])
+          open('seo-batch60-verify.txt','w',encoding='utf-8').write('\n'.join(out)+'\n')
+          print('\n'.join(out))
+          PY
+          rm -f .github/workflows/seo-batch60-verify.yml
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          git commit -m "seo batch60 verify live" || echo "nothing to commit"
+          git push
