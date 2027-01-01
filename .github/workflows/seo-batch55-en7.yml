@@ -1,0 +1,97 @@
+name: seo-batch55-en7
+on:
+  push:
+    paths: ['.github/workflows/seo-batch55-en7.yml']
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  edit:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Differentiate EN security pages v7
+        run: |
+          python3 - <<'PY'
+          import re,json,itertools,textwrap
+          src=open('.github/workflows/seo-batch55-en.yml',encoding='utf-8').read()
+          code=textwrap.dedent(src.split("<<'PY'\n",1)[1].rsplit("\n          PY",1)[0])
+          ns={}
+          exec(compile(code.split('before={}')[0],'enP','exec'),ns)
+          P=ns['P']
+          def strip(h):
+              h=re.sub(r'<script.*?</script>',' ',h,flags=re.S|re.I);h=re.sub(r'<style.*?</style>',' ',h,flags=re.S|re.I);h=re.sub(r'<[^>]+>',' ',h);return re.sub(r'\s+',' ',h).strip()
+          def toks(h): return set(w for w in re.split(r'[^\w]+',strip(h).lower()) if len(w)>2)
+          def nums(h): return {n:len(re.findall(r'(?<!\d)'+n+r'(?!\d)',h)) for n in ['120','700','349','500','30']}
+          def headings(h):
+              ms=list(re.finditer(r'<h2[^>]*>.*?</h2>',h,re.S));return ms,[strip(m.group(0)) for m in ms]
+          def find(texts,keys,fallback):
+              for i,t in enumerate(texts):
+                  if any(k in t.lower() for k in keys): return i
+              return fallback
+          def replace_section(h,idx,head,body):
+              ms,texts=headings(h);m=ms[idx]
+              start=m.start()
+              cs=h.rfind('<div class="card">',0,m.start())
+              if cs!=-1 and h[cs+18:m.start()].strip()=='': start=cs
+              end=ms[idx+1].start() if idx+1<len(ms) else len(h)
+              seg=h[start:end]
+              excess=seg.count('</div>')-len(re.findall(r'<div[ >]',seg))
+              suffix='</div>'*excess if excess>0 else ''
+              if '<details' in seg: raise AssertionError('details in section '+texts[idx])
+              return h[:start]+'<div class="card"><h2>'+head+'</h2>'+body+'</div>'+suffix+h[end:]
+          before={};after={};log=[]
+          for name,d in P.items():
+              h=open(d['file'],encoding='utf-8').read();before[name]=toks(h);n0=nums(h)
+              ms,texts=headings(h);log.append(name+' old h2 '+str(texts))
+              i_vpn=find(texts,['vpn or antivirus'],5)
+              i_acc=find(texts,['account'],1)
+              h=replace_section(h,i_vpn,d['heads'][5],d['b'])
+              ms,texts=headings(h);i_acc=find(texts,['account'],1)
+              h=replace_section(h,i_acc,d['heads'][1],d['a'])
+              ms,texts=headings(h)
+              mapping=[(find(texts,['confirmed before'],0),0),(find(texts,['free or paid'],2),2),(find(texts,['how do i pay','how to pay','paying','payment'],3),3),(find(texts,['confirmed price'],4),4),(find(texts,['common questions','frequently asked','questions'],6),6)]
+              for idx,pos in sorted(mapping,reverse=True):
+                  ms,texts=headings(h);m=ms[idx]
+                  extra='<p>'+d['pay']+'</p>' if pos==3 else ''
+                  h=h[:m.start()]+'<h2>'+d['heads'][pos]+'</h2>'+extra+h[m.end():]
+              q,a=d['faq'];pos=h.rfind('</details>');assert pos!=-1;pos+=len('</details>')
+              h=h[:pos]+'<details><summary>'+q+'</summary><p>'+a+'</p></details>'+h[pos:]
+              def fixld(m):
+                  try: obj=json.loads(m.group(1))
+                  except Exception: return m.group(0)
+                  if obj.get('@type')=='FAQPage': obj['mainEntity'].append({'@type':'Question','name':q,'acceptedAnswer':{'@type':'Answer','text':a}})
+                  elif obj.get('@type')=='Product': obj['dateModified']='2027-01-01'
+                  else: return m.group(0)
+                  return '<script type="application/ld+json">'+json.dumps(obj,ensure_ascii=False)+'</script>'
+              h=re.sub(r'<script type="application/ld\+json">(.*?)</script>',fixld,h,flags=re.S)
+              h=h.replace('31 December 2026','2027-01-01')
+              if 'Last updated:' not in h:
+                  anchor=h.find('<footer')
+                  if anchor==-1: anchor=h.rfind('</body>')
+                  assert anchor!=-1;h=h[:anchor]+'<p>Last updated: 2027-01-01</p>'+h[anchor:]
+              assert h.count(d['off'])>=1 and '349' not in h and 'dateModified' in h and '2027-01-01' in h
+              n1=nums(h);log.append(name+' nums '+str(n0)+' -> '+str(n1)+' officialcount '+str(h.count(d['off'])))
+              for k in n0: assert n1[k]==n0[k],(name,k)
+              open(d['file'],'w',encoding='utf-8').write(h);after[name]=toks(h)
+              log.append(name+' h2 '+str(headings(h)[1]))
+          sm=open('sitemap.xml',encoding='utf-8').read()
+          for d in P.values():
+              pat=re.compile(r'(<loc>'+re.escape(d['url'])+r'</loc>\s*<lastmod>)[^<]+(</lastmod>)')
+              sm,n=pat.subn(r'\g<1>2027-01-01\g<2>',sm);assert n==1,d['url']
+          open('sitemap.xml','w',encoding='utf-8').write(sm)
+          for label,t in [('before',before),('after',after)]:
+              vals=[]
+              for x,y in itertools.combinations(P,2):
+                  v=len(t[x]&t[y])/len(t[x]|t[y]);vals.append(v);log.append(label+' jaccard '+x+' '+y+' '+str(round(v,4)))
+              log.append(label+' mean '+str(round(sum(vals)/len(vals),4)))
+          open('seo-batch55-en-results.txt','w',encoding='utf-8').write('\n'.join(log))
+          print('\n'.join(log))
+          PY
+      - name: Commit EN edits
+        run: |
+          git config user.name github-actions
+          git config user.email github-actions@github.com
+          git add en/products/bitdefender/index.html en/products/malwarebytes/index.html en/products/nordvpn/index.html en/products/surfshark-vpn/index.html sitemap.xml seo-batch55-en-results.txt
+          git diff --cached --quiet || git commit -m "SEO batch 55 EN security differentiation"
+          git push
