@@ -1,0 +1,26 @@
+SEO BATCH 60 CORRECTION - Said Digital - 2027-01-01
+Status: source documentation written BEFORE publishing page changes.
+
+OFFICIAL SOURCES CHECKED 2027-01-01 (browser)
+Disney+ Morocco help, plans article: https://help.disneyplus.com/en-GB/article/disneyplus-en-ma-price
+Verified there: Morocco page shows one Premium plan with monthly and annual billing options; picture up to 4K UHD and HDR; Dolby Atmos sound; streaming on four devices at the same time; downloads on up to ten devices; no free trial. Only these Disney+ feature claims are kept/added, without device-type download claims and without any ad-supported tier.
+Disney+ official Morocco link used on pages: https://www.disneyplus.com/en-ma (browser title: Disney+ Morocco; page body rendered blank in this browser, help article above is the claim source).
+Crunchyroll official help: https://help.crunchyroll.com/article/How-do-I-change-the-subtitle-language
+Verified there: subtitle language can be changed in the player settings; subtitle/dub choice exists; some content with Japanese audio requires subtitles in some regions. Only these Crunchyroll feature claims are kept/added. No release-timing, early-episode, ad-free or Arabic-subtitle claim is kept.
+Crunchyroll official link used on pages: https://www.crunchyroll.com/ (verified in browser; do not claim curl 200 if bot-blocked).
+Prime Video: official site https://www.primevideo.com/ showed Website Temporarily Unavailable in this browser on 2027-01-01, and Amazon help refused automated access. Therefore NO Prime Video feature claim is kept/added in batch 60: no included/rent/buy, overlay, add-on channel, catalogue or device claim. Prime pages only give buyer questions to confirm the exact offer name and scope in writing before paying.
+
+SIX UNSOURCED CLAIMS REMOVED (all languages, visible + FAQ + JSON-LD)
+(a) Disney+ downloads on TV/phone/tablet/console device types.
+(b) Disney+ not-included rentals wording.
+(c) Prime Video overlay naming actors and music.
+(d) Prime add-on channels cancelled separately.
+(e) Crunchyroll not-included general film catalogue.
+(f) Disney+ ad-supported tier.
+Also removed other unsourced trio feature wording found in intros/lower blocks (for example early episodes, ad-free, Arabic subtitles, cheaper-than-platforms, parental controls, GroupWatch) unless listed as verified above.
+
+FRENCH APOSTROPHES
+Audit seo-batch60-audit.txt: 102 broken elisions in 32 FR pages. No site generator/template/script that produces the FR pages exists in this repo (only one-off seo-batch*.py files and workflows); root cause is therefore outside the repo, in the external generation/authoring step that stripped apostrophes before commit. Batch 60 fixes the source HTML files in the repo, uses the typographic apostrophe consistently in new FR copy, and adds seo-batch60.py guard with the elision fix/scan so future batches fail the gate if broken elisions reappear.
+
+GATES BEFORE PUBLISHING
+Trio similarity (visible text excluding disclaimer, token-set Jaccard and trigram) must fall vs live batch 59 in AR, FR and EN, token mean below pre-59 baseline AR 0.5295 / FR 0.6195 / EN 0.4057. If any gate fails, the workflow writes no page changes.
