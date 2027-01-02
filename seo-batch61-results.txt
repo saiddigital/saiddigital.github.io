@@ -20,5 +20,65 @@ en/products/claude-max-5x/index.html faq pairs=5 unique_q=5
 fr/produits/chatgpt-pro-maroc/index.html faq pairs=6 unique_q=6
 fr/produits/claude-max-5x-maroc/index.html faq pairs=6 unique_q=6
 produits/chatgpt-pro-maroc/index.html faq pairs=6 unique_q=6
-TRANSFORM FAIL: ValueError("h2 count 10: ['شنو غادي يتأكد ليك قبل الخلاص؟', 'علاش نوع الحساب مهم؟', 'المجاني ولا المدفوع؟', 'كيفاش تخلص في المغرب؟', 'بغيتي ثمن مؤكد دابا؟', 'شنو كيعني بالضبط 5x في Claude Max', 'تأكد من اسم المستوى قبل ما تشري', 'أسئلة كتتعاود', 'كيفاش تختار بين هاد الخدمات؟', 'كيفاش تختار وشنو تراجع قبل ما تطلب؟']")
+produits/claude-max-5x-maroc/index.html faq pairs=6 unique_q=6
+en similarity tokenJaccard/trigram before=(0.5477, 0.2825) after=(0.4579, 0.1678) disclaimer_excluded='Said Digital is an independent shop, not affiliated with ChatGPT Pro and not its'
+fr similarity tokenJaccard/trigram before=(0.5286, 0.2683) after=(0.4332, 0.1403) disclaimer_excluded='Said Digital est une boutique indépendante, non affiliée à ChatGPT Pro et pas so'
+ar similarity tokenJaccard/trigram before=(0.4135, 0.2132) after=(0.3439, 0.1171) disclaimer_excluded='Said Digital متجر مستقل، ماشي تابع لـChatGPT Pro ولا موزع رسمي ديالها.'
+en/products/chatgpt-pro/index.html price token 500 count 2->2
+en/products/chatgpt-pro/index.html price token 120 count 4->4
+en/products/chatgpt-pro/index.html price token 30 count 4->4
+en/products/chatgpt-pro/index.html btn CTA count=1
+en/products/chatgpt-pro/index.html digit runs before=[('01', 2), ('120', 4), ('128', 2), ('15', 2), ('2027', 1), ('212726634456', 1), ('250', 2), ('256', 1), ('3', 3), ('30', 4), ('320', 1), ('40', 1), ('400', 2), ('500', 2), ('54', 1), ('680', 2), ('9', 2)]
+en/products/chatgpt-pro/index.html digit runs after =[('01', 2), ('120', 4), ('128', 2), ('15', 2), ('2027', 1), ('212726634456', 1), ('250', 2), ('256', 2), ('3', 2), ('30', 4), ('320', 1), ('40', 1), ('400', 2), ('500', 2), ('54', 2), ('680', 2), ('9', 2)]
+en/products/claude-max-5x/index.html price token 500 count 0->0
+en/products/claude-max-5x/index.html price token 120 count 2->2
+en/products/claude-max-5x/index.html price token 30 count 2->2
+en/products/claude-max-5x/index.html btn CTA count=1
+en/products/claude-max-5x/index.html digit runs before=[('01', 4), ('1', 3), ('10', 2), ('120', 2), ('15', 2), ('20', 1), ('2027', 2), ('212726634456', 1), ('30', 2), ('5', 13), ('9', 2)]
+en/products/claude-max-5x/index.html digit runs after =[('01', 2), ('1', 2), ('120', 2), ('15', 2), ('20', 1), ('2027', 1), ('212726634456', 1), ('30', 2), ('5', 11), ('9', 2)]
+fr/produits/chatgpt-pro-maroc/index.html price token 500 count 2->1
+fr/produits/chatgpt-pro-maroc/index.html PRICE TOKEN GATE FAIL 500
+fr/produits/chatgpt-pro-maroc/index.html price token 120 count 4->2
+fr/produits/chatgpt-pro-maroc/index.html PRICE TOKEN GATE FAIL 120
+fr/produits/chatgpt-pro-maroc/index.html price token 30 count 3->2
+fr/produits/chatgpt-pro-maroc/index.html PRICE TOKEN GATE FAIL 30
+fr/produits/chatgpt-pro-maroc/index.html btn CTA count=1
+fr/produits/chatgpt-pro-maroc/index.html digit runs before=[('01', 2), ('120', 4), ('128', 2), ('2027', 1), ('212726634456', 1), ('250', 2), ('256', 1), ('3', 3), ('30', 3), ('320', 1), ('40', 1), ('400', 2), ('500', 2), ('54', 1), ('680', 2)]
+fr/produits/chatgpt-pro-maroc/index.html digit runs after =[('01', 2), ('120', 2), ('128', 3), ('2027', 1), ('212726634456', 1), ('250', 2), ('256', 2), ('3', 2), ('30', 2), ('320', 1), ('40', 1), ('400', 3), ('500', 1), ('54', 2), ('680', 2)]
+fr/produits/claude-max-5x-maroc/index.html price token 500 count 0->0
+fr/produits/claude-max-5x-maroc/index.html price token 120 count 1->1
+fr/produits/claude-max-5x-maroc/index.html price token 30 count 1->1
+fr/produits/claude-max-5x-maroc/index.html btn CTA count=1
+fr/produits/claude-max-5x-maroc/index.html digit runs before=[('01', 4), ('1', 3), ('10', 2), ('120', 1), ('20', 1), ('2027', 2), ('212726634456', 1), ('30', 1), ('5', 13)]
+fr/produits/claude-max-5x-maroc/index.html digit runs after =[('01', 2), ('1', 2), ('120', 1), ('20', 1), ('2027', 1), ('212726634456', 1), ('30', 1), ('5', 12)]
+produits/chatgpt-pro-maroc/index.html price token 500 count 2->2
+produits/chatgpt-pro-maroc/index.html price token 120 count 4->4
+produits/chatgpt-pro-maroc/index.html price token 30 count 3->3
+produits/chatgpt-pro-maroc/index.html btn CTA count=1
+produits/chatgpt-pro-maroc/index.html digit runs before=[('01', 2), ('120', 4), ('128', 2), ('2027', 1), ('212726634456', 1), ('250', 2), ('256', 1), ('3', 2), ('30', 3), ('320', 1), ('40', 1), ('400', 2), ('500', 2), ('54', 1), ('680', 2)]
+produits/chatgpt-pro-maroc/index.html digit runs after =[('01', 2), ('120', 4), ('128', 2), ('2027', 1), ('212726634456', 1), ('250', 2), ('256', 2), ('3', 2), ('30', 3), ('320', 1), ('40', 1), ('400', 2), ('500', 2), ('54', 2), ('680', 2)]
+produits/claude-max-5x-maroc/index.html price token 500 count 0->0
+produits/claude-max-5x-maroc/index.html price token 120 count 2->2
+produits/claude-max-5x-maroc/index.html price token 30 count 1->1
+produits/claude-max-5x-maroc/index.html btn CTA count=1
+produits/claude-max-5x-maroc/index.html digit runs before=[('01', 4), ('1', 3), ('10', 2), ('120', 2), ('20', 1), ('2027', 2), ('212726634456', 1), ('30', 1), ('5', 13)]
+produits/claude-max-5x-maroc/index.html digit runs after =[('01', 2), ('1', 2), ('120', 2), ('20', 1), ('2027', 1), ('212726634456', 1), ('30', 1), ('5', 13)]
+FR broken-apostrophe count=0 across 219 FR files
+title uniqueness checked over 704 html files
+h1 uniqueness checked over 704 html files
+meta uniqueness checked over 704 html files
+en/products/chatgpt-pro/index.html 349 count=0 700 count=0
+en/products/claude-max-5x/index.html 349 count=0 700 count=0
+fr/produits/chatgpt-pro-maroc/index.html 349 count=0 700 count=0
+fr/produits/claude-max-5x-maroc/index.html 349 count=0 700 count=0
+produits/chatgpt-pro-maroc/index.html 349 count=0 700 count=0
+produits/claude-max-5x-maroc/index.html 349 count=0 700 count=0
+sitemap loc count=700
+frozen apple-tv/peacock files=['en/products/apple-tv-plus/index.html', 'en/products/peacock/index.html', 'fr/produits/apple-tv-plus-maroc/index.html', 'fr/produits/peacock-maroc/index.html', 'produits/apple-tv-plus-maroc/index.html', 'produits/peacock-maroc/index.html']
+frozen sha256 en/products/apple-tv-plus/index.html 525671480ae8c36a1feb9cc67447826895127224f291c0e428bd4327454c2921
+frozen sha256 en/products/peacock/index.html 30cab8c3389e81295a9389492a19aeab352b34559b09a628ddaf36d37e0e381b
+frozen sha256 fr/produits/apple-tv-plus-maroc/index.html 9ef7903c67a96b79f45de4eeb587ba348fc4b8f71b35a09bdec59e1f5c0cb0de
+frozen sha256 fr/produits/peacock-maroc/index.html 9a17d5c4694be48f52edd4a13103114fed416c7f55cd26694e0519f008496d24
+frozen sha256 produits/apple-tv-plus-maroc/index.html b11b1daff756069567ab2ad06953f0f26ea65139140d4b8f5d14ebdfe8df49be
+frozen sha256 produits/peacock-maroc/index.html 644b5945baf1b1108944145d2e81eea1d45c583b5c6f4a401f09991c5562a154
 GATE RESULT: FAIL - NOT PUBLISHING
