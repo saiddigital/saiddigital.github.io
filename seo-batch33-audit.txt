@@ -1,5 +1,5 @@
 INDEX_COUNT 702
-SITEMAP 700 ['https://saiddigital.dpdns.org/', 'https://saiddigital.dpdns.org/produits/', 'https://saiddigital.dpdns.org/fr/produits/']
+SITEMAP 700 ['https://saidsub.cv/', 'https://saidsub.cv/produits/', 'https://saidsub.cv/fr/produits/']
 
 CLAUDE fr/produits/claude-pro-maroc/index.html
 description 142 'Claude Pro au Maroc chez Said Digital : abonnement sur votre compte, activation accompagnée et garantie expliquée avant paiement sur WhatsApp.'
@@ -16,18 +16,18 @@ LD ['Product'] 'Claude Max au Maroc chez Said Digital : limites plus élevées, 
 LD ['BreadcrumbList', 'ListItem', 'ListItem', 'ListItem'] None 0
 
 HOME index.html ar-MA LD [['Store', 'Person', 'PostalAddress', 'Country'], ['ItemList', 'ListItem', 'Product', 'ListItem', 'Product', 'ListItem', 'Product', 'ListItem', 'Product', 'ListItem', 'Product', 'ListItem', 'Product', 'ListItem', 'Product', 'ListItem', 'Product', 'ListItem', 'Product', 'ListItem', 'Product', 'ListItem', 'Product', 'ListItem', 'Product', 'ListItem', 'Product', 'ListItem', 'Product', 'ListItem', 'Product', 'ListItem', 'Product', 'ListItem', 'Product', 'ListItem', 'Product', 'ListItem', 'Product', 'ListItem', 'Product', 'ListItem', 'Product', 'ListItem', 'Product', 'ListItem', 'Product', 'ListItem', 'Product', 'ListItem', 'Product', 'ListItem', 'Product', 'ListItem', 'Product', 'ListItem', 'Product', 'ListItem', 'Product', 'ListItem', 'Product', 'ListItem', 'Product', 'ListItem', 'Product', 'ListItem', 'Product', 'ListItem', 'Product', 'ListItem', 'Product', 'ListItem', 'Product', 'ListItem', 'Product', 'ListItem', 'Product', 'ListItem', 'Product', 'ListItem', 'Product', 'ListItem', 'Product', 'ListItem', 'Product', 'ListItem', 'Product', 'ListItem', 'Product', 'ListItem', 'Product', 'ListItem', 'Product', 'ListItem', 'Product', 'ListItem', 'Product', 'ListItem', 'Product'], ['FAQPage', 'Question', 'Answer', 'Question', 'Answer', 'Question', 'Answer', 'Question', 'Answer']]
-ogimage https://saiddigital.dpdns.org/og-said-digital.jpg
+ogimage https://saidsub.cv/og-said-digital.jpg
 icons/logo ['/favicon.ico', '/favicon.png', '/assets/logos/chatgpt.webp', '/assets/logos/netflix.webp', '/assets/logos/spotify.webp', '/assets/logos/canva.webp', '/assets/logos/youtube.webp', '/assets/logos/shahid.webp', '/assets/logos/capcut.webp', '/assets/logos/duolingo.webp']
 
 HOME fr/index.html fr LD [['WebSite', 'Organization', 'ContactPoint'], ['FAQPage', 'Question', 'Answer', 'Question', 'Answer', 'Question', 'Answer']]
-ogimage https://saiddigital.dpdns.org/og-said-digital.jpg
+ogimage https://saidsub.cv/og-said-digital.jpg
 icons/logo ['/favicon.ico', '/favicon.png']
-ORGWEB {"@context": "https://schema.org", "@type": "WebSite", "name": "Said Digital", "url": "https://saiddigital.dpdns.org/fr/", "inLanguage": "fr", "publisher": {"@type": "Organization", "name": "Said Digital", "url": "https://saiddigital.dpdns.org/", "logo": "https://saiddigital.dpdns.org/og-said-digital.jpg", "contactPoint": {"@type": "ContactPoint", "telephone": "+212726634456", "contactType": "sales"}}, "image": "https://saiddigital.dpdns.org/og-said-digital.jpg"}
+ORGWEB {"@context": "https://schema.org", "@type": "WebSite", "name": "Said Digital", "url": "https://saidsub.cv/fr/", "inLanguage": "fr", "publisher": {"@type": "Organization", "name": "Said Digital", "url": "https://saidsub.cv/", "logo": "https://saidsub.cv/og-said-digital.jpg", "contactPoint": {"@type": "ContactPoint", "telephone": "+212726634456", "contactType": "sales"}}, "image": "https://saidsub.cv/og-said-digital.jpg"}
 
 HOME en/index.html en LD [['WebSite', 'Organization', 'ContactPoint'], ['FAQPage', 'Question', 'Answer', 'Question', 'Answer', 'Question', 'Answer']]
-ogimage https://saiddigital.dpdns.org/og-said-digital.jpg
+ogimage https://saidsub.cv/og-said-digital.jpg
 icons/logo ['/favicon.ico', '/favicon.png']
-ORGWEB {"@context": "https://schema.org", "@type": "WebSite", "name": "Said Digital", "url": "https://saiddigital.dpdns.org/en/", "inLanguage": "en", "publisher": {"@type": "Organization", "name": "Said Digital", "url": "https://saiddigital.dpdns.org/", "logo": "https://saiddigital.dpdns.org/og-said-digital.jpg", "contactPoint": {"@type": "ContactPoint", "telephone": "+212726634456", "contactType": "sales"}}, "image": "https://saiddigital.dpdns.org/og-said-digital.jpg"}
+ORGWEB {"@context": "https://schema.org", "@type": "WebSite", "name": "Said Digital", "url": "https://saidsub.cv/en/", "inLanguage": "en", "publisher": {"@type": "Organization", "name": "Said Digital", "url": "https://saidsub.cv/", "logo": "https://saidsub.cv/og-said-digital.jpg", "contactPoint": {"@type": "ContactPoint", "telephone": "+212726634456", "contactType": "sales"}}, "image": "https://saidsub.cv/og-said-digital.jpg"}
 
 ROOT_ASSETS ['favicon.ico', 'favicon.png']
 assets ['logos']
@@ -127,11 +127,11 @@ ARABIC_UNDER300 38 total_ar 263
 
 PRODUCT_INDEX
 produits/index.html True
-links 72 ['https://saiddigital.dpdns.org/produits/', 'https://saiddigital.dpdns.org/produits/', 'https://saiddigital.dpdns.org/fr/produits/', 'https://saiddigital.dpdns.org/en/products/', 'https://saiddigital.dpdns.org/produits/', '/favicon.ico', '/favicon.png', '/', '/produits/', '/comment-payer/', '/faq/', 'https://wa.me/212726634456?text=Hello%20Said%20Digital%20(from%20/produits/)', '/produits/chatgpt-plus-maroc/', '/produits/canva-pro-maroc/', '/produits/capcut-pro-maroc/', '/produits/claude-pro-maroc/', '/produits/netflix-maroc/', '/produits/youtube-premium-maroc/', '/produits/spotify-premium-maroc/', '/produits/gemini-maroc/']
+links 72 ['https://saidsub.cv/produits/', 'https://saidsub.cv/produits/', 'https://saidsub.cv/fr/produits/', 'https://saidsub.cv/en/products/', 'https://saidsub.cv/produits/', '/favicon.ico', '/favicon.png', '/', '/produits/', '/comment-payer/', '/faq/', 'https://wa.me/212726634456?text=Hello%20Said%20Digital%20(from%20/produits/)', '/produits/chatgpt-plus-maroc/', '/produits/canva-pro-maroc/', '/produits/capcut-pro-maroc/', '/produits/claude-pro-maroc/', '/produits/netflix-maroc/', '/produits/youtube-premium-maroc/', '/produits/spotify-premium-maroc/', '/produits/gemini-maroc/']
 fr/produits/index.html True
-links 71 ['https://saiddigital.dpdns.org/fr/produits/', 'https://saiddigital.dpdns.org/produits/', 'https://saiddigital.dpdns.org/fr/produits/', 'https://saiddigital.dpdns.org/en/products/', 'https://saiddigital.dpdns.org/produits/', '/favicon.ico', '/favicon.png', '/', '/fr/produits/', '/fr/comment-payer/', '/fr/faq/', 'https://wa.me/212726634456?text=Hello%20Said%20Digital%20(from%20/fr/produits/)', '/fr/produits/chatgpt-plus-maroc/', '/fr/produits/canva-pro-maroc/', '/fr/produits/capcut-pro-maroc/', '/fr/produits/youtube-premium-maroc/', '/fr/produits/spotify-premium-maroc/', '/fr/produits/gemini-maroc/', '/fr/produits/perplexity-pro-maroc/', '/fr/produits/disney-plus-maroc/']
+links 71 ['https://saidsub.cv/fr/produits/', 'https://saidsub.cv/produits/', 'https://saidsub.cv/fr/produits/', 'https://saidsub.cv/en/products/', 'https://saidsub.cv/produits/', '/favicon.ico', '/favicon.png', '/', '/fr/produits/', '/fr/comment-payer/', '/fr/faq/', 'https://wa.me/212726634456?text=Hello%20Said%20Digital%20(from%20/fr/produits/)', '/fr/produits/chatgpt-plus-maroc/', '/fr/produits/canva-pro-maroc/', '/fr/produits/capcut-pro-maroc/', '/fr/produits/youtube-premium-maroc/', '/fr/produits/spotify-premium-maroc/', '/fr/produits/gemini-maroc/', '/fr/produits/perplexity-pro-maroc/', '/fr/produits/disney-plus-maroc/']
 en/products/index.html True
-links 68 ['https://saiddigital.dpdns.org/en/products/', 'https://saiddigital.dpdns.org/produits/', 'https://saiddigital.dpdns.org/fr/produits/', 'https://saiddigital.dpdns.org/en/products/', 'https://saiddigital.dpdns.org/produits/', '/favicon.ico', '/favicon.png', '/en/', '/en/products/', '/en/prices/', '/en/how-to-pay/', '/en/guarantee/', '/en/blog/', '/', '/fr/', 'https://wa.me/212726634456?text=Hello%20Said%20Digital%20(from%20/en/products/)', '/en/products/chatgpt-plus/', '/en/products/canva-pro/', '/en/products/youtube-premium/', '/en/products/spotify-premium/']
+links 68 ['https://saidsub.cv/en/products/', 'https://saidsub.cv/produits/', 'https://saidsub.cv/fr/produits/', 'https://saidsub.cv/en/products/', 'https://saidsub.cv/produits/', '/favicon.ico', '/favicon.png', '/en/', '/en/products/', '/en/prices/', '/en/how-to-pay/', '/en/guarantee/', '/en/blog/', '/', '/fr/', 'https://wa.me/212726634456?text=Hello%20Said%20Digital%20(from%20/en/products/)', '/en/products/chatgpt-plus/', '/en/products/canva-pro/', '/en/products/youtube-premium/', '/en/products/spotify-premium/']
 en/produits/index.html False
 products/index.html False
 PRODS produits/ 41 not_in_index 0 []

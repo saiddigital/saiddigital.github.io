@@ -12,4 +12,4 @@ frozen fr/produits/apple-tv-plus-maroc/index.html identical=True
 frozen fr/produits/peacock-maroc/index.html identical=True
 frozen produits/apple-tv-plus-maroc/index.html identical=True
 frozen produits/peacock-maroc/index.html identical=True
-note: sitemap loc host is saiddigital.dpdns.org but live host at verify time is saidsub.cv (concurrent domain change); reachability checked on saidsub.cv paths
+note: sitemap loc host is saidsub.cv but live host at verify time is saidsub.cv (concurrent domain change); reachability checked on saidsub.cv paths

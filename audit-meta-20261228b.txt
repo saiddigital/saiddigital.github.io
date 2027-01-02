@@ -84,7 +84,7 @@ fr/produits/packs-abonnements-maroc/index.html | len=18 | og=Y og_same=True tw=N
 fr/produits/peacock-maroc/index.html | len=106 | og=Y og_same=True tw=N tw_same=- | TITLE: Peacock au Maroc — sans carte internationale | Said Digital | DESC: Abonnement Peacock au Maroc (prix Peacock Maroc) : séries, films et sport NBCUniversal — mais le service n
 
 sitemap_loc=700 stub_in_sitemap=False
-sitemap_sample=['https://saiddigital.dpdns.org/', 'https://saiddigital.dpdns.org/produits/', 'https://saiddigital.dpdns.org/fr/produits/']
+sitemap_sample=['https://saidsub.cv/', 'https://saidsub.cv/produits/', 'https://saidsub.cv/fr/produits/']
 
 ARABIC_HUB exists=True
 HUBLINK https://wa.me/212726634456?text=%D8%B3%D9%84%D8%A7%D9%85%20Said%20Digital%20(from%20/prix-abonnements-maroc/) :: واتساب

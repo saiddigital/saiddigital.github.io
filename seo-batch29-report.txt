@@ -1,6 +1,6 @@
-INDEX AR name=جميع الاشتراكات الرقمية في المغرب بالدرهم — Said Digital url=https://saiddigital.dpdns.org/produits/
-INDEX FR name=Tous les abonnements digitaux au Maroc en dirhams — Said Digital url=https://saiddigital.dpdns.org/fr/produits/
-INDEX EN name=Products: cheap subscriptions, account type stated before you pay url=https://saiddigital.dpdns.org/en/products/
+INDEX AR name=جميع الاشتراكات الرقمية في المغرب بالدرهم — Said Digital url=https://saidsub.cv/produits/
+INDEX FR name=Tous les abonnements digitaux au Maroc en dirhams — Said Digital url=https://saidsub.cv/fr/produits/
+INDEX EN name=Products: cheap subscriptions, account type stated before you pay url=https://saidsub.cv/en/products/
 EDITED total=117 by_fam={'AR': 39, 'FR': 39, 'EN': 39}
 PRODUCT_ADDED total=109 by_fam={'AR': 36, 'FR': 36, 'EN': 37}
 BREADCRUMB_ADDED total=114 by_fam={'AR': 38, 'FR': 38, 'EN': 38}

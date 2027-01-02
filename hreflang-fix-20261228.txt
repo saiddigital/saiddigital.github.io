@@ -21,13 +21,13 @@ pair /blog/prix-canva-pro-maroc/ [ثمن Canva Pro في المغرب — 30 در
 cluster ['/blog/prix-canva-pro-maroc/', '/fr/blog/prix-canva-pro-maroc/'] x-default values={}
 cluster ['/blog/prix-chatgpt-plus-maroc/', '/fr/blog/prix-chatgpt-plus-maroc/'] x-default values={}
 cluster ['/en/products/subscription-bundles/', '/fr/produits/packs-abonnements-maroc/', '/produits/packs-abonnements-maroc/'] x-default values={}
-head hreflang synced /blog/prix-canva-pro-maroc/ -> [('ar-MA', 'https://saiddigital.dpdns.org/blog/prix-canva-pro-maroc/'), ('fr', 'https://saiddigital.dpdns.org/fr/blog/prix-canva-pro-maroc/')]
-head hreflang synced /fr/blog/prix-canva-pro-maroc/ -> [('ar-MA', 'https://saiddigital.dpdns.org/blog/prix-canva-pro-maroc/')]
-head hreflang synced /fr/blog/prix-chatgpt-plus-maroc/ -> [('ar-MA', 'https://saiddigital.dpdns.org/blog/prix-chatgpt-plus-maroc/')]
-head hreflang synced /blog/prix-chatgpt-plus-maroc/ -> [('ar-MA', 'https://saiddigital.dpdns.org/blog/prix-chatgpt-plus-maroc/'), ('fr', 'https://saiddigital.dpdns.org/fr/blog/prix-chatgpt-plus-maroc/')]
-head hreflang synced /en/products/subscription-bundles/ -> [('ar', 'https://saiddigital.dpdns.org/produits/packs-abonnements-maroc/'), ('fr', 'https://saiddigital.dpdns.org/fr/produits/packs-abonnements-maroc/'), ('en', 'https://saiddigital.dpdns.org/en/products/subscription-bundles/')]
-head hreflang synced /produits/packs-abonnements-maroc/ -> [('en', 'https://saiddigital.dpdns.org/en/products/subscription-bundles/')]
-head hreflang synced /fr/produits/packs-abonnements-maroc/ -> [('en', 'https://saiddigital.dpdns.org/en/products/subscription-bundles/')]
+head hreflang synced /blog/prix-canva-pro-maroc/ -> [('ar-MA', 'https://saidsub.cv/blog/prix-canva-pro-maroc/'), ('fr', 'https://saidsub.cv/fr/blog/prix-canva-pro-maroc/')]
+head hreflang synced /fr/blog/prix-canva-pro-maroc/ -> [('ar-MA', 'https://saidsub.cv/blog/prix-canva-pro-maroc/')]
+head hreflang synced /fr/blog/prix-chatgpt-plus-maroc/ -> [('ar-MA', 'https://saidsub.cv/blog/prix-chatgpt-plus-maroc/')]
+head hreflang synced /blog/prix-chatgpt-plus-maroc/ -> [('ar-MA', 'https://saidsub.cv/blog/prix-chatgpt-plus-maroc/'), ('fr', 'https://saidsub.cv/fr/blog/prix-chatgpt-plus-maroc/')]
+head hreflang synced /en/products/subscription-bundles/ -> [('ar', 'https://saidsub.cv/produits/packs-abonnements-maroc/'), ('fr', 'https://saidsub.cv/fr/produits/packs-abonnements-maroc/'), ('en', 'https://saidsub.cv/en/products/subscription-bundles/')]
+head hreflang synced /produits/packs-abonnements-maroc/ -> [('en', 'https://saidsub.cv/en/products/subscription-bundles/')]
+head hreflang synced /fr/produits/packs-abonnements-maroc/ -> [('en', 'https://saidsub.cv/en/products/subscription-bundles/')]
 
 Equivalent notes:
 /blog/alternatives-chatgpt-gratuit/ equivalents=[]

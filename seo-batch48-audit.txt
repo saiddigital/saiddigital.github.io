@@ -1,38 +1,38 @@
 sitemap 700
 URLS gratuit
-  https://saiddigital.dpdns.org/blog/chatgpt-gratuit-ou-plus-maroc/
-  https://saiddigital.dpdns.org/fr/blog/chatgpt-gratuit-ou-plus-maroc/
-  https://saiddigital.dpdns.org/blog/canva-gratuit-ou-pro-maroc/
-  https://saiddigital.dpdns.org/fr/blog/canva-gratuit-ou-pro-maroc/
-  https://saiddigital.dpdns.org/blog/chatgpt-plus-gratuit-maroc/
-  https://saiddigital.dpdns.org/blog/canva-pro-gratuit-maroc/
-  https://saiddigital.dpdns.org/blog/capcut-pro-gratuit-maroc/
-  https://saiddigital.dpdns.org/blog/youtube-premium-gratuit-maroc/
-  https://saiddigital.dpdns.org/blog/spotify-premium-gratuit-maroc/
-  https://saiddigital.dpdns.org/blog/netflix-gratuit-maroc/
-  https://saiddigital.dpdns.org/blog/claude-gratuit-maroc/
-  https://saiddigital.dpdns.org/blog/gemini-gratuit-maroc/
-  https://saiddigital.dpdns.org/blog/limites-chatgpt-gratuit-maroc/
-  https://saiddigital.dpdns.org/blog/alternatives-chatgpt-gratuit/
+  https://saidsub.cv/blog/chatgpt-gratuit-ou-plus-maroc/
+  https://saidsub.cv/fr/blog/chatgpt-gratuit-ou-plus-maroc/
+  https://saidsub.cv/blog/canva-gratuit-ou-pro-maroc/
+  https://saidsub.cv/fr/blog/canva-gratuit-ou-pro-maroc/
+  https://saidsub.cv/blog/chatgpt-plus-gratuit-maroc/
+  https://saidsub.cv/blog/canva-pro-gratuit-maroc/
+  https://saidsub.cv/blog/capcut-pro-gratuit-maroc/
+  https://saidsub.cv/blog/youtube-premium-gratuit-maroc/
+  https://saidsub.cv/blog/spotify-premium-gratuit-maroc/
+  https://saidsub.cv/blog/netflix-gratuit-maroc/
+  https://saidsub.cv/blog/claude-gratuit-maroc/
+  https://saidsub.cv/blog/gemini-gratuit-maroc/
+  https://saidsub.cv/blog/limites-chatgpt-gratuit-maroc/
+  https://saidsub.cv/blog/alternatives-chatgpt-gratuit/
 URLS cheap-
-  https://saiddigital.dpdns.org/en/blog/cheap-chatgpt-plus-morocco/
-  https://saiddigital.dpdns.org/en/blog/cheap-chatgpt-plus/
-  https://saiddigital.dpdns.org/en/blog/cheap-canva-pro-morocco/
-  https://saiddigital.dpdns.org/en/blog/cheap-canva-pro/
-  https://saiddigital.dpdns.org/en/blog/cheap-capcut-pro-morocco/
-  https://saiddigital.dpdns.org/en/blog/cheap-capcut-pro/
-  https://saiddigital.dpdns.org/en/blog/cheap-youtube-premium-morocco/
-  https://saiddigital.dpdns.org/en/blog/cheap-youtube-premium/
-  https://saiddigital.dpdns.org/en/blog/cheap-spotify-premium-morocco/
-  https://saiddigital.dpdns.org/en/blog/cheap-spotify-premium/
-  https://saiddigital.dpdns.org/en/blog/cheap-netflix-morocco/
-  https://saiddigital.dpdns.org/en/blog/cheap-netflix/
-  https://saiddigital.dpdns.org/en/blog/cheap-claude-morocco/
-  https://saiddigital.dpdns.org/en/blog/cheap-claude/
-  https://saiddigital.dpdns.org/en/blog/cheap-gemini-morocco/
-  https://saiddigital.dpdns.org/en/blog/cheap-gemini/
-  https://saiddigital.dpdns.org/en/blog/cheap-subscriptions-morocco/
-  https://saiddigital.dpdns.org/en/blog/cheap-subscriptions/
+  https://saidsub.cv/en/blog/cheap-chatgpt-plus-morocco/
+  https://saidsub.cv/en/blog/cheap-chatgpt-plus/
+  https://saidsub.cv/en/blog/cheap-canva-pro-morocco/
+  https://saidsub.cv/en/blog/cheap-canva-pro/
+  https://saidsub.cv/en/blog/cheap-capcut-pro-morocco/
+  https://saidsub.cv/en/blog/cheap-capcut-pro/
+  https://saidsub.cv/en/blog/cheap-youtube-premium-morocco/
+  https://saidsub.cv/en/blog/cheap-youtube-premium/
+  https://saidsub.cv/en/blog/cheap-spotify-premium-morocco/
+  https://saidsub.cv/en/blog/cheap-spotify-premium/
+  https://saidsub.cv/en/blog/cheap-netflix-morocco/
+  https://saidsub.cv/en/blog/cheap-netflix/
+  https://saidsub.cv/en/blog/cheap-claude-morocco/
+  https://saidsub.cv/en/blog/cheap-claude/
+  https://saidsub.cv/en/blog/cheap-gemini-morocco/
+  https://saidsub.cv/en/blog/cheap-gemini/
+  https://saidsub.cv/en/blog/cheap-subscriptions-morocco/
+  https://saidsub.cv/en/blog/cheap-subscriptions/
 html_files 704
 assets ['sets/logos/adobe.webp', 'sets/logos/applemusic.webp', 'sets/logos/appletv.webp', 'sets/logos/bitdefender.webp', 'sets/logos/canva.webp', 'sets/logos/capcut.webp', 'sets/logos/chatgpt.webp', 'sets/logos/claude.webp', 'sets/logos/crunchyroll.webp', 'sets/logos/disney.webp', 'sets/logos/duolingo.webp', 'sets/logos/edx.webp', 'sets/logos/gemini.webp', 'sets/logos/google-ai.webp', 'sets/logos/grok.webp', 'sets/logos/iptv.webp', 'sets/logos/leonardo.webp', 'sets/logos/malwarebytes.webp', 'sets/logos/microsoft365.webp', 'sets/logos/midjourney.webp', 'sets/logos/netflix.webp', 'sets/logos/nordvpn.webp', 'sets/logos/notion.webp', 'sets/logos/office.webp', 'sets/logos/osn.webp', 'sets/logos/peacock.webp', 'sets/logos/perplexity.webp', 'sets/logos/prime.webp', 'sets/logos/shahid.webp', 'sets/logos/spotify.webp', 'sets/logos/surfshark.webp', 'sets/logos/tod.webp', 'sets/logos/windows.webp', 'sets/logos/youtube.webp', 'sets/og/category-beauty.png', 'sets/og/category-education.png', 'sets/og/category-food.png', 'sets/og/category-guides.png', 'sets/og/category-health.png', 'sets/og/category-info.png', 'sets/og/category-products.png', 'sets/og/category-regulated.png', 'sets/og/category-retail.png', 'sets/og/category-services.png']
 == blog/chatgpt-gratuit-ou-plus-maroc/index.html bytes 13915 words 468 sha 4806f0cc9630
@@ -40,8 +40,8 @@ assets ['sets/logos/adobe.webp', 'sets/logos/applemusic.webp', 'sets/logos/apple
  meta إمتى ChatGPT المجاني كافي وإمتى Plus يستاهل؟ حساب خاص جاهز 120 درهم/شهر، ماشي مشترك، خلاص بالدرهم بلا بطاقة دولية.
  h1 ['ChatGPT المجاني ولا Plus في المغرب — واش يستاهل 120 درهم/شهر؟']
  h2 ['إمتى المجاني كافي؟', 'إمتى Plus كيولي يستاهل؟', 'الثمن والخلاص في المغرب', 'أسئلة شائعة', 'شوف حتى', 'مقالات أخرى في Said Digital', 'روابط ذات صلة']
- lang ar-MA canonical https://saiddigital.dpdns.org/blog/chatgpt-gratuit-ou-plus-maroc/
- ogimage https://saiddigital.dpdns.org/assets/logos/chatgpt.webp
+ lang ar-MA canonical https://saidsub.cv/blog/chatgpt-gratuit-ou-plus-maroc/
+ ogimage https://saidsub.cv/assets/logos/chatgpt.webp
  imgs []
  summary_count 3 details 3
  ld [('FAQPage', 3)] dateModified []
@@ -63,9 +63,9 @@ assets ['sets/logos/adobe.webp', 'sets/logos/applemusic.webp', 'sets/logos/apple
  meta ChatGPT gratuit ou Plus au Maroc : quand le gratuit suffit et quand Plus vaut 120 DH/mois en compte privé, sans carte internationale.
  h1 ['ChatGPT gratuit ou Plus au Maroc ? Quand la version gratuite suffit, et quand Plus vaut 120 DH']
  h2 ['La version gratuite suffit si…', 'Plus devient intéressant si…', 'Le calcul simple', 'Comment payer en dirhams sans carte internationale ?', 'À lire aussi', 'Questions fréquentes', 'Autres articles Said Digital', 'À découvrir aussi']
- lang fr canonical https://saiddigital.dpdns.org/fr/blog/chatgpt-gratuit-ou-plus-maroc/
- ogimage https://saiddigital.dpdns.org/assets/logos/chatgpt.webp
- imgs ['<img class="hero" src="https://saiddigital.dpdns.org/assets/logos/chatgpt.webp" width="1640" height="924" alt="Said Digital — abonnements digitaux au Maroc en dirhams, commande sur WhatsApp" loading="lazy" />']
+ lang fr canonical https://saidsub.cv/fr/blog/chatgpt-gratuit-ou-plus-maroc/
+ ogimage https://saidsub.cv/assets/logos/chatgpt.webp
+ imgs ['<img class="hero" src="https://saidsub.cv/assets/logos/chatgpt.webp" width="1640" height="924" alt="Said Digital — abonnements digitaux au Maroc en dirhams, commande sur WhatsApp" loading="lazy" />']
  summary_count 3 details 3
  ld [('Article', 0)] dateModified ['dateModified": "2026-12-29"']
  ld [('FAQPage', 3)] dateModified []
@@ -86,9 +86,9 @@ assets ['sets/logos/adobe.webp', 'sets/logos/applemusic.webp', 'sets/logos/apple
  meta مقارنة صريحة بين Canva المجاني وPro في المغرب: تحييد الخلفية والقوالب المدفوعة وتغيير الحجم، وإمتى Pro بـ30 درهم/عام على إيميلك يستاهل وإمتى المجاني كافي.
  h1 ['Canva المجاني ولا Pro في المغرب؟ إمتى يستاهل 30 درهم/عام']
  h2 ['شنو كيعطيك Canva المجاني؟', 'شنو كيزيد Canva Pro؟', 'إمتى Pro يستاهل، وإمتى لا؟', 'إلا كنتي أستاذ ولا تلميذ في التعليم المدرسي: ما تخلصش', 'الثمن في المغرب بلا كارطة دولية', 'كيفاش تخلص بالدرهم بلا كارطة دولية؟', 'أسئلة شائعة', 'مقالات أخرى في Said Digital', 'روابط ذات صلة']
- lang ar canonical https://saiddigital.dpdns.org/blog/canva-gratuit-ou-pro-maroc/
- ogimage https://saiddigital.dpdns.org/assets/logos/canva.webp
- imgs ['<img class="hero" src="https://saiddigital.dpdns.org/assets/logos/canva.webp" width="1640" height="924" alt="Said Digital — اشتراكات رقمية في المغرب بالدرهم، الطلب في واتساب" loading="lazy" />']
+ lang ar canonical https://saidsub.cv/blog/canva-gratuit-ou-pro-maroc/
+ ogimage https://saidsub.cv/assets/logos/canva.webp
+ imgs ['<img class="hero" src="https://saidsub.cv/assets/logos/canva.webp" width="1640" height="924" alt="Said Digital — اشتراكات رقمية في المغرب بالدرهم، الطلب في واتساب" loading="lazy" />']
  summary_count 4 details 4
  ld [('Article', 0)] dateModified ['dateModified": "2026-12-29"']
  ld [('FAQPage', 4)] dateModified []
@@ -109,9 +109,9 @@ assets ['sets/logos/adobe.webp', 'sets/logos/applemusic.webp', 'sets/logos/apple
  meta Canva gratuit ou Pro au Maroc : arrière-plan, modèles premium, redimensionnement — quand Pro à 30 DH/an sur votre e-mail vaut le coup.
  h1 ['Canva gratuit ou Pro au Maroc ? Quand les 30 DH/an valent le coup']
  h2 ['Ce que donne Canva gratuit', "Ce qu'ajoute Canva Pro", 'Quand Pro vaut le coup, et quand non', 'Enseignant ou élève du primaire/secondaire : ne payez pas', 'Le prix au Maroc sans carte internationale', 'Comment payer en dirhams sans carte internationale ?', 'Questions fréquentes', 'Autres articles Said Digital', 'À découvrir aussi']
- lang fr canonical https://saiddigital.dpdns.org/fr/blog/canva-gratuit-ou-pro-maroc/
- ogimage https://saiddigital.dpdns.org/assets/logos/canva.webp
- imgs ['<img class="hero" src="https://saiddigital.dpdns.org/assets/logos/canva.webp" width="1640" height="924" alt="Said Digital — abonnements digitaux au Maroc en dirhams, commande sur WhatsApp" loading="lazy" />']
+ lang fr canonical https://saidsub.cv/fr/blog/canva-gratuit-ou-pro-maroc/
+ ogimage https://saidsub.cv/assets/logos/canva.webp
+ imgs ['<img class="hero" src="https://saidsub.cv/assets/logos/canva.webp" width="1640" height="924" alt="Said Digital — abonnements digitaux au Maroc en dirhams, commande sur WhatsApp" loading="lazy" />']
  summary_count 4 details 4
  ld [('Article', 0)] dateModified ['dateModified": "2026-12-29"']
  ld [('FAQPage', 4)] dateModified []
@@ -132,8 +132,8 @@ assets ['sets/logos/adobe.webp', 'sets/logos/applemusic.webp', 'sets/logos/apple
  meta واش ChatGPT Plus مجاني في المغرب؟ الطريقة الرسمية المجانية أو التجربة، الحدود، وتحذير من الحسابات المسروقة، مع عرض Said Digital الصريح.
  h1 ['كيفاش تاخذ ChatGPT Plus مجاناً في المغرب؟']
  h2 ['شنو المجاني الرسمي؟', 'فين كيوقف المجاني؟', 'تحذير قبل ما تقلب على الفابور', 'إلا بغيتي المدفوع بلا بطاقة دولية', 'أسئلة شائعة', 'شوف حتى']
- lang ar-MA canonical https://saiddigital.dpdns.org/blog/chatgpt-plus-gratuit-maroc/
- ogimage https://saiddigital.dpdns.org/assets/logos/chatgpt.webp
+ lang ar-MA canonical https://saidsub.cv/blog/chatgpt-plus-gratuit-maroc/
+ ogimage https://saidsub.cv/assets/logos/chatgpt.webp
  imgs []
  summary_count 3 details 3
  ld [('Article', 0)] dateModified ['dateModified": "2026-12-29"']
@@ -155,8 +155,8 @@ assets ['sets/logos/adobe.webp', 'sets/logos/applemusic.webp', 'sets/logos/apple
  meta واش Canva Pro مجاني في المغرب؟ الطريقة الرسمية المجانية أو التجربة، الحدود، وتحذير من الحسابات المسروقة، مع عرض Said Digital الصريح.
  h1 ['كيفاش تاخذ Canva Pro مجاناً في المغرب؟']
  h2 ['شنو المجاني الرسمي؟', 'فين كيوقف المجاني؟', 'تحذير قبل ما تقلب على الفابور', 'إلا بغيتي المدفوع بلا بطاقة دولية', 'أسئلة شائعة', 'شوف حتى']
- lang ar-MA canonical https://saiddigital.dpdns.org/blog/canva-pro-gratuit-maroc/
- ogimage https://saiddigital.dpdns.org/assets/logos/canva.webp
+ lang ar-MA canonical https://saidsub.cv/blog/canva-pro-gratuit-maroc/
+ ogimage https://saidsub.cv/assets/logos/canva.webp
  imgs []
  summary_count 3 details 3
  ld [('Article', 0)] dateModified ['dateModified": "2026-12-29"']
@@ -178,8 +178,8 @@ assets ['sets/logos/adobe.webp', 'sets/logos/applemusic.webp', 'sets/logos/apple
  meta واش CapCut Pro مجاني في المغرب؟ الطريقة الرسمية المجانية أو التجربة، الحدود، وتحذير من الحسابات المسروقة، مع عرض Said Digital الصريح.
  h1 ['كيفاش تاخذ CapCut Pro مجاناً في المغرب؟']
  h2 ['شنو المجاني الرسمي؟', 'فين كيوقف المجاني؟', 'تحذير قبل ما تقلب على الفابور', 'إلا بغيتي المدفوع بلا بطاقة دولية', 'أسئلة شائعة', 'شوف حتى']
- lang ar-MA canonical https://saiddigital.dpdns.org/blog/capcut-pro-gratuit-maroc/
- ogimage https://saiddigital.dpdns.org/assets/logos/capcut.webp
+ lang ar-MA canonical https://saidsub.cv/blog/capcut-pro-gratuit-maroc/
+ ogimage https://saidsub.cv/assets/logos/capcut.webp
  imgs []
  summary_count 3 details 3
  ld [('Article', 0)] dateModified ['dateModified": "2026-12-29"']
@@ -201,8 +201,8 @@ assets ['sets/logos/adobe.webp', 'sets/logos/applemusic.webp', 'sets/logos/apple
  meta واش YouTube Premium مجاني في المغرب؟ الطريقة الرسمية المجانية أو التجربة، الحدود، وتحذير من الحسابات المسروقة، مع عرض Said Digital الصريح.
  h1 ['كيفاش تاخذ YouTube Premium مجاناً في المغرب؟']
  h2 ['شنو المجاني الرسمي؟', 'فين كيوقف المجاني؟', 'تحذير قبل ما تقلب على الفابور', 'إلا بغيتي المدفوع بلا بطاقة دولية', 'أسئلة شائعة', 'شوف حتى']
- lang ar-MA canonical https://saiddigital.dpdns.org/blog/youtube-premium-gratuit-maroc/
- ogimage https://saiddigital.dpdns.org/assets/logos/youtube.webp
+ lang ar-MA canonical https://saidsub.cv/blog/youtube-premium-gratuit-maroc/
+ ogimage https://saidsub.cv/assets/logos/youtube.webp
  imgs []
  summary_count 3 details 3
  ld [('Article', 0)] dateModified ['dateModified": "2026-12-29"']
@@ -224,8 +224,8 @@ assets ['sets/logos/adobe.webp', 'sets/logos/applemusic.webp', 'sets/logos/apple
  meta واش Spotify Premium مجاني في المغرب؟ الطريقة الرسمية المجانية أو التجربة، الحدود، وتحذير من الحسابات المسروقة، مع عرض Said Digital الصريح.
  h1 ['كيفاش تاخذ Spotify Premium مجاناً في المغرب؟']
  h2 ['شنو المجاني الرسمي؟', 'فين كيوقف المجاني؟', 'تحذير قبل ما تقلب على الفابور', 'إلا بغيتي المدفوع بلا بطاقة دولية', 'أسئلة شائعة', 'شوف حتى']
- lang ar-MA canonical https://saiddigital.dpdns.org/blog/spotify-premium-gratuit-maroc/
- ogimage https://saiddigital.dpdns.org/assets/logos/spotify.webp
+ lang ar-MA canonical https://saidsub.cv/blog/spotify-premium-gratuit-maroc/
+ ogimage https://saidsub.cv/assets/logos/spotify.webp
  imgs []
  summary_count 3 details 3
  ld [('Article', 0)] dateModified ['dateModified": "2026-12-29"']
@@ -247,8 +247,8 @@ assets ['sets/logos/adobe.webp', 'sets/logos/applemusic.webp', 'sets/logos/apple
  meta واش Netflix مجاني في المغرب؟ الطريقة الرسمية المجانية أو التجربة، الحدود، وتحذير من الحسابات المسروقة، مع عرض Said Digital الصريح.
  h1 ['كيفاش تاخذ Netflix مجاناً في المغرب؟']
  h2 ['شنو المجاني الرسمي؟', 'فين كيوقف المجاني؟', 'تحذير قبل ما تقلب على الفابور', 'إلا بغيتي المدفوع بلا بطاقة دولية', 'أسئلة شائعة', 'شوف حتى']
- lang ar-MA canonical https://saiddigital.dpdns.org/blog/netflix-gratuit-maroc/
- ogimage https://saiddigital.dpdns.org/assets/logos/netflix.webp
+ lang ar-MA canonical https://saidsub.cv/blog/netflix-gratuit-maroc/
+ ogimage https://saidsub.cv/assets/logos/netflix.webp
  imgs []
  summary_count 3 details 3
  ld [('Article', 0)] dateModified ['dateModified": "2026-12-29"']
@@ -270,8 +270,8 @@ assets ['sets/logos/adobe.webp', 'sets/logos/applemusic.webp', 'sets/logos/apple
  meta واش Claude مجاني في المغرب؟ الطريقة الرسمية المجانية أو التجربة، الحدود، وتحذير من الحسابات المسروقة، مع عرض Said Digital الصريح.
  h1 ['كيفاش تاخذ Claude مجاناً في المغرب؟']
  h2 ['شنو المجاني الرسمي؟', 'فين كيوقف المجاني؟', 'تحذير قبل ما تقلب على الفابور', 'إلا بغيتي المدفوع بلا بطاقة دولية', 'أسئلة شائعة', 'شوف حتى']
- lang ar-MA canonical https://saiddigital.dpdns.org/blog/claude-gratuit-maroc/
- ogimage https://saiddigital.dpdns.org/assets/logos/claude.webp
+ lang ar-MA canonical https://saidsub.cv/blog/claude-gratuit-maroc/
+ ogimage https://saidsub.cv/assets/logos/claude.webp
  imgs []
  summary_count 3 details 3
  ld [('Article', 0)] dateModified ['dateModified": "2026-12-29"']
@@ -293,8 +293,8 @@ assets ['sets/logos/adobe.webp', 'sets/logos/applemusic.webp', 'sets/logos/apple
  meta واش Gemini مجاني في المغرب؟ الطريقة الرسمية المجانية أو التجربة، الحدود، وتحذير من الحسابات المسروقة، مع عرض Said Digital الصريح.
  h1 ['كيفاش تاخذ Gemini مجاناً في المغرب؟']
  h2 ['شنو المجاني الرسمي؟', 'فين كيوقف المجاني؟', 'تحذير قبل ما تقلب على الفابور', 'إلا بغيتي المدفوع بلا بطاقة دولية', 'أسئلة شائعة', 'شوف حتى']
- lang ar-MA canonical https://saiddigital.dpdns.org/blog/gemini-gratuit-maroc/
- ogimage https://saiddigital.dpdns.org/assets/logos/gemini.webp
+ lang ar-MA canonical https://saidsub.cv/blog/gemini-gratuit-maroc/
+ ogimage https://saidsub.cv/assets/logos/gemini.webp
  imgs []
  summary_count 3 details 3
  ld [('Article', 0)] dateModified ['dateModified": "2026-12-29"']
@@ -316,8 +316,8 @@ assets ['sets/logos/adobe.webp', 'sets/logos/applemusic.webp', 'sets/logos/apple
  meta ChatGPT المجاني مزيان للاستعمال الخفيف، ولكن الصور والملفات والتحليل والنماذج المتقدمة عندهم حدود منفصلة.
  h1 ['حدود ChatGPT المجاني — شنو كيوقف وإمتى']
  h2 ['شنو داخل في المجاني؟', 'إمتى تولي الحدود مشكل؟', 'الثمن في المغرب', 'أسئلة شائعة', 'شوف حتى', 'Quand la version gratuite commence à vous ralentir', 'روابط ذات صلة']
- lang ar-MA canonical https://saiddigital.dpdns.org/blog/limites-chatgpt-gratuit-maroc/
- ogimage https://saiddigital.dpdns.org/assets/logos/chatgpt.webp
+ lang ar-MA canonical https://saidsub.cv/blog/limites-chatgpt-gratuit-maroc/
+ ogimage https://saidsub.cv/assets/logos/chatgpt.webp
  imgs []
  summary_count 2 details 2
  ld [('Article', 0)] dateModified ['dateModified": "2026-12-29"']
@@ -339,8 +339,8 @@ assets ['sets/logos/adobe.webp', 'sets/logos/applemusic.webp', 'sets/logos/apple
  meta أحسن بديل مجاني هو اللي كيكفي خدمتك: جرب ChatGPT Free وClaude Free وGemini Free وقارن الحدود.
  h1 ['بدائل ChatGPT المجانية — Claude وGemini وChatGPT Free']
  h2 ['المقارنة العملية', 'إمتى تخلص؟', 'الطلب', 'كيفاش تختار البديل المجاني اللي يناسبك؟', 'أسئلة شائعة', 'شوف حتى']
- lang ar-MA canonical https://saiddigital.dpdns.org/blog/alternatives-chatgpt-gratuit/
- ogimage https://saiddigital.dpdns.org/assets/logos/chatgpt.webp
+ lang ar-MA canonical https://saidsub.cv/blog/alternatives-chatgpt-gratuit/
+ ogimage https://saidsub.cv/assets/logos/chatgpt.webp
  imgs []
  summary_count 2 details 2
  ld [('Article', 0)] dateModified ['dateModified": "2026-12-29"']
@@ -454,8 +454,8 @@ jaccard_before_summary pairs 91 min 0.023 max 0.806 mean 0.353
  meta Looking for cheap ChatGPT Plus in Morocco? Official free option, limits, shared-account warnings, and Said Digital's clear offer on WhatsApp.
  h1 ['Cheap ChatGPT Plus in Morocco']
  h2 ['Start with the official free option', 'Why some cheap offers are risky', 'Said Digital offer', 'FAQ', 'See also', 'Related guides']
- lang en canonical https://saiddigital.dpdns.org/en/blog/cheap-chatgpt-plus-morocco/
- ogimage https://saiddigital.dpdns.org/assets/logos/chatgpt.webp
+ lang en canonical https://saidsub.cv/en/blog/cheap-chatgpt-plus-morocco/
+ ogimage https://saidsub.cv/assets/logos/chatgpt.webp
  imgs []
  summary_count 3 details 3
  ld [('Article', 0)] dateModified ['dateModified": "2026-12-29"']
@@ -477,8 +477,8 @@ jaccard_before_summary pairs 91 min 0.023 max 0.806 mean 0.353
  meta Cheap ChatGPT Plus in Morocco at a confirmed 120 MAD per month, activated on your own account. Free tier compared with Plus, private versus shared explained, order on WhatsApp.
  h1 ['Cheap ChatGPT Plus in Morocco, without the shared-account trap']
  h2 ['Free ChatGPT versus Plus: when paying makes sense', 'Private account versus shared account', 'Useful links before you order', 'Frequently asked questions']
- lang en canonical https://saiddigital.dpdns.org/en/blog/cheap-chatgpt-plus/
- ogimage https://saiddigital.dpdns.org/assets/logos/chatgpt.webp
+ lang en canonical https://saidsub.cv/en/blog/cheap-chatgpt-plus/
+ ogimage https://saidsub.cv/assets/logos/chatgpt.webp
  imgs []
  summary_count 7 details 7
  ld [('Article', 0)] dateModified ['dateModified": "2026-12-31"']
@@ -500,8 +500,8 @@ jaccard_before_summary pairs 91 min 0.023 max 0.806 mean 0.353
  meta Looking for cheap Canva Pro in Morocco? Official free option, limits, shared-account warnings, and Said Digital's clear offer on WhatsApp.
  h1 ['Cheap Canva Pro in Morocco']
  h2 ['Start with the official free option', 'Why some cheap offers are risky', 'Said Digital offer', 'FAQ', 'See also', 'You may also like']
- lang en canonical https://saiddigital.dpdns.org/en/blog/cheap-canva-pro-morocco/
- ogimage https://saiddigital.dpdns.org/assets/logos/canva.webp
+ lang en canonical https://saidsub.cv/en/blog/cheap-canva-pro-morocco/
+ ogimage https://saidsub.cv/assets/logos/canva.webp
  imgs ['<img src="/assets/logos/chatgpt.webp" alt="ChatGPT logo" width="76" height="76" loading="lazy">', '<img src="/assets/logos/canva.webp" alt="Canva logo" width="76" height="76" loading="lazy">']
  summary_count 3 details 3
  ld [('Article', 0)] dateModified ['dateModified": "2026-12-30"']
@@ -523,8 +523,8 @@ jaccard_before_summary pairs 91 min 0.023 max 0.806 mean 0.353
  meta Cheap Canva Pro without scams: official free tier or trial, limits, shared-account risks, and developed-country price 9 USD/EUR/GBP per year at Said Digital.
  h1 ['Cheap Canva Pro']
  h2 ['The official free route', "What 'cheap' can hide", 'Buying through Said Digital from your country', 'Developed-country price', 'Full developed-country price list', 'FAQ', 'See also', 'Useful links', 'Related guides', 'You may also like']
- lang en canonical https://saiddigital.dpdns.org/en/blog/cheap-canva-pro/
- ogimage https://saiddigital.dpdns.org/assets/logos/canva.webp
+ lang en canonical https://saidsub.cv/en/blog/cheap-canva-pro/
+ ogimage https://saidsub.cv/assets/logos/canva.webp
  imgs []
  summary_count 3 details 3
  ld [('Article', 0)] dateModified ['dateModified": "2026-12-29"']
@@ -546,8 +546,8 @@ jaccard_before_summary pairs 91 min 0.023 max 0.806 mean 0.353
  meta Looking for cheap CapCut Pro in Morocco? Official free option, limits, shared-account warnings, and Said Digital's clear offer on WhatsApp.
  h1 ['Cheap CapCut Pro in Morocco']
  h2 ['Start with the official free option', 'Why some cheap offers are risky', 'Said Digital offer', 'FAQ', 'See also']
- lang en canonical https://saiddigital.dpdns.org/en/blog/cheap-capcut-pro-morocco/
- ogimage https://saiddigital.dpdns.org/assets/logos/capcut.webp
+ lang en canonical https://saidsub.cv/en/blog/cheap-capcut-pro-morocco/
+ ogimage https://saidsub.cv/assets/logos/capcut.webp
  imgs []
  summary_count 3 details 3
  ld [('Article', 0)] dateModified ['dateModified": "2026-12-24"']
@@ -569,8 +569,8 @@ jaccard_before_summary pairs 91 min 0.023 max 0.806 mean 0.353
  meta Cheap CapCut Pro in Morocco with the price confirmed on WhatsApp before payment. Free editor compared with Pro, private versus shared account explained, online activation.
  h1 ['Cheap CapCut Pro in Morocco for creators who publish every week']
  h2 ['Free CapCut versus Pro', 'Why creators should avoid shared logins', 'Useful links before you order', 'Frequently asked questions']
- lang en canonical https://saiddigital.dpdns.org/en/blog/cheap-capcut-pro/
- ogimage https://saiddigital.dpdns.org/assets/logos/capcut.webp
+ lang en canonical https://saidsub.cv/en/blog/cheap-capcut-pro/
+ ogimage https://saidsub.cv/assets/logos/capcut.webp
  imgs []
  summary_count 7 details 7
  ld [('Article', 0)] dateModified ['dateModified": "2026-12-31"']
@@ -592,8 +592,8 @@ jaccard_before_summary pairs 91 min 0.023 max 0.806 mean 0.353
  meta Looking for cheap YouTube Premium in Morocco? Official free option, limits, shared-account warnings, and Said Digital's clear offer on WhatsApp.
  h1 ['Cheap YouTube Premium in Morocco']
  h2 ['Start with the official free option', 'Why some cheap offers are risky', 'Said Digital offer', 'FAQ', 'See also']
- lang en canonical https://saiddigital.dpdns.org/en/blog/cheap-youtube-premium-morocco/
- ogimage https://saiddigital.dpdns.org/assets/logos/youtube.webp
+ lang en canonical https://saidsub.cv/en/blog/cheap-youtube-premium-morocco/
+ ogimage https://saidsub.cv/assets/logos/youtube.webp
  imgs []
  summary_count 3 details 3
  ld [('Article', 0)] dateModified ['dateModified": "2026-12-24"']
@@ -615,8 +615,8 @@ jaccard_before_summary pairs 91 min 0.023 max 0.806 mean 0.353
  meta Cheap YouTube Premium in Morocco with the price and plan details confirmed on WhatsApp before payment. Private account versus shared login explained, online activation.
  h1 ['Cheap YouTube Premium in Morocco: confirm the plan before paying']
  h2 ['Free versus paid: decide on your actual use', 'Private account versus shared login', 'Useful links before you order', 'Frequently asked questions']
- lang en canonical https://saiddigital.dpdns.org/en/blog/cheap-youtube-premium/
- ogimage https://saiddigital.dpdns.org/assets/logos/youtube.webp
+ lang en canonical https://saidsub.cv/en/blog/cheap-youtube-premium/
+ ogimage https://saidsub.cv/assets/logos/youtube.webp
  imgs []
  summary_count 7 details 7
  ld [('Article', 0)] dateModified ['dateModified": "2026-12-31"']
@@ -638,8 +638,8 @@ jaccard_before_summary pairs 91 min 0.023 max 0.806 mean 0.353
  meta Looking for cheap Spotify Premium in Morocco? Official free option, limits, shared-account warnings, and Said Digital's clear offer on WhatsApp.
  h1 ['Cheap Spotify Premium in Morocco']
  h2 ['Start with the official free option', 'Why some cheap offers are risky', 'Said Digital offer', 'FAQ', 'See also']
- lang en canonical https://saiddigital.dpdns.org/en/blog/cheap-spotify-premium-morocco/
- ogimage https://saiddigital.dpdns.org/assets/logos/spotify.webp
+ lang en canonical https://saidsub.cv/en/blog/cheap-spotify-premium-morocco/
+ ogimage https://saidsub.cv/assets/logos/spotify.webp
  imgs []
  summary_count 3 details 3
  ld [('Article', 0)] dateModified ['dateModified": "2026-12-24"']
@@ -661,8 +661,8 @@ jaccard_before_summary pairs 91 min 0.023 max 0.806 mean 0.353
  meta Cheap Spotify Premium in Morocco with the price confirmed on WhatsApp before payment. Free Spotify compared with Premium, private versus shared account, online activation.
  h1 ['Cheap Spotify Premium in Morocco, on your own account']
  h2 ['Free Spotify versus Premium', 'Playlists are personal: keep the account private', 'Useful links before you order', 'Frequently asked questions']
- lang en canonical https://saiddigital.dpdns.org/en/blog/cheap-spotify-premium/
- ogimage https://saiddigital.dpdns.org/assets/logos/spotify.webp
+ lang en canonical https://saidsub.cv/en/blog/cheap-spotify-premium/
+ ogimage https://saidsub.cv/assets/logos/spotify.webp
  imgs []
  summary_count 7 details 7
  ld [('Article', 0)] dateModified ['dateModified": "2026-12-31"']
@@ -684,8 +684,8 @@ jaccard_before_summary pairs 91 min 0.023 max 0.806 mean 0.353
  meta Looking for cheap Netflix in Morocco? Official free option, limits, shared-account warnings, and Said Digital's clear offer on WhatsApp.
  h1 ['Cheap Netflix in Morocco']
  h2 ['Start with the official free option', 'Why some cheap offers are risky', 'Said Digital offer', 'FAQ', 'See also']
- lang en canonical https://saiddigital.dpdns.org/en/blog/cheap-netflix-morocco/
- ogimage https://saiddigital.dpdns.org/assets/logos/netflix.webp
+ lang en canonical https://saidsub.cv/en/blog/cheap-netflix-morocco/
+ ogimage https://saidsub.cv/assets/logos/netflix.webp
  imgs []
  summary_count 3 details 3
  ld [('Article', 0)] dateModified ['dateModified": "2026-12-24"']
@@ -707,8 +707,8 @@ jaccard_before_summary pairs 91 min 0.023 max 0.806 mean 0.353
  meta Cheap Netflix without scams: official free tier or trial, limits, shared-account risks, and how to ask Said Digital for your country price.
  h1 ['Cheap Netflix']
  h2 ['The official free route', "What 'cheap' can hide", 'Buying through Said Digital from your country', 'Full developed-country price list', 'FAQ', 'See also', 'Useful links']
- lang en canonical https://saiddigital.dpdns.org/en/blog/cheap-netflix/
- ogimage https://saiddigital.dpdns.org/assets/logos/netflix.webp
+ lang en canonical https://saidsub.cv/en/blog/cheap-netflix/
+ ogimage https://saidsub.cv/assets/logos/netflix.webp
  imgs []
  summary_count 3 details 3
  ld [('Article', 0)] dateModified ['dateModified": "2026-12-24"']
@@ -730,8 +730,8 @@ jaccard_before_summary pairs 91 min 0.023 max 0.806 mean 0.353
  meta Looking for cheap Claude in Morocco? Official free option, limits, shared-account warnings, and Said Digital's clear offer on WhatsApp.
  h1 ['Cheap Claude in Morocco']
  h2 ['Start with the official free option', 'Why some cheap offers are risky', 'Said Digital offer', 'FAQ', 'See also']
- lang en canonical https://saiddigital.dpdns.org/en/blog/cheap-claude-morocco/
- ogimage https://saiddigital.dpdns.org/assets/logos/claude.webp
+ lang en canonical https://saidsub.cv/en/blog/cheap-claude-morocco/
+ ogimage https://saidsub.cv/assets/logos/claude.webp
  imgs []
  summary_count 3 details 3
  ld [('Article', 0)] dateModified ['dateModified": "2026-12-24"']
@@ -753,8 +753,8 @@ jaccard_before_summary pairs 91 min 0.023 max 0.806 mean 0.353
  meta Cheap Claude in Morocco with the price confirmed on WhatsApp before payment. Free tier compared with the paid plan, private versus shared account, online activation.
  h1 ['Cheap Claude in Morocco, with the limits explained honestly']
  h2 ['Free Claude versus the paid plan', 'Private access versus a shared login', 'Useful links before you order', 'Frequently asked questions']
- lang en canonical https://saiddigital.dpdns.org/en/blog/cheap-claude/
- ogimage https://saiddigital.dpdns.org/assets/logos/claude.webp
+ lang en canonical https://saidsub.cv/en/blog/cheap-claude/
+ ogimage https://saidsub.cv/assets/logos/claude.webp
  imgs []
  summary_count 7 details 7
  ld [('Article', 0)] dateModified ['dateModified": "2026-12-31"']
@@ -776,8 +776,8 @@ jaccard_before_summary pairs 91 min 0.023 max 0.806 mean 0.353
  meta Looking for cheap Gemini in Morocco? Official free option, limits, shared-account warnings, and Said Digital's clear offer on WhatsApp.
  h1 ['Cheap Gemini in Morocco']
  h2 ['Start with the official free option', 'Why some cheap offers are risky', 'Said Digital offer', 'FAQ', 'See also']
- lang en canonical https://saiddigital.dpdns.org/en/blog/cheap-gemini-morocco/
- ogimage https://saiddigital.dpdns.org/assets/logos/gemini.webp
+ lang en canonical https://saidsub.cv/en/blog/cheap-gemini-morocco/
+ ogimage https://saidsub.cv/assets/logos/gemini.webp
  imgs []
  summary_count 3 details 3
  ld [('Article', 0)] dateModified ['dateModified": "2026-12-24"']
@@ -799,8 +799,8 @@ jaccard_before_summary pairs 91 min 0.023 max 0.806 mean 0.353
  meta Cheap Gemini in Morocco with the price confirmed on WhatsApp before payment. Free Gemini compared with the paid Google AI plan, private account explained, online activation.
  h1 ['Cheap Gemini in Morocco: check the bundle before you pay']
  h2 ['Free Gemini versus the paid Google AI plan', 'Your Google account is not something to share', 'Useful links before you order', 'Frequently asked questions']
- lang en canonical https://saiddigital.dpdns.org/en/blog/cheap-gemini/
- ogimage https://saiddigital.dpdns.org/assets/logos/gemini.webp
+ lang en canonical https://saidsub.cv/en/blog/cheap-gemini/
+ ogimage https://saidsub.cv/assets/logos/gemini.webp
  imgs []
  summary_count 7 details 7
  ld [('Article', 0)] dateModified ['dateModified": "2026-12-31"']
@@ -822,8 +822,8 @@ jaccard_before_summary pairs 91 min 0.023 max 0.806 mean 0.353
  meta Cheap subscriptions in Morocco with honest account types: ChatGPT Plus 120 MAD/month private, Canva Pro 30 MAD/year by email, others confirmed on WhatsApp.
  h1 ['Cheap subscriptions in Morocco']
  h2 ['Confirmed prices', 'How to pay less safely', 'All cheap guides', 'FAQ', 'See also']
- lang en canonical https://saiddigital.dpdns.org/en/blog/cheap-subscriptions-morocco/
- ogimage https://saiddigital.dpdns.org/assets/og/category-guides.png
+ lang en canonical https://saidsub.cv/en/blog/cheap-subscriptions-morocco/
+ ogimage https://saidsub.cv/assets/og/category-guides.png
  imgs []
  summary_count 2 details 2
  ld [('Article', 0)] dateModified ['dateModified": "2026-12-30"']
@@ -845,8 +845,8 @@ jaccard_before_summary pairs 91 min 0.023 max 0.806 mean 0.353
  meta Cheap ChatGPT Plus, YouTube Premium, Spotify, Netflix, Claude and Gemini guides: developed-country ChatGPT Plus 15 and Canva Pro 9 USD/EUR/GBP, free options.
  h1 ['Cheap digital subscriptions']
  h2 ['Guides by product', 'Prices by country', 'Safe buying rules', 'Developed-country prices', 'Full developed-country price list', 'FAQ', 'See also']
- lang en canonical https://saiddigital.dpdns.org/en/blog/cheap-subscriptions/
- ogimage https://saiddigital.dpdns.org/assets/og/category-guides.png
+ lang en canonical https://saidsub.cv/en/blog/cheap-subscriptions/
+ ogimage https://saidsub.cv/assets/og/category-guides.png
  imgs []
  summary_count 2 details 2
  ld [('Article', 0)] dateModified ['dateModified": "2026-12-30"']
@@ -930,73 +930,73 @@ Proposal: One page should own prix au Maroc; the pas-cher page should target act
 NOTESFILE seo-batch41-report.txt
 SITEMAP_BEFORE 700 700 e10c58482cef2cb21a756b01561cad2cbe21ad69c52f6bc8c57847da46161a07
 FROZEN 6
-FROZEN_BEFORE https://saiddigital.dpdns.org/produits/apple-tv-plus-maroc/ 10015 b11b1daff756069567ab2ad06953f0f26ea65139140d4b8f5d14ebdfe8df49be
-FROZEN_BEFORE https://saiddigital.dpdns.org/fr/produits/apple-tv-plus-maroc/ 8729 9ef7903c67a96b79f45de4eeb587ba348fc4b8f71b35a09bdec59e1f5c0cb0de
-FROZEN_BEFORE https://saiddigital.dpdns.org/en/products/apple-tv-plus/ 8510 525671480ae8c36a1feb9cc67447826895127224f291c0e428bd4327454c2921
-FROZEN_BEFORE https://saiddigital.dpdns.org/produits/peacock-maroc/ 9915 644b5945baf1b1108944145d2e81eea1d45c583b5c6f4a401f09991c5562a154
-FROZEN_BEFORE https://saiddigital.dpdns.org/fr/produits/peacock-maroc/ 8764 9a17d5c4694be48f52edd4a13103114fed416c7f55cd26694e0519f008496d24
-FROZEN_BEFORE https://saiddigital.dpdns.org/en/products/peacock/ 8544 30cab8c3389e81295a9389492a19aeab352b34559b09a628ddaf36d37e0e381b
-SECTOR_EDITED regulated accounting ar https://saiddigital.dpdns.org/blog/abonnement-comptabilite-maroc/
-SECTOR_EDITED regulated accounting fr https://saiddigital.dpdns.org/fr/blog/abonnement-comptabilite-maroc/
-SECTOR_EDITED regulated accounting en https://saiddigital.dpdns.org/en/blog/subscription-accounting-office/
-SECTOR_EDITED regulated architect ar https://saiddigital.dpdns.org/blog/abonnement-architecte-bureau-etudes-maroc/
-SECTOR_EDITED regulated architect fr https://saiddigital.dpdns.org/fr/blog/abonnement-architecte-bureau-etudes-maroc/
-SECTOR_EDITED regulated architect en https://saiddigital.dpdns.org/en/blog/subscription-architect-design-office/
-SECTOR_EDITED regulated bailiff ar https://saiddigital.dpdns.org/blog/abonnement-huissier-justice-maroc/
-SECTOR_EDITED regulated bailiff fr https://saiddigital.dpdns.org/fr/blog/abonnement-huissier-justice-maroc/
-SECTOR_EDITED regulated bailiff en https://saiddigital.dpdns.org/en/blog/subscription-bailiff-office/
-SECTOR_EDITED regulated notary ar https://saiddigital.dpdns.org/blog/abonnement-notaire-maroc/
-SECTOR_EDITED regulated notary fr https://saiddigital.dpdns.org/fr/blog/abonnement-notaire-maroc/
-SECTOR_EDITED regulated notary en https://saiddigital.dpdns.org/en/blog/subscription-notary-office/
-SECTOR_EDITED health dental ar https://saiddigital.dpdns.org/blog/abonnement-clinique-cabinet-dentaire-maroc/
-SECTOR_EDITED health dental fr https://saiddigital.dpdns.org/fr/blog/abonnement-clinique-cabinet-dentaire-maroc/
-SECTOR_EDITED health dental en https://saiddigital.dpdns.org/en/blog/subscription-clinic-dental-practice/
-SECTOR_EDITED health pharmacy ar https://saiddigital.dpdns.org/blog/abonnement-pharmacie-parapharmacie-maroc/
-SECTOR_EDITED health pharmacy fr https://saiddigital.dpdns.org/fr/blog/abonnement-pharmacie-parapharmacie-maroc/
-SECTOR_EDITED health pharmacy en https://saiddigital.dpdns.org/en/blog/subscription-pharmacy-parapharmacy/
-SECTOR_EDITED health optician ar https://saiddigital.dpdns.org/blog/abonnement-opticien-maroc/
-SECTOR_EDITED health optician fr https://saiddigital.dpdns.org/fr/blog/abonnement-opticien-maroc/
-SECTOR_EDITED health optician en https://saiddigital.dpdns.org/en/blog/subscription-optician/
-SECTOR_EDITED health physio ar https://saiddigital.dpdns.org/blog/abonnement-kinesitherapeute-maroc/
-SECTOR_EDITED health physio fr https://saiddigital.dpdns.org/fr/blog/abonnement-kinesitherapeute-maroc/
-SECTOR_EDITED health physio en https://saiddigital.dpdns.org/en/blog/subscription-physiotherapy-clinic/
-SECTOR_EDITED health speech ar https://saiddigital.dpdns.org/blog/abonnement-orthophoniste-maroc/
-SECTOR_EDITED health speech fr https://saiddigital.dpdns.org/fr/blog/abonnement-orthophoniste-maroc/
-SECTOR_EDITED health speech en https://saiddigital.dpdns.org/en/blog/subscription-speech-therapist/
-SECTOR_EDITED health psychologist ar https://saiddigital.dpdns.org/blog/abonnement-psychologue-maroc/
-SECTOR_EDITED health psychologist fr https://saiddigital.dpdns.org/fr/blog/abonnement-psychologue-maroc/
-SECTOR_EDITED health psychologist en https://saiddigital.dpdns.org/en/blog/subscription-psychologist-clinic/
-SECTOR_EDITED health dietitian ar https://saiddigital.dpdns.org/blog/abonnement-dieteticien-maroc/
-SECTOR_EDITED health dietitian fr https://saiddigital.dpdns.org/fr/blog/abonnement-dieteticien-maroc/
-SECTOR_EDITED health dietitian en https://saiddigital.dpdns.org/en/blog/subscription-dietitian/
-SECTOR_EDITED health midwife ar https://saiddigital.dpdns.org/blog/abonnement-sage-femme-maroc/
-SECTOR_EDITED health midwife fr https://saiddigital.dpdns.org/fr/blog/abonnement-sage-femme-maroc/
-SECTOR_EDITED health midwife en https://saiddigital.dpdns.org/en/blog/subscription-midwife/
-SECTOR_EDITED health laboratory ar https://saiddigital.dpdns.org/blog/abonnement-laboratoire-analyses-maroc/
-SECTOR_EDITED health laboratory fr https://saiddigital.dpdns.org/fr/blog/abonnement-laboratoire-analyses-maroc/
-SECTOR_EDITED health laboratory en https://saiddigital.dpdns.org/en/blog/subscription-medical-laboratory/
-SECTOR_EDITED health veterinarian ar https://saiddigital.dpdns.org/blog/abonnement-veterinaire-animalerie-maroc/
-SECTOR_EDITED health veterinarian fr https://saiddigital.dpdns.org/fr/blog/abonnement-veterinaire-animalerie-maroc/
+FROZEN_BEFORE https://saidsub.cv/produits/apple-tv-plus-maroc/ 10015 b11b1daff756069567ab2ad06953f0f26ea65139140d4b8f5d14ebdfe8df49be
+FROZEN_BEFORE https://saidsub.cv/fr/produits/apple-tv-plus-maroc/ 8729 9ef7903c67a96b79f45de4eeb587ba348fc4b8f71b35a09bdec59e1f5c0cb0de
+FROZEN_BEFORE https://saidsub.cv/en/products/apple-tv-plus/ 8510 525671480ae8c36a1feb9cc67447826895127224f291c0e428bd4327454c2921
+FROZEN_BEFORE https://saidsub.cv/produits/peacock-maroc/ 9915 644b5945baf1b1108944145d2e81eea1d45c583b5c6f4a401f09991c5562a154
+FROZEN_BEFORE https://saidsub.cv/fr/produits/peacock-maroc/ 8764 9a17d5c4694be48f52edd4a13103114fed416c7f55cd26694e0519f008496d24
+FROZEN_BEFORE https://saidsub.cv/en/products/peacock/ 8544 30cab8c3389e81295a9389492a19aeab352b34559b09a628ddaf36d37e0e381b
+SECTOR_EDITED regulated accounting ar https://saidsub.cv/blog/abonnement-comptabilite-maroc/
+SECTOR_EDITED regulated accounting fr https://saidsub.cv/fr/blog/abonnement-comptabilite-maroc/
+SECTOR_EDITED regulated accounting en https://saidsub.cv/en/blog/subscription-accounting-office/
+SECTOR_EDITED regulated architect ar https://saidsub.cv/blog/abonnement-architecte-bureau-etudes-maroc/
+SECTOR_EDITED regulated architect fr https://saidsub.cv/fr/blog/abonnement-architecte-bureau-etudes-maroc/
+SECTOR_EDITED regulated architect en https://saidsub.cv/en/blog/subscription-architect-design-office/
+SECTOR_EDITED regulated bailiff ar https://saidsub.cv/blog/abonnement-huissier-justice-maroc/
+SECTOR_EDITED regulated bailiff fr https://saidsub.cv/fr/blog/abonnement-huissier-justice-maroc/
+SECTOR_EDITED regulated bailiff en https://saidsub.cv/en/blog/subscription-bailiff-office/
+SECTOR_EDITED regulated notary ar https://saidsub.cv/blog/abonnement-notaire-maroc/
+SECTOR_EDITED regulated notary fr https://saidsub.cv/fr/blog/abonnement-notaire-maroc/
+SECTOR_EDITED regulated notary en https://saidsub.cv/en/blog/subscription-notary-office/
+SECTOR_EDITED health dental ar https://saidsub.cv/blog/abonnement-clinique-cabinet-dentaire-maroc/
+SECTOR_EDITED health dental fr https://saidsub.cv/fr/blog/abonnement-clinique-cabinet-dentaire-maroc/
+SECTOR_EDITED health dental en https://saidsub.cv/en/blog/subscription-clinic-dental-practice/
+SECTOR_EDITED health pharmacy ar https://saidsub.cv/blog/abonnement-pharmacie-parapharmacie-maroc/
+SECTOR_EDITED health pharmacy fr https://saidsub.cv/fr/blog/abonnement-pharmacie-parapharmacie-maroc/
+SECTOR_EDITED health pharmacy en https://saidsub.cv/en/blog/subscription-pharmacy-parapharmacy/
+SECTOR_EDITED health optician ar https://saidsub.cv/blog/abonnement-opticien-maroc/
+SECTOR_EDITED health optician fr https://saidsub.cv/fr/blog/abonnement-opticien-maroc/
+SECTOR_EDITED health optician en https://saidsub.cv/en/blog/subscription-optician/
+SECTOR_EDITED health physio ar https://saidsub.cv/blog/abonnement-kinesitherapeute-maroc/
+SECTOR_EDITED health physio fr https://saidsub.cv/fr/blog/abonnement-kinesitherapeute-maroc/
+SECTOR_EDITED health physio en https://saidsub.cv/en/blog/subscription-physiotherapy-clinic/
+SECTOR_EDITED health speech ar https://saidsub.cv/blog/abonnement-orthophoniste-maroc/
+SECTOR_EDITED health speech fr https://saidsub.cv/fr/blog/abonnement-orthophoniste-maroc/
+SECTOR_EDITED health speech en https://saidsub.cv/en/blog/subscription-speech-therapist/
+SECTOR_EDITED health psychologist ar https://saidsub.cv/blog/abonnement-psychologue-maroc/
+SECTOR_EDITED health psychologist fr https://saidsub.cv/fr/blog/abonnement-psychologue-maroc/
+SECTOR_EDITED health psychologist en https://saidsub.cv/en/blog/subscription-psychologist-clinic/
+SECTOR_EDITED health dietitian ar https://saidsub.cv/blog/abonnement-dieteticien-maroc/
+SECTOR_EDITED health dietitian fr https://saidsub.cv/fr/blog/abonnement-dieteticien-maroc/
+SECTOR_EDITED health dietitian en https://saidsub.cv/en/blog/subscription-dietitian/
+SECTOR_EDITED health midwife ar https://saidsub.cv/blog/abonnement-sage-femme-maroc/
+SECTOR_EDITED health midwife fr https://saidsub.cv/fr/blog/abonnement-sage-femme-maroc/
+SECTOR_EDITED health midwife en https://saidsub.cv/en/blog/subscription-midwife/
+SECTOR_EDITED health laboratory ar https://saidsub.cv/blog/abonnement-laboratoire-analyses-maroc/
+SECTOR_EDITED health laboratory fr https://saidsub.cv/fr/blog/abonnement-laboratoire-analyses-maroc/
+SECTOR_EDITED health laboratory en https://saidsub.cv/en/blog/subscription-medical-laboratory/
+SECTOR_EDITED health veterinarian ar https://saidsub.cv/blog/abonnement-veterinaire-animalerie-maroc/
+SECTOR_EDITED health veterinarian fr https://saidsub.cv/fr/blog/abonnement-veterinaire-animalerie-maroc/
 TRADE_MISSING veterinarian en
-SECTOR_EDITED health medical-equipment ar https://saiddigital.dpdns.org/blog/abonnement-materiel-medical-orthopedie-maroc/
-SECTOR_EDITED health medical-equipment fr https://saiddigital.dpdns.org/fr/blog/abonnement-materiel-medical-orthopedie-maroc/
-SECTOR_EDITED health medical-equipment en https://saiddigital.dpdns.org/en/blog/subscription-medical-equipment-shop/
-SECTOR_EDITED health hearing ar https://saiddigital.dpdns.org/blog/abonnement-audioprothesiste-maroc/
-SECTOR_EDITED health hearing fr https://saiddigital.dpdns.org/fr/blog/abonnement-audioprothesiste-maroc/
-SECTOR_EDITED health hearing en https://saiddigital.dpdns.org/en/blog/subscription-hearing-aid-clinic/
-MONEY_EDITED https://saiddigital.dpdns.org/produits/chatgpt-plus-ma
+SECTOR_EDITED health medical-equipment ar https://saidsub.cv/blog/abonnement-materiel-medical-orthopedie-maroc/
+SECTOR_EDITED health medical-equipment fr https://saidsub.cv/fr/blog/abonnement-materiel-medical-orthopedie-maroc/
+SECTOR_EDITED health medical-equipment en https://saidsub.cv/en/blog/subscription-medical-equipment-shop/
+SECTOR_EDITED health hearing ar https://saidsub.cv/blog/abonnement-audioprothesiste-maroc/
+SECTOR_EDITED health hearing fr https://saidsub.cv/fr/blog/abonnement-audioprothesiste-maroc/
+SECTOR_EDITED health hearing en https://saidsub.cv/en/blog/subscription-hearing-aid-clinic/
+MONEY_EDITED https://saidsub.cv/produits/chatgpt-plus-ma
 NOTESFILE seo-batch41-verify.txt
 LIVE_SITEMAP_STATUS 200 COUNT 700 UNIQUE 700 SHA256 e10c58482cef2cb21a756b01561cad2cbe21ad69c52f6bc8c57847da46161a07 IDENTICAL_SET_ORDER True
 STATUS_COUNTS {200: 700}
 LIVE_TITLES 700 UNIQUE 700
 LIVE_META_DUP_GROUPS 0
 LIVE_JSONLD 2210 INVALID 0
-LIVE_FROZEN https://saiddigital.dpdns.org/produits/apple-tv-plus-maroc/ 200 10015 b11b1daff756069567ab2ad06953f0f26ea65139140d4b8f5d14ebdfe8df49be REPO_IDENTICAL True
-LIVE_FROZEN https://saiddigital.dpdns.org/fr/produits/apple-tv-plus-maroc/ 200 8729 9ef7903c67a96b79f45de4eeb587ba348fc4b8f71b35a09bdec59e1f5c0cb0de REPO_IDENTICAL True
-LIVE_FROZEN https://saiddigital.dpdns.org/en/products/apple-tv-plus/ 200 8510 525671480ae8c36a1feb9cc67447826895127224f291c0e428bd4327454c2921 REPO_IDENTICAL True
-LIVE_FROZEN https://saiddigital.dpdns.org/produits/peacock-maroc/ 200 9915 644b5945baf1b1108944145d2e81eea1d45c583b5c6f4a401f09991c5562a154 REPO_IDENTICAL True
-LIVE_FROZEN https://saiddigital.dpdns.org/fr/produits/peacock-maroc/ 200 8764 9a17d5c4694be48f52edd4a13103114fed416c7f55cd26694e0519f008496d24 REPO_IDENTICAL True
-LIVE_FROZEN https://saiddigital.dpdns.org/en/products/peacock/ 200 8544 30cab8c3389e81295a9389492a19aeab352b34559b09a628ddaf36d37e0e381b REPO_IDENTICAL True
+LIVE_FROZEN https://saidsub.cv/produits/apple-tv-plus-maroc/ 200 10015 b11b1daff756069567ab2ad06953f0f26ea65139140d4b8f5d14ebdfe8df49be REPO_IDENTICAL True
+LIVE_FROZEN https://saidsub.cv/fr/produits/apple-tv-plus-maroc/ 200 8729 9ef7903c67a96b79f45de4eeb587ba348fc4b8f71b35a09bdec59e1f5c0cb0de REPO_IDENTICAL True
+LIVE_FROZEN https://saidsub.cv/en/products/apple-tv-plus/ 200 8510 525671480ae8c36a1feb9cc67447826895127224f291c0e428bd4327454c2921 REPO_IDENTICAL True
+LIVE_FROZEN https://saidsub.cv/produits/peacock-maroc/ 200 9915 644b5945baf1b1108944145d2e81eea1d45c583b5c6f4a401f09991c5562a154 REPO_IDENTICAL True
+LIVE_FROZEN https://saidsub.cv/fr/produits/peacock-maroc/ 200 8764 9a17d5c4694be48f52edd4a13103114fed416c7f55cd26694e0519f008496d24 REPO_IDENTICAL True
+LIVE_FROZEN https://saidsub.cv/en/products/peacock/ 200 8544 30cab8c3389e81295a9389492a19aeab352b34559b09a628ddaf36d37e0e381b REPO_IDENTICAL True
 LIVE_HOME 200 240602 4f13931f7c6e066244bb85b5fdc931e103ad3cd62407914726b2cb7b1baa65c6 REPO_IDENTICAL True HAS120 True HAS30 True
 LIVE_EN_ISO 0 EN_MISSING_LABEL 6
 LIVE_OG_GENERIC 517 IMG_PAGES 161 IMG_TAGS 223
@@ -1029,13 +1029,13 @@ TITLES unique=700 dupgroups=0
 META unique=700 dupgroups=0
 JSONLD blocks=2210 invalid=0
 HOMEPAGE sha256=4f13931f7c6e066244bb85b5fdc931e103ad3cd62407914726b2cb7b1baa65c6 has120=True has30=True
-FROZEN https://saiddigital.dpdns.org/produits/apple-tv-plus-maroc/ b11b1daff756069567ab2ad06953f0f26ea65139140d4b8f5d14ebdfe8df49be
-FROZEN https://saiddigital.dpdns.org/fr/produits/apple-tv-plus-maroc/ 9ef7903c67a96b79f45de4eeb587ba348fc4b8f71b35a09bdec59e1f5c0cb0de
-FROZEN https://saiddigital.dpdns.org/en/products/apple-tv-plus/ 525671480ae8c36a1feb9cc67447826895127224f291c0e428bd4327454c2921
-FROZEN https://saiddigital.dpdns.org/produits/peacock-maroc/ 644b5945baf1b1108944145d2e81eea1d45c583b5c6f4a401f09991c5562a154
-FROZEN https://saiddigital.dpdns.org/fr/produits/peacock-maroc/ 9a17d5c4694be48f52edd4a13103114fed416c7f55cd26694e0519f008496d24
-FROZEN https://saiddigital.dpdns.org/en/products/peacock/ 30cab8c3389e81295a9389492a19aeab352b34559b09a628ddaf36d37e0e381b
-WA source_tag=14 nosrc=['https://saiddigital.dpdns.org/produits/', 'https://saiddigital.dpdns.org/fr/produits/', 'https://saiddigital.dpdns.org/fr/produits/chatgpt-plus-maroc/', 'https://saiddigital.dpdns.org/fr/produits/canva-pro-maroc/', 'https://saiddigital.dpdns.org/produits/capcut-pro-maroc/', 'https://saiddigital.dpdns.org/fr/produits/capcut-pro-maroc/', 'https://saiddigital.dpdns.org/comment-payer/', 'https://saiddigital.dpdns.org/fr/comment-payer/', 'https://saiddigital.dpdns.org/garantie/', 'https://saiddigital.dpdns.org/fr/garantie/', 'https://saiddigital.dpdns.org/contact/', 'https://saiddigital.dpdns.org/fr/contact/', 'https://saiddigital.dpdns.org/faq/', 'https://saiddigital.dpdns.org/fr/faq/', 'https://saiddigital.dpdns.org/prix-abonnements-maroc/', 'https://saiddigital.dpdns.org/fr/prix-abonnements-maroc/', 'https://saiddigital.dpdns.org/blog/abonnements-createur-contenu-maroc/', 'https://saiddigital.dpdns.org/blog/abonnements-etudiants-maroc/', 'https://saiddigital.dpdns.org/fr/blog/abonnements-etudiants-maroc/', 'https://saiddigital.dpdns.org/blog/compte-prive-vs-compte-partage-maroc/', 'https://saiddigital.dpdns.org/blog/abonnements-freelances-maroc/', 'https://saiddigital.dpdns.org/blog/chatgpt-gratuit-ou-plus-maroc/', 'https://saiddigital.dpdns.org/blog/hisab-khas-ou-moshtarak-maroc/', 'https://saiddigital.dpdns.org/fr/blog/abonnements-createur-contenu-maroc/', 'https://saiddigital.dpdns.org/fr/blog/abonnements-freelances-maroc/', 'https://saiddigital.dpdns.org/fr/blog/chatgpt-gratuit-ou-plus-maroc/', 'https://saiddigital.dpdns.org/blog/eviter-arnaque-abonnement-maroc/', 'https://saiddigital.dpdns.org/fr/blog/eviter-arnaque-abonnement-maroc/', 'https://saiddigital.dpdns.org/blog/canva-gratuit-ou-pro-maroc/', 'https://saiddigital.dpdns.org/fr/blog/canva-gratuit-ou-pro-maroc/', 'https://saiddigital.dpdns.org/blog/abonnements-boutiques-vente-en-ligne-maroc/', 'https://saiddigital.dpdns.org/fr/blog/abonnements-boutiques-vente-en-ligne-maroc/', 'https://saiddigital.dpdns.org/a-propos/', 'https://saiddigital.dpdns.org/fr/a-propos/', 'https://saiddigital.dpdns.org/abonnements-ia-maroc/', 'https://saiddigital.dpdns.org/fr/abonnements-ia-maroc/', 'https://saiddigital.dpdns.org/blog/chatgpt-plus-gratuit-maroc/', 'https://saiddigital.dpdns.org/en/blog/cheap-chatgpt-plus-morocco/', 'https://saiddigital.dpdns.org/en/blog/cheap-chatgpt-plus/', 'https://saiddigital.dpdns.org/blog/canva-pro-gratuit-maroc/', 'https://saiddigital.dpdns.org/en/blog/cheap-canva-pro-morocco/', 'https://saiddigital.dpdns.org/en/blog/cheap-canva-pro/', 'https://saiddigital.dpdns.org/blog/capcut-pro-gratuit-maroc/', 'https://saiddigital.dpdns.org/en/blog/cheap-capcut-pro-morocco/', 'https://saiddigital.dpdns.org/en/blog/cheap-capcut-pro/', 'https://saiddigital.dpdns.org/blog/youtube-premium-gratuit-maroc/', 'https://saiddigital.dpdns.org/en/blog/cheap-youtube-premium-morocco/', 'https://saiddigital.dpdns.org/en/blog/cheap-youtube-premium/', 'https://saiddigital.dpdns.org/blog/spotify-premium-gratuit-maroc/', 'https://saiddigital.dpdns.org/en/blog/cheap-spotify-premium-morocco/', 'https://saiddigital.dpdns.org/en/blog/cheap-spotify-premium/', 'https://saiddigital.dpdns.org/blog/netflix-gratuit-maroc/', 'https://saiddigital.dpdns.org/en/blog/cheap-netflix-morocco/', 'https://saiddigital.dpdns.org/en/blog/cheap-netflix/', 'https://saiddigital.dpdns.org/blog/claude-gratuit-maroc/', 'https://saiddigital.dpdns.org/en/blog/cheap-claude-morocco/', 'https://saiddigital.dpdns.org/en/blog/cheap-claude/', 'https://saiddigital.dpdns.org/blog/gemini-gratuit-maroc/', 'https://saiddigital.dpdns.org/en/blog/cheap-gemini-morocco/', 'https://saiddigital.dpdns.org/en/blog/cheap-gemini/', 'https://saiddigital.dpdns.org/en/blog/cheap-subscriptions-morocco/', 'https://saiddigital.dpdns.org/en/blog/cheap-subscriptions/', 'https://saiddigital.dpdns.org/fr/blog/prix-chatgpt-plus-maroc/', 'https://saiddigital.dpdns.org/fr/blog/prix-canva-pro-maroc/', 'https://saiddigital.dpdns.org/fr/blog/prix-netflix-maroc/', 'https://saiddigital.dpdns.org/fr/blog/acheter-chatgpt-plus-maroc/', 'https://saiddigital.dpdns.org/blog/acheter-canva-pro-maroc/', 'https://saiddigital.dpdns.org/blog/abonnements-digitaux-maroc/', 'https://saiddigital.dpdns.org/fr/blog/chatgpt-plus-pas-cher-maroc/', 'https://saiddigital.dpdns.org/fr/blog/canva-pro-pas-cher-maroc/', 'https://saiddigital.dpdns.org/fr/blog/abonnement-pas-cher-maroc/', 'https://saiddigital.dpdns.org/fr/blog/abonnement-pas-cher/', 'https://saiddigital.dpdns.org/fr/blog/acheter-chatgpt-plus/', 'https://saiddigital.dpdns.org/fr/blog/compte-prive-chatgpt-plus/', 'https://saiddigital.dpdns.org/blog/compte-chatgpt-plus-prive-maroc/', 'https://saiddigital.dpdns.org/blog/payer-abonnement-cih-maroc/', 'https://saiddigital.dpdns.org/blog/payer-abonnement-cash-plus-maroc/', 'https://saiddigital.dpdns.org/blog/payer-abonnement-wafacash-maroc/', 'https://said
+FROZEN https://saidsub.cv/produits/apple-tv-plus-maroc/ b11b1daff756069567ab2ad06953f0f26ea65139140d4b8f5d14ebdfe8df49be
+FROZEN https://saidsub.cv/fr/produits/apple-tv-plus-maroc/ 9ef7903c67a96b79f45de4eeb587ba348fc4b8f71b35a09bdec59e1f5c0cb0de
+FROZEN https://saidsub.cv/en/products/apple-tv-plus/ 525671480ae8c36a1feb9cc67447826895127224f291c0e428bd4327454c2921
+FROZEN https://saidsub.cv/produits/peacock-maroc/ 644b5945baf1b1108944145d2e81eea1d45c583b5c6f4a401f09991c5562a154
+FROZEN https://saidsub.cv/fr/produits/peacock-maroc/ 9a17d5c4694be48f52edd4a13103114fed416c7f55cd26694e0519f008496d24
+FROZEN https://saidsub.cv/en/products/peacock/ 30cab8c3389e81295a9389492a19aeab352b34559b09a628ddaf36d37e0e381b
+WA source_tag=14 nosrc=['https://saidsub.cv/produits/', 'https://saidsub.cv/fr/produits/', 'https://saidsub.cv/fr/produits/chatgpt-plus-maroc/', 'https://saidsub.cv/fr/produits/canva-pro-maroc/', 'https://saidsub.cv/produits/capcut-pro-maroc/', 'https://saidsub.cv/fr/produits/capcut-pro-maroc/', 'https://saidsub.cv/comment-payer/', 'https://saidsub.cv/fr/comment-payer/', 'https://saidsub.cv/garantie/', 'https://saidsub.cv/fr/garantie/', 'https://saidsub.cv/contact/', 'https://saidsub.cv/fr/contact/', 'https://saidsub.cv/faq/', 'https://saidsub.cv/fr/faq/', 'https://saidsub.cv/prix-abonnements-maroc/', 'https://saidsub.cv/fr/prix-abonnements-maroc/', 'https://saidsub.cv/blog/abonnements-createur-contenu-maroc/', 'https://saidsub.cv/blog/abonnements-etudiants-maroc/', 'https://saidsub.cv/fr/blog/abonnements-etudiants-maroc/', 'https://saidsub.cv/blog/compte-prive-vs-compte-partage-maroc/', 'https://saidsub.cv/blog/abonnements-freelances-maroc/', 'https://saidsub.cv/blog/chatgpt-gratuit-ou-plus-maroc/', 'https://saidsub.cv/blog/hisab-khas-ou-moshtarak-maroc/', 'https://saidsub.cv/fr/blog/abonnements-createur-contenu-maroc/', 'https://saidsub.cv/fr/blog/abonnements-freelances-maroc/', 'https://saidsub.cv/fr/blog/chatgpt-gratuit-ou-plus-maroc/', 'https://saidsub.cv/blog/eviter-arnaque-abonnement-maroc/', 'https://saidsub.cv/fr/blog/eviter-arnaque-abonnement-maroc/', 'https://saidsub.cv/blog/canva-gratuit-ou-pro-maroc/', 'https://saidsub.cv/fr/blog/canva-gratuit-ou-pro-maroc/', 'https://saidsub.cv/blog/abonnements-boutiques-vente-en-ligne-maroc/', 'https://saidsub.cv/fr/blog/abonnements-boutiques-vente-en-ligne-maroc/', 'https://saidsub.cv/a-propos/', 'https://saidsub.cv/fr/a-propos/', 'https://saidsub.cv/abonnements-ia-maroc/', 'https://saidsub.cv/fr/abonnements-ia-maroc/', 'https://saidsub.cv/blog/chatgpt-plus-gratuit-maroc/', 'https://saidsub.cv/en/blog/cheap-chatgpt-plus-morocco/', 'https://saidsub.cv/en/blog/cheap-chatgpt-plus/', 'https://saidsub.cv/blog/canva-pro-gratuit-maroc/', 'https://saidsub.cv/en/blog/cheap-canva-pro-morocco/', 'https://saidsub.cv/en/blog/cheap-canva-pro/', 'https://saidsub.cv/blog/capcut-pro-gratuit-maroc/', 'https://saidsub.cv/en/blog/cheap-capcut-pro-morocco/', 'https://saidsub.cv/en/blog/cheap-capcut-pro/', 'https://saidsub.cv/blog/youtube-premium-gratuit-maroc/', 'https://saidsub.cv/en/blog/cheap-youtube-premium-morocco/', 'https://saidsub.cv/en/blog/cheap-youtube-premium/', 'https://saidsub.cv/blog/spotify-premium-gratuit-maroc/', 'https://saidsub.cv/en/blog/cheap-spotify-premium-morocco/', 'https://saidsub.cv/en/blog/cheap-spotify-premium/', 'https://saidsub.cv/blog/netflix-gratuit-maroc/', 'https://saidsub.cv/en/blog/cheap-netflix-morocco/', 'https://saidsub.cv/en/blog/cheap-netflix/', 'https://saidsub.cv/blog/claude-gratuit-maroc/', 'https://saidsub.cv/en/blog/cheap-claude-morocco/', 'https://saidsub.cv/en/blog/cheap-claude/', 'https://saidsub.cv/blog/gemini-gratuit-maroc/', 'https://saidsub.cv/en/blog/cheap-gemini-morocco/', 'https://saidsub.cv/en/blog/cheap-gemini/', 'https://saidsub.cv/en/blog/cheap-subscriptions-morocco/', 'https://saidsub.cv/en/blog/cheap-subscriptions/', 'https://saidsub.cv/fr/blog/prix-chatgpt-plus-maroc/', 'https://saidsub.cv/fr/blog/prix-canva-pro-maroc/', 'https://saidsub.cv/fr/blog/prix-netflix-maroc/', 'https://saidsub.cv/fr/blog/acheter-chatgpt-plus-maroc/', 'https://saidsub.cv/blog/acheter-canva-pro-maroc/', 'https://saidsub.cv/blog/abonnements-digitaux-maroc/', 'https://saidsub.cv/fr/blog/chatgpt-plus-pas-cher-maroc/', 'https://saidsub.cv/fr/blog/canva-pro-pas-cher-maroc/', 'https://saidsub.cv/fr/blog/abonnement-pas-cher-maroc/', 'https://saidsub.cv/fr/blog/abonnement-pas-cher/', 'https://saidsub.cv/fr/blog/acheter-chatgpt-plus/', 'https://saidsub.cv/fr/blog/compte-prive-chatgpt-plus/', 'https://saidsub.cv/blog/compte-chatgpt-plus-prive-maroc/', 'https://saidsub.cv/blog/payer-abonnement-cih-maroc/', 'https://saidsub.cv/blog/payer-abonnement-cash-plus-maroc/', 'https://saidsub.cv/blog/payer-abonnement-wafacash-maroc/', 'https://said
 NOTESFILE seo-batch43-notes.txt
 SEO batch 43 notes - 30 December 2026
 Tranche: services category (og category-services.png), 41 pages: 18 slugs ar + 18 fr + 5 en.
@@ -1074,10 +1074,10 @@ tranche_money_gap_en=0 [] sector_money_links_in_section=10
 money_pages_with_sector_section=6 money_sector_links=18
 tranche_faq_questions_visible=227 tranche_img_category=41
 date_issues_above_count=0
-price_chatgpt https://saiddigital.dpdns.org/produits/chatgpt-plus-maroc/ has120=True
-price_canva https://saiddigital.dpdns.org/produits/canva-pro-maroc/ has30=True
-price_chatgpt https://saiddigital.dpdns.org/fr/produits/chatgpt-plus-maroc/ has120=True
-price_canva https://saiddigital.dpdns.org/fr/produits/canva-pro-maroc/ has30=True
+price_chatgpt https://saidsub.cv/produits/chatgpt-plus-maroc/ has120=True
+price_canva https://saidsub.cv/produits/canva-pro-maroc/ has30=True
+price_chatgpt https://saidsub.cv/fr/produits/chatgpt-plus-maroc/ has120=True
+price_canva https://saidsub.cv/fr/produits/canva-pro-maroc/ has30=True
 
 NOTESFILE seo-batch44-notes.txt
 SEO batch 44 notes - 30 December 2026
@@ -1146,11 +1146,11 @@ h1_unique=700 h1_dup_groups=0 []
 meta_unique=700 meta_dup_groups=0
 jsonld_blocks=2240 invalid=0
 og_counts=[('non-generic', 694), ('generic', 6)]
-og_small=[('generic', 6, ['https://saiddigital.dpdns.org/produits/apple-tv-plus-maroc/', 'https://saiddigital.dpdns.org/fr/produits/apple-tv-plus-maroc/', 'https://saiddigital.dpdns.org/en/products/apple-tv-plus/', 'https://saiddigital.dpdns.org/produits/peacock-maroc/', 'https://saiddigital.dpdns.org/fr/produits/peacock-maroc/', 'https://saiddigital.dpdns.org/en/products/peacock/'])]
+og_small=[('generic', 6, ['https://saidsub.cv/produits/apple-tv-plus-maroc/', 'https://saidsub.cv/fr/produits/apple-tv-plus-maroc/', 'https://saidsub.cv/en/products/apple-tv-plus/', 'https://saidsub.cv/produits/peacock-maroc/', 'https://saidsub.cv/fr/produits/peacock-maroc/', 'https://saidsub.cv/en/products/peacock/'])]
 occurrences_349=0
 whatsapp_links=2624 with_text_param=2612
 batch46_marker_pages_live=39
-chatgpt_pro_500_pages=['https://saiddigital.dpdns.org/']
+chatgpt_pro_500_pages=['https://saidsub.cv/']
 frozen fr/produits/apple-tv-plus-maroc/index.html repo_sha=9ef7903c67a96b79f45de4eeb587ba348fc4b8f71b35a09bdec59e1f5c0cb0de live_matches_repo=True
 frozen fr/produits/peacock-maroc/index.html repo_sha=9a17d5c4694be48f52edd4a13103114fed416c7f55cd26694e0519f008496d24 live_matches_repo=True
 frozen produits/apple-tv-plus-maroc/index.html repo_sha=b11b1daff756069567ab2ad06953f0f26ea65139140d4b8f5d14ebdfe8df49be live_matches_repo=True
@@ -1192,7 +1192,7 @@ titles total 700 unique 700 dup_groups 0 empty 0 dup_examples []
 h1 total 700 unique 700 dup_groups 0 empty 0 dup_examples []
 meta total 700 unique 700 dup_groups 0 empty 0 dup_examples []
 jsonld_blocks 2240 invalid 0
-og_image_distribution [('https://saiddigital.dpdns.org/assets/og/category-guides.png', 291), ('https://saiddigital.dpdns.org/assets/og/category-retail.png', 53), ('https://saiddigital.dpdns.org/assets/og/category-services.png', 41), ('https://saiddigital.dpdns.org/assets/og/category-health.png', 38), ('https://saiddigital.dpdns.org/assets/logos/chatgpt.webp', 34), ('https://saiddigital.dpdns.org/assets/og/category-products.png', 21), ('https://saiddigital.dpdns.org/assets/logos/canva.webp', 20), ('https://saiddigital.dpdns.org/assets/og/category-info.png', 20), ('https://saiddigital.dpdns.org/assets/og/category-food.png', 18), ('https://saiddigital.dpdns.org/assets/og/category-education.png', 12)]
+og_image_distribution [('https://saidsub.cv/assets/og/category-guides.png', 291), ('https://saidsub.cv/assets/og/category-retail.png', 53), ('https://saidsub.cv/assets/og/category-services.png', 41), ('https://saidsub.cv/assets/og/category-health.png', 38), ('https://saidsub.cv/assets/logos/chatgpt.webp', 34), ('https://saidsub.cv/assets/og/category-products.png', 21), ('https://saidsub.cv/assets/logos/canva.webp', 20), ('https://saidsub.cv/assets/og/category-info.png', 20), ('https://saidsub.cv/assets/og/category-food.png', 18), ('https://saidsub.cv/assets/og/category-education.png', 12)]
 wa_links 2630 source_tagged 2607 untagged 23
 occurrences_349 0
 city_live agadir status_ok True figs_present {'504,768': True, '143,553': True, '94,544': True, '187.3': True} updated_31dec True dateModified_2026_12_31 True faq_visible 6 cross_city_links [] money_links {'/produits/chatgpt-plus-maroc/': True, '/produits/canva-pro-maroc/': True, '/prix-abonnements-maroc/': True, '/comment-payer/': True, '/garantie/': True, '/faq/': True}

@@ -12,12 +12,12 @@ seo-batch58-verify.py
 seo-batch58.py
 
 LIVE SITEMAP 200 LOCS 700
-LASTMOD https://saiddigital.dpdns.org/produits/google-ai-plus-maroc/ 2027-01-01
-LASTMOD https://saiddigital.dpdns.org/produits/google-ai-pro-maroc/ 2027-01-01
-LASTMOD https://saiddigital.dpdns.org/fr/produits/google-ai-plus-maroc/ 2027-01-01
-LASTMOD https://saiddigital.dpdns.org/fr/produits/google-ai-pro-maroc/ 2027-01-01
-LASTMOD https://saiddigital.dpdns.org/en/products/google-ai-plus/ 2027-01-01
-LASTMOD https://saiddigital.dpdns.org/en/products/google-ai-pro/ 2027-01-01
+LASTMOD https://saidsub.cv/produits/google-ai-plus-maroc/ 2027-01-01
+LASTMOD https://saidsub.cv/produits/google-ai-pro-maroc/ 2027-01-01
+LASTMOD https://saidsub.cv/fr/produits/google-ai-plus-maroc/ 2027-01-01
+LASTMOD https://saidsub.cv/fr/produits/google-ai-pro-maroc/ 2027-01-01
+LASTMOD https://saidsub.cv/en/products/google-ai-plus/ 2027-01-01
+LASTMOD https://saidsub.cv/en/products/google-ai-pro/ 2027-01-01
 STATUS Counter({200: 700})
 NON200 []
 LIVE DIGITRUN 30 4977
@@ -30,11 +30,11 @@ LIVE TITLE DUPVALUES 0 DUPPAGES 0 EMPTY 0
 LIVE H1 DUPVALUES 0 DUPPAGES 0 EMPTY 0
 LIVE META DUPVALUES 0 DUPPAGES 0 EMPTY 0
 LIVE LINKAGE 0
-EDITED https://saiddigital.dpdns.org/produits/google-ai-plus-maroc/ len 14853 Helium 6 Neon 0 Docs 0 Gmail 7 officialanchors 1 visdate True datemod True
-EDITED https://saiddigital.dpdns.org/produits/google-ai-pro-maroc/ len 15052 Helium 0 Neon 2 Docs 2 Gmail 7 officialanchors 1 visdate True datemod True
-EDITED https://saiddigital.dpdns.org/fr/produits/google-ai-plus-maroc/ len 16097 Helium 6 Neon 0 Docs 0 Gmail 7 officialanchors 1 visdate True datemod True
-EDITED https://saiddigital.dpdns.org/fr/produits/google-ai-pro-maroc/ len 16046 Helium 0 Neon 2 Docs 2 Gmail 3 officialanchors 1 visdate True datemod True
-EDITED https://saiddigital.dpdns.org/en/products/google-ai-plus/ len 15510 Helium 6 Neon 0 Docs 0 Gmail 7 officialanchors 1 visdate True datemod True
-EDITED https://saiddigital.dpdns.org/en/products/google-ai-pro/ len 15462 Helium 0 Neon 2 Docs 2 Gmail 7 officialanchors 1 visdate True datemod True
+EDITED https://saidsub.cv/produits/google-ai-plus-maroc/ len 14853 Helium 6 Neon 0 Docs 0 Gmail 7 officialanchors 1 visdate True datemod True
+EDITED https://saidsub.cv/produits/google-ai-pro-maroc/ len 15052 Helium 0 Neon 2 Docs 2 Gmail 7 officialanchors 1 visdate True datemod True
+EDITED https://saidsub.cv/fr/produits/google-ai-plus-maroc/ len 16097 Helium 6 Neon 0 Docs 0 Gmail 7 officialanchors 1 visdate True datemod True
+EDITED https://saidsub.cv/fr/produits/google-ai-pro-maroc/ len 16046 Helium 0 Neon 2 Docs 2 Gmail 3 officialanchors 1 visdate True datemod True
+EDITED https://saidsub.cv/en/products/google-ai-plus/ len 15510 Helium 6 Neon 0 Docs 0 Gmail 7 officialanchors 1 visdate True datemod True
+EDITED https://saidsub.cv/en/products/google-ai-pro/ len 15462 Helium 0 Neon 2 Docs 2 Gmail 7 officialanchors 1 visdate True datemod True
 OFFICIAL LINK STATUS 200 len 455086
 VERIFYDONE

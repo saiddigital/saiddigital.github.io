@@ -192,7 +192,7 @@ def main():
     # sitemap lastmod only changed
     sm=open('sitemap.xml',encoding='utf-8').read();locs_before=re.findall(r'<loc>(.*?)</loc>',sm)
     for path in changed:
-        url='https://saiddigital.dpdns.org/'+path.replace('index.html','')
+        url='https://saidsub.cv/'+path.replace('index.html','')
         pat=re.compile(r'(<loc>'+re.escape(url)+r'</loc>\s*<lastmod>)[^<]*(</lastmod>)')
         if pat.search(sm): sm=pat.sub(r'\g<1>'+DATE+r'\g<2>',sm)
         else:

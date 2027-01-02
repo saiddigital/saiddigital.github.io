@@ -1,14 +1,14 @@
-LIVE https://saiddigital.dpdns.org/en/products/ itemlist_items=3 breadcrumb=1 faq=1 wa_total=2 wa_bare=0 products=[('CapCut Pro', []), ('Canva Pro — on your own email', [('30', 'MAD', 'https://schema.org/InStock'), ('9', 'USD', 'https://schema.org/InStock')]), ('ChatGPT Plus — private account', [('120', 'MAD', 'https://schema.org/InStock'), ('15', 'USD', 'https://schema.org/InStock')])]
+LIVE https://saidsub.cv/en/products/ itemlist_items=3 breadcrumb=1 faq=1 wa_total=2 wa_bare=0 products=[('CapCut Pro', []), ('Canva Pro — on your own email', [('30', 'MAD', 'https://schema.org/InStock'), ('9', 'USD', 'https://schema.org/InStock')]), ('ChatGPT Plus — private account', [('120', 'MAD', 'https://schema.org/InStock'), ('15', 'USD', 'https://schema.org/InStock')])]
 en_products_prices_link_count=3 ctx=['ogo" href="/en/">Said <span>Digital</span></a><nav><a href="/en/products/">Products</a><a href="/en/prices/">Prices</a><a href="/e', 'shared), the price in your country and the payment method before any payment. Read the <a href="/en/prices/">prices-by-country pag', 'ributor of the companies that own the products. <a href="/en/products/">Products</a> · <a href="/en/prices/">Prices by country</a>']
 link /en/prices/ count=3
 link /en/guarantee/ count=2
 link /en/faq/ count=1
 link /en/contact/ count=1
-LIVE https://saiddigital.dpdns.org/prix-abonnements-maroc/ itemlist_items=0 breadcrumb=1 faq=1 wa_total=4 wa_bare=0 products=[('ChatGPT Plus', [('120', 'MAD', 'https://schema.org/InStock')]), ('Canva Pro', [('30', 'MAD', 'https://schema.org/InStock')])]
-LIVE https://saiddigital.dpdns.org/fr/prix-abonnements-maroc/ itemlist_items=0 breadcrumb=1 faq=1 wa_total=4 wa_bare=0 products=[('ChatGPT Plus', [('120', 'MAD', 'https://schema.org/InStock')]), ('Canva Pro', [('30', 'MAD', 'https://schema.org/InStock')])]
-LIVE https://saiddigital.dpdns.org/en/prices/ itemlist_items=0 breadcrumb=1 faq=1 wa_total=4 wa_bare=0 products=[('ChatGPT Plus', [('120', 'MAD', 'https://schema.org/InStock'), ('15', 'USD', 'https://schema.org/InStock')]), ('Canva Pro', [('30', 'MAD', 'https://schema.org/InStock'), ('9', 'USD', 'https://schema.org/InStock')])]
+LIVE https://saidsub.cv/prix-abonnements-maroc/ itemlist_items=0 breadcrumb=1 faq=1 wa_total=4 wa_bare=0 products=[('ChatGPT Plus', [('120', 'MAD', 'https://schema.org/InStock')]), ('Canva Pro', [('30', 'MAD', 'https://schema.org/InStock')])]
+LIVE https://saidsub.cv/fr/prix-abonnements-maroc/ itemlist_items=0 breadcrumb=1 faq=1 wa_total=4 wa_bare=0 products=[('ChatGPT Plus', [('120', 'MAD', 'https://schema.org/InStock')]), ('Canva Pro', [('30', 'MAD', 'https://schema.org/InStock')])]
+LIVE https://saidsub.cv/en/prices/ itemlist_items=0 breadcrumb=1 faq=1 wa_total=4 wa_bare=0 products=[('ChatGPT Plus', [('120', 'MAD', 'https://schema.org/InStock'), ('15', 'USD', 'https://schema.org/InStock')]), ('Canva Pro', [('30', 'MAD', 'https://schema.org/InStock'), ('9', 'USD', 'https://schema.org/InStock')])]
 LIVE sitemap_count=700 unique=700 identical_to_repo_order=True
-sitemap_lastmod https://saiddigital.dpdns.org/en/products/ 2026-12-29
-sitemap_lastmod https://saiddigital.dpdns.org/prix-abonnements-maroc/ 2026-12-29
-sitemap_lastmod https://saiddigital.dpdns.org/fr/prix-abonnements-maroc/ 2026-12-29
-sitemap_lastmod https://saiddigital.dpdns.org/en/prices/ 2026-12-29
+sitemap_lastmod https://saidsub.cv/en/products/ 2026-12-29
+sitemap_lastmod https://saidsub.cv/prix-abonnements-maroc/ 2026-12-29
+sitemap_lastmod https://saidsub.cv/fr/prix-abonnements-maroc/ 2026-12-29
+sitemap_lastmod https://saidsub.cv/en/prices/ 2026-12-29

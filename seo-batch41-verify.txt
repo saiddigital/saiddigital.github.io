@@ -3,12 +3,12 @@ STATUS_COUNTS {200: 700}
 LIVE_TITLES 700 UNIQUE 700
 LIVE_META_DUP_GROUPS 0
 LIVE_JSONLD 2210 INVALID 0
-LIVE_FROZEN https://saiddigital.dpdns.org/produits/apple-tv-plus-maroc/ 200 10015 b11b1daff756069567ab2ad06953f0f26ea65139140d4b8f5d14ebdfe8df49be REPO_IDENTICAL True
-LIVE_FROZEN https://saiddigital.dpdns.org/fr/produits/apple-tv-plus-maroc/ 200 8729 9ef7903c67a96b79f45de4eeb587ba348fc4b8f71b35a09bdec59e1f5c0cb0de REPO_IDENTICAL True
-LIVE_FROZEN https://saiddigital.dpdns.org/en/products/apple-tv-plus/ 200 8510 525671480ae8c36a1feb9cc67447826895127224f291c0e428bd4327454c2921 REPO_IDENTICAL True
-LIVE_FROZEN https://saiddigital.dpdns.org/produits/peacock-maroc/ 200 9915 644b5945baf1b1108944145d2e81eea1d45c583b5c6f4a401f09991c5562a154 REPO_IDENTICAL True
-LIVE_FROZEN https://saiddigital.dpdns.org/fr/produits/peacock-maroc/ 200 8764 9a17d5c4694be48f52edd4a13103114fed416c7f55cd26694e0519f008496d24 REPO_IDENTICAL True
-LIVE_FROZEN https://saiddigital.dpdns.org/en/products/peacock/ 200 8544 30cab8c3389e81295a9389492a19aeab352b34559b09a628ddaf36d37e0e381b REPO_IDENTICAL True
+LIVE_FROZEN https://saidsub.cv/produits/apple-tv-plus-maroc/ 200 10015 b11b1daff756069567ab2ad06953f0f26ea65139140d4b8f5d14ebdfe8df49be REPO_IDENTICAL True
+LIVE_FROZEN https://saidsub.cv/fr/produits/apple-tv-plus-maroc/ 200 8729 9ef7903c67a96b79f45de4eeb587ba348fc4b8f71b35a09bdec59e1f5c0cb0de REPO_IDENTICAL True
+LIVE_FROZEN https://saidsub.cv/en/products/apple-tv-plus/ 200 8510 525671480ae8c36a1feb9cc67447826895127224f291c0e428bd4327454c2921 REPO_IDENTICAL True
+LIVE_FROZEN https://saidsub.cv/produits/peacock-maroc/ 200 9915 644b5945baf1b1108944145d2e81eea1d45c583b5c6f4a401f09991c5562a154 REPO_IDENTICAL True
+LIVE_FROZEN https://saidsub.cv/fr/produits/peacock-maroc/ 200 8764 9a17d5c4694be48f52edd4a13103114fed416c7f55cd26694e0519f008496d24 REPO_IDENTICAL True
+LIVE_FROZEN https://saidsub.cv/en/products/peacock/ 200 8544 30cab8c3389e81295a9389492a19aeab352b34559b09a628ddaf36d37e0e381b REPO_IDENTICAL True
 LIVE_HOME 200 240602 4f13931f7c6e066244bb85b5fdc931e103ad3cd62407914726b2cb7b1baa65c6 REPO_IDENTICAL True HAS120 True HAS30 True
 LIVE_EN_ISO 0 EN_MISSING_LABEL 6
 LIVE_OG_GENERIC 517 IMG_PAGES 161 IMG_TAGS 223

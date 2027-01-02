@@ -1,15 +1,15 @@
 live sitemap status 200 count 700 identical set/order to repo True
 live lastmod Counter({'2026-12-29': 694, '2026-12-28': 6})
-https://saiddigital.dpdns.org/ 200 theme True manifest True batch38 False jsonld 5 ok
-https://saiddigital.dpdns.org/produits/chatgpt-plus-maroc/ 200 theme True manifest True batch38 True jsonld 3 ok
-https://saiddigital.dpdns.org/fr/produits/chatgpt-plus-maroc/ 200 theme True manifest True batch38 True jsonld 3 ok
-https://saiddigital.dpdns.org/produits/canva-pro-maroc/ 200 theme True manifest True batch38 True jsonld 3 ok
-https://saiddigital.dpdns.org/fr/produits/canva-pro-maroc/ 200 theme True manifest True batch38 True jsonld 3 ok
-https://saiddigital.dpdns.org/en/products/chatgpt-plus/ 200 theme True manifest True batch38 True jsonld 3 ok
-https://saiddigital.dpdns.org/en/products/canva-pro/ 200 theme True manifest True batch38 True jsonld 3 ok
-https://saiddigital.dpdns.org/blog/prix-chatgpt-plus-maroc/ 200 theme True manifest True batch38 True jsonld 4 ok
-https://saiddigital.dpdns.org/fr/blog/prix-canva-pro-maroc/ 200 theme True manifest True batch38 True jsonld 4 ok
-https://saiddigital.dpdns.org/site.webmanifest 200 theme False manifest False batch38 False jsonld 0 ok
+https://saidsub.cv/ 200 theme True manifest True batch38 False jsonld 5 ok
+https://saidsub.cv/produits/chatgpt-plus-maroc/ 200 theme True manifest True batch38 True jsonld 3 ok
+https://saidsub.cv/fr/produits/chatgpt-plus-maroc/ 200 theme True manifest True batch38 True jsonld 3 ok
+https://saidsub.cv/produits/canva-pro-maroc/ 200 theme True manifest True batch38 True jsonld 3 ok
+https://saidsub.cv/fr/produits/canva-pro-maroc/ 200 theme True manifest True batch38 True jsonld 3 ok
+https://saidsub.cv/en/products/chatgpt-plus/ 200 theme True manifest True batch38 True jsonld 3 ok
+https://saidsub.cv/en/products/canva-pro/ 200 theme True manifest True batch38 True jsonld 3 ok
+https://saidsub.cv/blog/prix-chatgpt-plus-maroc/ 200 theme True manifest True batch38 True jsonld 4 ok
+https://saidsub.cv/fr/blog/prix-canva-pro-maroc/ 200 theme True manifest True batch38 True jsonld 4 ok
+https://saidsub.cv/site.webmanifest 200 theme False manifest False batch38 False jsonld 0 ok
 repo titles 700 unique 700 coverage {'theme': 694, 'manifest': 694, 'favicon': 700, 'apple': 694}
 changed files vs batch37 708
 frozen changed []

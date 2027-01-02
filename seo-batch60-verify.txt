@@ -1,6 +1,6 @@
 SITEMAP live urls 700 lastmod 2027-01-01 count 63
 HTTP status counts {'200': 699, '503': 1}
-HTTP non-200 ['https://saiddigital.dpdns.org/fr/blog/abonnement-assurance-maroc/']
+HTTP non-200 ['https://saidsub.cv/fr/blog/abonnement-assurance-maroc/']
 DUP title duplicate values 0 empty 1
 DUP h1 duplicate values 0 empty 10
 DUP meta duplicate values 0 empty 1

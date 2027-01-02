@@ -1,7 +1,7 @@
 OG generic before=517 after=6 assigned={'products': 21, 'info': 20, 'guides': 291, 'retail': 53, 'education': 12, 'services': 41, 'health': 38, 'food': 18, 'beauty': 5, 'regulated': 12}
-RETAILX mercerie cands=['https://saiddigital.dpdns.org/blog/abonnement-mercerie-couture-maroc/', 'https://saiddigital.dpdns.org/fr/blog/abonnement-mercerie-couture-maroc/', 'https://saiddigital.dpdns.org/en/blog/subscription-haberdashery/']
-RETAILX telephonie cands=['https://saiddigital.dpdns.org/blog/abonnement-telephonie-accessoires-maroc/', 'https://saiddigital.dpdns.org/fr/blog/abonnement-telephonie-accessoires-maroc/', 'https://saiddigital.dpdns.org/en/blog/subscription-phone-shop/']
-RETAILX papeterie cands=['https://saiddigital.dpdns.org/blog/abonnement-librairie-papeterie-maroc/', 'https://saiddigital.dpdns.org/fr/blog/abonnement-librairie-papeterie-maroc/', 'https://saiddigital.dpdns.org/en/blog/subscription-bookshop-stationery/']
-RETAILX bijouterie cands=['https://saiddigital.dpdns.org/blog/abonnement-bijouterie-horlogerie-maroc/', 'https://saiddigital.dpdns.org/fr/blog/abonnement-bijouterie-horlogerie-maroc/', 'https://saiddigital.dpdns.org/en/blog/subscription-jewellery-watch-shop/']
+RETAILX mercerie cands=['https://saidsub.cv/blog/abonnement-mercerie-couture-maroc/', 'https://saidsub.cv/fr/blog/abonnement-mercerie-couture-maroc/', 'https://saidsub.cv/en/blog/subscription-haberdashery/']
+RETAILX telephonie cands=['https://saidsub.cv/blog/abonnement-telephonie-accessoires-maroc/', 'https://saidsub.cv/fr/blog/abonnement-telephonie-accessoires-maroc/', 'https://saidsub.cv/en/blog/subscription-phone-shop/']
+RETAILX papeterie cands=['https://saidsub.cv/blog/abonnement-librairie-papeterie-maroc/', 'https://saidsub.cv/fr/blog/abonnement-librairie-papeterie-maroc/', 'https://saidsub.cv/en/blog/subscription-bookshop-stationery/']
+RETAILX bijouterie cands=['https://saidsub.cv/blog/abonnement-bijouterie-horlogerie-maroc/', 'https://saidsub.cv/fr/blog/abonnement-bijouterie-horlogerie-maroc/', 'https://saidsub.cv/en/blog/subscription-jewellery-watch-shop/']
 RETAILX done=12 retail_total_pages=46
 EDITED files=511

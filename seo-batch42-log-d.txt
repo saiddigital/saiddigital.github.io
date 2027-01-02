@@ -37,10 +37,10 @@ EN6 en/about/ label_now=True
 WA source_tag=700 nosrc=[]
 WA sample=['https://wa.me/212726634456?text=Hello%20Said%20Digital%20(from%20/produits/)']
 HOME identical=True
-FROZEN identical=True https://saiddigital.dpdns.org/produits/apple-tv-plus-maroc/
-FROZEN identical=True https://saiddigital.dpdns.org/fr/produits/apple-tv-plus-maroc/
-FROZEN identical=True https://saiddigital.dpdns.org/en/products/apple-tv-plus/
-FROZEN identical=True https://saiddigital.dpdns.org/produits/peacock-maroc/
-FROZEN identical=True https://saiddigital.dpdns.org/fr/produits/peacock-maroc/
-FROZEN identical=True https://saiddigital.dpdns.org/en/products/peacock/
+FROZEN identical=True https://saidsub.cv/produits/apple-tv-plus-maroc/
+FROZEN identical=True https://saidsub.cv/fr/produits/apple-tv-plus-maroc/
+FROZEN identical=True https://saidsub.cv/en/products/apple-tv-plus/
+FROZEN identical=True https://saidsub.cv/produits/peacock-maroc/
+FROZEN identical=True https://saidsub.cv/fr/produits/peacock-maroc/
+FROZEN identical=True https://saidsub.cv/en/products/peacock/
 SITEMAP count=700 orderhash=e10c58482cef2cb21a756b01561cad2cbe21ad69c52f6bc8c57847da46161a07

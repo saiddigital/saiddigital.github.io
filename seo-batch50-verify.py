@@ -1,6 +1,6 @@
 import re,os,json,html as htmllib,urllib.request,itertools
 from concurrent.futures import ThreadPoolExecutor
-BASE='https://saiddigital.dpdns.org'
+BASE='https://saidsub.cv'
 HUB='en/blog/subscription-for-company-small-team/index.html'
 SLUGS=['apple-music','bitdefender','canva-pro','capcut-pro','chatgpt-plus','disney-plus','figma','gemini','grok','microsoft-365','midjourney','netflix','nordvpn','osn-plus','prime-video','youtube-premium']
 def fetch(u):

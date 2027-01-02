@@ -51,95 +51,95 @@ EDUCAT activer 3 NOEXT 2 ['/en/blog/subscription-activated-wrong-email/', '/en/b
 EDUCAT installer 1 NOEXT 1 ['/en/blog/pay-in-installments/']
 EXT_DOMAINS [('www.canva.com', 19), ('help.openai.com', 18), ('www.netflix.com', 2), ('www.spotify.com', 2), ('www.capcut.com', 2), ('www.youtube.com', 2)]
 TOPLEVEL 8 NOIMG 8
-TOP /produits/ | جميع الاشتراكات الرقمية في المغرب بالدرهم | Said Digital |imgs 0 |og https://saiddigital.dpdns.org/og-said-digital.jpg
-TOP /comment-payer/ | طريقة الخلاص في المغرب | Said Digital |imgs 0 |og https://saiddigital.dpdns.org/og-said-digital.jpg
-TOP /garantie/ | الضمان والاستبدال | Said Digital — اشتراكات رقمية في المغرب |imgs 0 |og https://saiddigital.dpdns.org/og-said-digital.jpg
-TOP /contact/ | تواصل معانا — واتساب +212726634456 | Said Digital |imgs 0 |og https://saiddigital.dpdns.org/og-said-digital.jpg
-TOP /faq/ | الأسئلة الشائعة | Said Digital |imgs 0 |og https://saiddigital.dpdns.org/og-said-digital.jpg
-TOP /prix-abonnements-maroc/ | أثمنة الاشتراكات الرقمية في المغرب بالدرهم | Said Digital |imgs 0 |og https://saiddigital.dpdns.org/og-said-digital.jpg
-TOP /a-propos/ | شكون حنا — Said Digital، اشتراكات رقمية في المغرب بالدرهم |imgs 0 |og https://saiddigital.dpdns.org/og-said-digital.jpg
-TOP /abonnements-ia-maroc/ | اشتراكات الذكاء الاصطناعي في المغرب بالدرهم — Said Digital |imgs 0 |og https://saiddigital.dpdns.org/og-said-digital.jpg
+TOP /produits/ | جميع الاشتراكات الرقمية في المغرب بالدرهم | Said Digital |imgs 0 |og https://saidsub.cv/og-said-digital.jpg
+TOP /comment-payer/ | طريقة الخلاص في المغرب | Said Digital |imgs 0 |og https://saidsub.cv/og-said-digital.jpg
+TOP /garantie/ | الضمان والاستبدال | Said Digital — اشتراكات رقمية في المغرب |imgs 0 |og https://saidsub.cv/og-said-digital.jpg
+TOP /contact/ | تواصل معانا — واتساب +212726634456 | Said Digital |imgs 0 |og https://saidsub.cv/og-said-digital.jpg
+TOP /faq/ | الأسئلة الشائعة | Said Digital |imgs 0 |og https://saidsub.cv/og-said-digital.jpg
+TOP /prix-abonnements-maroc/ | أثمنة الاشتراكات الرقمية في المغرب بالدرهم | Said Digital |imgs 0 |og https://saidsub.cv/og-said-digital.jpg
+TOP /a-propos/ | شكون حنا — Said Digital، اشتراكات رقمية في المغرب بالدرهم |imgs 0 |og https://saidsub.cv/og-said-digital.jpg
+TOP /abonnements-ia-maroc/ | اشتراكات الذكاء الاصطناعي في المغرب بالدرهم — Said Digital |imgs 0 |og https://saidsub.cv/og-said-digital.jpg
 PROD_PATHS 126 NOIMG 124
-PROD /produits/ |imgs 0 |og https://saiddigital.dpdns.org/og-said-digital.jpg
-PROD /fr/produits/ |imgs 0 |og https://saiddigital.dpdns.org/og-said-digital.jpg
-PROD /produits/chatgpt-plus-maroc/ |imgs 0 |og https://saiddigital.dpdns.org/assets/logos/chatgpt.webp
-PROD /produits/canva-pro-maroc/ |imgs 0 |og https://saiddigital.dpdns.org/assets/logos/canva.webp
-PROD /fr/produits/chatgpt-plus-maroc/ |imgs 0 |og https://saiddigital.dpdns.org/assets/logos/chatgpt.webp
-PROD /fr/produits/canva-pro-maroc/ |imgs 0 |og https://saiddigital.dpdns.org/assets/logos/canva.webp
-PROD /produits/capcut-pro-maroc/ |imgs 1 |og https://saiddigital.dpdns.org/assets/logos/capcut.webp
-PROD /fr/produits/capcut-pro-maroc/ |imgs 1 |og https://saiddigital.dpdns.org/assets/logos/capcut.webp
-PROD /en/products/ |imgs 0 |og https://saiddigital.dpdns.org/og-said-digital.jpg
-PROD /en/products/chatgpt-plus/ |imgs 0 |og https://saiddigital.dpdns.org/assets/logos/chatgpt.webp
-PROD /en/products/canva-pro/ |imgs 0 |og https://saiddigital.dpdns.org/assets/logos/canva.webp
-PROD /produits/claude-pro-maroc/ |imgs 0 |og https://saiddigital.dpdns.org/assets/logos/claude.webp
-PROD /fr/produits/claude-pro-maroc/ |imgs 0 |og https://saiddigital.dpdns.org/assets/logos/claude.webp
-PROD /en/products/claude-pro/ |imgs 0 |og https://saiddigital.dpdns.org/assets/logos/claude.webp
-PROD /produits/netflix-maroc/ |imgs 0 |og https://saiddigital.dpdns.org/assets/logos/netflix.webp
-PROD /fr/produits/netflix-maroc/ |imgs 0 |og https://saiddigital.dpdns.org/assets/logos/netflix.webp
-PROD /en/products/netflix/ |imgs 0 |og https://saiddigital.dpdns.org/assets/logos/netflix.webp
-PROD /en/products/capcut-pro/ |imgs 0 |og https://saiddigital.dpdns.org/assets/logos/capcut.webp
-PROD /produits/youtube-premium-maroc/ |imgs 0 |og https://saiddigital.dpdns.org/assets/logos/youtube.webp
-PROD /fr/produits/youtube-premium-maroc/ |imgs 0 |og https://saiddigital.dpdns.org/assets/logos/youtube.webp
-PROD /en/products/youtube-premium/ |imgs 0 |og https://saiddigital.dpdns.org/assets/logos/youtube.webp
-PROD /produits/spotify-premium-maroc/ |imgs 0 |og https://saiddigital.dpdns.org/assets/logos/spotify.webp
-PROD /fr/produits/spotify-premium-maroc/ |imgs 0 |og https://saiddigital.dpdns.org/assets/logos/spotify.webp
-PROD /en/products/spotify-premium/ |imgs 0 |og https://saiddigital.dpdns.org/assets/logos/spotify.webp
-PROD /produits/gemini-maroc/ |imgs 0 |og https://saiddigital.dpdns.org/assets/logos/gemini.webp
-PROD /fr/produits/gemini-maroc/ |imgs 0 |og https://saiddigital.dpdns.org/assets/logos/gemini.webp
-PROD /en/products/gemini/ |imgs 0 |og https://saiddigital.dpdns.org/assets/logos/gemini.webp
-PROD /produits/perplexity-pro-maroc/ |imgs 0 |og https://saiddigital.dpdns.org/assets/logos/perplexity.webp
-PROD /fr/produits/perplexity-pro-maroc/ |imgs 0 |og https://saiddigital.dpdns.org/assets/logos/perplexity.webp
-PROD /en/products/perplexity-pro/ |imgs 0 |og https://saiddigital.dpdns.org/assets/logos/perplexity.webp
-PROD /produits/disney-plus-maroc/ |imgs 0 |og https://saiddigital.dpdns.org/assets/logos/disney.webp
-PROD /fr/produits/disney-plus-maroc/ |imgs 0 |og https://saiddigital.dpdns.org/assets/logos/disney.webp
-PROD /en/products/disney-plus/ |imgs 0 |og https://saiddigital.dpdns.org/assets/logos/disney.webp
-PROD /produits/duolingo-super-maroc/ |imgs 0 |og https://saiddigital.dpdns.org/assets/logos/duolingo.webp
-PROD /fr/produits/duolingo-super-maroc/ |imgs 0 |og https://saiddigital.dpdns.org/assets/logos/duolingo.webp
-PROD /en/products/duolingo-super/ |imgs 0 |og https://saiddigital.dpdns.org/assets/logos/duolingo.webp
-PROD /produits/shahid-vip-maroc/ |imgs 0 |og https://saiddigital.dpdns.org/assets/logos/shahid.webp
-PROD /fr/produits/shahid-vip-maroc/ |imgs 0 |og https://saiddigital.dpdns.org/assets/logos/shahid.webp
-PROD /en/products/shahid-vip/ |imgs 0 |og https://saiddigital.dpdns.org/assets/logos/shahid.webp
-PROD /produits/prime-video-maroc/ |imgs 0 |og https://saiddigital.dpdns.org/og-said-digital.jpg
-PROD /fr/produits/prime-video-maroc/ |imgs 0 |og https://saiddigital.dpdns.org/og-said-digital.jpg
-PROD /en/products/prime-video/ |imgs 0 |og https://saiddigital.dpdns.org/og-said-digital.jpg
-PROD /produits/surfshark-vpn-maroc/ |imgs 0 |og https://saiddigital.dpdns.org/assets/logos/surfshark.webp
-PROD /fr/produits/surfshark-vpn-maroc/ |imgs 0 |og https://saiddigital.dpdns.org/assets/logos/surfshark.webp
-PROD /en/products/surfshark-vpn/ |imgs 0 |og https://saiddigital.dpdns.org/assets/logos/surfshark.webp
-PROD /produits/osn-plus-maroc/ |imgs 0 |og https://saiddigital.dpdns.org/assets/logos/osn.webp
-PROD /fr/produits/osn-plus-maroc/ |imgs 0 |og https://saiddigital.dpdns.org/assets/logos/osn.webp
-PROD /en/products/osn-plus/ |imgs 0 |og https://saiddigital.dpdns.org/assets/logos/osn.webp
-PROD /produits/crunchyroll-premium-maroc/ |imgs 0 |og https://saiddigital.dpdns.org/assets/logos/crunchyroll.webp
-PROD /fr/produits/crunchyroll-premium-maroc/ |imgs 0 |og https://saiddigital.dpdns.org/assets/logos/crunchyroll.webp
-PROD /en/products/crunchyroll-premium/ |imgs 0 |og https://saiddigital.dpdns.org/assets/logos/crunchyroll.webp
-PROD /produits/apple-music-maroc/ |imgs 0 |og https://saiddigital.dpdns.org/og-said-digital.jpg
-PROD /fr/produits/apple-music-maroc/ |imgs 0 |og https://saiddigital.dpdns.org/og-said-digital.jpg
-PROD /en/products/apple-music/ |imgs 0 |og https://saiddigital.dpdns.org/og-said-digital.jpg
-PROD /produits/cursor-pro-maroc/ |imgs 0 |og https://saiddigital.dpdns.org/og-said-digital.jpg
-PROD /fr/produits/cursor-pro-maroc/ |imgs 0 |og https://saiddigital.dpdns.org/og-said-digital.jpg
-PROD /en/products/cursor-pro/ |imgs 0 |og https://saiddigital.dpdns.org/og-said-digital.jpg
-PROD /produits/grok-maroc/ |imgs 0 |og https://saiddigital.dpdns.org/og-said-digital.jpg
-PROD /fr/produits/grok-maroc/ |imgs 0 |og https://saiddigital.dpdns.org/og-said-digital.jpg
-PROD /en/products/grok/ |imgs 0 |og https://saiddigital.dpdns.org/og-said-digital.jpg
-PROD /produits/adobe-creative-cloud-maroc/ |imgs 0 |og https://saiddigital.dpdns.org/assets/logos/adobe.webp
-PROD /fr/produits/adobe-creative-cloud-maroc/ |imgs 0 |og https://saiddigital.dpdns.org/assets/logos/adobe.webp
-PROD /en/products/adobe-creative-cloud/ |imgs 0 |og https://saiddigital.dpdns.org/assets/logos/adobe.webp
-PROD /produits/lovable-pro-maroc/ |imgs 0 |og https://saiddigital.dpdns.org/og-said-digital.jpg
-PROD /fr/produits/lovable-pro-maroc/ |imgs 0 |og https://saiddigital.dpdns.org/og-said-digital.jpg
-PROD /en/products/lovable-pro/ |imgs 0 |og https://saiddigital.dpdns.org/og-said-digital.jpg
-PROD /produits/openart-ai-maroc/ |imgs 0 |og https://saiddigital.dpdns.org/og-said-digital.jpg
-PROD /fr/produits/openart-ai-maroc/ |imgs 0 |og https://saiddigital.dpdns.org/og-said-digital.jpg
-PROD /en/products/openart-ai/ |imgs 0 |og https://saiddigital.dpdns.org/og-said-digital.jpg
-PROD /produits/nordvpn-maroc/ |imgs 0 |og https://saiddigital.dpdns.org/assets/logos/nordvpn.webp
-PROD /fr/produits/nordvpn-maroc/ |imgs 0 |og https://saiddigital.dpdns.org/assets/logos/nordvpn.webp
-PROD /en/products/nordvpn/ |imgs 0 |og https://saiddigital.dpdns.org/assets/logos/nordvpn.webp
-PROD /produits/midjourney-maroc/ |imgs 0 |og https://saiddigital.dpdns.org/assets/logos/midjourney.webp
-PROD /fr/produits/midjourney-maroc/ |imgs 0 |og https://saiddigital.dpdns.org/assets/logos/midjourney.webp
-PROD /en/products/midjourney/ |imgs 0 |og https://saiddigital.dpdns.org/assets/logos/midjourney.webp
-PROD /produits/leonardo-ai-maroc/ |imgs 0 |og https://saiddigital.dpdns.org/assets/logos/leonardo.webp
-PROD /fr/produits/leonardo-ai-maroc/ |imgs 0 |og https://saiddigital.dpdns.org/assets/logos/leonardo.webp
-PROD /en/products/leonardo-ai/ |imgs 0 |og https://saiddigital.dpdns.org/assets/logos/leonardo.webp
-PROD /produits/microsoft-365-maroc/ |imgs 0 |og https://saiddigital.dpdns.org/og-said-digital.jpg
-PROD /fr/produits/microsoft-365-maroc/ |imgs 0 |og https://saiddigital.dpdns.org/og-said-digital.jpg
+PROD /produits/ |imgs 0 |og https://saidsub.cv/og-said-digital.jpg
+PROD /fr/produits/ |imgs 0 |og https://saidsub.cv/og-said-digital.jpg
+PROD /produits/chatgpt-plus-maroc/ |imgs 0 |og https://saidsub.cv/assets/logos/chatgpt.webp
+PROD /produits/canva-pro-maroc/ |imgs 0 |og https://saidsub.cv/assets/logos/canva.webp
+PROD /fr/produits/chatgpt-plus-maroc/ |imgs 0 |og https://saidsub.cv/assets/logos/chatgpt.webp
+PROD /fr/produits/canva-pro-maroc/ |imgs 0 |og https://saidsub.cv/assets/logos/canva.webp
+PROD /produits/capcut-pro-maroc/ |imgs 1 |og https://saidsub.cv/assets/logos/capcut.webp
+PROD /fr/produits/capcut-pro-maroc/ |imgs 1 |og https://saidsub.cv/assets/logos/capcut.webp
+PROD /en/products/ |imgs 0 |og https://saidsub.cv/og-said-digital.jpg
+PROD /en/products/chatgpt-plus/ |imgs 0 |og https://saidsub.cv/assets/logos/chatgpt.webp
+PROD /en/products/canva-pro/ |imgs 0 |og https://saidsub.cv/assets/logos/canva.webp
+PROD /produits/claude-pro-maroc/ |imgs 0 |og https://saidsub.cv/assets/logos/claude.webp
+PROD /fr/produits/claude-pro-maroc/ |imgs 0 |og https://saidsub.cv/assets/logos/claude.webp
+PROD /en/products/claude-pro/ |imgs 0 |og https://saidsub.cv/assets/logos/claude.webp
+PROD /produits/netflix-maroc/ |imgs 0 |og https://saidsub.cv/assets/logos/netflix.webp
+PROD /fr/produits/netflix-maroc/ |imgs 0 |og https://saidsub.cv/assets/logos/netflix.webp
+PROD /en/products/netflix/ |imgs 0 |og https://saidsub.cv/assets/logos/netflix.webp
+PROD /en/products/capcut-pro/ |imgs 0 |og https://saidsub.cv/assets/logos/capcut.webp
+PROD /produits/youtube-premium-maroc/ |imgs 0 |og https://saidsub.cv/assets/logos/youtube.webp
+PROD /fr/produits/youtube-premium-maroc/ |imgs 0 |og https://saidsub.cv/assets/logos/youtube.webp
+PROD /en/products/youtube-premium/ |imgs 0 |og https://saidsub.cv/assets/logos/youtube.webp
+PROD /produits/spotify-premium-maroc/ |imgs 0 |og https://saidsub.cv/assets/logos/spotify.webp
+PROD /fr/produits/spotify-premium-maroc/ |imgs 0 |og https://saidsub.cv/assets/logos/spotify.webp
+PROD /en/products/spotify-premium/ |imgs 0 |og https://saidsub.cv/assets/logos/spotify.webp
+PROD /produits/gemini-maroc/ |imgs 0 |og https://saidsub.cv/assets/logos/gemini.webp
+PROD /fr/produits/gemini-maroc/ |imgs 0 |og https://saidsub.cv/assets/logos/gemini.webp
+PROD /en/products/gemini/ |imgs 0 |og https://saidsub.cv/assets/logos/gemini.webp
+PROD /produits/perplexity-pro-maroc/ |imgs 0 |og https://saidsub.cv/assets/logos/perplexity.webp
+PROD /fr/produits/perplexity-pro-maroc/ |imgs 0 |og https://saidsub.cv/assets/logos/perplexity.webp
+PROD /en/products/perplexity-pro/ |imgs 0 |og https://saidsub.cv/assets/logos/perplexity.webp
+PROD /produits/disney-plus-maroc/ |imgs 0 |og https://saidsub.cv/assets/logos/disney.webp
+PROD /fr/produits/disney-plus-maroc/ |imgs 0 |og https://saidsub.cv/assets/logos/disney.webp
+PROD /en/products/disney-plus/ |imgs 0 |og https://saidsub.cv/assets/logos/disney.webp
+PROD /produits/duolingo-super-maroc/ |imgs 0 |og https://saidsub.cv/assets/logos/duolingo.webp
+PROD /fr/produits/duolingo-super-maroc/ |imgs 0 |og https://saidsub.cv/assets/logos/duolingo.webp
+PROD /en/products/duolingo-super/ |imgs 0 |og https://saidsub.cv/assets/logos/duolingo.webp
+PROD /produits/shahid-vip-maroc/ |imgs 0 |og https://saidsub.cv/assets/logos/shahid.webp
+PROD /fr/produits/shahid-vip-maroc/ |imgs 0 |og https://saidsub.cv/assets/logos/shahid.webp
+PROD /en/products/shahid-vip/ |imgs 0 |og https://saidsub.cv/assets/logos/shahid.webp
+PROD /produits/prime-video-maroc/ |imgs 0 |og https://saidsub.cv/og-said-digital.jpg
+PROD /fr/produits/prime-video-maroc/ |imgs 0 |og https://saidsub.cv/og-said-digital.jpg
+PROD /en/products/prime-video/ |imgs 0 |og https://saidsub.cv/og-said-digital.jpg
+PROD /produits/surfshark-vpn-maroc/ |imgs 0 |og https://saidsub.cv/assets/logos/surfshark.webp
+PROD /fr/produits/surfshark-vpn-maroc/ |imgs 0 |og https://saidsub.cv/assets/logos/surfshark.webp
+PROD /en/products/surfshark-vpn/ |imgs 0 |og https://saidsub.cv/assets/logos/surfshark.webp
+PROD /produits/osn-plus-maroc/ |imgs 0 |og https://saidsub.cv/assets/logos/osn.webp
+PROD /fr/produits/osn-plus-maroc/ |imgs 0 |og https://saidsub.cv/assets/logos/osn.webp
+PROD /en/products/osn-plus/ |imgs 0 |og https://saidsub.cv/assets/logos/osn.webp
+PROD /produits/crunchyroll-premium-maroc/ |imgs 0 |og https://saidsub.cv/assets/logos/crunchyroll.webp
+PROD /fr/produits/crunchyroll-premium-maroc/ |imgs 0 |og https://saidsub.cv/assets/logos/crunchyroll.webp
+PROD /en/products/crunchyroll-premium/ |imgs 0 |og https://saidsub.cv/assets/logos/crunchyroll.webp
+PROD /produits/apple-music-maroc/ |imgs 0 |og https://saidsub.cv/og-said-digital.jpg
+PROD /fr/produits/apple-music-maroc/ |imgs 0 |og https://saidsub.cv/og-said-digital.jpg
+PROD /en/products/apple-music/ |imgs 0 |og https://saidsub.cv/og-said-digital.jpg
+PROD /produits/cursor-pro-maroc/ |imgs 0 |og https://saidsub.cv/og-said-digital.jpg
+PROD /fr/produits/cursor-pro-maroc/ |imgs 0 |og https://saidsub.cv/og-said-digital.jpg
+PROD /en/products/cursor-pro/ |imgs 0 |og https://saidsub.cv/og-said-digital.jpg
+PROD /produits/grok-maroc/ |imgs 0 |og https://saidsub.cv/og-said-digital.jpg
+PROD /fr/produits/grok-maroc/ |imgs 0 |og https://saidsub.cv/og-said-digital.jpg
+PROD /en/products/grok/ |imgs 0 |og https://saidsub.cv/og-said-digital.jpg
+PROD /produits/adobe-creative-cloud-maroc/ |imgs 0 |og https://saidsub.cv/assets/logos/adobe.webp
+PROD /fr/produits/adobe-creative-cloud-maroc/ |imgs 0 |og https://saidsub.cv/assets/logos/adobe.webp
+PROD /en/products/adobe-creative-cloud/ |imgs 0 |og https://saidsub.cv/assets/logos/adobe.webp
+PROD /produits/lovable-pro-maroc/ |imgs 0 |og https://saidsub.cv/og-said-digital.jpg
+PROD /fr/produits/lovable-pro-maroc/ |imgs 0 |og https://saidsub.cv/og-said-digital.jpg
+PROD /en/products/lovable-pro/ |imgs 0 |og https://saidsub.cv/og-said-digital.jpg
+PROD /produits/openart-ai-maroc/ |imgs 0 |og https://saidsub.cv/og-said-digital.jpg
+PROD /fr/produits/openart-ai-maroc/ |imgs 0 |og https://saidsub.cv/og-said-digital.jpg
+PROD /en/products/openart-ai/ |imgs 0 |og https://saidsub.cv/og-said-digital.jpg
+PROD /produits/nordvpn-maroc/ |imgs 0 |og https://saidsub.cv/assets/logos/nordvpn.webp
+PROD /fr/produits/nordvpn-maroc/ |imgs 0 |og https://saidsub.cv/assets/logos/nordvpn.webp
+PROD /en/products/nordvpn/ |imgs 0 |og https://saidsub.cv/assets/logos/nordvpn.webp
+PROD /produits/midjourney-maroc/ |imgs 0 |og https://saidsub.cv/assets/logos/midjourney.webp
+PROD /fr/produits/midjourney-maroc/ |imgs 0 |og https://saidsub.cv/assets/logos/midjourney.webp
+PROD /en/products/midjourney/ |imgs 0 |og https://saidsub.cv/assets/logos/midjourney.webp
+PROD /produits/leonardo-ai-maroc/ |imgs 0 |og https://saidsub.cv/assets/logos/leonardo.webp
+PROD /fr/produits/leonardo-ai-maroc/ |imgs 0 |og https://saidsub.cv/assets/logos/leonardo.webp
+PROD /en/products/leonardo-ai/ |imgs 0 |og https://saidsub.cv/assets/logos/leonardo.webp
+PROD /produits/microsoft-365-maroc/ |imgs 0 |og https://saidsub.cv/og-said-digital.jpg
+PROD /fr/produits/microsoft-365-maroc/ |imgs 0 |og https://saidsub.cv/og-said-digital.jpg
 SAMPLE_MISSING /blog/chatgpt-plus-pour-freelances-maroc/
 SAMPLE_MISSING /fr/blog/chatgpt-plus-pour-restaurants-maroc/
 SAMPLE_MISSING /en/blog/chatgpt-plus-for-freelancers-morocco/

@@ -1,5 +1,5 @@
 import re,json,urllib.request,concurrent.futures,collections,html
-BASE='https://saiddigital.dpdns.org'
+BASE='https://saidsub.cv'
 def fetch(url):
     try:
         req=urllib.request.Request(url,headers={'User-Agent':'Mozilla/5.0 seo-batch49-verify'})
@@ -57,6 +57,6 @@ out.append(f'Changed pages live with batch49 marker: {marker}/{len(changed)}')
 out.append('Price tokens on changed live pages: '+json.dumps(price_tokens,ensure_ascii=False))
 out.append('WhatsApp links on changed live pages: '+json.dumps(wa,ensure_ascii=False))
 out.append('Official outbound links: script check returned 200 for 12 of 16 product links plus hub ChatGPT pricing read in browser; Canva Pro, Figma pricing, Grok and Midjourney failed the script fetch (bot protection) but each was opened and read in the browser on 31 Dec 2026 and loads.')
-out.append('GSC read-only (URL-prefix property https://saiddigital.dpdns.org/, checked 31 Dec 2026): indexed 0, not indexed 293, total clicks 0, total impressions 0 (last 3 months); sitemap /sitemap.xml status Success, submitted 25 Dec 2026, last read 25 Dec 2026, discovered pages 293. No indexing request, no sitemap resubmission.')
+out.append('GSC read-only (URL-prefix property https://saidsub.cv/, checked 31 Dec 2026): indexed 0, not indexed 293, total clicks 0, total impressions 0 (last 3 months); sitemap /sitemap.xml status Success, submitted 25 Dec 2026, last read 25 Dec 2026, discovered pages 293. No indexing request, no sitemap resubmission.')
 open('seo-batch49-verify.txt','w',encoding='utf-8').write('\n'.join(out)+'\n')
 print('\n'.join(out))

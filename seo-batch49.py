@@ -3,7 +3,7 @@ DATE='2026-12-31'; VDATE='31 December 2026'
 sm=open('sitemap.xml',encoding='utf-8').read(); urls=re.findall(r'<loc>([^<]+)</loc>',sm)
 assert len(urls)==700, len(urls)
 def fpath(u):
-    p=u.replace('https://saiddigital.dpdns.org','').strip('/')
+    p=u.replace('https://saidsub.cv','').strip('/')
     return (p+'/index.html') if p else 'index.html'
 frozen=[u for u in urls if 'apple-tv' in u or 'peacock' in u]
 HUB='en/blog/subscription-for-company-small-team/index.html'
@@ -122,7 +122,7 @@ for p in changed:
     wa[p]=f"{sum(1 for x in links_wa if 'text=' in x)}/{len(links_wa)} source-tagged"
 notes=[]
 notes.append('SEO batch 49 notes - 31 December 2026')
-notes.append('Hub chosen: https://saiddigital.dpdns.org/en/blog/subscription-for-company-small-team/ - existing English page whose intent is subscriptions for a company/small team in Morocco, closest to digital subscriptions for small business Morocco; no new page. It is a generic small-team page, not a trade-sector page; every other sector page was hash-guarded and unchanged.')
+notes.append('Hub chosen: https://saidsub.cv/en/blog/subscription-for-company-small-team/ - existing English page whose intent is subscriptions for a company/small team in Morocco, closest to digital subscriptions for small business Morocco; no new page. It is a generic small-team page, not a trade-sector page; every other sector page was hash-guarded and unchanged.')
 notes.append(f'Hub links added: hub to money pages {hub_out} (ChatGPT Plus, Canva Pro, prices, how-to-pay, guarantee); back-links to hub from money/family pages {family_to_hub} (including ChatGPT Plus and Canva Pro product pages).')
 notes.append('Family method: slug-pattern grouping (product token normalised) over the 700 sitemap URLs, by language, excluding sector pages, frozen Apple TV+/Peacock, city, gratuit and cheap families already done. Largest remaining non-sector family: EN product pages <product> = 16 (ar produits <product>-maroc = 16, fr produits <product>-maroc = 16; gratuit 7 done, cheap 7+7 done, prix 3). Chosen: the 16 EN product pages.')
 notes.append(f'Family similarity (mean pairwise Jaccard of visible-text word 5-grams, 16 EN product pages): before {sim_before}, after {sim_after}.')

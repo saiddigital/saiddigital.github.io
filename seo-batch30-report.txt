@@ -6,6 +6,6 @@ blog_label={'/blog/': 'المدونة', '/fr/blog/': 'Blog', '/en/blog/': 'Blog'
 sitemap count=700 loc_sha_before=e10c58482cef2cb21a756b01561cad2cbe21ad69c52f6bc8c57847da46161a07 loc_sha_after=e10c58482cef2cb21a756b01561cad2cbe21ad69c52f6bc8c57847da46161a07
 sitemap lastmod changed=381 already2026-12-29=69
 samples:
-AR https://saiddigital.dpdns.org/blog/abonnement-agence-bancaire-maroc/ dateModified=2026-12-26 wa=2
-FR https://saiddigital.dpdns.org/fr/blog/abonnement-agence-bancaire-maroc/ dateModified=2026-12-26 wa=2
-EN https://saiddigital.dpdns.org/en/blog/buy-in-one-country-use-in-another/ dateModified=2026-12-25 wa=2
+AR https://saidsub.cv/blog/abonnement-agence-bancaire-maroc/ dateModified=2026-12-26 wa=2
+FR https://saidsub.cv/fr/blog/abonnement-agence-bancaire-maroc/ dateModified=2026-12-26 wa=2
+EN https://saidsub.cv/en/blog/buy-in-one-country-use-in-another/ dateModified=2026-12-25 wa=2

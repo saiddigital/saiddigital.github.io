@@ -25,6 +25,6 @@ gate=open('seo-batch61-gate.txt',encoding='utf-8').read()
 for m in re.finditer(r'frozen sha256 (\S+) ([0-9a-f]+)',gate):
  now=hashlib.sha256(open(m.group(1),'rb').read()).hexdigest()
  log.append('frozen '+m.group(1)+' identical='+str(now==m.group(2)))
-log.append('note: sitemap loc host is saiddigital.dpdns.org but live host at verify time is saidsub.cv (concurrent domain change); reachability checked on saidsub.cv paths')
+log.append('note: sitemap loc host is saidsub.cv but live host at verify time is saidsub.cv (concurrent domain change); reachability checked on saidsub.cv paths')
 open('seo-batch61-verify.txt','w',encoding='utf-8').write('\n'.join(log)+'\n')
 print('\n'.join(log))

@@ -31,7 +31,7 @@ JSONLD total 2257 invalid 0 []
 349 occurrences site-wide (700 sitemap pages) 0
 live bytes identical to repo file 700 / 700 diff 0 []
 500 MAD pages []
-700 in meta pages ['https://saiddigital.dpdns.org/en/blog/cheap-chatgpt-plus-morocco/', 'https://saiddigital.dpdns.org/fr/'] 700 in schema pages count 5 ['https://saiddigital.dpdns.org/blog/chatgpt-plus-gratuit-maroc/', 'https://saiddigital.dpdns.org/en/blog/cheap-chatgpt-plus-morocco/', 'https://saiddigital.dpdns.org/en/blog/cheap-chatgpt-plus-morocco/', 'https://saiddigital.dpdns.org/en/blog/cheap-chatgpt-plus/', 'https://saiddigital.dpdns.org/blog/abonnements-digitaux-casablanca/']
+700 in meta pages ['https://saidsub.cv/en/blog/cheap-chatgpt-plus-morocco/', 'https://saidsub.cv/fr/'] 700 in schema pages count 5 ['https://saidsub.cv/blog/chatgpt-plus-gratuit-maroc/', 'https://saidsub.cv/en/blog/cheap-chatgpt-plus-morocco/', 'https://saidsub.cv/en/blog/cheap-chatgpt-plus-morocco/', 'https://saidsub.cv/en/blog/cheap-chatgpt-plus/', 'https://saidsub.cv/blog/abonnements-digitaux-casablanca/']
 FROZEN live==repo produits/apple-tv-plus-maroc/index.html True
 FROZEN live==repo fr/produits/apple-tv-plus-maroc/index.html True
 FROZEN live==repo en/products/apple-tv-plus/index.html True

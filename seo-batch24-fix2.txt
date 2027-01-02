@@ -1,9 +1,9 @@
 ANCHOR before=comment payer sans carte bancaire
 ANCHOR replaced=1
-URLBLOCK <url><loc>https://saiddigital.dpdns.org/fr/blog/prix-chatgpt-plus-maroc/</loc>
+URLBLOCK <url><loc>https://saidsub.cv/fr/blog/prix-chatgpt-plus-maroc/</loc>
     <xhtml:link rel="alternate" hreflang="ar-MA" href="https://saiddigital.dpdns. lastmodReplaced=1
-URLBLOCK <url><loc>https://saiddigital.dpdns.org/fr/blog/prix-canva-pro-maroc/</loc>
-    <xhtml:link rel="alternate" hreflang="ar-MA" href="https://saiddigital.dpdns.org lastmodReplaced=1
-URLBLOCK <url><loc>https://saiddigital.dpdns.org/blog/prix-chatgpt-plus-maroc/</loc><lastmod>2026-12-29</lastmod><xhtml:link rel="alternate" hreflang="ar-MA" href="https lastmodReplaced=1
-URLBLOCK <url><loc>https://saiddigital.dpdns.org/blog/prix-canva-pro-maroc/</loc><lastmod>2026-12-29</lastmod><xhtml:link rel="alternate" hreflang="ar-MA" href="https:// lastmodReplaced=1
+URLBLOCK <url><loc>https://saidsub.cv/fr/blog/prix-canva-pro-maroc/</loc>
+    <xhtml:link rel="alternate" hreflang="ar-MA" href="https://saidsub.cv lastmodReplaced=1
+URLBLOCK <url><loc>https://saidsub.cv/blog/prix-chatgpt-plus-maroc/</loc><lastmod>2026-12-29</lastmod><xhtml:link rel="alternate" hreflang="ar-MA" href="https lastmodReplaced=1
+URLBLOCK <url><loc>https://saidsub.cv/blog/prix-canva-pro-maroc/</loc><lastmod>2026-12-29</lastmod><xhtml:link rel="alternate" hreflang="ar-MA" href="https:// lastmodReplaced=1
 SITEMAP urls=700 setIdentical=True

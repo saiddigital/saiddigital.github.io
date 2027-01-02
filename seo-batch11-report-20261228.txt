@@ -76,25 +76,25 @@ PRICETOKENS edited=21 unchanged=True detail={'blog/canva-pro-design-maroc/index.
 HOMEPAGE untouched=True
 ADDED snippets=26 digit_free=True
 CHANGED ['blog/canva-pro-design-maroc/index.html', 'blog/index.html', 'blog/spotify-premium-gratuit-maroc/index.html', 'en/blog/subscription-architect-design-office/index.html', 'en/blog/subscription-architecture-interior-design/index.html', 'en/blog/subscription-music-instrument-shop/index.html', 'en/blog/subscription-prices-developed-countries/index.html', 'en/products/apple-music/index.html', 'en/products/claude-pro/index.html', 'en/products/openart-ai/index.html', 'fr/blog/abonnement-magasin-instruments-musique-maroc/index.html', 'fr/blog/abonnements-createur-contenu-maroc/index.html', 'fr/blog/index.html', 'fr/blog/prix-abonnements-pays-developpes/index.html', 'fr/produits/apple-music-maroc/index.html', 'fr/produits/claude-pro-maroc/index.html', 'fr/produits/openart-ai-maroc/index.html', 'produits/apple-music-maroc/index.html', 'produits/claude-pro-maroc/index.html', 'produits/openart-ai-maroc/index.html', 'produits/spotify-premium-maroc/index.html']
-SITEMAP lastmod https://saiddigital.dpdns.org/blog/canva-pro-design-maroc/ updated=1
-SITEMAP lastmod https://saiddigital.dpdns.org/blog/ updated=1
-SITEMAP lastmod https://saiddigital.dpdns.org/blog/spotify-premium-gratuit-maroc/ updated=1
-SITEMAP lastmod https://saiddigital.dpdns.org/en/blog/subscription-architect-design-office/ updated=1
-SITEMAP lastmod https://saiddigital.dpdns.org/en/blog/subscription-architecture-interior-design/ updated=1
-SITEMAP lastmod https://saiddigital.dpdns.org/en/blog/subscription-music-instrument-shop/ updated=1
-SITEMAP lastmod https://saiddigital.dpdns.org/en/blog/subscription-prices-developed-countries/ updated=1
-SITEMAP lastmod https://saiddigital.dpdns.org/en/products/apple-music/ updated=1
-SITEMAP lastmod https://saiddigital.dpdns.org/en/products/claude-pro/ updated=1
-SITEMAP lastmod https://saiddigital.dpdns.org/en/products/openart-ai/ updated=1
-SITEMAP lastmod https://saiddigital.dpdns.org/fr/blog/abonnement-magasin-instruments-musique-maroc/ updated=1
-SITEMAP lastmod https://saiddigital.dpdns.org/fr/blog/abonnements-createur-contenu-maroc/ updated=1
-SITEMAP lastmod https://saiddigital.dpdns.org/fr/blog/ updated=1
-SITEMAP lastmod https://saiddigital.dpdns.org/fr/blog/prix-abonnements-pays-developpes/ updated=1
-SITEMAP lastmod https://saiddigital.dpdns.org/fr/produits/apple-music-maroc/ updated=1
-SITEMAP lastmod https://saiddigital.dpdns.org/fr/produits/claude-pro-maroc/ updated=1
-SITEMAP lastmod https://saiddigital.dpdns.org/fr/produits/openart-ai-maroc/ updated=1
-SITEMAP lastmod https://saiddigital.dpdns.org/produits/apple-music-maroc/ updated=1
-SITEMAP lastmod https://saiddigital.dpdns.org/produits/claude-pro-maroc/ updated=1
-SITEMAP lastmod https://saiddigital.dpdns.org/produits/openart-ai-maroc/ updated=1
-SITEMAP lastmod https://saiddigital.dpdns.org/produits/spotify-premium-maroc/ updated=1
+SITEMAP lastmod https://saidsub.cv/blog/canva-pro-design-maroc/ updated=1
+SITEMAP lastmod https://saidsub.cv/blog/ updated=1
+SITEMAP lastmod https://saidsub.cv/blog/spotify-premium-gratuit-maroc/ updated=1
+SITEMAP lastmod https://saidsub.cv/en/blog/subscription-architect-design-office/ updated=1
+SITEMAP lastmod https://saidsub.cv/en/blog/subscription-architecture-interior-design/ updated=1
+SITEMAP lastmod https://saidsub.cv/en/blog/subscription-music-instrument-shop/ updated=1
+SITEMAP lastmod https://saidsub.cv/en/blog/subscription-prices-developed-countries/ updated=1
+SITEMAP lastmod https://saidsub.cv/en/products/apple-music/ updated=1
+SITEMAP lastmod https://saidsub.cv/en/products/claude-pro/ updated=1
+SITEMAP lastmod https://saidsub.cv/en/products/openart-ai/ updated=1
+SITEMAP lastmod https://saidsub.cv/fr/blog/abonnement-magasin-instruments-musique-maroc/ updated=1
+SITEMAP lastmod https://saidsub.cv/fr/blog/abonnements-createur-contenu-maroc/ updated=1
+SITEMAP lastmod https://saidsub.cv/fr/blog/ updated=1
+SITEMAP lastmod https://saidsub.cv/fr/blog/prix-abonnements-pays-developpes/ updated=1
+SITEMAP lastmod https://saidsub.cv/fr/produits/apple-music-maroc/ updated=1
+SITEMAP lastmod https://saidsub.cv/fr/produits/claude-pro-maroc/ updated=1
+SITEMAP lastmod https://saidsub.cv/fr/produits/openart-ai-maroc/ updated=1
+SITEMAP lastmod https://saidsub.cv/produits/apple-music-maroc/ updated=1
+SITEMAP lastmod https://saidsub.cv/produits/claude-pro-maroc/ updated=1
+SITEMAP lastmod https://saidsub.cv/produits/openart-ai-maroc/ updated=1
+SITEMAP lastmod https://saidsub.cv/produits/spotify-premium-maroc/ updated=1
 SITEMAP count_before=700 count_after=700 identical_set=True lastmod_updated=21

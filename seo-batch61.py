@@ -199,7 +199,7 @@ if ok:
  if len(locs)!=700: ok=False; log.append('SITEMAP COUNT GATE FAIL')
  newsitemap=sm
  for path in cand:
-  url='https://saiddigital.dpdns.org/'+path.replace('index.html','')
+  url='https://saidsub.cv/'+path.replace('index.html','')
   pat=re.compile(r'(<loc>'+re.escape(url)+r'</loc>\s*<lastmod>)[^<]*(</lastmod>)')
   if pat.search(newsitemap): newsitemap=pat.sub(r'\g<1>2027-01-01\g<2>',newsitemap)
   else: log.append('sitemap lastmod pattern not found for '+url)

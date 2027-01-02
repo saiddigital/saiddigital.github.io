@@ -4,8 +4,8 @@ BEFORE file=fr/prix-abonnements-maroc/index.html ld={"FAQPage": 1, "Question": 3
 BEFORE file=en/prices/index.html ld={"FAQPage": 1, "Question": 3, "Answer": 3, "BreadcrumbList": 1, "ListItem": 2, "Product": 2, "Offer": 2, "Organization": 2, "Brand": 2} itemlist_items=0 products=[('ChatGPT Plus', [('15', 'USD')]), ('Canva Pro', [('9', 'USD')])] wa_total=4 wa_bare=0 meta_len=160 breadcrumb=1 faq=1
 converted en/products/index.html [('ChatGPT Plus — private account', '120 MAD', 'kept 15 USD'), ('Canva Pro — on your own email', '30 MAD', 'kept 9 USD')]
 converted en/prices/index.html [('ChatGPT Plus', '120 MAD', 'kept 15 USD'), ('Canva Pro', '30 MAD', 'kept 9 USD')]
-sitemap entry https://saiddigital.dpdns.org/en/products/ changed=False
-sitemap entry https://saiddigital.dpdns.org/en/prices/ changed=False
+sitemap entry https://saidsub.cv/en/products/ changed=False
+sitemap entry https://saidsub.cv/en/prices/ changed=False
 sitemap_count=700 identical_order=True
 AFTER file=en/products/index.html ld={"FAQPage": 1, "Question": 2, "Answer": 2, "BreadcrumbList": 1, "ListItem": 5, "ItemList": 1, "Product": 3, "Offer": 4, "Organization": 4} itemlist_items=3 products=[('CapCut Pro', []), ('Canva Pro — on your own email', [('30', 'MAD'), ('9', 'USD')]), ('ChatGPT Plus — private account', [('120', 'MAD'), ('15', 'USD')])] wa_total=2 wa_bare=0 meta_len=153 breadcrumb=1 faq=1
 AFTER file=prix-abonnements-maroc/index.html ld={"FAQPage": 1, "Question": 4, "Answer": 4, "BreadcrumbList": 1, "ListItem": 2, "Product": 2, "Offer": 2, "Organization": 2, "Brand": 2} itemlist_items=0 products=[('ChatGPT Plus', [('120', 'MAD')]), ('Canva Pro', [('30', 'MAD')])] wa_total=4 wa_bare=0 meta_len=158 breadcrumb=1 faq=1

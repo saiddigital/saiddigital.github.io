@@ -1,50 +1,50 @@
 HR pages=54 gaps_before={'ar': 17, 'en': 20, 'fr': 4} fixed=41
- GAPFIX https://saiddigital.dpdns.org/blog/abonnement-clinique-cabinet-dentaire-maroc/
- GAPFIX https://saiddigital.dpdns.org/en/blog/subscription-clinic-dental-practice/
- GAPFIX https://saiddigital.dpdns.org/blog/abonnement-avocat-comptable-cabinet-maroc/
- GAPFIX https://saiddigital.dpdns.org/fr/blog/abonnement-avocat-comptable-cabinet-maroc/
- GAPFIX https://saiddigital.dpdns.org/en/blog/subscription-lawyer-accountant-firm/
- GAPFIX https://saiddigital.dpdns.org/blog/abonnement-pharmacie-parapharmacie-maroc/
- GAPFIX https://saiddigital.dpdns.org/en/blog/subscription-pharmacy-parapharmacy/
- GAPFIX https://saiddigital.dpdns.org/blog/abonnement-architecte-bureau-etudes-maroc/
- GAPFIX https://saiddigital.dpdns.org/en/blog/subscription-architect-design-office/
- GAPFIX https://saiddigital.dpdns.org/blog/abonnement-opticien-maroc/
- GAPFIX https://saiddigital.dpdns.org/en/blog/subscription-optician/
- GAPFIX https://saiddigital.dpdns.org/blog/abonnement-veterinaire-animalerie-maroc/
- GAPFIX https://saiddigital.dpdns.org/en/blog/subscription-private-school-nursery/
- GAPFIX https://saiddigital.dpdns.org/blog/abonnement-architecture-decoration-maroc/
- GAPFIX https://saiddigital.dpdns.org/fr/blog/abonnement-architecture-decoration-maroc/
- GAPFIX https://saiddigital.dpdns.org/en/blog/subscription-architecture-interior-design/
- GAPFIX https://saiddigital.dpdns.org/blog/abonnement-optique-maroc/
- GAPFIX https://saiddigital.dpdns.org/fr/blog/abonnement-optique-maroc/
- GAPFIX https://saiddigital.dpdns.org/en/blog/subscription-optician-shop/
- GAPFIX https://saiddigital.dpdns.org/en/blog/subscription-accounting-office/
- GAPFIX https://saiddigital.dpdns.org/blog/abonnement-dentiste-maroc/
- GAPFIX https://saiddigital.dpdns.org/fr/blog/abonnement-dentiste-maroc/
- GAPFIX https://saiddigital.dpdns.org/en/blog/subscription-dental-clinic/
- GAPFIX https://saiddigital.dpdns.org/blog/abonnement-notaire-maroc/
- GAPFIX https://saiddigital.dpdns.org/en/blog/subscription-notary-office/
- GAPFIX https://saiddigital.dpdns.org/blog/abonnement-laboratoire-analyses-maroc/
- GAPFIX https://saiddigital.dpdns.org/en/blog/subscription-medical-laboratory/
- GAPFIX https://saiddigital.dpdns.org/blog/abonnement-kinesitherapeute-maroc/
- GAPFIX https://saiddigital.dpdns.org/en/blog/subscription-physiotherapy-clinic/
- GAPFIX https://saiddigital.dpdns.org/blog/abonnement-huissier-justice-maroc/
- GAPFIX https://saiddigital.dpdns.org/en/blog/subscription-bailiff-office/
- GAPFIX https://saiddigital.dpdns.org/blog/abonnement-psychologue-maroc/
- GAPFIX https://saiddigital.dpdns.org/en/blog/subscription-psychologist-clinic/
- GAPFIX https://saiddigital.dpdns.org/blog/abonnement-orthophoniste-maroc/
- GAPFIX https://saiddigital.dpdns.org/en/blog/subscription-speech-therapist/
- GAPFIX https://saiddigital.dpdns.org/blog/abonnement-sage-femme-maroc/
- GAPFIX https://saiddigital.dpdns.org/en/blog/subscription-midwife/
- GAPFIX https://saiddigital.dpdns.org/en/blog/subscription-podiatrist/
- GAPFIX https://saiddigital.dpdns.org/en/blog/subscription-hearing-aid-clinic/
- GAPFIX https://saiddigital.dpdns.org/blog/abonnement-materiel-medical-orthopedie-maroc/
- GAPFIX https://saiddigital.dpdns.org/en/blog/subscription-medical-equipment-shop/
+ GAPFIX https://saidsub.cv/blog/abonnement-clinique-cabinet-dentaire-maroc/
+ GAPFIX https://saidsub.cv/en/blog/subscription-clinic-dental-practice/
+ GAPFIX https://saidsub.cv/blog/abonnement-avocat-comptable-cabinet-maroc/
+ GAPFIX https://saidsub.cv/fr/blog/abonnement-avocat-comptable-cabinet-maroc/
+ GAPFIX https://saidsub.cv/en/blog/subscription-lawyer-accountant-firm/
+ GAPFIX https://saidsub.cv/blog/abonnement-pharmacie-parapharmacie-maroc/
+ GAPFIX https://saidsub.cv/en/blog/subscription-pharmacy-parapharmacy/
+ GAPFIX https://saidsub.cv/blog/abonnement-architecte-bureau-etudes-maroc/
+ GAPFIX https://saidsub.cv/en/blog/subscription-architect-design-office/
+ GAPFIX https://saidsub.cv/blog/abonnement-opticien-maroc/
+ GAPFIX https://saidsub.cv/en/blog/subscription-optician/
+ GAPFIX https://saidsub.cv/blog/abonnement-veterinaire-animalerie-maroc/
+ GAPFIX https://saidsub.cv/en/blog/subscription-private-school-nursery/
+ GAPFIX https://saidsub.cv/blog/abonnement-architecture-decoration-maroc/
+ GAPFIX https://saidsub.cv/fr/blog/abonnement-architecture-decoration-maroc/
+ GAPFIX https://saidsub.cv/en/blog/subscription-architecture-interior-design/
+ GAPFIX https://saidsub.cv/blog/abonnement-optique-maroc/
+ GAPFIX https://saidsub.cv/fr/blog/abonnement-optique-maroc/
+ GAPFIX https://saidsub.cv/en/blog/subscription-optician-shop/
+ GAPFIX https://saidsub.cv/en/blog/subscription-accounting-office/
+ GAPFIX https://saidsub.cv/blog/abonnement-dentiste-maroc/
+ GAPFIX https://saidsub.cv/fr/blog/abonnement-dentiste-maroc/
+ GAPFIX https://saidsub.cv/en/blog/subscription-dental-clinic/
+ GAPFIX https://saidsub.cv/blog/abonnement-notaire-maroc/
+ GAPFIX https://saidsub.cv/en/blog/subscription-notary-office/
+ GAPFIX https://saidsub.cv/blog/abonnement-laboratoire-analyses-maroc/
+ GAPFIX https://saidsub.cv/en/blog/subscription-medical-laboratory/
+ GAPFIX https://saidsub.cv/blog/abonnement-kinesitherapeute-maroc/
+ GAPFIX https://saidsub.cv/en/blog/subscription-physiotherapy-clinic/
+ GAPFIX https://saidsub.cv/blog/abonnement-huissier-justice-maroc/
+ GAPFIX https://saidsub.cv/en/blog/subscription-bailiff-office/
+ GAPFIX https://saidsub.cv/blog/abonnement-psychologue-maroc/
+ GAPFIX https://saidsub.cv/en/blog/subscription-psychologist-clinic/
+ GAPFIX https://saidsub.cv/blog/abonnement-orthophoniste-maroc/
+ GAPFIX https://saidsub.cv/en/blog/subscription-speech-therapist/
+ GAPFIX https://saidsub.cv/blog/abonnement-sage-femme-maroc/
+ GAPFIX https://saidsub.cv/en/blog/subscription-midwife/
+ GAPFIX https://saidsub.cv/en/blog/subscription-podiatrist/
+ GAPFIX https://saidsub.cv/en/blog/subscription-hearing-aid-clinic/
+ GAPFIX https://saidsub.cv/blog/abonnement-materiel-medical-orthopedie-maroc/
+ GAPFIX https://saidsub.cv/en/blog/subscription-medical-equipment-shop/
 OFFTOPIC replaced=11
-LEGAL ec pages=['https://saiddigital.dpdns.org/en/blog/subscription-accounting-office/']
-LEGAL arch pages=['https://saiddigital.dpdns.org/blog/abonnement-architecte-bureau-etudes-maroc/', 'https://saiddigital.dpdns.org/fr/blog/abonnement-architecte-bureau-etudes-maroc/', 'https://saiddigital.dpdns.org/en/blog/subscription-architect-design-office/', 'https://saiddigital.dpdns.org/blog/abonnement-architecture-decoration-maroc/', 'https://saiddigital.dpdns.org/fr/blog/abonnement-architecture-decoration-maroc/', 'https://saiddigital.dpdns.org/en/blog/subscription-architecture-interior-design/']
-LEGAL not pages=['https://saiddigital.dpdns.org/blog/abonnement-notaire-maroc/', 'https://saiddigital.dpdns.org/fr/blog/abonnement-notaire-maroc/', 'https://saiddigital.dpdns.org/en/blog/subscription-notary-office/']
-LEGAL dent pages=['https://saiddigital.dpdns.org/blog/abonnement-dentiste-maroc/', 'https://saiddigital.dpdns.org/fr/blog/abonnement-dentiste-maroc/', 'https://saiddigital.dpdns.org/en/blog/subscription-dental-clinic/']
+LEGAL ec pages=['https://saidsub.cv/en/blog/subscription-accounting-office/']
+LEGAL arch pages=['https://saidsub.cv/blog/abonnement-architecte-bureau-etudes-maroc/', 'https://saidsub.cv/fr/blog/abonnement-architecte-bureau-etudes-maroc/', 'https://saidsub.cv/en/blog/subscription-architect-design-office/', 'https://saidsub.cv/blog/abonnement-architecture-decoration-maroc/', 'https://saidsub.cv/fr/blog/abonnement-architecture-decoration-maroc/', 'https://saidsub.cv/en/blog/subscription-architecture-interior-design/']
+LEGAL not pages=['https://saidsub.cv/blog/abonnement-notaire-maroc/', 'https://saidsub.cv/fr/blog/abonnement-notaire-maroc/', 'https://saidsub.cv/en/blog/subscription-notary-office/']
+LEGAL dent pages=['https://saidsub.cv/blog/abonnement-dentiste-maroc/', 'https://saidsub.cv/fr/blog/abonnement-dentiste-maroc/', 'https://saidsub.cv/en/blog/subscription-dental-clinic/']
 LEGAL med pages=[]
 LEGAL sections=13 huissier_legal=0
 RETAIL MISSING en/blog/subscription-toy-store/

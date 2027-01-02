@@ -2,7 +2,7 @@
 """Batch 52 live verification. Read-only against the live site."""
 import re, json, html as H, itertools, pathlib, subprocess, urllib.request, collections
 from concurrent.futures import ThreadPoolExecutor
-BASE = 'https://saiddigital.dpdns.org'
+BASE = 'https://saidsub.cv'
 STOP = set('إلى على هذا هذه ذلك التي الذي بعد قبل عند بين غير كما لكن إذا لقد تكون يكون ديال باش حيت واش شنو كيفاش هاد هادي اللي غادي كيكون تكونوا عندك عندنا فيه فيها منه منها عليه عليها ليك ليه لينا معاك بلا حتى كلشي شي واحد وحدة جوج دابا فوق تحت حدا'.split())
 def fetch(url):
     req = urllib.request.Request(url, headers={'User-Agent': 'Mozilla/5.0 batch52-verify'})

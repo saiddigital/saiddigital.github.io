@@ -20,7 +20,7 @@ tranche_money_gap_en=0 [] sector_money_links_in_section=10
 money_pages_with_sector_section=6 money_sector_links=18
 tranche_faq_questions_visible=227 tranche_img_category=41
 date_issues_above_count=0
-price_chatgpt https://saiddigital.dpdns.org/produits/chatgpt-plus-maroc/ has120=True
-price_canva https://saiddigital.dpdns.org/produits/canva-pro-maroc/ has30=True
-price_chatgpt https://saiddigital.dpdns.org/fr/produits/chatgpt-plus-maroc/ has120=True
-price_canva https://saiddigital.dpdns.org/fr/produits/canva-pro-maroc/ has30=True
+price_chatgpt https://saidsub.cv/produits/chatgpt-plus-maroc/ has120=True
+price_canva https://saidsub.cv/produits/canva-pro-maroc/ has30=True
+price_chatgpt https://saidsub.cv/fr/produits/chatgpt-plus-maroc/ has120=True
+price_canva https://saidsub.cv/fr/produits/canva-pro-maroc/ has30=True

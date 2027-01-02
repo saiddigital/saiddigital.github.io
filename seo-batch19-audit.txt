@@ -1,21 +1,21 @@
 html_files=704
 top_dirs=404.html,a-propos,abonnements-ia-maroc,blog,comment-payer,contact,en,faq,fr,garantie,google527535e283e3cf63.html,index.html,prix-abonnements-maroc,produits
 HREFLANG blog/compte-prive-vs-compte-partage-maroc/index.html lang=fr-MA words=651
-  alt <link rel="alternate" hreflang="ar-MA" href="https://saiddigital.dpdns.org/blog/hisab-khas-ou-moshtarak-maroc/" />
-  alt <link rel="alternate" hreflang="fr-MA" href="https://saiddigital.dpdns.org/blog/compte-prive-vs-compte-partage-maroc/" />
-  alt <link rel="alternate" hreflang="x-default" href="https://saiddigital.dpdns.org/blog/hisab-khas-ou-moshtarak-maroc/" />
-  can <link rel="canonical" href="https://saiddigital.dpdns.org/blog/compte-prive-vs-compte-partage-maroc/" />
+  alt <link rel="alternate" hreflang="ar-MA" href="https://saidsub.cv/blog/hisab-khas-ou-moshtarak-maroc/" />
+  alt <link rel="alternate" hreflang="fr-MA" href="https://saidsub.cv/blog/compte-prive-vs-compte-partage-maroc/" />
+  alt <link rel="alternate" hreflang="x-default" href="https://saidsub.cv/blog/hisab-khas-ou-moshtarak-maroc/" />
+  can <link rel="canonical" href="https://saidsub.cv/blog/compte-prive-vs-compte-partage-maroc/" />
 HREFLANG fr/blog/compte-prive-ou-compte-partage-maroc/index.html lang=fr words=83
-  can <link rel="canonical" href="https://saiddigital.dpdns.org/blog/compte-prive-vs-compte-partage-maroc/" />
+  can <link rel="canonical" href="https://saidsub.cv/blog/compte-prive-vs-compte-partage-maroc/" />
   robots <meta name="robots" content="noindex" />
 HREFLANG fr/blog/compte-prive-vs-compte-partage-maroc/index.html lang=fr words=20
-  can <link rel="canonical" href="https://saiddigital.dpdns.org/blog/compte-prive-vs-compte-partage-maroc/" />
+  can <link rel="canonical" href="https://saidsub.cv/blog/compte-prive-vs-compte-partage-maroc/" />
   robots <meta name="robots" content="noindex" />
 sitemap_urls=700
-SITEMAP_ENTRY <loc>https://saiddigital.dpdns.org/blog/compte-prive-vs-compte-partage-maroc/</loc><lastmod>2026-12-28</lastmod>
-SITEMAP_ENTRY <loc>https://saiddigital.dpdns.org/blog/chatgpt-plus-compte-prive-vs-partage-maroc/</loc><lastmod>2026-12-28</lastmod><xhtml:link rel="alternate" hreflang="ar-MA" href="https://saiddigital.dpdns.org/blog/chatgpt-plus-compte-prive-vs-partage-maroc/"/><xhtml:link rel="alternate" hreflang="fr" href="https://saiddigital.dpdns.org/fr/blog/chatgpt-plus-compte-prive-vs-partage-maroc/"/><xhtml:link rel="alternate" hreflang="en" href="https://saiddigital.dpdns.org/en/blog/chatgpt-plus-private-vs-shared-account/"/><xhtml:link rel="alternate" hreflang="x-default" href="https://saiddigital.dpdns.org/blog/chatgpt-plus-compte-prive-vs-partage-maroc/"/>
-SITEMAP_ENTRY <loc>https://saiddigital.dpdns.org/fr/blog/chatgpt-plus-compte-prive-vs-partage-maroc/</loc><lastmod>2026-12-28</lastmod><xhtml:link rel="alternate" hreflang="ar-MA" href="https://saiddigital.dpdns.org/blog/chatgpt-plus-compte-prive-vs-partage-maroc/"/><xhtml:link rel="alternate" hreflang="fr" href="https://saiddigital.dpdns.org/fr/blog/chatgpt-plus-compte-prive-vs-partage-maroc/"/><xhtml:link rel="alternate" hreflang="en" href="https://saiddigital.dpdns.org/en/blog/chatgpt-plus-private-vs-shared-account/"/><xhtml:link rel="alternate" hreflang="x-default" href="https://saiddigital.dpdns.org/blog/chatgpt-plus-compte-prive-vs-partage-maroc/"/>
-SITEMAP_ENTRY <loc>https://saiddigital.dpdns.org/en/blog/chatgpt-plus-private-vs-shared-account/</loc><lastmod>2026-12-28</lastmod><xhtml:link rel="alternate" hreflang="ar-MA" href="https://saiddigital.dpdns.org/blog/chatgpt-plus-compte-prive-vs-partage-maroc/"/><xhtml:link rel="alternate" hreflang="fr" href="https://saiddigital.dpdns.org/fr/blog/chatgpt-plus-compte-prive-vs-partage-maroc/"/><xhtml:link rel="alternate" hreflang="en" href="https://saiddigital.dpdns.org/en/blog/chatgpt-plus-private-vs-shared-account/"/><xhtml:link rel="alternate" hreflang="x-default" href="https://saiddigital.dpdns.org/blog/chatgpt-plus-compte-prive-vs-partage-maroc/"/>
+SITEMAP_ENTRY <loc>https://saidsub.cv/blog/compte-prive-vs-compte-partage-maroc/</loc><lastmod>2026-12-28</lastmod>
+SITEMAP_ENTRY <loc>https://saidsub.cv/blog/chatgpt-plus-compte-prive-vs-partage-maroc/</loc><lastmod>2026-12-28</lastmod><xhtml:link rel="alternate" hreflang="ar-MA" href="https://saidsub.cv/blog/chatgpt-plus-compte-prive-vs-partage-maroc/"/><xhtml:link rel="alternate" hreflang="fr" href="https://saidsub.cv/fr/blog/chatgpt-plus-compte-prive-vs-partage-maroc/"/><xhtml:link rel="alternate" hreflang="en" href="https://saidsub.cv/en/blog/chatgpt-plus-private-vs-shared-account/"/><xhtml:link rel="alternate" hreflang="x-default" href="https://saidsub.cv/blog/chatgpt-plus-compte-prive-vs-partage-maroc/"/>
+SITEMAP_ENTRY <loc>https://saidsub.cv/fr/blog/chatgpt-plus-compte-prive-vs-partage-maroc/</loc><lastmod>2026-12-28</lastmod><xhtml:link rel="alternate" hreflang="ar-MA" href="https://saidsub.cv/blog/chatgpt-plus-compte-prive-vs-partage-maroc/"/><xhtml:link rel="alternate" hreflang="fr" href="https://saidsub.cv/fr/blog/chatgpt-plus-compte-prive-vs-partage-maroc/"/><xhtml:link rel="alternate" hreflang="en" href="https://saidsub.cv/en/blog/chatgpt-plus-private-vs-shared-account/"/><xhtml:link rel="alternate" hreflang="x-default" href="https://saidsub.cv/blog/chatgpt-plus-compte-prive-vs-partage-maroc/"/>
+SITEMAP_ENTRY <loc>https://saidsub.cv/en/blog/chatgpt-plus-private-vs-shared-account/</loc><lastmod>2026-12-28</lastmod><xhtml:link rel="alternate" hreflang="ar-MA" href="https://saidsub.cv/blog/chatgpt-plus-compte-prive-vs-partage-maroc/"/><xhtml:link rel="alternate" hreflang="fr" href="https://saidsub.cv/fr/blog/chatgpt-plus-compte-prive-vs-partage-maroc/"/><xhtml:link rel="alternate" hreflang="en" href="https://saidsub.cv/en/blog/chatgpt-plus-private-vs-shared-account/"/><xhtml:link rel="alternate" hreflang="x-default" href="https://saidsub.cv/blog/chatgpt-plus-compte-prive-vs-partage-maroc/"/>
 CANDIDATES peacock-tv: []
 CANDIDATES midjourney: ['en/products/midjourney/index.html', 'fr/produits/midjourney-maroc/index.html', 'produits/midjourney-maroc/index.html']
 CANDIDATES claude-pro-max: []

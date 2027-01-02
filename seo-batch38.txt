@@ -1,4 +1,4 @@
-sitemap 700 frozen ['https://saiddigital.dpdns.org/produits/apple-tv-plus-maroc/', 'https://saiddigital.dpdns.org/fr/produits/apple-tv-plus-maroc/', 'https://saiddigital.dpdns.org/en/products/apple-tv-plus/', 'https://saiddigital.dpdns.org/produits/peacock-maroc/', 'https://saiddigital.dpdns.org/fr/produits/peacock-maroc/', 'https://saiddigital.dpdns.org/en/products/peacock/']
+sitemap 700 frozen ['https://saidsub.cv/produits/apple-tv-plus-maroc/', 'https://saidsub.cv/fr/produits/apple-tv-plus-maroc/', 'https://saidsub.cv/en/products/apple-tv-plus/', 'https://saidsub.cv/produits/peacock-maroc/', 'https://saidsub.cv/fr/produits/peacock-maroc/', 'https://saidsub.cv/en/products/peacock/']
 sitemap files found 700 missing []
 coverage before of 700 {'theme': 0, 'manifest': 0, 'favicon': 689, 'apple': 1}
 cluster ar chatgpt 3

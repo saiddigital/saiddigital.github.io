@@ -1,7 +1,7 @@
 plain-ar before (10): ['blog/abonnements-algerie/index.html', 'blog/abonnements-egypte/index.html', 'blog/abonnements-golfe/index.html', 'blog/abonnements-maroc/index.html', 'blog/abonnements-tunisie/index.html', 'en/blog/subscriptions-international/index.html', 'en/products/subscription-bundles/index.html', 'fr/blog/abonnements-europe-francophone/index.html', 'fr/produits/packs-abonnements-maroc/index.html', 'produits/packs-abonnements-maroc/index.html']
 sitemap locs before=700
-/produits/packs-abonnements-maroc/ hreflang before=[('ar', 'https://saiddigital.dpdns.org/produits/packs-abonnements-maroc/'), ('fr', 'https://saiddigital.dpdns.org/fr/produits/packs-abonnements-maroc/'), ('en', 'https://saiddigital.dpdns.org/en/products/subscription-bundles/')] canonical=['https://saiddigital.dpdns.org/produits/packs-abonnements-maroc/']
-/produits/packs-abonnements-maroc/ hreflang after=[('ar-MA', 'https://saiddigital.dpdns.org/produits/packs-abonnements-maroc/'), ('fr', 'https://saiddigital.dpdns.org/fr/produits/packs-abonnements-maroc/'), ('en', 'https://saiddigital.dpdns.org/en/products/subscription-bundles/'), ('x-default', 'https://saiddigital.dpdns.org/produits/packs-abonnements-maroc/')]
+/produits/packs-abonnements-maroc/ hreflang before=[('ar', 'https://saidsub.cv/produits/packs-abonnements-maroc/'), ('fr', 'https://saidsub.cv/fr/produits/packs-abonnements-maroc/'), ('en', 'https://saidsub.cv/en/products/subscription-bundles/')] canonical=['https://saidsub.cv/produits/packs-abonnements-maroc/']
+/produits/packs-abonnements-maroc/ hreflang after=[('ar-MA', 'https://saidsub.cv/produits/packs-abonnements-maroc/'), ('fr', 'https://saidsub.cv/fr/produits/packs-abonnements-maroc/'), ('en', 'https://saidsub.cv/en/products/subscription-bundles/'), ('x-default', 'https://saidsub.cv/produits/packs-abonnements-maroc/')]
 /produits/packs-abonnements-maroc/ meta MISSING og=False
 /produits/packs-abonnements-maroc/ faq visible=3 jsonld=3 match=True
 /produits/packs-abonnements-maroc/ faq fix=0
@@ -9,8 +9,8 @@ sitemap locs before=700
 /produits/packs-abonnements-maroc/ whatsapp total=3 tagged_before=1 tags_added=2 bare_after=0
 /produits/packs-abonnements-maroc/ internal missing=[]
 /produits/packs-abonnements-maroc/ link_block=0 links_added=0
-/fr/produits/packs-abonnements-maroc/ hreflang before=[('ar', 'https://saiddigital.dpdns.org/produits/packs-abonnements-maroc/'), ('fr', 'https://saiddigital.dpdns.org/fr/produits/packs-abonnements-maroc/'), ('en', 'https://saiddigital.dpdns.org/en/products/subscription-bundles/')] canonical=['https://saiddigital.dpdns.org/fr/produits/packs-abonnements-maroc/']
-/fr/produits/packs-abonnements-maroc/ hreflang after=[('ar-MA', 'https://saiddigital.dpdns.org/produits/packs-abonnements-maroc/'), ('fr', 'https://saiddigital.dpdns.org/fr/produits/packs-abonnements-maroc/'), ('en', 'https://saiddigital.dpdns.org/en/products/subscription-bundles/'), ('x-default', 'https://saiddigital.dpdns.org/produits/packs-abonnements-maroc/')]
+/fr/produits/packs-abonnements-maroc/ hreflang before=[('ar', 'https://saidsub.cv/produits/packs-abonnements-maroc/'), ('fr', 'https://saidsub.cv/fr/produits/packs-abonnements-maroc/'), ('en', 'https://saidsub.cv/en/products/subscription-bundles/')] canonical=['https://saidsub.cv/fr/produits/packs-abonnements-maroc/']
+/fr/produits/packs-abonnements-maroc/ hreflang after=[('ar-MA', 'https://saidsub.cv/produits/packs-abonnements-maroc/'), ('fr', 'https://saidsub.cv/fr/produits/packs-abonnements-maroc/'), ('en', 'https://saidsub.cv/en/products/subscription-bundles/'), ('x-default', 'https://saidsub.cv/produits/packs-abonnements-maroc/')]
 /fr/produits/packs-abonnements-maroc/ meta MISSING og=False
 /fr/produits/packs-abonnements-maroc/ faq visible=3 jsonld=3 match=True
 /fr/produits/packs-abonnements-maroc/ faq fix=0
@@ -18,8 +18,8 @@ sitemap locs before=700
 /fr/produits/packs-abonnements-maroc/ whatsapp total=3 tagged_before=1 tags_added=2 bare_after=0
 /fr/produits/packs-abonnements-maroc/ internal missing=[]
 /fr/produits/packs-abonnements-maroc/ link_block=0 links_added=0
-/en/products/subscription-bundles/ hreflang before=[('ar', 'https://saiddigital.dpdns.org/produits/packs-abonnements-maroc/'), ('fr', 'https://saiddigital.dpdns.org/fr/produits/packs-abonnements-maroc/'), ('en', 'https://saiddigital.dpdns.org/en/products/subscription-bundles/')] canonical=['https://saiddigital.dpdns.org/en/products/subscription-bundles/']
-/en/products/subscription-bundles/ hreflang after=[('ar-MA', 'https://saiddigital.dpdns.org/produits/packs-abonnements-maroc/'), ('fr', 'https://saiddigital.dpdns.org/fr/produits/packs-abonnements-maroc/'), ('en', 'https://saiddigital.dpdns.org/en/products/subscription-bundles/'), ('x-default', 'https://saiddigital.dpdns.org/produits/packs-abonnements-maroc/')]
+/en/products/subscription-bundles/ hreflang before=[('ar', 'https://saidsub.cv/produits/packs-abonnements-maroc/'), ('fr', 'https://saidsub.cv/fr/produits/packs-abonnements-maroc/'), ('en', 'https://saidsub.cv/en/products/subscription-bundles/')] canonical=['https://saidsub.cv/en/products/subscription-bundles/']
+/en/products/subscription-bundles/ hreflang after=[('ar-MA', 'https://saidsub.cv/produits/packs-abonnements-maroc/'), ('fr', 'https://saidsub.cv/fr/produits/packs-abonnements-maroc/'), ('en', 'https://saidsub.cv/en/products/subscription-bundles/'), ('x-default', 'https://saidsub.cv/produits/packs-abonnements-maroc/')]
 /en/products/subscription-bundles/ meta MISSING og=False
 /en/products/subscription-bundles/ faq visible=2 jsonld=2 match=True
 /en/products/subscription-bundles/ faq fix=0

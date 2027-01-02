@@ -12,7 +12,7 @@ EXPAND blog/limites-chatgpt-gratuit-maroc/index.html 245 439 dateModified_subs 1
 EXPAND blog/activer-canva-pro-email-maroc/index.html 249 446 dateModified_subs 1
 EXPAND blog/abonnements-maroc/index.html 250 442 dateModified_subs 1
 ORG_BLOCK_CANDIDATES 1 [(11, 'comment-payer/index.html')]
-ORG_BLOCK <script type="application/ld+json">{"@context": "https://schema.org", "@type": "Organization", "@id": "https://saiddigital.dpdns.org/#organization", "name": "Said Digital", "url": "https://saiddigital.dpdns.org/", "logo": "https://saiddigital.dpdns.org/og-said-digital.jpg"}</script>
+ORG_BLOCK <script type="application/ld+json">{"@context": "https://schema.org", "@type": "Organization", "@id": "https://saidsub.cv/#organization", "name": "Said Digital", "url": "https://saidsub.cv/", "logo": "https://saidsub.cv/og-said-digital.jpg"}</script>
 ORG_PRODUCT_COUNT 113
 ORG_UTILITY ['abonnements-ia-maroc/index.html', 'fr/abonnements-ia-maroc/index.html', 'en/about/index.html']
 HOME_LINKS_ADDED

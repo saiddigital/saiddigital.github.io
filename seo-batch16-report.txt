@@ -89,7 +89,7 @@ missing_contact_after=0
 missing_guarantee_after=0
 missing_payment_after=0
 remaining_guarantee_or_payment_pages=
-sitemap_urls=700 lastmod_updated=73 sitemap_missing_edited=https://saiddigital.dpdns.org/en/products/subscription-bundles/,https://saiddigital.dpdns.org/fr/produits/packs-abonnements-maroc/,https://saiddigital.dpdns.org/produits/packs-abonnements-maroc/
+sitemap_urls=700 lastmod_updated=73 sitemap_missing_edited=https://saidsub.cv/en/products/subscription-bundles/,https://saidsub.cv/fr/produits/packs-abonnements-maroc/,https://saidsub.cv/produits/packs-abonnements-maroc/
 price_tokens_unchanged=all_product_pages homepages_unchanged=en/index.html,fr/index.html,index.html
 edited_list:
   en/products/adobe-creative-cloud/index.html lang=en family=adobe-creative-cloud added=contact

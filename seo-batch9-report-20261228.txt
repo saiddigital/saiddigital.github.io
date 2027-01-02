@@ -45,14 +45,14 @@ OSN_AFTER_en en/products/osn-plus/index.html words=669 meta_len=159 meta='OSN+ s
 YT_AFTER_ar produits/youtube-premium-maroc/index.html words=516 meta_len=156 meta='اشتراك YouTube Premium في المغرب بدون بطاقة دولية عند Said Digital: فيديوهات بلا إعلانات، تشغيل في الخلفية وYouTube Music، والثمن يتأكد في واتساب قبل الدفع.' whatsapp=True guarantee=True faq=True h2=6 price_tokens=[]
 YT_AFTER_fr fr/produits/youtube-premium-maroc/index.html words=485 meta_len=154 meta='Abonnement YouTube Premium au Maroc (prix YouTube Premium Maroc) : des vidéos sans publicités, la lecture en arrière-plan, les téléchargements hors ligne.' whatsapp=True guarantee=True faq=True h2=6 price_tokens=['120 MAD', '30 MAD']
 YT_AFTER_en en/products/youtube-premium/index.html words=394 meta_len=156 meta='YouTube Premium subscription for ad-free videos, background play, downloads for offline viewing, and YouTube Music included in the same subscription. Price.' whatsapp=True guarantee=True faq=True h2=4 price_tokens=[]
-lastmod_updated https://saiddigital.dpdns.org/en/products/netflix/
-lastmod_updated https://saiddigital.dpdns.org/en/products/shahid-vip/
-lastmod_updated https://saiddigital.dpdns.org/fr/produits/netflix-maroc/
-lastmod_updated https://saiddigital.dpdns.org/fr/produits/shahid-vip-maroc/
-lastmod_updated https://saiddigital.dpdns.org/produits/claude-pro-maroc/
-lastmod_updated https://saiddigital.dpdns.org/produits/netflix-maroc/
-lastmod_updated https://saiddigital.dpdns.org/produits/shahid-vip-maroc/
-lastmod_updated https://saiddigital.dpdns.org/produits/youtube-premium-maroc/
+lastmod_updated https://saidsub.cv/en/products/netflix/
+lastmod_updated https://saidsub.cv/en/products/shahid-vip/
+lastmod_updated https://saidsub.cv/fr/produits/netflix-maroc/
+lastmod_updated https://saidsub.cv/fr/produits/shahid-vip-maroc/
+lastmod_updated https://saidsub.cv/produits/claude-pro-maroc/
+lastmod_updated https://saidsub.cv/produits/netflix-maroc/
+lastmod_updated https://saidsub.cv/produits/shahid-vip-maroc/
+lastmod_updated https://saidsub.cv/produits/youtube-premium-maroc/
 sitemap_after=700 identical_set=True
 price_tokens_after=7174 unchanged=True price_hash_after=b76553fdc73d13f6d61196a8b43e9c3b8a59cf2e74217d1b70cc3b3f0d999d7d
 edited=en/products/netflix/index.html,en/products/shahid-vip/index.html,fr/produits/netflix-maroc/index.html,fr/produits/shahid-vip-maroc/index.html,produits/claude-pro-maroc/index.html,produits/netflix-maroc/index.html,produits/shahid-vip-maroc/index.html,produits/youtube-premium-maroc/index.html,sitemap.xml

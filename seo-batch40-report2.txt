@@ -1,4 +1,4 @@
-OG_SAMPLE / https://saiddigital.dpdns.org/og-said-digital.jpg
+OG_SAMPLE / https://saidsub.cv/og-said-digital.jpg
 EN_PRODUCTS_CHATGPT ['/en/products/chatgpt-plus/', '/en/products/chatgpt-pro/']
 EN_PRODUCTS_CANVA ['/en/products/canva-pro/']
 PIECES_PATHS ['/blog/abonnement-pieces-detachees-maroc/', '/fr/blog/abonnement-pieces-detachees-maroc/', '/en/blog/subscription-auto-parts-shop/']

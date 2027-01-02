@@ -6,38 +6,38 @@ HOMEHASH en/index.html 408ff0c018b8d05c0147f0a8c3038c02f06d976df6507e9fb9949bba0
 NOINDEX files ['404.html', 'fr/blog/compte-prive-ou-compte-partage-maroc/index.html', 'fr/blog/compte-prive-vs-compte-partage-maroc/index.html']
 
 MATCHING microsoft 3
-  root https://saiddigital.dpdns.org/produits/microsoft-365-maroc/
-  fr https://saiddigital.dpdns.org/fr/produits/microsoft-365-maroc/
-  en https://saiddigital.dpdns.org/en/products/microsoft-365/
+  root https://saidsub.cv/produits/microsoft-365-maroc/
+  fr https://saidsub.cv/fr/produits/microsoft-365-maroc/
+  en https://saidsub.cv/en/products/microsoft-365/
 
 MATCHING duolingo 3
-  root https://saiddigital.dpdns.org/produits/duolingo-super-maroc/
-  fr https://saiddigital.dpdns.org/fr/produits/duolingo-super-maroc/
-  en https://saiddigital.dpdns.org/en/products/duolingo-super/
+  root https://saidsub.cv/produits/duolingo-super-maroc/
+  fr https://saidsub.cv/fr/produits/duolingo-super-maroc/
+  en https://saidsub.cv/en/products/duolingo-super/
 
 MATCHING spotify 9
-  root https://saiddigital.dpdns.org/blog/spotify-premium-gratuit-maroc/
-  en https://saiddigital.dpdns.org/en/blog/cheap-spotify-premium-morocco/
-  en https://saiddigital.dpdns.org/en/blog/cheap-spotify-premium/
-  root https://saiddigital.dpdns.org/produits/spotify-premium-maroc/
-  fr https://saiddigital.dpdns.org/fr/produits/spotify-premium-maroc/
-  en https://saiddigital.dpdns.org/en/products/spotify-premium/
-  root https://saiddigital.dpdns.org/blog/spotify-partage-vs-compte-maroc/
-  fr https://saiddigital.dpdns.org/fr/blog/spotify-partage-vs-compte-maroc/
-  en https://saiddigital.dpdns.org/en/blog/spotify-shared-vs-own-account/
+  root https://saidsub.cv/blog/spotify-premium-gratuit-maroc/
+  en https://saidsub.cv/en/blog/cheap-spotify-premium-morocco/
+  en https://saidsub.cv/en/blog/cheap-spotify-premium/
+  root https://saidsub.cv/produits/spotify-premium-maroc/
+  fr https://saidsub.cv/fr/produits/spotify-premium-maroc/
+  en https://saidsub.cv/en/products/spotify-premium/
+  root https://saidsub.cv/blog/spotify-partage-vs-compte-maroc/
+  fr https://saidsub.cv/fr/blog/spotify-partage-vs-compte-maroc/
+  en https://saidsub.cv/en/blog/spotify-shared-vs-own-account/
 
 TARGET GUESSES
-('microsoft', 'root', 'https://saiddigital.dpdns.org/produits/microsoft-365-maroc/')
-('microsoft', 'fr', 'https://saiddigital.dpdns.org/fr/produits/microsoft-365-maroc/')
-('microsoft', 'en', 'https://saiddigital.dpdns.org/en/products/microsoft-365/')
-('duolingo', 'root', 'https://saiddigital.dpdns.org/produits/duolingo-super-maroc/')
-('duolingo', 'fr', 'https://saiddigital.dpdns.org/fr/produits/duolingo-super-maroc/')
-('duolingo', 'en', 'https://saiddigital.dpdns.org/en/products/duolingo-super/')
-('spotify', 'root', 'https://saiddigital.dpdns.org/produits/spotify-premium-maroc/')
-('spotify', 'fr', 'https://saiddigital.dpdns.org/fr/produits/spotify-premium-maroc/')
-('spotify', 'en', 'https://saiddigital.dpdns.org/en/products/spotify-premium/')
+('microsoft', 'root', 'https://saidsub.cv/produits/microsoft-365-maroc/')
+('microsoft', 'fr', 'https://saidsub.cv/fr/produits/microsoft-365-maroc/')
+('microsoft', 'en', 'https://saidsub.cv/en/products/microsoft-365/')
+('duolingo', 'root', 'https://saidsub.cv/produits/duolingo-super-maroc/')
+('duolingo', 'fr', 'https://saidsub.cv/fr/produits/duolingo-super-maroc/')
+('duolingo', 'en', 'https://saidsub.cv/en/products/duolingo-super/')
+('spotify', 'root', 'https://saidsub.cv/produits/spotify-premium-maroc/')
+('spotify', 'fr', 'https://saidsub.cv/fr/produits/spotify-premium-maroc/')
+('spotify', 'en', 'https://saidsub.cv/en/products/spotify-premium/')
 
-=== microsoft root https://saiddigital.dpdns.org/produits/microsoft-365-maroc/ file produits/microsoft-365-maroc/index.html
+=== microsoft root https://saidsub.cv/produits/microsoft-365-maroc/ file produits/microsoft-365-maroc/index.html
 TITLE len 56 'Microsoft 365 في المغرب — بلا بطاقة دولية | Said Digital'
 META len 157 'اشتراك Microsoft 365 في المغرب (Microsoft 365 Maroc prix): Word وExcel وPowerPoint وOneDrive في اشتراك واحد، للدراسة والخدمة والمكتب. خلاص بالدرهم بلا بطاقة.'
 OGT 'Microsoft 365 في المغرب — بلا بطاقة دولية | Said Digital' OGD len 157 'اشتراك Microsoft 365 في المغرب (Microsoft 365 Maroc prix): Word وExcel وPowerPoint وOneDrive في اشتراك واحد، للدراسة والخدمة والمكتب. خلاص بالدرهم بلا بطاقة.'
@@ -45,22 +45,22 @@ H1 ['Microsoft 365 في المغرب — بلا بطاقة دولية']
 WORDS body 385
 HEADINGS [('2', 'شنو غادي يتأكد ليك قبل الخلاص؟'), ('2', 'علاش نوع الحساب مهم؟'), ('2', 'المجاني ولا المدفوع؟'), ('2', 'كيفاش تخلص في المغرب؟'), ('2', 'بغيتي ثمن مؤكد دابا؟'), ('2', 'أسئلة كتتعاود')]
 WA count 3 [('https://wa.me/212726634456', 'واتساب'), ('https://wa.me/212726634456?text=%D8%B3%D9%84%D8%A7%D9%85%D8%8C%20%D8%A8%D8%BA%D9%8A%D8%AA%20Microsoft%20365.%20%D8%A3%D9%86%D8%A7%20%D9%81%D9%8A%20%D8%A7%D9%84%D9%85%D8%BA%D8%B1%D8%A8%D8%8C%20%D8%B4%D9%86%D9%88%20%D8%A7%D9%84%D8%AB%D9%85%D9%86%20%D9%88%D8%A7%D9%84%D9%85%D8%AF%D8%A9%20%D9%88%D9%86%D9%88%D8%B9%20%D8%A7%D9%84%D8%AD%D8%B3%D8%A7%D8%A8%D8%9F%20(from%20/produits/microsoft-365-maroc/)', 'اطلب Microsoft 365 في واتساب'), ('https://wa.me/212726634456', 'WhatsApp +212726634456')]
-TRUST body links [('https://saiddigital.dpdns.org/garantie/', 'صفحة الضمان'), ('https://saiddigital.dpdns.org/faq/', 'الأسئلة الشائعة')]
+TRUST body links [('https://saidsub.cv/garantie/', 'صفحة الضمان'), ('https://saidsub.cv/faq/', 'الأسئلة الشائعة')]
 BODY links total 9
   BL ('https://wa.me/212726634456?text=%D8%B3%D9%84%D8%A7%D9%85%D8%8C%20%D8%A8%D8%BA%D9%8A%D8%AA%20Microsoft%20365.%20%D8%A3%D9%86%D8%A7%20%D9%81%D9%8A%20%D8%A7%D9%84%D9%85%D8%BA%D8%B1%D8%A8%D8%8C%20%D8%B4%D9%86%D9%88%20%D8%A7%D9%84%D8%AB%D9%85%D9%86%20%D9%88%D8%A7%D9%84%D9%85%D8%AF%D8%A9%20%D9%88%D9%86%D9%88%D8%B9%20%D8%A7%D9%84%D8%AD%D8%B3%D8%A7%D8%A8%D8%9F%20(from%20/produits/microsoft-365-maroc/)', 'اطلب Microsoft 365 في واتساب')
-  BL ('https://saiddigital.dpdns.org/garantie/', 'صفحة الضمان')
-  BL ('https://saiddigital.dpdns.org/comment-payer/', 'كيفاش تخلص بلا بطاقة دولية')
-  BL ('https://saiddigital.dpdns.org/produits/chatgpt-plus-maroc/', 'ChatGPT Plus: حساب خاص بيك، ماشي مشترك، 120 درهم فالشهر')
-  BL ('https://saiddigital.dpdns.org/produits/canva-pro-maroc/', 'Canva Pro: على إيميلك، 30 درهم للعام كامل')
-  BL ('https://saiddigital.dpdns.org/produits/', 'كل الاشتراكات')
-  BL ('https://saiddigital.dpdns.org/prix-abonnements-maroc/', 'الأثمنة في المغرب')
-  BL ('https://saiddigital.dpdns.org/comment-payer/', 'كيفاش تخلص')
-  BL ('https://saiddigital.dpdns.org/faq/', 'الأسئلة الشائعة')
+  BL ('https://saidsub.cv/garantie/', 'صفحة الضمان')
+  BL ('https://saidsub.cv/comment-payer/', 'كيفاش تخلص بلا بطاقة دولية')
+  BL ('https://saidsub.cv/produits/chatgpt-plus-maroc/', 'ChatGPT Plus: حساب خاص بيك، ماشي مشترك، 120 درهم فالشهر')
+  BL ('https://saidsub.cv/produits/canva-pro-maroc/', 'Canva Pro: على إيميلك، 30 درهم للعام كامل')
+  BL ('https://saidsub.cv/produits/', 'كل الاشتراكات')
+  BL ('https://saidsub.cv/prix-abonnements-maroc/', 'الأثمنة في المغرب')
+  BL ('https://saidsub.cv/comment-payer/', 'كيفاش تخلص')
+  BL ('https://saidsub.cv/faq/', 'الأسئلة الشائعة')
 NUMBERS {'365': 7, '120': 1, '30': 1, '24': 1, '2026': 1, '212726634456': 1}
 INBOUND body distinct donors 1 all distinct 1
-  IN ('https://saiddigital.dpdns.org/produits/', 'Microsoft 365 في المغرب')
+  IN ('https://saidsub.cv/produits/', 'Microsoft 365 في المغرب')
 
-=== microsoft fr https://saiddigital.dpdns.org/fr/produits/microsoft-365-maroc/ file fr/produits/microsoft-365-maroc/index.html
+=== microsoft fr https://saidsub.cv/fr/produits/microsoft-365-maroc/ file fr/produits/microsoft-365-maroc/index.html
 TITLE len 50 'Microsoft 365 au Maroc — sans carte internationale'
 META len 152 'Abonnement Microsoft 365 au Maroc (prix Microsoft 365 Maroc) : Word, Excel, PowerPoint et OneDrive dans un seul abonnement, pour les études, le travail.'
 OGT 'Microsoft 365 au Maroc — sans carte internationale' OGD len 152 'Abonnement Microsoft 365 au Maroc (prix Microsoft 365 Maroc) : Word, Excel, PowerPoint et OneDrive dans un seul abonnement, pour les études, le travail.'
@@ -68,22 +68,22 @@ H1 ['Microsoft 365 au Maroc — sans carte internationale']
 WORDS body 487
 HEADINGS [('2', 'Ce qui est confirmé avant le paiement'), ('2', 'Pourquoi le type de compte compte'), ('2', 'Gratuit ou payant ?'), ('2', 'Comment payer au Maroc ?'), ('2', 'Vous voulez un prix confirmé tout de suite ?'), ('2', 'Questions fréquentes')]
 WA count 3 [('https://wa.me/212726634456', 'WhatsApp'), ('https://wa.me/212726634456?text=Bonjour%2C%20je%20veux%20Microsoft%20365.%20Je%20suis%20au%20Maroc%2C%20quel%20est%20le%20prix%2C%20la%20dur%C3%A9e%20et%20le%20type%20de%20compte%20%3F%20(from%20/fr/produits/microsoft-365-maroc/)', 'Commander Microsoft 365 sur WhatsApp'), ('https://wa.me/212726634456', 'WhatsApp +212726634456')]
-TRUST body links [('https://saiddigital.dpdns.org/fr/garantie/', 'page garantie'), ('https://saiddigital.dpdns.org/fr/faq/', 'FAQ')]
+TRUST body links [('https://saidsub.cv/fr/garantie/', 'page garantie'), ('https://saidsub.cv/fr/faq/', 'FAQ')]
 BODY links total 9
   BL ('https://wa.me/212726634456?text=Bonjour%2C%20je%20veux%20Microsoft%20365.%20Je%20suis%20au%20Maroc%2C%20quel%20est%20le%20prix%2C%20la%20dur%C3%A9e%20et%20le%20type%20de%20compte%20%3F%20(from%20/fr/produits/microsoft-365-maroc/)', 'Commander Microsoft 365 sur WhatsApp')
-  BL ('https://saiddigital.dpdns.org/fr/garantie/', 'page garantie')
-  BL ('https://saiddigital.dpdns.org/fr/comment-payer/', 'comment payer sans carte internationale')
-  BL ('https://saiddigital.dpdns.org/fr/produits/chatgpt-plus-maroc/', "ChatGPT Plus : compte privé prêt à l'emploi, pas partagé, 120 MAD/mois")
-  BL ('https://saiddigital.dpdns.org/fr/produits/canva-pro-maroc/', 'Canva Pro : sur votre e-mail, 30 MAD/an')
-  BL ('https://saiddigital.dpdns.org/fr/produits/', 'tous les abonnements')
-  BL ('https://saiddigital.dpdns.org/fr/prix-abonnements-maroc/', 'prix au Maroc')
-  BL ('https://saiddigital.dpdns.org/fr/comment-payer/', 'comment payer')
-  BL ('https://saiddigital.dpdns.org/fr/faq/', 'FAQ')
+  BL ('https://saidsub.cv/fr/garantie/', 'page garantie')
+  BL ('https://saidsub.cv/fr/comment-payer/', 'comment payer sans carte internationale')
+  BL ('https://saidsub.cv/fr/produits/chatgpt-plus-maroc/', "ChatGPT Plus : compte privé prêt à l'emploi, pas partagé, 120 MAD/mois")
+  BL ('https://saidsub.cv/fr/produits/canva-pro-maroc/', 'Canva Pro : sur votre e-mail, 30 MAD/an')
+  BL ('https://saidsub.cv/fr/produits/', 'tous les abonnements')
+  BL ('https://saidsub.cv/fr/prix-abonnements-maroc/', 'prix au Maroc')
+  BL ('https://saidsub.cv/fr/comment-payer/', 'comment payer')
+  BL ('https://saidsub.cv/fr/faq/', 'FAQ')
 NUMBERS {'365': 7, '120': 1, '30': 1, '24': 1, '2026': 1, '212726634456': 1}
 INBOUND body distinct donors 1 all distinct 1
-  IN ('https://saiddigital.dpdns.org/fr/produits/', 'Microsoft 365 au Maroc')
+  IN ('https://saidsub.cv/fr/produits/', 'Microsoft 365 au Maroc')
 
-=== microsoft en https://saiddigital.dpdns.org/en/products/microsoft-365/ file en/products/microsoft-365/index.html
+=== microsoft en https://saidsub.cv/en/products/microsoft-365/ file en/products/microsoft-365/index.html
 TITLE len 51 'Cheap Microsoft 365 subscription — price by country'
 META len 158 'Microsoft 365 subscription: Word, Excel, PowerPoint and OneDrive in one subscription, for study, work and office. Price by country and account type confirmed.'
 OGT 'Cheap Microsoft 365 subscription — price by country' OGD len 158 'Microsoft 365 subscription: Word, Excel, PowerPoint and OneDrive in one subscription, for study, work and office. Price by country and account type confirmed.'
@@ -91,23 +91,23 @@ H1 ['Microsoft 365 subscription — honest account type, price by country']
 WORDS body 510
 HEADINGS [('2', 'Confirmed before you pay'), ('2', 'Why the account type matters'), ('2', 'Free or paid?'), ('2', 'How do I pay?'), ('2', 'Want a confirmed price right now?'), ('2', 'Common questions')]
 WA count 3 [('https://wa.me/212726634456', 'WhatsApp'), ('https://wa.me/212726634456?text=Hello%2C%20I%20want%20Microsoft%20365.%20My%20country%20is%3A%20___.%20What%20is%20the%20price%2C%20duration%20and%20account%20type%3F%20(from%20/en/products/microsoft-365/)', 'Order Microsoft 365 on WhatsApp'), ('https://wa.me/212726634456', 'WhatsApp +212726634456')]
-TRUST body links [('https://saiddigital.dpdns.org/en/guarantee/', 'guarantee page'), ('https://saiddigital.dpdns.org/en/faq/', 'FAQ')]
+TRUST body links [('https://saidsub.cv/en/guarantee/', 'guarantee page'), ('https://saidsub.cv/en/faq/', 'FAQ')]
 BODY links total 10
   BL ('https://wa.me/212726634456?text=Hello%2C%20I%20want%20Microsoft%20365.%20My%20country%20is%3A%20___.%20What%20is%20the%20price%2C%20duration%20and%20account%20type%3F%20(from%20/en/products/microsoft-365/)', 'Order Microsoft 365 on WhatsApp')
-  BL ('https://saiddigital.dpdns.org/en/guarantee/', 'guarantee page')
-  BL ('https://saiddigital.dpdns.org/en/how-to-pay/', 'how to pay')
-  BL ('https://saiddigital.dpdns.org/en/prices/', 'prices by country')
-  BL ('https://saiddigital.dpdns.org/en/products/chatgpt-plus/', 'ChatGPT Plus: private account, not shared — 15 USD/EUR/GBP per month in developed countrie')
-  BL ('https://saiddigital.dpdns.org/en/products/canva-pro/', 'Canva Pro: on your email — 9 USD/EUR/GBP per year in developed countries (30 MAD/year in M')
-  BL ('https://saiddigital.dpdns.org/en/products/', 'all subscriptions')
-  BL ('https://saiddigital.dpdns.org/en/prices/', 'prices by country')
-  BL ('https://saiddigital.dpdns.org/en/how-to-pay/', 'how to pay')
-  BL ('https://saiddigital.dpdns.org/en/faq/', 'FAQ')
+  BL ('https://saidsub.cv/en/guarantee/', 'guarantee page')
+  BL ('https://saidsub.cv/en/how-to-pay/', 'how to pay')
+  BL ('https://saidsub.cv/en/prices/', 'prices by country')
+  BL ('https://saidsub.cv/en/products/chatgpt-plus/', 'ChatGPT Plus: private account, not shared — 15 USD/EUR/GBP per month in developed countrie')
+  BL ('https://saidsub.cv/en/products/canva-pro/', 'Canva Pro: on your email — 9 USD/EUR/GBP per year in developed countries (30 MAD/year in M')
+  BL ('https://saidsub.cv/en/products/', 'all subscriptions')
+  BL ('https://saidsub.cv/en/prices/', 'prices by country')
+  BL ('https://saidsub.cv/en/how-to-pay/', 'how to pay')
+  BL ('https://saidsub.cv/en/faq/', 'FAQ')
 NUMBERS {'365': 7, '120': 2, '30': 2, '15': 2, '9': 2, '24': 1, '2026': 1, '212726634456': 1}
 INBOUND body distinct donors 1 all distinct 1
-  IN ('https://saiddigital.dpdns.org/en/products/', 'Microsoft 365')
+  IN ('https://saidsub.cv/en/products/', 'Microsoft 365')
 
-=== duolingo root https://saiddigital.dpdns.org/produits/duolingo-super-maroc/ file produits/duolingo-super-maroc/index.html
+=== duolingo root https://saidsub.cv/produits/duolingo-super-maroc/ file produits/duolingo-super-maroc/index.html
 TITLE len 57 'Duolingo Super في المغرب — بلا بطاقة دولية | Said Digital'
 META len 159 'اشتراك Duolingo Super في المغرب (Duolingo Super Maroc prix): تعلم اللغات كل نهار بلا إعلانات وبلا حد الأخطاء، مع دروس بلا إنترنت ومراجعة الأخطاء. خلاص بالدرهم.'
 OGT 'Duolingo Super في المغرب — بلا بطاقة دولية | Said Digital' OGD len 159 'اشتراك Duolingo Super في المغرب (Duolingo Super Maroc prix): تعلم اللغات كل نهار بلا إعلانات وبلا حد الأخطاء، مع دروس بلا إنترنت ومراجعة الأخطاء. خلاص بالدرهم.'
@@ -115,23 +115,23 @@ H1 ['Duolingo Super في المغرب — بلا بطاقة دولية']
 WORDS body 346
 HEADINGS [('2', 'شنو غادي يتأكد ليك قبل الخلاص؟'), ('2', 'علاش نوع الحساب مهم؟'), ('2', 'المجاني ولا المدفوع؟'), ('2', 'كيفاش تخلص في المغرب؟'), ('2', 'بغيتي ثمن مؤكد دابا؟'), ('2', 'أسئلة كتتعاود')]
 WA count 3 [('https://wa.me/212726634456', 'واتساب'), ('https://wa.me/212726634456?text=%D8%B3%D9%84%D8%A7%D9%85%D8%8C%20%D8%A8%D8%BA%D9%8A%D8%AA%20Duolingo%20Super.%20%D8%A3%D9%86%D8%A7%20%D9%81%D9%8A%20%D8%A7%D9%84%D9%85%D8%BA%D8%B1%D8%A8%D8%8C%20%D8%B4%D9%86%D9%88%20%D8%A7%D9%84%D8%AB%D9%85%D9%86%20%D9%88%D8%A7%D9%84%D9%85%D8%AF%D8%A9%20%D9%88%D9%86%D9%88%D8%B9%20%D8%A7%D9%84%D8%AD%D8%B3%D8%A7%D8%A8%D8%9F%20(from%20/produits/duolingo-super-maroc/)', 'اطلب Duolingo Super في واتساب'), ('https://wa.me/212726634456', 'واتساب +212726634456')]
-TRUST body links [('https://saiddigital.dpdns.org/garantie/', 'صفحة الضمان'), ('https://saiddigital.dpdns.org/faq/', 'الأسئلة الشائعة')]
+TRUST body links [('https://saidsub.cv/garantie/', 'صفحة الضمان'), ('https://saidsub.cv/faq/', 'الأسئلة الشائعة')]
 BODY links total 10
   BL ('https://wa.me/212726634456?text=%D8%B3%D9%84%D8%A7%D9%85%D8%8C%20%D8%A8%D8%BA%D9%8A%D8%AA%20Duolingo%20Super.%20%D8%A3%D9%86%D8%A7%20%D9%81%D9%8A%20%D8%A7%D9%84%D9%85%D8%BA%D8%B1%D8%A8%D8%8C%20%D8%B4%D9%86%D9%88%20%D8%A7%D9%84%D8%AB%D9%85%D9%86%20%D9%88%D8%A7%D9%84%D9%85%D8%AF%D8%A9%20%D9%88%D9%86%D9%88%D8%B9%20%D8%A7%D9%84%D8%AD%D8%B3%D8%A7%D8%A8%D8%9F%20(from%20/produits/duolingo-super-maroc/)', 'اطلب Duolingo Super في واتساب')
-  BL ('https://saiddigital.dpdns.org/garantie/', 'صفحة الضمان')
-  BL ('https://saiddigital.dpdns.org/comment-payer/', 'كيفاش تخلص بلا بطاقة دولية')
-  BL ('https://saiddigital.dpdns.org/produits/chatgpt-plus-maroc/', 'ChatGPT Plus: حساب خاص بيك، ماشي مشترك، 120 درهم فالشهر')
-  BL ('https://saiddigital.dpdns.org/produits/canva-pro-maroc/', 'Canva Pro: على إيميلك، 30 درهم للعام كامل')
-  BL ('https://saiddigital.dpdns.org/blog/abonnements-etudiants-maroc/', 'اشتراكات الطلبة في المغرب')
-  BL ('https://saiddigital.dpdns.org/blog/abonnements-enseignants-maroc/', 'اشتراكات الأساتذة في المغرب')
-  BL ('https://saiddigital.dpdns.org/produits/canva-pro-maroc/', 'Canva Pro بـ30 درهم/عام على إيميلك')
-  BL ('https://saiddigital.dpdns.org/produits/', 'كل الاشتراكات')
-  BL ('https://saiddigital.dpdns.org/faq/', 'الأسئلة الشائعة')
+  BL ('https://saidsub.cv/garantie/', 'صفحة الضمان')
+  BL ('https://saidsub.cv/comment-payer/', 'كيفاش تخلص بلا بطاقة دولية')
+  BL ('https://saidsub.cv/produits/chatgpt-plus-maroc/', 'ChatGPT Plus: حساب خاص بيك، ماشي مشترك، 120 درهم فالشهر')
+  BL ('https://saidsub.cv/produits/canva-pro-maroc/', 'Canva Pro: على إيميلك، 30 درهم للعام كامل')
+  BL ('https://saidsub.cv/blog/abonnements-etudiants-maroc/', 'اشتراكات الطلبة في المغرب')
+  BL ('https://saidsub.cv/blog/abonnements-enseignants-maroc/', 'اشتراكات الأساتذة في المغرب')
+  BL ('https://saidsub.cv/produits/canva-pro-maroc/', 'Canva Pro بـ30 درهم/عام على إيميلك')
+  BL ('https://saidsub.cv/produits/', 'كل الاشتراكات')
+  BL ('https://saidsub.cv/faq/', 'الأسئلة الشائعة')
 NUMBERS {'120': 1, '30': 2, '24': 1, '2026': 1, '212726634456': 1}
 INBOUND body distinct donors 1 all distinct 1
-  IN ('https://saiddigital.dpdns.org/produits/', 'Duolingo Super في المغرب')
+  IN ('https://saidsub.cv/produits/', 'Duolingo Super في المغرب')
 
-=== duolingo fr https://saiddigital.dpdns.org/fr/produits/duolingo-super-maroc/ file fr/produits/duolingo-super-maroc/index.html
+=== duolingo fr https://saidsub.cv/fr/produits/duolingo-super-maroc/ file fr/produits/duolingo-super-maroc/index.html
 TITLE len 51 'Duolingo Super au Maroc — sans carte internationale'
 META len 131 'Abonnement Duolingo Super au Maroc (prix Duolingo Super Maroc) : apprendre les langues chaque jour sans publicités et sans limite d'
 OGT 'Duolingo Super au Maroc — sans carte internationale' OGD len 131 'Abonnement Duolingo Super au Maroc (prix Duolingo Super Maroc) : apprendre les langues chaque jour sans publicités et sans limite d'
@@ -139,22 +139,22 @@ H1 ['Duolingo Super au Maroc — sans carte internationale']
 WORDS body 443
 HEADINGS [('2', 'Ce qui est confirmé avant le paiement'), ('2', 'Pourquoi le type de compte compte'), ('2', 'Gratuit ou payant ?'), ('2', 'Comment payer au Maroc ?'), ('2', 'Vous voulez un prix confirmé tout de suite ?'), ('2', 'Questions fréquentes')]
 WA count 3 [('https://wa.me/212726634456', 'WhatsApp'), ('https://wa.me/212726634456?text=Bonjour%2C%20je%20veux%20Duolingo%20Super.%20Je%20suis%20au%20Maroc%2C%20quel%20est%20le%20prix%2C%20la%20dur%C3%A9e%20et%20le%20type%20de%20compte%20%3F%20(from%20/fr/produits/duolingo-super-maroc/)', 'Commander Duolingo Super sur WhatsApp'), ('https://wa.me/212726634456', 'WhatsApp +212726634456')]
-TRUST body links [('https://saiddigital.dpdns.org/fr/garantie/', 'page garantie'), ('https://saiddigital.dpdns.org/fr/faq/', 'FAQ')]
+TRUST body links [('https://saidsub.cv/fr/garantie/', 'page garantie'), ('https://saidsub.cv/fr/faq/', 'FAQ')]
 BODY links total 9
   BL ('https://wa.me/212726634456?text=Bonjour%2C%20je%20veux%20Duolingo%20Super.%20Je%20suis%20au%20Maroc%2C%20quel%20est%20le%20prix%2C%20la%20dur%C3%A9e%20et%20le%20type%20de%20compte%20%3F%20(from%20/fr/produits/duolingo-super-maroc/)', 'Commander Duolingo Super sur WhatsApp')
-  BL ('https://saiddigital.dpdns.org/fr/garantie/', 'page garantie')
-  BL ('https://saiddigital.dpdns.org/fr/comment-payer/', 'comment payer sans carte internationale')
-  BL ('https://saiddigital.dpdns.org/fr/produits/chatgpt-plus-maroc/', "ChatGPT Plus : compte privé prêt à l'emploi, pas partagé, 120 MAD/mois")
-  BL ('https://saiddigital.dpdns.org/fr/produits/canva-pro-maroc/', 'Canva Pro : sur votre e-mail, 30 MAD/an')
-  BL ('https://saiddigital.dpdns.org/fr/blog/abonnements-etudiants-maroc/', 'abonnements étudiants au Maroc')
-  BL ('https://saiddigital.dpdns.org/fr/produits/canva-pro-maroc/', 'Canva Pro à 30 DH/an sur votre e-mail')
-  BL ('https://saiddigital.dpdns.org/fr/produits/', 'tous les produits')
-  BL ('https://saiddigital.dpdns.org/fr/faq/', 'FAQ')
+  BL ('https://saidsub.cv/fr/garantie/', 'page garantie')
+  BL ('https://saidsub.cv/fr/comment-payer/', 'comment payer sans carte internationale')
+  BL ('https://saidsub.cv/fr/produits/chatgpt-plus-maroc/', "ChatGPT Plus : compte privé prêt à l'emploi, pas partagé, 120 MAD/mois")
+  BL ('https://saidsub.cv/fr/produits/canva-pro-maroc/', 'Canva Pro : sur votre e-mail, 30 MAD/an')
+  BL ('https://saidsub.cv/fr/blog/abonnements-etudiants-maroc/', 'abonnements étudiants au Maroc')
+  BL ('https://saidsub.cv/fr/produits/canva-pro-maroc/', 'Canva Pro à 30 DH/an sur votre e-mail')
+  BL ('https://saidsub.cv/fr/produits/', 'tous les produits')
+  BL ('https://saidsub.cv/fr/faq/', 'FAQ')
 NUMBERS {'120': 1, '30': 2, '24': 1, '2026': 1, '212726634456': 1}
 INBOUND body distinct donors 1 all distinct 1
-  IN ('https://saiddigital.dpdns.org/fr/produits/', 'Duolingo Super au Maroc')
+  IN ('https://saidsub.cv/fr/produits/', 'Duolingo Super au Maroc')
 
-=== duolingo en https://saiddigital.dpdns.org/en/products/duolingo-super/ file en/products/duolingo-super/index.html
+=== duolingo en https://saidsub.cv/en/products/duolingo-super/ file en/products/duolingo-super/index.html
 TITLE len 46 'Duolingo Super subscription — price by country'
 META len 157 'Duolingo Super subscription for learning languages daily with no ads and no mistake limit, plus offline lessons and mistake review. Price depends on country.'
 OGT 'Duolingo Super subscription — price by country' OGD len 157 'Duolingo Super subscription for learning languages daily with no ads and no mistake limit, plus offline lessons and mistake review. Price depends on country.'
@@ -162,22 +162,22 @@ H1 ['Duolingo Super subscription — price by country']
 WORDS body 417
 HEADINGS [('2', 'Confirmed before you pay'), ('2', 'Why the account format matters'), ('2', 'Free or paid?'), ('2', 'Want a confirmed price right now?'), ('2', 'FAQ')]
 WA count 2 [('https://wa.me/212726634456', 'WhatsApp'), ('https://wa.me/212726634456?text=Hello%2C%20I%20want%20Duolingo%20Super.%20My%20country%20is%3A%20%E2%80%94%20what%20is%20the%20price%2C%20duration%20and%20account%20type%3F%20(from%20/en/products/duolingo-super/)', 'Order Duolingo Super on WhatsApp')]
-TRUST body links [('https://saiddigital.dpdns.org/en/guarantee/', 'guarantee page'), ('https://saiddigital.dpdns.org/en/faq/', 'FAQ')]
+TRUST body links [('https://saidsub.cv/en/guarantee/', 'guarantee page'), ('https://saidsub.cv/en/faq/', 'FAQ')]
 BODY links total 9
   BL ('https://wa.me/212726634456?text=Hello%2C%20I%20want%20Duolingo%20Super.%20My%20country%20is%3A%20%E2%80%94%20what%20is%20the%20price%2C%20duration%20and%20account%20type%3F%20(from%20/en/products/duolingo-super/)', 'Order Duolingo Super on WhatsApp')
-  BL ('https://saiddigital.dpdns.org/en/guarantee/', 'guarantee page')
-  BL ('https://saiddigital.dpdns.org/en/products/chatgpt-plus/', 'ChatGPT Plus: private account, not shared — 15 USD/EUR/GBP per month in developed countrie')
-  BL ('https://saiddigital.dpdns.org/en/products/canva-pro/', 'Canva Pro: on your email — 9 USD/EUR/GBP per year in developed countries (30 MAD/year in M')
-  BL ('https://saiddigital.dpdns.org/en/products/canva-pro/', 'Canva Pro on your email — 9 USD/EUR/GBP per year in developed countries, 30 MAD/year in Mo')
-  BL ('https://saiddigital.dpdns.org/en/blog/cheap-subscriptions/', 'cheap subscriptions')
-  BL ('https://saiddigital.dpdns.org/en/products/', 'all products')
-  BL ('https://saiddigital.dpdns.org/en/prices/', 'prices by country')
-  BL ('https://saiddigital.dpdns.org/en/faq/', 'FAQ')
+  BL ('https://saidsub.cv/en/guarantee/', 'guarantee page')
+  BL ('https://saidsub.cv/en/products/chatgpt-plus/', 'ChatGPT Plus: private account, not shared — 15 USD/EUR/GBP per month in developed countrie')
+  BL ('https://saidsub.cv/en/products/canva-pro/', 'Canva Pro: on your email — 9 USD/EUR/GBP per year in developed countries (30 MAD/year in M')
+  BL ('https://saidsub.cv/en/products/canva-pro/', 'Canva Pro on your email — 9 USD/EUR/GBP per year in developed countries, 30 MAD/year in Mo')
+  BL ('https://saidsub.cv/en/blog/cheap-subscriptions/', 'cheap subscriptions')
+  BL ('https://saidsub.cv/en/products/', 'all products')
+  BL ('https://saidsub.cv/en/prices/', 'prices by country')
+  BL ('https://saidsub.cv/en/faq/', 'FAQ')
 NUMBERS {'15': 1, '120': 1, '9': 2, '30': 2, '212726634456': 1}
 INBOUND body distinct donors 1 all distinct 1
-  IN ('https://saiddigital.dpdns.org/en/products/', 'Duolingo Super')
+  IN ('https://saidsub.cv/en/products/', 'Duolingo Super')
 
-=== spotify root https://saiddigital.dpdns.org/produits/spotify-premium-maroc/ file produits/spotify-premium-maroc/index.html
+=== spotify root https://saidsub.cv/produits/spotify-premium-maroc/ file produits/spotify-premium-maroc/index.html
 TITLE len 58 'Spotify Premium في المغرب — بلا بطاقة دولية | Said Digital'
 META len 156 'اشتراك Spotify Premium في المغرب (Spotify Premium Maroc prix): موسيقى بلا إعلانات، تخطي بلا حدود، جودة صوت أعلى، والتحميل للاستماع بلا إنترنت. خلاص بالدرهم.'
 OGT 'Spotify Premium في المغرب — بلا بطاقة دولية | Said Digital' OGD len 156 'اشتراك Spotify Premium في المغرب (Spotify Premium Maroc prix): موسيقى بلا إعلانات، تخطي بلا حدود، جودة صوت أعلى، والتحميل للاستماع بلا إنترنت. خلاص بالدرهم.'
@@ -185,26 +185,26 @@ H1 ['Spotify Premium في المغرب — بلا بطاقة دولية']
 WORDS body 380
 HEADINGS [('2', 'شنو غادي يتأكد ليك قبل الخلاص؟'), ('2', 'علاش نوع الحساب مهم؟'), ('2', 'المجاني ولا المدفوع؟'), ('2', 'كيفاش تخلص في المغرب؟'), ('2', 'بغيتي ثمن مؤكد دابا؟'), ('2', 'أسئلة كتتعاود')]
 WA count 3 [('https://wa.me/212726634456?text=(from%20/produits/spotify-premium-maroc/)', 'واتساب'), ('https://wa.me/212726634456?text=%D8%B3%D9%84%D8%A7%D9%85%D8%8C%20%D8%A8%D8%BA%D9%8A%D8%AA%20Spotify%20Premium.%20%D8%A3%D9%86%D8%A7%20%D9%81%D9%8A%20%D8%A7%D9%84%D9%85%D8%BA%D8%B1%D8%A8%D8%8C%20%D8%B4%D9%86%D9%88%20%D8%A7%D9%84%D8%AB%D9%85%D9%86%20%D9%88%D8%A7%D9%84%D9%85%D8%AF%D8%A9%20%D9%88%D9%86%D9%88%D8%B9%20%D8%A7%D9%84%D8%AD%D8%B3%D8%A7%D8%A8%D8%9F%20(from%20/produits/spotify-premium-maroc/)', 'اطلب Spotify Premium في واتساب'), ('https://wa.me/212726634456?text=(from%20/produits/spotify-premium-maroc/)', 'واتساب +212726634456')]
-TRUST body links [('https://saiddigital.dpdns.org/garantie/', 'صفحة الضمان'), ('https://saiddigital.dpdns.org/faq/', 'الأسئلة الشائعة')]
+TRUST body links [('https://saidsub.cv/garantie/', 'صفحة الضمان'), ('https://saidsub.cv/faq/', 'الأسئلة الشائعة')]
 BODY links total 11
   BL ('https://wa.me/212726634456?text=%D8%B3%D9%84%D8%A7%D9%85%D8%8C%20%D8%A8%D8%BA%D9%8A%D8%AA%20Spotify%20Premium.%20%D8%A3%D9%86%D8%A7%20%D9%81%D9%8A%20%D8%A7%D9%84%D9%85%D8%BA%D8%B1%D8%A8%D8%8C%20%D8%B4%D9%86%D9%88%20%D8%A7%D9%84%D8%AB%D9%85%D9%86%20%D9%88%D8%A7%D9%84%D9%85%D8%AF%D8%A9%20%D9%88%D9%86%D9%88%D8%B9%20%D8%A7%D9%84%D8%AD%D8%B3%D8%A7%D8%A8%D8%9F%20(from%20/produits/spotify-premium-maroc/)', 'اطلب Spotify Premium في واتساب')
-  BL ('https://saiddigital.dpdns.org/garantie/', 'صفحة الضمان')
-  BL ('https://saiddigital.dpdns.org/comment-payer/', 'كيفاش تخلص بلا بطاقة دولية')
-  BL ('https://saiddigital.dpdns.org/produits/chatgpt-plus-maroc/', 'ChatGPT Plus: حساب خاص بيك، ماشي مشترك، 120 درهم فالشهر')
-  BL ('https://saiddigital.dpdns.org/produits/canva-pro-maroc/', 'Canva Pro: على إيميلك، 30 درهم للعام كامل')
-  BL ('https://saiddigital.dpdns.org/blog/spotify-premium-gratuit-maroc/', 'Spotify Premium مجاناً في المغرب: شنو الفرق؟')
-  BL ('https://saiddigital.dpdns.org/produits/youtube-premium-maroc/', 'YouTube Premium في المغرب')
-  BL ('https://saiddigital.dpdns.org/blog/abonnements-etudiants-maroc/', 'اشتراكات الطلبة في المغرب')
-  BL ('https://saiddigital.dpdns.org/produits/', 'كل الاشتراكات')
-  BL ('https://saiddigital.dpdns.org/faq/', 'الأسئلة الشائعة')
-  BL ('https://saiddigital.dpdns.org/produits/apple-music-maroc/', 'اشتراك Apple Music في المغرب')
+  BL ('https://saidsub.cv/garantie/', 'صفحة الضمان')
+  BL ('https://saidsub.cv/comment-payer/', 'كيفاش تخلص بلا بطاقة دولية')
+  BL ('https://saidsub.cv/produits/chatgpt-plus-maroc/', 'ChatGPT Plus: حساب خاص بيك، ماشي مشترك، 120 درهم فالشهر')
+  BL ('https://saidsub.cv/produits/canva-pro-maroc/', 'Canva Pro: على إيميلك، 30 درهم للعام كامل')
+  BL ('https://saidsub.cv/blog/spotify-premium-gratuit-maroc/', 'Spotify Premium مجاناً في المغرب: شنو الفرق؟')
+  BL ('https://saidsub.cv/produits/youtube-premium-maroc/', 'YouTube Premium في المغرب')
+  BL ('https://saidsub.cv/blog/abonnements-etudiants-maroc/', 'اشتراكات الطلبة في المغرب')
+  BL ('https://saidsub.cv/produits/', 'كل الاشتراكات')
+  BL ('https://saidsub.cv/faq/', 'الأسئلة الشائعة')
+  BL ('https://saidsub.cv/produits/apple-music-maroc/', 'اشتراك Apple Music في المغرب')
 NUMBERS {'120': 1, '30': 1, '24': 1, '2026': 1, '212726634456': 1}
 INBOUND body distinct donors 3 all distinct 3
-  IN ('https://saiddigital.dpdns.org/produits/', 'Spotify Premium في المغرب')
-  IN ('https://saiddigital.dpdns.org/produits/youtube-premium-maroc/', 'Spotify Premium في المغرب')
-  IN ('https://saiddigital.dpdns.org/blog/spotify-partage-vs-compte-maroc/', 'Spotify Premium في المغرب')
+  IN ('https://saidsub.cv/produits/', 'Spotify Premium في المغرب')
+  IN ('https://saidsub.cv/produits/youtube-premium-maroc/', 'Spotify Premium في المغرب')
+  IN ('https://saidsub.cv/blog/spotify-partage-vs-compte-maroc/', 'Spotify Premium في المغرب')
 
-=== spotify fr https://saiddigital.dpdns.org/fr/produits/spotify-premium-maroc/ file fr/produits/spotify-premium-maroc/index.html
+=== spotify fr https://saidsub.cv/fr/produits/spotify-premium-maroc/ file fr/produits/spotify-premium-maroc/index.html
 TITLE len 52 'Spotify Premium au Maroc — sans carte internationale'
 META len 154 'Spotify Premium au Maroc (prix Spotify Premium Maroc) : musique sans publicités, sauts illimités et meilleure qualité audio, prix confirmé avant paiement.'
 OGT 'Spotify Premium au Maroc — sans carte internationale' OGD len 154 'Spotify Premium au Maroc (prix Spotify Premium Maroc) : musique sans publicités, sauts illimités et meilleure qualité audio, prix confirmé avant paiement.'
@@ -212,24 +212,24 @@ H1 ['Spotify Premium au Maroc — sans carte internationale']
 WORDS body 434
 HEADINGS [('2', 'Ce qui est confirmé avant le paiement'), ('2', 'Pourquoi le type de compte compte'), ('2', 'Gratuit ou payant ?'), ('2', 'Comment payer au Maroc ?'), ('2', 'Vous voulez un prix confirmé tout de suite ?'), ('2', 'Questions fréquentes')]
 WA count 3 [('https://wa.me/212726634456?text=(from%20/fr/produits/spotify-premium-maroc/)', 'WhatsApp'), ('https://wa.me/212726634456?text=Bonjour%2C%20je%20veux%20Spotify%20Premium.%20Je%20suis%20au%20Maroc%2C%20quel%20est%20le%20prix%2C%20la%20dur%C3%A9e%20et%20le%20type%20de%20compte%20%3F%20(from%20/fr/produits/spotify-premium-maroc/)', 'Commander Spotify Premium sur WhatsApp'), ('https://wa.me/212726634456?text=(from%20/fr/produits/spotify-premium-maroc/)', 'WhatsApp +212726634456')]
-TRUST body links [('https://saiddigital.dpdns.org/fr/garantie/', 'page garantie'), ('https://saiddigital.dpdns.org/fr/faq/', 'FAQ')]
+TRUST body links [('https://saidsub.cv/fr/garantie/', 'page garantie'), ('https://saidsub.cv/fr/faq/', 'FAQ')]
 BODY links total 9
   BL ('https://wa.me/212726634456?text=Bonjour%2C%20je%20veux%20Spotify%20Premium.%20Je%20suis%20au%20Maroc%2C%20quel%20est%20le%20prix%2C%20la%20dur%C3%A9e%20et%20le%20type%20de%20compte%20%3F%20(from%20/fr/produits/spotify-premium-maroc/)', 'Commander Spotify Premium sur WhatsApp')
-  BL ('https://saiddigital.dpdns.org/fr/garantie/', 'page garantie')
-  BL ('https://saiddigital.dpdns.org/fr/comment-payer/', 'comment payer sans carte internationale')
-  BL ('https://saiddigital.dpdns.org/fr/produits/chatgpt-plus-maroc/', "ChatGPT Plus : compte privé prêt à l'emploi, pas partagé, 120 MAD/mois")
-  BL ('https://saiddigital.dpdns.org/fr/produits/canva-pro-maroc/', 'Canva Pro : sur votre e-mail, 30 MAD/an')
-  BL ('https://saiddigital.dpdns.org/fr/produits/youtube-premium-maroc/', 'YouTube Premium au Maroc')
-  BL ('https://saiddigital.dpdns.org/fr/blog/abonnements-etudiants-maroc/', 'abonnements étudiants au Maroc')
-  BL ('https://saiddigital.dpdns.org/fr/produits/', 'tous les produits')
-  BL ('https://saiddigital.dpdns.org/fr/faq/', 'FAQ')
+  BL ('https://saidsub.cv/fr/garantie/', 'page garantie')
+  BL ('https://saidsub.cv/fr/comment-payer/', 'comment payer sans carte internationale')
+  BL ('https://saidsub.cv/fr/produits/chatgpt-plus-maroc/', "ChatGPT Plus : compte privé prêt à l'emploi, pas partagé, 120 MAD/mois")
+  BL ('https://saidsub.cv/fr/produits/canva-pro-maroc/', 'Canva Pro : sur votre e-mail, 30 MAD/an')
+  BL ('https://saidsub.cv/fr/produits/youtube-premium-maroc/', 'YouTube Premium au Maroc')
+  BL ('https://saidsub.cv/fr/blog/abonnements-etudiants-maroc/', 'abonnements étudiants au Maroc')
+  BL ('https://saidsub.cv/fr/produits/', 'tous les produits')
+  BL ('https://saidsub.cv/fr/faq/', 'FAQ')
 NUMBERS {'120': 1, '30': 1, '24': 1, '2026': 1, '212726634456': 1}
 INBOUND body distinct donors 3 all distinct 3
-  IN ('https://saiddigital.dpdns.org/fr/produits/', 'Spotify Premium au Maroc')
-  IN ('https://saiddigital.dpdns.org/fr/produits/youtube-premium-maroc/', 'Spotify Premium au Maroc')
-  IN ('https://saiddigital.dpdns.org/fr/blog/spotify-partage-vs-compte-maroc/', 'Spotify Premium au Maroc')
+  IN ('https://saidsub.cv/fr/produits/', 'Spotify Premium au Maroc')
+  IN ('https://saidsub.cv/fr/produits/youtube-premium-maroc/', 'Spotify Premium au Maroc')
+  IN ('https://saidsub.cv/fr/blog/spotify-partage-vs-compte-maroc/', 'Spotify Premium au Maroc')
 
-=== spotify en https://saiddigital.dpdns.org/en/products/spotify-premium/ file en/products/spotify-premium/index.html
+=== spotify en https://saidsub.cv/en/products/spotify-premium/ file en/products/spotify-premium/index.html
 TITLE len 47 'Spotify Premium subscription — price by country'
 META len 154 'Spotify Premium subscription for ad-free music, unlimited skips, higher audio quality, and downloads for offline listening. Price depends on your country.'
 OGT 'Spotify Premium subscription — price by country' OGD len 154 'Spotify Premium subscription for ad-free music, unlimited skips, higher audio quality, and downloads for offline listening. Price depends on your country.'
@@ -237,72 +237,72 @@ H1 ['Spotify Premium subscription — price by country']
 WORDS body 340
 HEADINGS [('2', 'Confirmed before you pay'), ('2', 'Why the account format matters'), ('2', 'Free or paid?'), ('2', 'FAQ')]
 WA count 2 [('https://wa.me/212726634456', 'WhatsApp'), ('https://wa.me/212726634456?text=Hello%2C%20I%20want%20Spotify%20Premium.%20My%20country%20is%3A%20%E2%80%94%20what%20is%20the%20price%2C%20duration%20and%20account%20type%3F%20(from%20/en/products/spotify-premium/)', 'Order Spotify Premium on WhatsApp')]
-TRUST body links [('https://saiddigital.dpdns.org/en/guarantee/', 'guarantee page'), ('https://saiddigital.dpdns.org/en/faq/', 'FAQ')]
+TRUST body links [('https://saidsub.cv/en/guarantee/', 'guarantee page'), ('https://saidsub.cv/en/faq/', 'FAQ')]
 BODY links total 8
   BL ('https://wa.me/212726634456?text=Hello%2C%20I%20want%20Spotify%20Premium.%20My%20country%20is%3A%20%E2%80%94%20what%20is%20the%20price%2C%20duration%20and%20account%20type%3F%20(from%20/en/products/spotify-premium/)', 'Order Spotify Premium on WhatsApp')
-  BL ('https://saiddigital.dpdns.org/en/guarantee/', 'guarantee page')
-  BL ('https://saiddigital.dpdns.org/en/blog/cheap-spotify-premium/', 'cheap Spotify Premium: free vs Premium')
-  BL ('https://saiddigital.dpdns.org/en/blog/cheap-spotify-premium-morocco/', 'Spotify Premium in Morocco')
-  BL ('https://saiddigital.dpdns.org/en/products/youtube-premium/', 'YouTube Premium')
-  BL ('https://saiddigital.dpdns.org/en/products/', 'all products')
-  BL ('https://saiddigital.dpdns.org/en/prices/', 'prices by country')
-  BL ('https://saiddigital.dpdns.org/en/faq/', 'FAQ')
+  BL ('https://saidsub.cv/en/guarantee/', 'guarantee page')
+  BL ('https://saidsub.cv/en/blog/cheap-spotify-premium/', 'cheap Spotify Premium: free vs Premium')
+  BL ('https://saidsub.cv/en/blog/cheap-spotify-premium-morocco/', 'Spotify Premium in Morocco')
+  BL ('https://saidsub.cv/en/products/youtube-premium/', 'YouTube Premium')
+  BL ('https://saidsub.cv/en/products/', 'all products')
+  BL ('https://saidsub.cv/en/prices/', 'prices by country')
+  BL ('https://saidsub.cv/en/faq/', 'FAQ')
 NUMBERS {'212726634456': 1}
 INBOUND body distinct donors 4 all distinct 4
-  IN ('https://saiddigital.dpdns.org/en/blog/cheap-spotify-premium/', 'Spotify Premium in Morocco')
-  IN ('https://saiddigital.dpdns.org/en/products/', 'Spotify Premium')
-  IN ('https://saiddigital.dpdns.org/en/products/youtube-premium/', 'Spotify Premium')
-  IN ('https://saiddigital.dpdns.org/en/blog/spotify-shared-vs-own-account/', 'Spotify Premium page')
+  IN ('https://saidsub.cv/en/blog/cheap-spotify-premium/', 'Spotify Premium in Morocco')
+  IN ('https://saidsub.cv/en/products/', 'Spotify Premium')
+  IN ('https://saidsub.cv/en/products/youtube-premium/', 'Spotify Premium')
+  IN ('https://saidsub.cv/en/blog/spotify-shared-vs-own-account/', 'Spotify Premium page')
 
 TRUST PAGE CANDIDATES
-root https://saiddigital.dpdns.org/garantie/
-fr https://saiddigital.dpdns.org/fr/garantie/
-root https://saiddigital.dpdns.org/contact/
-fr https://saiddigital.dpdns.org/fr/contact/
-root https://saiddigital.dpdns.org/faq/
-fr https://saiddigital.dpdns.org/fr/faq/
-root https://saiddigital.dpdns.org/blog/garantie-abonnements-maroc/
-root https://saiddigital.dpdns.org/blog/remboursement-abonnements-maroc/
-en https://saiddigital.dpdns.org/en/guarantee/
-en https://saiddigital.dpdns.org/en/faq/
-en https://saiddigital.dpdns.org/en/contact/
-root https://saiddigital.dpdns.org/blog/paiement-en-plusieurs-fois-maroc/
-fr https://saiddigital.dpdns.org/fr/blog/paiement-en-plusieurs-fois-maroc/
-root https://saiddigital.dpdns.org/blog/annuler-rembourser-apres-activation-maroc/
-fr https://saiddigital.dpdns.org/fr/blog/annuler-rembourser-apres-activation-maroc/
-en https://saiddigital.dpdns.org/en/blog/cancel-refund-after-activation/
-root https://saiddigital.dpdns.org/blog/capture-preuve-paiement-securite-maroc/
-fr https://saiddigital.dpdns.org/fr/blog/capture-preuve-paiement-securite-maroc/
-en https://saiddigital.dpdns.org/en/blog/payment-proof-screenshot-safety/
+root https://saidsub.cv/garantie/
+fr https://saidsub.cv/fr/garantie/
+root https://saidsub.cv/contact/
+fr https://saidsub.cv/fr/contact/
+root https://saidsub.cv/faq/
+fr https://saidsub.cv/fr/faq/
+root https://saidsub.cv/blog/garantie-abonnements-maroc/
+root https://saidsub.cv/blog/remboursement-abonnements-maroc/
+en https://saidsub.cv/en/guarantee/
+en https://saidsub.cv/en/faq/
+en https://saidsub.cv/en/contact/
+root https://saidsub.cv/blog/paiement-en-plusieurs-fois-maroc/
+fr https://saidsub.cv/fr/blog/paiement-en-plusieurs-fois-maroc/
+root https://saidsub.cv/blog/annuler-rembourser-apres-activation-maroc/
+fr https://saidsub.cv/fr/blog/annuler-rembourser-apres-activation-maroc/
+en https://saidsub.cv/en/blog/cancel-refund-after-activation/
+root https://saidsub.cv/blog/capture-preuve-paiement-securite-maroc/
+fr https://saidsub.cv/fr/blog/capture-preuve-paiement-securite-maroc/
+en https://saidsub.cv/en/blog/payment-proof-screenshot-safety/
 
 DONOR CANDIDATES
-root https://saiddigital.dpdns.org/blog/abonnements-etudiants-maroc/ words 488 title اشتراك الطلبة بالمغرب بالدرهم بلا بطاقة دولية | Said Digital linksTargets []
-fr https://saiddigital.dpdns.org/fr/blog/abonnements-etudiants-maroc/ words 576 title Abonnements étudiants au Maroc en dirhams | Said Digital linksTargets []
-root https://saiddigital.dpdns.org/blog/abonnements-freelances-maroc/ words 491 title اشتراكات الفريلانس في المغرب بالدرهم | Said Digital linksTargets []
-fr https://saiddigital.dpdns.org/fr/blog/abonnements-freelances-maroc/ words 721 title Abonnements freelance au Maroc en dirhams | Said Digital linksTargets []
-root https://saiddigital.dpdns.org/blog/claude-travail-maroc/ words 164 title Claude في الخدمة — الكتابة والملفات | Said Digital linksTargets []
-root https://saiddigital.dpdns.org/produits/apple-music-maroc/ words 509 title Apple Music في المغرب — بلا بطاقة دولية | Said Digital linksTargets []
-fr https://saiddigital.dpdns.org/fr/produits/apple-music-maroc/ words 454 title Apple Music au Maroc — sans carte internationale linksTargets []
-en https://saiddigital.dpdns.org/en/products/apple-music/ words 485 title Cheap Apple Music subscription — price by country linksTargets []
-root https://saiddigital.dpdns.org/blog/abonnement-etudiant-enseignant-maroc/ words 489 title اشتراك للطلبة والأساتذة: واش كاين تخفيض؟ | Said Digital linksTargets []
-fr https://saiddigital.dpdns.org/fr/blog/abonnement-etudiant-enseignant-maroc/ words 621 title Abonnement étudiant/enseignant : réduction ? | Said Digital linksTargets []
-en https://saiddigital.dpdns.org/en/blog/student-teacher-subscription/ words 661 title Student/teacher subscription discount? | Said Digital linksTargets []
-root https://saiddigital.dpdns.org/blog/abonnement-classe-ecole-universite-maroc/ words 498 title اشتراكات لقسم ولا طلبة جامعة؟ | Said Digital linksTargets []
-fr https://saiddigital.dpdns.org/fr/blog/abonnement-classe-ecole-universite-maroc/ words 642 title Abonnements pour classe ou des étudiants ? | Said Digital linksTargets []
-en https://saiddigital.dpdns.org/en/blog/subscription-for-school-university-class/ words 608 title Subscriptions for a school class or university students? linksTargets []
-root https://saiddigital.dpdns.org/blog/abonnement-freelance-travailleur-independant-maroc/ words 474 title اشتراك للفريلانس ولا خدام بوحدك؟ | Said Digital linksTargets []
-fr https://saiddigital.dpdns.org/fr/blog/abonnement-freelance-travailleur-independant-maroc/ words 641 title Abonnement freelance ou travailleur solo ? | Said Digital linksTargets []
-en https://saiddigital.dpdns.org/en/blog/subscription-for-freelancer-solo-worker/ words 731 title Subscription for a freelancer or solo worker? | Said Digital linksTargets []
-root https://saiddigital.dpdns.org/blog/abonnement-auto-ecole-centre-formation-maroc/ words 455 title اشتراكات لمدرسة سياقة ولا مركز تكوين بالمغرب | Said Digital linksTargets []
-fr https://saiddigital.dpdns.org/fr/blog/abonnement-auto-ecole-centre-formation-maroc/ words 593 title Abonnements auto-école/formation au Maroc | Said Digital linksTargets []
-root https://saiddigital.dpdns.org/blog/abonnement-architecte-bureau-etudes-maroc/ words 471 title اشتراكات مهندس معماري ولا مكتب دراسات بالمغرب | Said Digital linksTargets []
-fr https://saiddigital.dpdns.org/fr/blog/abonnement-architecte-bureau-etudes-maroc/ words 603 title Abonnements architecte/bureau d'études, Maroc | Said Digital linksTargets []
-en https://saiddigital.dpdns.org/en/blog/subscription-architect-design-office/ words 604 title Subscriptions for architect or design office | Said Digital linksTargets []
-root https://saiddigital.dpdns.org/blog/abonnement-ecole-privee-creche-maroc/ words 454 title اشتراكات لمدرسة خاصة ولا حضانة في المغرب | Said Digital linksTargets []
-fr https://saiddigital.dpdns.org/fr/blog/abonnement-ecole-privee-creche-maroc/ words 601 title École privée / crèche au Maroc : abonnements | Said Digital linksTargets []
-en https://saiddigital.dpdns.org/en/blog/subscription-accounting-office/ words 624 title Subscriptions for a accounting office | Said Digital linksTargets []
-en https://saiddigital.dpdns.org/en/blog/subscription-notary-office/ words 624 title Subscriptions for a notary office | Said Digital linksTargets []
-en https://saiddigital.dpdns.org/en/blog/subscription-bailiff-office/ words 632 title Subscriptions for a bailiff office | Said Digital linksTargets []
-root https://saiddigital.dpdns.org/blog/abonnement-magasin-instruments-musique-maroc/ words 547 title اشتراكات لـمحل الآلات الموسيقية في المغرب | Said Digital linksTargets []
-fr https://saiddigital.dpdns.org/fr/blog/abonnement-magasin-instruments-musique-maroc/ words 762 title Abonnements pour magasin d'instruments de musique au Maroc linksTargets []
-en https://saiddigital.dpdns.org/en/blog/subscription-music-instrument-shop/ words 706 title Subscriptions for a music instrument shop | Said Digital linksTargets []
+root https://saidsub.cv/blog/abonnements-etudiants-maroc/ words 488 title اشتراك الطلبة بالمغرب بالدرهم بلا بطاقة دولية | Said Digital linksTargets []
+fr https://saidsub.cv/fr/blog/abonnements-etudiants-maroc/ words 576 title Abonnements étudiants au Maroc en dirhams | Said Digital linksTargets []
+root https://saidsub.cv/blog/abonnements-freelances-maroc/ words 491 title اشتراكات الفريلانس في المغرب بالدرهم | Said Digital linksTargets []
+fr https://saidsub.cv/fr/blog/abonnements-freelances-maroc/ words 721 title Abonnements freelance au Maroc en dirhams | Said Digital linksTargets []
+root https://saidsub.cv/blog/claude-travail-maroc/ words 164 title Claude في الخدمة — الكتابة والملفات | Said Digital linksTargets []
+root https://saidsub.cv/produits/apple-music-maroc/ words 509 title Apple Music في المغرب — بلا بطاقة دولية | Said Digital linksTargets []
+fr https://saidsub.cv/fr/produits/apple-music-maroc/ words 454 title Apple Music au Maroc — sans carte internationale linksTargets []
+en https://saidsub.cv/en/products/apple-music/ words 485 title Cheap Apple Music subscription — price by country linksTargets []
+root https://saidsub.cv/blog/abonnement-etudiant-enseignant-maroc/ words 489 title اشتراك للطلبة والأساتذة: واش كاين تخفيض؟ | Said Digital linksTargets []
+fr https://saidsub.cv/fr/blog/abonnement-etudiant-enseignant-maroc/ words 621 title Abonnement étudiant/enseignant : réduction ? | Said Digital linksTargets []
+en https://saidsub.cv/en/blog/student-teacher-subscription/ words 661 title Student/teacher subscription discount? | Said Digital linksTargets []
+root https://saidsub.cv/blog/abonnement-classe-ecole-universite-maroc/ words 498 title اشتراكات لقسم ولا طلبة جامعة؟ | Said Digital linksTargets []
+fr https://saidsub.cv/fr/blog/abonnement-classe-ecole-universite-maroc/ words 642 title Abonnements pour classe ou des étudiants ? | Said Digital linksTargets []
+en https://saidsub.cv/en/blog/subscription-for-school-university-class/ words 608 title Subscriptions for a school class or university students? linksTargets []
+root https://saidsub.cv/blog/abonnement-freelance-travailleur-independant-maroc/ words 474 title اشتراك للفريلانس ولا خدام بوحدك؟ | Said Digital linksTargets []
+fr https://saidsub.cv/fr/blog/abonnement-freelance-travailleur-independant-maroc/ words 641 title Abonnement freelance ou travailleur solo ? | Said Digital linksTargets []
+en https://saidsub.cv/en/blog/subscription-for-freelancer-solo-worker/ words 731 title Subscription for a freelancer or solo worker? | Said Digital linksTargets []
+root https://saidsub.cv/blog/abonnement-auto-ecole-centre-formation-maroc/ words 455 title اشتراكات لمدرسة سياقة ولا مركز تكوين بالمغرب | Said Digital linksTargets []
+fr https://saidsub.cv/fr/blog/abonnement-auto-ecole-centre-formation-maroc/ words 593 title Abonnements auto-école/formation au Maroc | Said Digital linksTargets []
+root https://saidsub.cv/blog/abonnement-architecte-bureau-etudes-maroc/ words 471 title اشتراكات مهندس معماري ولا مكتب دراسات بالمغرب | Said Digital linksTargets []
+fr https://saidsub.cv/fr/blog/abonnement-architecte-bureau-etudes-maroc/ words 603 title Abonnements architecte/bureau d'études, Maroc | Said Digital linksTargets []
+en https://saidsub.cv/en/blog/subscription-architect-design-office/ words 604 title Subscriptions for architect or design office | Said Digital linksTargets []
+root https://saidsub.cv/blog/abonnement-ecole-privee-creche-maroc/ words 454 title اشتراكات لمدرسة خاصة ولا حضانة في المغرب | Said Digital linksTargets []
+fr https://saidsub.cv/fr/blog/abonnement-ecole-privee-creche-maroc/ words 601 title École privée / crèche au Maroc : abonnements | Said Digital linksTargets []
+en https://saidsub.cv/en/blog/subscription-accounting-office/ words 624 title Subscriptions for a accounting office | Said Digital linksTargets []
+en https://saidsub.cv/en/blog/subscription-notary-office/ words 624 title Subscriptions for a notary office | Said Digital linksTargets []
+en https://saidsub.cv/en/blog/subscription-bailiff-office/ words 632 title Subscriptions for a bailiff office | Said Digital linksTargets []
+root https://saidsub.cv/blog/abonnement-magasin-instruments-musique-maroc/ words 547 title اشتراكات لـمحل الآلات الموسيقية في المغرب | Said Digital linksTargets []
+fr https://saidsub.cv/fr/blog/abonnement-magasin-instruments-musique-maroc/ words 762 title Abonnements pour magasin d'instruments de musique au Maroc linksTargets []
+en https://saidsub.cv/en/blog/subscription-music-instrument-shop/ words 706 title Subscriptions for a music instrument shop | Said Digital linksTargets []

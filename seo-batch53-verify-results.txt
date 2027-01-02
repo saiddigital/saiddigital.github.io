@@ -7,19 +7,19 @@ meta dup groups 0 empty 0
 jsonld blocks 2257 invalid 0
 349 occurrences 0
 title/meta number contradictions 0/700
-LIVE SIM 0.2148 https://saiddigital.dpdns.org/produits/coursera-maroc/ https://saiddigital.dpdns.org/produits/edx-maroc/
-LIVE SIM 0.1311 https://saiddigital.dpdns.org/produits/coursera-maroc/ https://saiddigital.dpdns.org/produits/duolingo-super-maroc/
-LIVE SIM 0.1252 https://saiddigital.dpdns.org/produits/coursera-maroc/ https://saiddigital.dpdns.org/produits/grammarly-maroc/
-LIVE SIM 0.1516 https://saiddigital.dpdns.org/produits/coursera-maroc/ https://saiddigital.dpdns.org/produits/grok-maroc/
-LIVE SIM 0.1089 https://saiddigital.dpdns.org/produits/edx-maroc/ https://saiddigital.dpdns.org/produits/duolingo-super-maroc/
-LIVE SIM 0.1001 https://saiddigital.dpdns.org/produits/edx-maroc/ https://saiddigital.dpdns.org/produits/grammarly-maroc/
-LIVE SIM 0.1328 https://saiddigital.dpdns.org/produits/edx-maroc/ https://saiddigital.dpdns.org/produits/grok-maroc/
-LIVE SIM 0.3256 https://saiddigital.dpdns.org/produits/duolingo-super-maroc/ https://saiddigital.dpdns.org/produits/grammarly-maroc/
-LIVE SIM 0.1138 https://saiddigital.dpdns.org/produits/duolingo-super-maroc/ https://saiddigital.dpdns.org/produits/grok-maroc/
-LIVE SIM 0.1320 https://saiddigital.dpdns.org/produits/grammarly-maroc/ https://saiddigital.dpdns.org/produits/grok-maroc/
-https://saiddigital.dpdns.org/produits/coursera-maroc/ title=شهادات Coursera في المغرب: الدورات والتدقيق المجاني | Said Digital
+LIVE SIM 0.2148 https://saidsub.cv/produits/coursera-maroc/ https://saidsub.cv/produits/edx-maroc/
+LIVE SIM 0.1311 https://saidsub.cv/produits/coursera-maroc/ https://saidsub.cv/produits/duolingo-super-maroc/
+LIVE SIM 0.1252 https://saidsub.cv/produits/coursera-maroc/ https://saidsub.cv/produits/grammarly-maroc/
+LIVE SIM 0.1516 https://saidsub.cv/produits/coursera-maroc/ https://saidsub.cv/produits/grok-maroc/
+LIVE SIM 0.1089 https://saidsub.cv/produits/edx-maroc/ https://saidsub.cv/produits/duolingo-super-maroc/
+LIVE SIM 0.1001 https://saidsub.cv/produits/edx-maroc/ https://saidsub.cv/produits/grammarly-maroc/
+LIVE SIM 0.1328 https://saidsub.cv/produits/edx-maroc/ https://saidsub.cv/produits/grok-maroc/
+LIVE SIM 0.3256 https://saidsub.cv/produits/duolingo-super-maroc/ https://saidsub.cv/produits/grammarly-maroc/
+LIVE SIM 0.1138 https://saidsub.cv/produits/duolingo-super-maroc/ https://saidsub.cv/produits/grok-maroc/
+LIVE SIM 0.1320 https://saidsub.cv/produits/grammarly-maroc/ https://saidsub.cv/produits/grok-maroc/
+https://saidsub.cv/produits/coursera-maroc/ title=شهادات Coursera في المغرب: الدورات والتدقيق المجاني | Said Digital
  words=1009 faq_visible=5 faq_ld=5 faq_equal=True dateModified=True visible_date=True has120=False wa=True
-https://saiddigital.dpdns.org/produits/edx-maroc/ title=دورات edX الجامعية في المغرب: الشهادة الموثقة وMicroMasters | Said Digital
+https://saidsub.cv/produits/edx-maroc/ title=دورات edX الجامعية في المغرب: الشهادة الموثقة وMicroMasters | Said Digital
  words=965 faq_visible=5 faq_ld=5 faq_equal=True dateModified=True visible_date=True has120=False wa=True
-https://saiddigital.dpdns.org/produits/grok-maroc/ title=Grok في المغرب: التوفر والاستعمال المجاني والمدفوع | Said Digital
+https://saidsub.cv/produits/grok-maroc/ title=Grok في المغرب: التوفر والاستعمال المجاني والمدفوع | Said Digital
  words=1161 faq_visible=5 faq_ld=5 faq_equal=True dateModified=True visible_date=True has120=False wa=True

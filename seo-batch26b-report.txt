@@ -1,11 +1,11 @@
 restored-from=d0a7ee6 locs_orig=700 locs_current_before_repair=700 identical=True
 url blocks=700
-sitemap https://saiddigital.dpdns.org/produits/packs-abonnements-maroc/ hreflang_before=['ar', 'fr', 'en'] lastmod_before=2026-12-28
-sitemap https://saiddigital.dpdns.org/produits/packs-abonnements-maroc/ hreflang_after=['ar-MA', 'x-default', 'fr', 'en']
-sitemap https://saiddigital.dpdns.org/fr/produits/packs-abonnements-maroc/ hreflang_before=['ar', 'fr', 'en'] lastmod_before=2026-12-28
-sitemap https://saiddigital.dpdns.org/fr/produits/packs-abonnements-maroc/ hreflang_after=['ar-MA', 'x-default', 'fr', 'en']
-sitemap https://saiddigital.dpdns.org/en/products/subscription-bundles/ hreflang_before=['ar', 'fr', 'en'] lastmod_before=2026-12-28
-sitemap https://saiddigital.dpdns.org/en/products/subscription-bundles/ hreflang_after=['ar-MA', 'x-default', 'fr', 'en']
+sitemap https://saidsub.cv/produits/packs-abonnements-maroc/ hreflang_before=['ar', 'fr', 'en'] lastmod_before=2026-12-28
+sitemap https://saidsub.cv/produits/packs-abonnements-maroc/ hreflang_after=['ar-MA', 'x-default', 'fr', 'en']
+sitemap https://saidsub.cv/fr/produits/packs-abonnements-maroc/ hreflang_before=['ar', 'fr', 'en'] lastmod_before=2026-12-28
+sitemap https://saidsub.cv/fr/produits/packs-abonnements-maroc/ hreflang_after=['ar-MA', 'x-default', 'fr', 'en']
+sitemap https://saidsub.cv/en/products/subscription-bundles/ hreflang_before=['ar', 'fr', 'en'] lastmod_before=2026-12-28
+sitemap https://saidsub.cv/en/products/subscription-bundles/ hreflang_after=['ar-MA', 'x-default', 'fr', 'en']
 sitemap found=3 blocks_changed=3 hreflang_fixes=6 lastmod_updated=3 locs_after=700 identical_set_order=True
 /produits/packs-abonnements-maroc/ meta_present=True meta_len=154
 /produits/packs-abonnements-maroc/ meta fix=0

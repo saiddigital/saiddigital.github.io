@@ -18,7 +18,7 @@ produits/duolingo-super-maroc/index.html words=526 tokens=253
  h1=Duolingo Super في المغرب — بلا بطاقة دولية
  meta=اشتراك Duolingo Super في المغرب (Duolingo Super Maroc prix): تعلم اللغات كل نهار بلا إعلانات وبلا حد الأخطاء، مع دروس بلا إنترنت ومراجعة الأخطاء. خلاص بالدرهم.
  h2=شنو غادي يتأكد ليك قبل الخلاص؟ | علاش نوع الحساب مهم؟ | المجاني ولا المدفوع؟ | كيفاش تخلص في المغرب؟ | بغيتي ثمن مؤكد دابا؟ | أسئلة كتتعاود | اشتراكات أخرى قد تهمك
- imgs=<img src="https://saiddigital.dpdns.org/assets/logos/duolingo.webp" alt="Duolingo Super في المغرب — بلا بطاقة دولية — logo" loading="lazy" width="96" height="96" style="max-width:96px;height:auto">
+ imgs=<img src="https://saidsub.cv/assets/logos/duolingo.webp" alt="Duolingo Super في المغرب — بلا بطاقة دولية — logo" loading="lazy" width="96" height="96" style="max-width:96px;height:auto">
  wa=https://wa.me/212726634456?text=(from%20/produits/duolingo-super-maroc/) ;; https://wa.me/212726634456?text=%D8%B3%D9%84%D8%A7%D9%85%D8%8C%20%D8%A8%D8%BA%D9%8A%D8%AA%20Duolingo%20Super.%20%D8%A3%D9%86%D8%A7%20%D9%81%D9%8A%20%D8%A7%D9%84%D9%85%D8%BA%D8%B1%D8%A8%D8%8C%20%D8%B4%D9%86%D9%88%20%D8%A7%D9%84%D8%AB%D9%85%D9%86%20%D9%88%D8%A7%D9%84%D9%85%D8%AF%D8%A9%20%D9%88%D9%86%D9%88%D8%B9%20%D8%A7%D9%84%D8%AD%D8%B3%D8%A7%D8%A8%D8%9F%20(from%20/produits/duolingo-super-maroc/)
  ld type=FAQPage keys=@context,@type,mainEntity name= offers=null dateModified=None
  ld type=Product keys=@context,@type,name,url,description name=Duolingo Super في المغرب — بلا بطاقة دولية offers=null dateModified=None
@@ -30,7 +30,7 @@ produits/edx-maroc/index.html words=618 tokens=310
  h1=edX في المغرب — بلا بطاقة دولية
  meta=اشتراك edX في المغرب (edX Maroc prix): كورسات جامعية أونلاين، والشهادة الموثقة باسمك وعلى حسابك. خلاص بالدرهم بلا بطاقة دولية، والتأكيد في واتساب قبل الخلاص.
  h2=شنو غادي يتأكد ليك قبل الخلاص؟ | علاش نوع الحساب مهم؟ | المجاني ولا المدفوع؟ | كيفاش تخلص في المغرب؟ | بغيتي ثمن مؤكد دابا؟ | أسئلة كتتعاود | Coursera ولا edX: شنو الفرق؟ | خدمات أخرى قد تهمك | كيف تختار الخيار المناسب؟
- imgs=<img src="https://saiddigital.dpdns.org/assets/logos/edx.webp" alt="edX في المغرب — بلا بطاقة دولية — logo" loading="lazy" width="96" height="96" style="max-width:96px;height:auto">
+ imgs=<img src="https://saidsub.cv/assets/logos/edx.webp" alt="edX في المغرب — بلا بطاقة دولية — logo" loading="lazy" width="96" height="96" style="max-width:96px;height:auto">
  wa=https://wa.me/212726634456?text=(from%20/produits/edx-maroc/) ;; https://wa.me/212726634456?text=%D8%B3%D9%84%D8%A7%D9%85%D8%8C%20%D8%A8%D8%BA%D9%8A%D8%AA%20edX.%20%D8%A3%D9%86%D8%A7%20%D9%81%D9%8A%20%D8%A7%D9%84%D9%85%D8%BA%D8%B1%D8%A8%D8%8C%20%D8%B4%D9%86%D9%88%20%D8%A7%D9%84%D8%AB%D9%85%D9%86%20%D9%88%D8%A7%D9%84%D9%85%D8%AF%D8%A9%20%D9%88%D9%86%D9%88%D8%B9%20%D8%A7%D9%84%D8%AD%D8%B3%D8%A7%D8%A8%D8%9F%20(from%20/produits/edx-maroc/)
  ld type=FAQPage keys=@context,@type,mainEntity name= offers=null dateModified=None
  ld type=Product keys=@context,@type,name,url,description name=edX في المغرب — بلا بطاقة دولية offers=null dateModified=None
@@ -54,7 +54,7 @@ produits/grok-maroc/index.html words=589 tokens=258
  h1=Grok في المغرب — بلا بطاقة دولية
  meta=اشتراك Grok في المغرب (Grok Maroc prix): مساعد ذكاء اصطناعي سريع، بحث في الوقت الحقيقي، وصور وفيديو على حساب الخطة. خلاص بالدرهم بلا بطاقة دولية، والنوع والثمن.
  h2=شنو غادي يتأكد ليك قبل الخلاص؟ | علاش نوع الحساب مهم؟ | المجاني ولا المدفوع؟ | كيفاش تخلص في المغرب؟ | بغيتي ثمن مؤكد دابا؟ | أسئلة كتتعاود | شنو تختار من أدوات الذكاء الاصطناعي؟ | كيفاش تختار وتأكد قبل ما تخلص؟
- imgs=<img src="https://saiddigital.dpdns.org/assets/logos/grok.webp" alt="Grok في المغرب — بلا بطاقة دولية — logo" loading="lazy" width="96" height="96" style="max-width:96px;height:auto">
+ imgs=<img src="https://saidsub.cv/assets/logos/grok.webp" alt="Grok في المغرب — بلا بطاقة دولية — logo" loading="lazy" width="96" height="96" style="max-width:96px;height:auto">
  wa=https://wa.me/212726634456?text=(from%20/produits/grok-maroc/) ;; https://wa.me/212726634456?text=%D8%B3%D9%84%D8%A7%D9%85%D8%8C%20%D8%A8%D8%BA%D9%8A%D8%AA%20Grok.%20%D8%A3%D9%86%D8%A7%20%D9%81%D9%8A%20%D8%A7%D9%84%D9%85%D8%BA%D8%B1%D8%A8%D8%8C%20%D8%B4%D9%86%D9%88%20%D8%A7%D9%84%D8%AB%D9%85%D9%86%20%D9%88%D8%A7%D9%84%D9%85%D8%AF%D8%A9%20%D9%88%D9%86%D9%88%D8%B9%20%D8%A7%D9%84%D8%AD%D8%B3%D8%A7%D8%A8%D8%9F%20(from%20/produits/grok-maroc/)
  ld type=FAQPage keys=@context,@type,mainEntity name= offers=null dateModified=None
  ld type=Product keys=@context,@type,name,url,description name=Grok في المغرب — بلا بطاقة دولية offers=null dateModified=None

@@ -1,6 +1,6 @@
 html 704
 sitemap 700
-sitemap_first_last ['https://saiddigital.dpdns.org/', 'https://saiddigital.dpdns.org/produits/'] ['https://saiddigital.dpdns.org/blog/prix-chatgpt-plus-maroc/', 'https://saiddigital.dpdns.org/blog/prix-canva-pro-maroc/']
+sitemap_first_last ['https://saidsub.cv/', 'https://saidsub.cv/produits/'] ['https://saidsub.cv/blog/prix-chatgpt-plus-maroc/', 'https://saidsub.cv/blog/prix-canva-pro-maroc/']
 CITY_CANDIDATES 5
   blog/abonnements-digitaux-agadir/index.html اشتراكات رقمية في أكادير — طلب وتفعيل أونلاين | Said Digital
   blog/abonnements-digitaux-casablanca/index.html اشتراك بالدار البيضاء — طلب وتفعيل أونلاين | Said Digital
