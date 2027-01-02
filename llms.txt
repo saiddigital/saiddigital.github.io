@@ -6,6 +6,8 @@ Confirmed Morocco prices (MAD, payment by bank transfer, Cash Plus or Wafacash, 
 
 - ChatGPT Plus: 120 MAD/month, private ready-to-use account, not shared.
 - Canva Pro: 30 MAD/year, activated on the customer's own email.
+- ChatGPT Pro: 500 MAD/month, full private account for the customer.
+- Netflix Slot 4K Private: 50 MAD/1 month, 100 MAD/3 months, 180 MAD/6 months, 330 MAD/1 year.
 - The full Morocco catalogue with prices is on the home page: https://saidsub.cv/
 
 Developed-country prices (same number in USD, EUR or GBP depending on market currency):
@@ -128,7 +130,7 @@ Sitemap: https://saidsub.cv/sitemap.xml (203 URLs, updated 2026-12-24)
 
 
 ## ChatGPT Pro, TOD and Google AI Pro product pages (2026-12-24)
-- [ChatGPT Pro in Morocco](https://saidsub.cv/produits/chatgpt-pro-maroc/) · [FR](https://saidsub.cv/fr/produits/chatgpt-pro-maroc/) · [EN](https://saidsub.cv/en/products/chatgpt-pro/): advanced ChatGPT Pro models and limits; account type, plan and price by country confirmed on WhatsApp before payment.
+- [ChatGPT Pro in Morocco](https://saidsub.cv/produits/chatgpt-pro-maroc/) · [FR](https://saidsub.cv/fr/produits/chatgpt-pro-maroc/) · [EN](https://saidsub.cv/en/products/chatgpt-pro/): advanced ChatGPT Pro models and limits; full private account, 500 MAD/month in Morocco, price for other countries confirmed on WhatsApp before payment.
 - [TOD in Morocco](https://saidsub.cv/produits/tod-maroc/) · [FR](https://saidsub.cv/fr/produits/tod-maroc/) · [EN](https://saidsub.cv/en/products/tod/): live sport, beIN channels and entertainment streaming; account type, plan and price by country confirmed on WhatsApp before payment.
 - [Google AI Pro in Morocco](https://saidsub.cv/produits/google-ai-pro-maroc/) · [FR](https://saidsub.cv/fr/produits/google-ai-pro-maroc/) · [EN](https://saidsub.cv/en/products/google-ai-pro/): advanced Gemini for research, long documents and coding, with large Google One storage; account type, plan and price by country confirmed on WhatsApp before payment.
 - Sitemap now lists 230 URLs.
