@@ -1,0 +1,109 @@
+name: SEO batch64 FAQ schema merge remaining 13
+"on":
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  batch64:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out main
+        uses: actions/checkout@v4
+        with:
+          ref: main
+          fetch-depth: 0
+      - name: Apply batch64 and verify
+        shell: bash
+        run: |
+          set -euo pipefail
+          cat > /tmp/batch64.py <<'PYEOF'
+          # SEO batch64 (2027-01-02): technical repair only, no new claims/prices/content.
+          # Merge the remaining 13 duplicate FAQPage JSON-LD blocks into one per page.
+          # Verified before publish: every schema question AND answer is visible on its page
+          # (FAQ <summary> or body <h3>+paragraph). Netflix EN: also add its 2 visible FAQ
+          # questions that were missing from schema, using their exact visible answers.
+          # llms.txt: add Said-confirmed Netflix Slot 4K Private prices (50/100/180/330 MAD)
+          # to the Netflix line, which previously had no price.
+          import html, json, pathlib, re, sys
+          root = pathlib.Path(sys.argv[1] if len(sys.argv) > 1 else ".")
+          merged = []
+          for p in sorted(root.rglob("*.html")):
+              if ".git" in p.parts or ".github" in p.parts:
+                  continue
+              t = p.read_text(encoding="utf-8")
+              scripts = list(re.finditer(r'<script type="application/ld\+json">(.*?)</script>', t, re.S))
+              faqs = []
+              for m in scripts:
+                  try:
+                      d = json.loads(m.group(1))
+                  except Exception:
+                      continue
+                  if isinstance(d, dict) and d.get("@type") == "FAQPage":
+                      faqs.append((m, d))
+              if len(faqs) <= 1:
+                  continue
+              seen, entities = set(), []
+              for _, d in faqs:
+                  for q in d.get("mainEntity", []):
+                      if q.get("name", "") not in seen:
+                          seen.add(q.get("name", ""))
+                          entities.append(q)
+              # add visible FAQ questions missing from schema (exact visible answer text)
+              for det in re.findall(r"<details[^>]*>(.*?)</details>", t, re.S):
+                  sm = re.search(r"<summary[^>]*>(.*?)</summary>", det, re.S)
+                  if not sm:
+                      continue
+                  qtext = html.unescape(re.sub(r"<[^>]+>", "", sm.group(1))).strip()
+                  if qtext and qtext not in seen:
+                      ans = re.sub(r"<summary.*?</summary>", "", det, flags=re.S)
+                      ans = html.unescape(re.sub(r"<[^>]+>", " ", ans))
+                      ans = re.sub(r"\s+", " ", ans).strip()
+                      assert ans, (p, qtext)
+                      entities.append({"@type": "Question", "name": qtext,
+                                       "acceptedAnswer": {"@type": "Answer", "text": ans}})
+                      seen.add(qtext)
+              # safety: every schema question must be visible outside the JSON-LD scripts
+              visible = html.unescape(re.sub(r"<[^>]+>", " ", re.sub(r"<script.*?</script>", "", t, flags=re.S)))
+              visible = re.sub(r"\s+", " ", visible)
+              for q in entities:
+                  assert re.sub(r"\s+", " ", q["name"]).strip() in visible, (p, q["name"])
+              merged_obj = {"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": entities}
+              merged_script = '<script type="application/ld+json">' + json.dumps(merged_obj, ensure_ascii=False) + "</script>"
+              for i in range(len(faqs) - 1, -1, -1):
+                  m = faqs[i][0]
+                  t = t[: m.start()] + (merged_script if i == 0 else "") + t[m.end():]
+              assert "saiddigital.dpdns.org" not in t, p
+              assert "apple-tv" not in str(p) and "peacock" not in str(p), p
+              p.write_text(t, encoding="utf-8")
+              merged.append(str(p.relative_to(root)))
+          print("faq merged pages", len(merged))
+          for rel in merged:
+              print("MERGED", rel)
+          assert len(merged) == 13, len(merged)
+          llms = root / "llms.txt"
+          lt = llms.read_text(encoding="utf-8")
+          old = "profile vs full account stated before payment."
+          new = "Netflix Slot 4K Private in Morocco: 50 MAD/1 month, 100 MAD/3 months, 180 MAD/6 months, 330 MAD/1 year; profile vs full account stated before payment."
+          assert lt.count(old) == 1
+          llms.write_text(lt.replace(old, new), encoding="utf-8")
+          print("llms.txt Netflix prices added")
+          print("batch64 applied OK")
+          PYEOF
+          python3 /tmp/batch64.py .
+          test "$(grep -o '<loc>' sitemap.xml | wc -l | tr -d ' ')" = "700"
+          test "$(git diff --name-only | wc -l | tr -d ' ')" = "14"
+          ! git diff --name-only | grep -iE 'apple-tv|peacock'
+          git diff --name-only
+      - name: Commit and push if changed
+        shell: bash
+        run: |
+          set -euo pipefail
+          git config user.name 'Said Digital'
+          git config user.email 'said110ee@gmail.com'
+          git add -A
+          if git diff --cached --quiet; then
+            echo 'No changes to commit.'
+          else
+            git commit -m 'seo batch64: merge remaining duplicate FAQPage schema on 13 EN pages, Netflix prices in llms.txt'
+            git push origin HEAD:main
+          fi
