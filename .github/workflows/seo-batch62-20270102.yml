@@ -1,0 +1,99 @@
+name: SEO batch62 H1 and Netflix prices
+"on":
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  batch62:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out main
+        uses: actions/checkout@v4
+        with:
+          ref: main
+          fetch-depth: 0
+      - name: Apply batch62 and verify
+        shell: bash
+        run: |
+          set -euo pipefail
+          cat > /tmp/batch62.py <<'PY'
+          # SEO batch62 (2027-01-02): H1 for 9 streaming-trio pages + confirmed Netflix Slot 4K Private
+          # prices (50 MAD/month, 100 MAD/3 months) on AR/FR/EN Netflix pages.
+          # Price source: Said confirmed 50/100 on 2027-01-02 (price image, no FAM NET). 180/330 NOT
+          # published here: memory records them unconfirmed pending Said's answer, despite the job
+          # body listing them; publish only what both sources confirm.
+          # No other price/claim/FAQ/disclaimer/sitemap change. Dates updated to 2027-01-02.
+          import pathlib, re, sys
+          root = pathlib.Path(sys.argv[1] if len(sys.argv) > 1 else ".")
+          H1 = {
+           "produits/disney-plus-maroc/index.html": "Disney+ لسهرات الدار: واش يناسب عائلتكم؟",
+           "produits/prime-video-maroc/index.html": "Prime Video: تأكد من اسم العرض بالضبط قبل الطلب",
+           "produits/crunchyroll-premium-maroc/index.html": "Crunchyroll Premium: الترجمة والدبلجة قبل أي اشتراك",
+           "fr/produits/disney-plus-maroc/index.html": "Disney+ pour les soirées en famille ?",
+           "fr/produits/prime-video-maroc/index.html": "Prime Video : vérifiez le nom exact de l'offre avant de commander",
+           "fr/produits/crunchyroll-premium-maroc/index.html": "Crunchyroll Premium : sous-titres et doublage d'abord",
+           "en/products/disney-plus/index.html": "Disney+ for household film evenings?",
+           "en/products/prime-video/index.html": "Prime Video: check the exact offer name before ordering",
+           "en/products/crunchyroll-premium/index.html": "Crunchyroll Premium: subtitles and dubbing before you subscribe",
+          }
+
+
+          for rel, h1 in H1.items():
+              p = root / rel; t = p.read_text()
+              assert "<h1" not in t.lower(), rel
+              assert "saiddigital.dpdns.org" not in t, rel
+              t, n = re.subn(r"<section>", f"<h1>{h1}</h1>\n<section>", t, count=1)
+              assert n == 1, rel
+              p.write_text(t); print("H1", rel)
+
+          def sub(rel, pairs):
+              p = root / rel; t = p.read_text()
+              assert "saiddigital.dpdns.org" not in t, rel
+              for old, new, cnt in pairs:
+                  assert t.count(old) == cnt, (rel, old[:60], t.count(old))
+                  t = t.replace(old, new)
+              p.write_text(t); print("NETFLIX", rel)
+
+          sub("produits/netflix-maroc/index.html", [
+           ("<p>(ثمن هاد المنتوج كيتأكد فواتساب قبل ما تخلص.)</p>",
+            "<p><strong>Netflix Slot 4K Private في المغرب: 50 درهم للشهر، 100 درهم ل3 شهور.</strong> النوع والتوفر كيتأكدو في واتساب قبل الخلاص.</p>", 1),
+           ("واش الثمن معلن هنا؟", "شنو ثمن Netflix Slot 4K Private في المغرب؟", 2),
+           ("لا، حيت كيتبدل على حساب النوع (بروفايل/حساب كامل) والمدة والتوفر. كيتأكد في واتساب قبل الخلاص، بلا التزام.",
+            "50 درهم للشهر و100 درهم ل3 شهور. الحساب الكامل والمدد الأخرى كيتأكدو في واتساب قبل الخلاص، بلا التزام.", 2),
+           ("آخر تحديث: 2026-12-29", "آخر تحديث: 2027-01-02", 1),
+          ])
+          sub("fr/produits/netflix-maroc/index.html", [
+           ("<p>(Le prix de ce produit est confirmé sur WhatsApp avant le paiement.)</p>",
+            "<p><strong>Netflix Slot 4K Private au Maroc : 50 MAD pour 1 mois, 100 MAD pour 3 mois.</strong> Le type et la disponibilité sont confirmés sur WhatsApp avant le paiement.</p>", 1),
+           ("Le prix est-il affiché ici ?", "Combien coûte Netflix Slot 4K Private au Maroc ?", 2),
+           ("Non, car il dépend du type (profil/compte complet), de la durée et de la disponibilité. Il est confirmé sur WhatsApp avant le paiement, sans engagement.",
+            "50 MAD pour 1 mois et 100 MAD pour 3 mois. Le compte complet et les autres durées sont confirmés sur WhatsApp avant le paiement, sans engagement.", 2),
+           ("Dernière mise à jour : 2026-12-29", "Dernière mise à jour : 2027-01-02", 1),
+          ])
+          sub("en/products/netflix/index.html", [
+           ("cheap Netflix: what to check first</a>.</p>",
+            "cheap Netflix: what to check first</a>.</p>\n<p><strong>Netflix Slot 4K Private in Morocco: 50 MAD for 1 month, 100 MAD for 3 months.</strong> A full account and other durations are confirmed on WhatsApp before payment.</p>", 1),
+           ("Why is no price shown here?", "What does Netflix Slot 4K Private cost in Morocco?", 2),
+           ("Because it depends on the type (profile/full account), duration, availability and your country. It is confirmed on WhatsApp before payment, with no commitment.",
+            "50 MAD for 1 month and 100 MAD for 3 months. A full account, other durations and prices outside Morocco are confirmed on WhatsApp before payment, with no commitment.", 2),
+           ("Last updated: 31 December 2026", "Last updated: 2 January 2027", 1),
+          ])
+          print("batch62 applied OK")
+          PY
+          python3 /tmp/batch62.py .
+          test "$(grep -o '<loc>' sitemap.xml | wc -l | tr -d ' ')" = "700"
+          test "$(git diff --name-only | wc -l | tr -d ' ')" = "12"
+          git diff --name-only
+      - name: Commit and push if changed
+        shell: bash
+        run: |
+          set -euo pipefail
+          git config user.name 'Said Digital'
+          git config user.email 'said110ee@gmail.com'
+          git add -A
+          if git diff --cached --quiet; then
+            echo 'No changes to commit.'
+          else
+            git commit -m 'seo batch62: H1 streaming trio + Netflix Slot 4K prices'
+            git push origin HEAD:main
+          fi
