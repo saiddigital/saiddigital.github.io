@@ -1,0 +1,152 @@
+name: Price fix Netflix 50-100-180-330 remove ChatGPT 700
+"on":
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  pricefix:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out main
+        uses: actions/checkout@v4
+        with:
+          ref: main
+          fetch-depth: 0
+      - name: Apply price fix and verify
+        shell: bash
+        run: |
+          set -euo pipefail
+          cat > /tmp/apply.py <<'PYEOF'
+          #!/usr/bin/env python3
+          # Said decision 2027-01-02: Netflix Slot 4K Private 50/100/180/330 MAD everywhere;
+          # remove ChatGPT Plus 700 MAD/year everywhere (120/month only, Pro 500 untouched).
+          import pathlib, re, sys
+          root = pathlib.Path(sys.argv[1] if len(sys.argv) > 1 else ".")
+          changed = []
+
+          def edit(rel, fn):
+              p = root / rel
+              t = p.read_text()
+              orig = t
+              t = fn(t, rel)
+              if t != orig:
+                  p.write_text(t); changed.append(rel); print("EDIT", rel)
+              return t
+
+          def must(t, old, new, cnt, rel):
+              assert t.count(old) == cnt, (rel, old[:70], t.count(old), cnt)
+              return t.replace(old, new)
+
+          # ---------- 1. Homepage catalogue data (index.html) ----------
+          def home(t, rel):
+              # ChatGPT Plus: drop 12 mois 700 option
+              t = must(t, 'P("chatgpt-plus","ChatGPT Plus","ia","Compte privé","G",\n      "Compte privé rien qu\'à vous, pas un compte partagé : vos conversations restent les vôtres. Garantie d\'un mois incluse.",\n      [["1 mois",120],["12 mois",700]])',
+                          'P("chatgpt-plus","ChatGPT Plus","ia","Compte privé","G",\n      "Compte privé rien qu\'à vous, pas un compte partagé : vos conversations restent les vôtres. Garantie d\'un mois incluse.",\n      [["1 mois",120]])', 1, rel)
+              # Netflix profil card -> Slot 4K Private confirmed set
+              t = must(t, 'P("netflix-profil","Netflix","stream","Profil (PIN)","N",\n      "Votre profil personnel protégé par code PIN, films et séries en illimité.",\n      [["1 mois",37],["3 mois",99],["6 mois",170],["12 mois",400]])',
+                          'P("netflix-profil","Netflix","stream","Slot 4K Private","N",\n      "Votre slot Netflix 4K privé protégé par code PIN, films et séries en illimité.",\n      [["1 mois",50],["3 mois",100],["6 mois",180],["12 mois",330]])', 1, rel)
+              t = must(t, 'بـ120 درهم/شهر ولا 700 درهم/عام', 'بـ120 درهم/شهر', 2, rel)
+              return t
+          edit("index.html", home)
+
+          # ---------- 2. Netflix product pages: full set visible + FAQ/JSON-LD ----------
+          edit("produits/netflix-maroc/index.html", lambda t, rel: must(
+              must(t, "Netflix Slot 4K Private في المغرب: 50 درهم للشهر، 100 درهم ل3 شهور.",
+                      "Netflix Slot 4K Private في المغرب: 50 درهم للشهر، 100 درهم ل3 شهور، 180 درهم ل6 شهور، 330 درهم للعام.", 1, rel),
+              "50 درهم للشهر و100 درهم ل3 شهور. الحساب الكامل والمدد الأخرى كيتأكدو في واتساب قبل الخلاص، بلا التزام.",
+              "50 درهم للشهر، 100 درهم ل3 شهور، 180 درهم ل6 شهور و330 درهم للعام. الحساب الكامل كيتأكد في واتساب قبل الخلاص، بلا التزام.", 2, rel))
+          edit("fr/produits/netflix-maroc/index.html", lambda t, rel: must(
+              must(t, "Netflix Slot 4K Private au Maroc : 50 MAD pour 1 mois, 100 MAD pour 3 mois.",
+                      "Netflix Slot 4K Private au Maroc : 50 MAD pour 1 mois, 100 MAD pour 3 mois, 180 MAD pour 6 mois, 330 MAD pour 1 an.", 1, rel),
+              "50 MAD pour 1 mois et 100 MAD pour 3 mois. Le compte complet et les autres durées sont confirmés sur WhatsApp avant le paiement, sans engagement.",
+              "50 MAD pour 1 mois, 100 MAD pour 3 mois, 180 MAD pour 6 mois et 330 MAD pour 1 an. Le compte complet est confirmé sur WhatsApp avant le paiement, sans engagement.", 2, rel))
+          edit("en/products/netflix/index.html", lambda t, rel: must(
+              must(t, "Netflix Slot 4K Private in Morocco: 50 MAD for 1 month, 100 MAD for 3 months.</strong> A full account and other durations are confirmed on WhatsApp before payment.",
+                      "Netflix Slot 4K Private in Morocco: 50 MAD for 1 month, 100 MAD for 3 months, 180 MAD for 6 months, 330 MAD for 1 year.</strong> A full account is confirmed on WhatsApp before payment.", 1, rel),
+              "50 MAD for 1 month and 100 MAD for 3 months. A full account, other durations and prices outside Morocco are confirmed on WhatsApp before payment, with no commitment.",
+              "50 MAD for 1 month, 100 MAD for 3 months, 180 MAD for 6 months and 330 MAD for 1 year. A full account and prices outside Morocco are confirmed on WhatsApp before payment, with no commitment.", 2, rel))
+
+          # ---------- 3. Prices pages: remove 700, add Netflix row ----------
+          def prices_ar(t, rel):
+              t = must(t, "<td>شهر</td><td><strong>120 درهم / شهر أو 700 درهم / سنة</strong></td>",
+                          "<td>شهر</td><td><strong>120 درهم / شهر</strong></td>", 1, rel)
+              t = must(t, "ChatGPT Plus عندنا بـ120 درهم للشهر · 700 درهم للعام",
+                          "ChatGPT Plus عندنا بـ120 درهم للشهر", 1, rel)
+              anchor = '<tr><td><a href="/produits/canva-pro-maroc/">Canva Pro</a></td>'
+              row = '<tr><td><a href="/produits/netflix-maroc/">Netflix Slot 4K Private</a></td><td>Slot خاص بكود PIN</td><td>شهر / 3 / 6 / 12 شهر</td><td><strong>50 / 100 / 180 / 330 درهم</strong></td></tr>\n'
+              t = must(t, anchor, row + anchor, 1, rel)
+              return t
+          edit("prix-abonnements-maroc/index.html", prices_ar)
+
+          def prices_fr(t, rel):
+              t = must(t, "<td>1 mois ou 1 an</td><td><strong>120 DH/mois ou 700 DH/an</strong></td>",
+                          "<td>1 mois</td><td><strong>120 DH/mois</strong></td>", 1, rel)
+              t = must(t, "ChatGPT Plus 120 DH/mois · 700 DH/an · Canva Pro 30 DH/an",
+                          "ChatGPT Plus 120 DH/mois · Netflix Slot 4K Private 50/100/180/330 DH · Canva Pro 30 DH/an", 1, rel)
+              anchor = '<tr><td><a href="/fr/produits/canva-pro-maroc/">Canva Pro</a></td>'
+              row = '<tr><td><a href="/fr/produits/netflix-maroc/">Netflix Slot 4K Private</a></td><td>Slot privé avec code PIN</td><td>1 / 3 / 6 / 12 mois</td><td><strong>50 / 100 / 180 / 330 DH</strong></td></tr>\n'
+              t = must(t, anchor, row + anchor, 1, rel)
+              return t
+          edit("fr/prix-abonnements-maroc/index.html", prices_fr)
+
+          def prices_en(t, rel):
+              t = must(t, "<li>ChatGPT Plus private ready account, not shared: <strong>120 MAD/month or 700 MAD/year</strong>.</li>",
+                          "<li>ChatGPT Plus private ready account, not shared: <strong>120 MAD/month</strong>.</li>\n<li>Netflix Slot 4K Private: <strong>50 MAD/1 month, 100 MAD/3 months, 180 MAD/6 months, 330 MAD/1 year</strong>.</li>", 1, rel)
+              return t
+          edit("en/prices/index.html", prices_en)
+
+          # ---------- 4. FR/EN homepages 700 ----------
+          def fr_home(t, rel):
+              t = must(t, "ChatGPT Plus compte privé 120 DH/mois ou 700 DH/an · Canva Pro 30 DH/an",
+                          "ChatGPT Plus compte privé 120 DH/mois · Canva Pro 30 DH/an", 2, rel)
+              return t
+          edit("fr/index.html", fr_home)
+          edit("en/index.html", lambda t, rel: must(t,
+              "Morocco: ChatGPT Plus private ready account 120 MAD/month or 700 MAD/year · Canva Pro 30 MAD/year",
+              "Morocco: ChatGPT Plus private ready account 120 MAD/month · Canva Pro 30 MAD/year", 1, rel))
+
+          # ---------- 5. Blog / other HTML: generic 700/year removal ----------
+          # Only ChatGPT-context phrases; CapCut 700 catalogue option untouched (index handled above).
+          subs = [
+              (r"\s*أو 700 درهم(?:اً)? (?:في السنة|في العام|سنوياً)", ""),
+              (r"\s*ولا 700 درهم/عام", ""),
+              (r"\s*· 700 درهم للعام", ""),
+              (r",? or 700 MAD (?:per year|a year)", ""),
+              (r"\s*or 700 MAD/year", ""),
+              (r", avec une formule annuelle à 700 MAD par an pour celles et ceux qui savent déjà qu’ils s’en serviront longtemps", ""),
+              (r" Pour un usage durable, la formule annuelle est à 700 MAD par an\.", ""),
+              (r", et la formule annuelle à 700 MAD par an pour celles et ceux qui veulent le coût mensuel le plus bas sans partager leur compte", ""),
+          ]
+          for p in sorted(root.rglob("*.html")):
+              rel = str(p.relative_to(root))
+              if rel in changed or "apple" in rel or "peacock" in rel:
+                  continue
+              t = p.read_text(); orig = t
+              for pat, rep in subs:
+                  t = re.sub(pat, rep, t)
+              if t != orig:
+                  p.write_text(t); changed.append(rel); print("EDIT", rel)
+
+          print("CHANGED", len(changed))
+          for c in changed: print(" -", c)
+          PYEOF
+          python3 /tmp/apply.py .
+          test "$(grep -o '<loc>' sitemap.xml | wc -l | tr -d ' ')" = "700"
+          test "$(git diff --name-only | wc -l | tr -d ' ')" = "20"
+          ! git diff --name-only | grep -qi 'apple\|peacock'
+          ! grep -rq '700 درهم/عام\|700 DH/an\|700 MAD/year\|700 درهم في السنة\|700 درهم في العام' --include='*.html' .
+          grep -q '\[\["1 mois",50\],\["3 mois",100\],\["6 mois",180\],\["12 mois",330\]\]' index.html
+          git diff --name-only
+      - name: Commit and push if changed
+        shell: bash
+        run: |
+          set -euo pipefail
+          git config user.name 'Said Digital'
+          git config user.email 'said110ee@gmail.com'
+          git add -A
+          if git diff --cached --quiet; then
+            echo 'No changes to commit.'
+          else
+            git commit -m 'prices: Netflix Slot 4K 50/100/180/330, remove ChatGPT Plus 700/year'
+            git push origin HEAD:main
+          fi
