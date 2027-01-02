@@ -1,0 +1,50 @@
+name: Domain migration to saidsub.cv
+"on":
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  migrate:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out main
+        uses: actions/checkout@v4
+        with:
+          ref: main
+          fetch-depth: 0
+      - name: Replace old domain and verify counts
+        shell: bash
+        run: |
+          set -euo pipefail
+          OLD='saiddigital.dpdns''.org'
+          NEW='saidsub''.cv'
+          changed=0
+          while IFS= read -r -d '' file; do
+            if [ -f "$file" ] && grep -Iq -F -- "$OLD" "$file"; then
+              OLD="$OLD" NEW="$NEW" perl -i -pe 's/\Q$ENV{OLD}\E/$ENV{NEW}/g' "$file"
+              changed=$((changed + 1))
+              echo "Updated: $file"
+            fi
+          done < <(git ls-files -z)
+          echo "Files updated: $changed"
+          old_count="$( (git grep -I -F -- "$OLD" -- . || true) | wc -l )"
+          old_count="$(echo "$old_count" | tr -d ' ')"
+          loc_count="$(grep -o '<loc>' sitemap.xml | wc -l)"
+          loc_count="$(echo "$loc_count" | tr -d ' ')"
+          echo "Old-domain count: $old_count"
+          echo "Sitemap loc count: $loc_count"
+          test "$old_count" = "0"
+          test "$loc_count" = "700"
+      - name: Commit and push if changed
+        shell: bash
+        run: |
+          set -euo pipefail
+          git config user.name 'Said Digital'
+          git config user.email 'said110ee@gmail.com'
+          git add -A
+          if git diff --cached --quiet; then
+            echo 'No changes to commit.'
+          else
+            git commit -m 'Migrate site URLs to saidsub.cv'
+            git push origin HEAD:main
+          fi
