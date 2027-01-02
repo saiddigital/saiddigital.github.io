@@ -1,0 +1,125 @@
+name: SEO batch65 FAQ schema completion and broken image fix
+"on":
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  batch65:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out main
+        uses: actions/checkout@v4
+        with:
+          ref: main
+          fetch-depth: 0
+      - name: Apply batch65 and verify
+        shell: bash
+        run: |
+          set -euo pipefail
+          cat > /tmp/batch65.py <<'PYEOF'
+          # SEO batch65 (2027-01-02): technical repair only, no new claims/prices/visible text.
+          # 1) Add the last 6 visible FAQ Q&A missing from FAQPage schema (Netflix AR/FR,
+          #    Perplexity AR), using exact visible answers. After this, visible_not_schema = 0.
+          # 2) llms.txt: top confirmed-prices list gains Said-confirmed ChatGPT Pro
+          #    500 MAD/month (full private account) and Netflix Slot 4K Private
+          #    50/100/180/330 MAD; ChatGPT Pro line no longer says price only on WhatsApp.
+          # 3) assets/category-info.svg: original generic illustration fixing the broken
+          #    <img> on 24 EN sector pages (file never existed; alt text already present).
+          import html, json, pathlib, re, sys
+          root = pathlib.Path(sys.argv[1] if len(sys.argv) > 1 else ".")
+          targets = ["produits/netflix-maroc/index.html", "fr/produits/netflix-maroc/index.html",
+                     "produits/perplexity-pro-maroc/index.html"]
+          added_total = 0
+          for rel in targets:
+              p = root / rel
+              t = p.read_text(encoding="utf-8")
+              assert "apple-tv" not in rel and "peacock" not in rel
+              scripts = list(re.finditer(r'<script type="application/ld\+json">(.*?)</script>', t, re.S))
+              faq = None
+              for m in scripts:
+                  try:
+                      d = json.loads(m.group(1))
+                  except Exception:
+                      continue
+                  if isinstance(d, dict) and d.get("@type") == "FAQPage":
+                      assert faq is None, rel
+                      faq = (m, d)
+              assert faq, rel
+              m, d = faq
+              seen = {q.get("name", "") for q in d.get("mainEntity", [])}
+              added = 0
+              for det in re.findall(r"<details[^>]*>(.*?)</details>", t, re.S):
+                  sm = re.search(r"<summary[^>]*>(.*?)</summary>", det, re.S)
+                  if not sm:
+                      continue
+                  qtext = html.unescape(re.sub(r"<[^>]+>", "", sm.group(1))).strip()
+                  if qtext and qtext not in seen:
+                      ans = re.sub(r"<summary.*?</summary>", "", det, flags=re.S)
+                      ans = html.unescape(re.sub(r"<[^>]+>", " ", ans))
+                      ans = re.sub(r"\s+", " ", ans).strip()
+                      assert ans, (rel, qtext)
+                      d["mainEntity"].append({"@type": "Question", "name": qtext,
+                                              "acceptedAnswer": {"@type": "Answer", "text": ans}})
+                      seen.add(qtext)
+                      added += 1
+              assert added == 2, (rel, added)
+              added_total += added
+              new_script = '<script type="application/ld+json">' + json.dumps(d, ensure_ascii=False) + "</script>"
+              t = t[: m.start()] + new_script + t[m.end():]
+              assert "saiddigital.dpdns.org" not in t
+              p.write_text(t, encoding="utf-8")
+              print("FAQ schema completed", rel, "questions now", len(d["mainEntity"]))
+          assert added_total == 6
+
+          llms = root / "llms.txt"
+          lt = llms.read_text(encoding="utf-8")
+          old = "- Canva Pro: 30 MAD/year, activated on the customer's own email.\n"
+          new = (old + "- ChatGPT Pro: 500 MAD/month, full private account for the customer.\n"
+                 "- Netflix Slot 4K Private: 50 MAD/1 month, 100 MAD/3 months, 180 MAD/6 months, 330 MAD/1 year.\n")
+          assert lt.count(old) == 1
+          lt = lt.replace(old, new)
+          old2 = "advanced ChatGPT Pro models and limits; account type, plan and price by country confirmed on WhatsApp before payment."
+          new2 = "advanced ChatGPT Pro models and limits; full private account, 500 MAD/month in Morocco, price for other countries confirmed on WhatsApp before payment."
+          assert lt.count(old2) == 1
+          lt = lt.replace(old2, new2)
+          assert "saiddigital.dpdns.org" not in lt
+          llms.write_text(lt, encoding="utf-8")
+          print("llms.txt confirmed prices completed")
+
+          svg = root / "assets" / "category-info.svg"
+          assert not svg.exists()
+          svg.write_text(
+              '<svg xmlns="http://www.w3.org/2000/svg" width="640" height="360" viewBox="0 0 640 360" role="img" aria-label="Said Digital subscriptions illustration">'
+              '<rect width="640" height="360" fill="#0b2a5b"/>'
+              '<circle cx="520" cy="70" r="120" fill="#144a8a"/>'
+              '<circle cx="90" cy="320" r="90" fill="#0e3a73"/>'
+              '<rect x="150" y="90" width="340" height="180" rx="18" fill="#ffffff"/>'
+              '<rect x="180" y="120" width="180" height="22" rx="11" fill="#0b2a5b"/>'
+              '<rect x="180" y="160" width="280" height="14" rx="7" fill="#b9cbe4"/>'
+              '<rect x="180" y="188" width="240" height="14" rx="7" fill="#b9cbe4"/>'
+              '<rect x="180" y="222" width="120" height="30" rx="15" fill="#25d366"/>'
+              '<circle cx="440" cy="135" r="26" fill="#e50914"/>'
+              '<path d="M432 122l22 13-22 13z" fill="#ffffff"/>'
+              "</svg>\n", encoding="utf-8")
+          print("assets/category-info.svg created (original generic illustration)")
+          print("batch65 applied OK")
+          PYEOF
+          python3 /tmp/batch65.py .
+          test "$(grep -o '<loc>' sitemap.xml | wc -l | tr -d ' ')" = "700"
+          test -f assets/category-info.svg
+          test "$(git status --porcelain | wc -l | tr -d ' ')" = "5"
+          ! git status --porcelain | grep -iE 'apple-tv|peacock'
+          git status --porcelain
+      - name: Commit and push if changed
+        shell: bash
+        run: |
+          set -euo pipefail
+          git config user.name 'Said Digital'
+          git config user.email 'said110ee@gmail.com'
+          git add -A
+          if git diff --cached --quiet; then
+            echo 'No changes to commit.'
+          else
+            git commit -m 'seo batch65: complete FAQ schema on Netflix AR/FR and Perplexity AR, confirmed prices in llms.txt, fix broken category-info.svg on 24 EN pages'
+            git push origin HEAD:main
+          fi
