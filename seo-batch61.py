@@ -57,8 +57,8 @@ def sim(a,b):
  return round(jac,4),round(tri,4)
 def transform(s,c):
  h2s=re.findall(r'(?is)<h2[^>]*>(.*?)</h2>',s)
- if len(h2s) not in (8,9): raise ValueError('h2 count %d: %s'%(len(h2s),[vis(x) for x in h2s]))
- titles=c['h2'] if len(h2s)==8 else [c['h2'][i] for i in (1,2,3,4,5,0)]+[c['card'][0],c['h2'][6],c['h2'][7]]; it=iter(titles); s=re.sub(r'(?is)(<h2[^>]*>).*?(</h2>)',lambda m:m.group(1)+next(it)+m.group(2),s)
+ if len(h2s) not in (8,9,10): raise ValueError('h2 count %d: %s'%(len(h2s),[vis(x) for x in h2s]))
+ titles=c['h2'] if len(h2s)==8 else [c['h2'][i] for i in (1,2,3,4,5,0)]+[c['card'][0],c['h2'][6],c['h2'][7]]+([c['faq'][6][0]] if len(h2s)==10 else []); it=iter(titles); s=re.sub(r'(?is)(<h2[^>]*>).*?(</h2>)',lambda m:m.group(1)+next(it)+m.group(2),s)
  parts=re.split(r'(?is)(<h2[^>]*>.*?</h2>)',s)
  # parts: pre, h2, body, h2, body...
  for idx,para in (c['paras'] if len(h2s)==8 else {5:c['paras'][0],1:c['paras'][2],2:c['paras'][3],3:c['paras'][4]}).items():
@@ -92,7 +92,7 @@ def transform(s,c):
   return block
  s=re.sub(r'(?is)<details.*?</details>',drepl,s)
  h,p1,p2=c['card']
- card='' if len(h2s)==9 else '<div class="card"><h2>%s</h2><p>%s</p><p>%s</p></div>'%(h,p1,p2)
+ card='' if len(h2s)>=9 else '<div class="card"><h2>%s</h2><p>%s</p><p>%s</p></div>'%(h,p1,p2)
  if '<footer' not in s: raise ValueError('no footer')
  s=s.replace('<footer',card+'<footer',1)
  # rebuild FAQ JSON-LD from visible details
