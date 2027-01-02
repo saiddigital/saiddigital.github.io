@@ -71,7 +71,7 @@ def transform(s,c):
    nonlocal done
    if done: return m.group(0)
    inner=m.group(2)
-   if re.search(r'MAD|USD|EUR|GBP|درهم|price-line',inner+m.group(1)): return m.group(0)
+   if re.search(r'MAD|USD|EUR|GBP|درهم|price-line|(?<![0-9])(500|120|30)(?![0-9])',vis(inner)): return m.group(0)
    done=True; return m.group(1)+para+m.group(3)
   body=re.sub(r'(?is)(<p[^>]*>)(.*?)(</p>)',repl,body)
   if not done: body='<p>'+para+'</p>'+body
@@ -82,7 +82,7 @@ def transform(s,c):
  fi=iter(c['faq'][:len(dets)])
  def drepl(m):
   q,a=next(fi); block=m.group(0)
-  block=re.sub(r'(?is)(<summary[^>]*>).*?(</summary>)',lambda x:x.group(1)+q+x.group(2),block,count=1)
+  block=block if re.search(r'(?<![0-9])(500|120|30)(?![0-9])',vis(re.search(r'(?is)<summary[^>]*>(.*?)</summary>',block).group(1))) else re.sub(r'(?is)(<summary[^>]*>).*?(</summary>)',lambda x:x.group(1)+q+x.group(2),block,count=1)
   if a is not None and not re.search(r'(?<![0-9])(500|120|30)(?![0-9])',vis(block)):
    # answer is text after </summary> up to </details>, possibly in <p>
    if re.search(r'(?is)</summary>\s*<p[^>]*>',block):
