@@ -19,5 +19,6 @@ en/products/chatgpt-pro/index.html faq pairs=5 unique_q=5
 en/products/claude-max-5x/index.html faq pairs=5 unique_q=5
 fr/produits/chatgpt-pro-maroc/index.html faq pairs=6 unique_q=6
 fr/produits/claude-max-5x-maroc/index.html faq pairs=6 unique_q=6
-TRANSFORM FAIL: ValueError('no eligible p in section 3')
+produits/chatgpt-pro-maroc/index.html faq pairs=6 unique_q=6
+TRANSFORM FAIL: ValueError("h2 count 10: ['شنو غادي يتأكد ليك قبل الخلاص؟', 'علاش نوع الحساب مهم؟', 'المجاني ولا المدفوع؟', 'كيفاش تخلص في المغرب؟', 'بغيتي ثمن مؤكد دابا؟', 'شنو كيعني بالضبط 5x في Claude Max', 'تأكد من اسم المستوى قبل ما تشري', 'أسئلة كتتعاود', 'كيفاش تختار بين هاد الخدمات؟', 'كيفاش تختار وشنو تراجع قبل ما تطلب؟']")
 GATE RESULT: FAIL - NOT PUBLISHING
