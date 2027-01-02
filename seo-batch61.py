@@ -83,7 +83,7 @@ def transform(s,c):
  def drepl(m):
   q,a=next(fi); block=m.group(0)
   block=re.sub(r'(?is)(<summary[^>]*>).*?(</summary>)',lambda x:x.group(1)+q+x.group(2),block,count=1)
-  if a is not None:
+  if a is not None and not re.search(r'(?<![0-9])(500|120|30)(?![0-9])',vis(block)):
    # answer is text after </summary> up to </details>, possibly in <p>
    if re.search(r'(?is)</summary>\s*<p[^>]*>',block):
     block=re.sub(r'(?is)(</summary>\s*<p[^>]*>).*?(</p>)',lambda x:x.group(1)+a+x.group(2),block,count=1)
