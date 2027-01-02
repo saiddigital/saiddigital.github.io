@@ -1,0 +1,22 @@
+name: seo-batch61
+on:
+  push:
+    paths:
+      - '.github/workflows/seo-batch61.yml'
+permissions:
+  contents: write
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Run batch61
+        run: python3 seo-batch61.py
+      - name: Commit results
+        run: |
+          rm .github/workflows/seo-batch61.yml
+          git config user.name github-actions
+          git config user.email github-actions@github.com
+          git add -A
+          git diff --cached --quiet || git commit -m 'seo batch61: ChatGPT Pro vs Claude Max 5x differentiation'
+          git push
