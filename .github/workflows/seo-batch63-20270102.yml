@@ -1,0 +1,98 @@
+name: SEO batch63 broken links and FAQ schema
+"on":
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  batch63:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out main
+        uses: actions/checkout@v4
+        with:
+          ref: main
+          fetch-depth: 0
+      - name: Apply batch63 and verify
+        shell: bash
+        run: |
+          set -euo pipefail
+          cat > /tmp/batch63.py <<'PY'
+          # SEO batch63 (2027-01-02): technical repair only, no new claims/prices/content.
+          # 1) Fix 80 broken internal links: /en/products/chatgpt-plus-morocco/ and
+          #    /en/products/canva-pro-morocco/ do not exist; real slugs are chatgpt-plus / canva-pro.
+          # 2) Merge duplicate FAQPage JSON-LD blocks into one on pages where the visible FAQ
+          #    (<summary> count) exactly matches the unique schema questions (34 pages, incl.
+          #    byte-identical duplicates on EN Disney+/Prime Video flagged by Instinct).
+          #    Pages where schema questions exceed visible FAQ are left untouched and documented.
+          import json, pathlib, re, sys
+          root = pathlib.Path(sys.argv[1] if len(sys.argv) > 1 else ".")
+          LINK_FIX = {
+              "/en/products/chatgpt-plus-morocco/": "/en/products/chatgpt-plus/",
+              "/en/products/canva-pro-morocco/": "/en/products/canva-pro/",
+          }
+          link_counts = {k: 0 for k in LINK_FIX}
+          merged = []
+          for p in sorted(root.rglob("*.html")):
+              if ".git" in p.parts or ".github" in p.parts:
+                  continue
+              t = p.read_text(encoding="utf-8")
+              orig = t
+              for old, new in LINK_FIX.items():
+                  link_counts[old] += t.count(old)
+                  t = t.replace(old, new)
+              scripts = list(re.finditer(r'<script type="application/ld\+json">(.*?)</script>', t, re.S))
+              faqs = []
+              for m in scripts:
+                  try:
+                      d = json.loads(m.group(1))
+                  except Exception:
+                      continue
+                  if isinstance(d, dict) and d.get("@type") == "FAQPage":
+                      faqs.append((m, d))
+              if len(faqs) > 1:
+                  seen, entities = set(), []
+                  for _, d in faqs:
+                      for q in d.get("mainEntity", []):
+                          name = q.get("name", "")
+                          if name not in seen:
+                              seen.add(name)
+                              entities.append(q)
+                  if t.count("<summary") == len(entities):
+                      merged_obj = {"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": entities}
+                      merged_script = '<script type="application/ld+json">' + json.dumps(merged_obj, ensure_ascii=False) + "</script>"
+                      # replace from last to first so offsets stay valid; first gets merged, rest removed
+                      for i in range(len(faqs) - 1, -1, -1):
+                          m = faqs[i][0]
+                          t = t[: m.start()] + (merged_script if i == 0 else "") + t[m.end():]
+                      merged.append(str(p.relative_to(root)))
+              if t != orig:
+                  assert "saiddigital.dpdns.org" not in t, p
+                  p.write_text(t, encoding="utf-8")
+          print("link fixes", link_counts)
+          print("faq merged pages", len(merged))
+          for rel in merged:
+              print("MERGED", rel)
+          assert link_counts["/en/products/chatgpt-plus-morocco/"] == 40, link_counts
+          assert link_counts["/en/products/canva-pro-morocco/"] == 40, link_counts
+          assert len(merged) == 34, len(merged)
+          print("batch63 applied OK")
+          PY
+          python3 /tmp/batch63.py .
+          test "$(grep -o '<loc>' sitemap.xml | wc -l | tr -d ' ')" = "700"
+          test "$(git diff --name-only | wc -l | tr -d ' ')" = "64"
+          ! grep -rq 'en/products/chatgpt-plus-morocco' --include='*.html' .
+          ! grep -rq 'en/products/canva-pro-morocco' --include='*.html' .
+          git diff --name-only
+      - name: Commit and push if changed
+        shell: bash
+        run: |
+          set -euo pipefail
+          git config user.name 'Said Digital'
+          git config user.email 'said110ee@gmail.com'
+          git add -A
+          if git diff --cached --quiet; then
+            echo 'No changes to commit.'
+          else
+            git commit -m 'seo batch63: fix 80 broken EN product links, merge duplicate FAQPage schema on 34 pages'
+            git push origin HEAD:main
+          fi
