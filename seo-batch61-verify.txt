@@ -1,0 +1,15 @@
+sitemap locs=700
+reachable 200: 700/700
+https://saidsub.cv/en/products/chatgpt-pro/ live bytes=14964 200messages=False 349=0
+https://saidsub.cv/en/products/claude-max-5x/ live bytes=13768 200messages=False 349=0
+https://saidsub.cv/fr/produits/chatgpt-pro-maroc/ live bytes=16466 200messages=False 349=0
+https://saidsub.cv/fr/produits/claude-max-5x-maroc/ live bytes=14541 200messages=False 349=0
+https://saidsub.cv/produits/chatgpt-pro-maroc/ live bytes=14518 200messages=False 349=0
+https://saidsub.cv/produits/claude-max-5x-maroc/ live bytes=14114 200messages=False 349=0
+frozen en/products/apple-tv-plus/index.html identical=True
+frozen en/products/peacock/index.html identical=True
+frozen fr/produits/apple-tv-plus-maroc/index.html identical=True
+frozen fr/produits/peacock-maroc/index.html identical=True
+frozen produits/apple-tv-plus-maroc/index.html identical=True
+frozen produits/peacock-maroc/index.html identical=True
+note: sitemap loc host is saiddigital.dpdns.org but live host at verify time is saidsub.cv (concurrent domain change); reachability checked on saidsub.cv paths
