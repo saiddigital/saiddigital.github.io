@@ -75,7 +75,7 @@ Sitemap: https://saidsub.cv/sitemap.xml (203 URLs, updated 2026-12-24)
 
 ## New product and about pages (2026-12-24)
 - [Claude Pro in Morocco](https://saidsub.cv/produits/claude-pro-maroc/) · [FR](https://saidsub.cv/fr/produits/claude-pro-maroc/) · [EN](https://saidsub.cv/en/products/claude-pro/): price and account type confirmed on WhatsApp before payment.
-- [Netflix in Morocco](https://saidsub.cv/produits/netflix-maroc/) · [FR](https://saidsub.cv/fr/produits/netflix-maroc/) · [EN](https://saidsub.cv/en/products/netflix/): profile vs full account stated before payment.
+- [Netflix in Morocco](https://saidsub.cv/produits/netflix-maroc/) · [FR](https://saidsub.cv/fr/produits/netflix-maroc/) · [EN](https://saidsub.cv/en/products/netflix/): Netflix Slot 4K Private in Morocco: 50 MAD/1 month, 100 MAD/3 months, 180 MAD/6 months, 330 MAD/1 year; profile vs full account stated before payment.
 - [CapCut Pro EN](https://saidsub.cv/en/products/capcut-pro/): price by country confirmed on WhatsApp.
 - [About Said Digital EN](https://saidsub.cv/en/about/): independent shop in Agadir, honest account types, no fake reviews.
 - Sitemap now lists 203 URLs.
